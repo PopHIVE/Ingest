@@ -216,6 +216,67 @@ epic_year <- vroom::vroom('../../data/epic_injury/standard/yearly_injury.csv.gz'
           epic_rate_ed_heat = if_else(geography=='02',NA_real_,epic_rate_ed_heat)
   )
 
+#### CDC DOSE-DIS: nonfatal overdose ED visits and hospitalizations
+# Geography "00" in DOSE-DIS is the total of the jurisdictions that submitted
+# data that year (29-35 of them, changing by year), not the whole country, so it
+# is left out here rather than shown as a United States figure next to the
+# NCHS and WISQARS national rates. Suppressed values are NA in the source and
+# are dropped.
+dose_annual <- vroom::vroom('../dose_dis/standard/data_annual.csv.gz',
+                            col_types = vroom::cols(geography = "c", time = "c"),
+                            show_col_types = FALSE) %>%
+  filter(age == 'Overall', sex == 'Overall', geography != '00')
+
+dose_county <- vroom::vroom('../dose_dis/standard/data_county.csv.gz',
+                            col_types = vroom::cols(geography = "c", time = "c"),
+                            show_col_types = FALSE)
+
+# All-drug rates go into the multi-source comparison, matching the all-drug
+# NCHS/WISQARS death rates; county data exist only for ED all-drug visits.
+dose_od <- bind_rows(
+  dose_annual %>%
+    transmute(geography, time, value = dose_ed_rate_alldrug,
+              suppressed = dose_ed_rate_alldrug_suppressed, source = 'CDC/DOSE ED visits'),
+  dose_annual %>%
+    transmute(geography, time, value = dose_hosp_rate_alldrug,
+              suppressed = dose_hosp_rate_alldrug_suppressed, source = 'CDC/DOSE hospitalizations'),
+  # 11001 (DC) is named "District of Columbia" in all_fips, so combine_long
+  # would read it as a second DC state row; DC is already in dose_annual.
+  dose_county %>%
+    filter(geography != '11001') %>%
+    transmute(geography, time, value = dose_ed_rate_alldrug,
+              suppressed = dose_ed_rate_alldrug_suppressed, source = 'CDC/DOSE ED visits')
+) %>%
+  filter(!is.na(value)) %>%
+  mutate(age = 'Total',
+         time = as.Date(paste(substr(time, 1, 4), '07', '01', sep = '-')))
+
+# State detail by drug group and setting: one row per state, year and
+# dose_<setting>_rate_<drug> measure, with the matching count in `n`. Rows the
+# source suppressed are kept with suppressed = 1; not-available rows (drug code
+# not yet in use, setting not submitted) are dropped.
+dose_annual %>%
+  dplyr::select(geography, time, starts_with('dose_')) %>%
+  pivot_longer(-c(geography, time), names_to = 'col', values_to = 'v') %>%
+  mutate(field = if_else(grepl('_suppressed$', col), 'flag', 'value'),
+         col = sub('_suppressed$', '', col)) %>%
+  tidyr::extract(col, c('setting', 'stat', 'drug'), '^dose_(ed|hosp)_(rate|count)_([a-z]+)$') %>%
+  pivot_wider(names_from = c(stat, field), values_from = v) %>%
+  transmute(fips = geography,
+            year = as.integer(substr(time, 1, 4)),
+            measure = paste0('dose_', setting, '_rate_', drug),
+            setting = recode(setting, ed = 'ED visits', hosp = 'Hospitalizations'),
+            source = 'CDC/DOSE',
+            value = rate_value,
+            n = count_value,
+            suppressed = as.integer(rate_flag == 1 | count_flag == 1)) %>%
+  filter(!is.na(value) | suppressed == 1) %>%
+  left_join(state_cw %>% dplyr::select(geography, geography_name), by = c('fips' = 'geography')) %>%
+  rename(geography = geography_name) %>%
+  relocate(geography, fips) %>%
+  arrange(geography, year, setting, measure) %>%
+  write_parquet('./dist/overdose_ed_hosp_by_drug_state_year.parquet')
+
 ## trends in overdoses
 combine_long <- function() {
   drugs_month_age <- wisqars_od %>%
@@ -256,7 +317,7 @@ combine_long <- function() {
     dplyr::select(time, geography, age, value, suppressed_opioid) %>%
     mutate(source = 'Epic Cosmos')
   
-  drugs_month_source <- bind_rows(nchs_od, google_od, wisqars_od2, epic_od, cms_od) %>%
+  drugs_month_source <- bind_rows(nchs_od, google_od, wisqars_od2, epic_od, cms_od, dose_od) %>%
     left_join(all_fips, by = 'geography') %>%
     ungroup() %>%
     rename(fips = geography) %>%
@@ -303,7 +364,7 @@ od_state <- read_parquet('./dist/overdose_by_geography_and_source.parquet')
 # plotly::ggplotly(p1)
 
 od_state_year <- od_state %>%
-  mutate(year=year(date)) %>%
+  mutate(year = as.integer(year(date))) %>%
   group_by(geography, age, year, source) %>%
   summarize(value_year = mean(value, na.rm=T)) %>%
   ungroup() %>%

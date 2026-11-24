@@ -79,7 +79,9 @@
       "Google Health Trends": { "source_id": "gtrends_narcan" },
       "CDC/WISQARS": { "source_id": "wisqars_rate_drug_poisoning" },
       "Epic Cosmos": { "source_id": "epic_rate_ed_opioid" },
-      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" }
+      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" },
+      "CDC/DOSE ED visits": { "source_id": "dose_ed_rate_alldrug" },
+      "CDC/DOSE hospitalizations": { "source_id": "dose_hosp_rate_alldrug" }
     }
   },
   "bundle_injury_overdose/dist/overdose_by_geography_and_source.parquet|value": {
@@ -88,7 +90,7 @@
     "long_name": "Overdose Surveillance Measure by Source",
     "category": "injury",
     "short_description": "Overdose-related surveillance measure; units and definition depend on the source (see source column).",
-    "long_description": "Multi-source overdose measure in long format. The source column identifies the data source: CDC/NCHS (overdose death rate per 100,000), CDC/WISQARS (drug poisoning death rate per 100,000), Epic Cosmos (opioid overdose ED rate per 100,000), Medicare FFS (opioid use disorder prevalence %), and Google Health Trends (naloxone search volume). Alaska is excluded from Epic Cosmos estimates.",
+    "long_description": "Multi-source overdose measure in long format. The source column identifies the data source: CDC/NCHS (overdose death rate per 100,000), CDC/WISQARS (drug poisoning death rate per 100,000), Epic Cosmos (opioid overdose ED rate per 100,000), Medicare FFS (opioid use disorder prevalence %), Google Health Trends (naloxone search volume), and CDC/DOSE ED visits and CDC/DOSE hospitalizations (nonfatal all-drug overdose ED visits or inpatient stays per 100,000; participating states and their counties only, no national rows). Alaska is excluded from Epic Cosmos estimates.",
     "measure_type": "Mixed (rate or probability, depending on source)",
     "unit": "Varies by source",
     "time_resolution": "Year",
@@ -97,7 +99,8 @@
       { "id": "wisqars" },
       { "id": "epic_cosmos" },
       { "id": "cms_mmd" },
-      { "id": "gtrends" }
+      { "id": "gtrends" },
+      { "id": "cdc_dose_dis" }
     ]
   },
   "bundle_injury_overdose/dist/overdose_by_geography_and_source.parquet|value_scale": {
@@ -131,7 +134,8 @@
       "Google Health Trends": { "source_id": "gtrends_narcan" },
       "CDC/WISQARS": { "source_id": "wisqars_rate_drug_poisoning" },
       "Epic Cosmos": { "source_id": "epic_rate_ed_opioid" },
-      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" }
+      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" },
+      "CDC/DOSE ED visits": { "source_id": "dose_ed_rate_alldrug" }
     }
   },
   "bundle_injury_overdose/dist/overdose_by_geography_and_source_county.parquet|value": {
@@ -150,8 +154,70 @@
       "Google Health Trends": { "source_id": "gtrends_narcan" },
       "CDC/WISQARS": { "source_id": "wisqars_rate_drug_poisoning" },
       "Epic Cosmos": { "source_id": "epic_rate_ed_opioid" },
-      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" }
+      "Medicare FFS": { "source_id": "cms_opioid_use_disorder_overarching" },
+      "CDC/DOSE ED visits": { "source_id": "dose_ed_rate_alldrug" },
+      "CDC/DOSE hospitalizations": { "source_id": "dose_hosp_rate_alldrug" }
     }
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|geography": {
+    "short_name": "State",
+    "short_description": "State name. Only states that submit data to CDC DOSE-DIS are included; there are no national rows."
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|fips": {
+    "short_name": "State FIPS code",
+    "short_description": "2-digit state FIPS code.",
+    "measure_type": "identifier",
+    "unit": "FIPS code"
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|setting": {
+    "short_name": "Care setting",
+    "short_description": "ED visits or Hospitalizations (inpatient)."
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|source": {
+    "short_name": "Data source",
+    "levels": {
+      "CDC/DOSE": {}
+    }
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|measure": {
+    "short_name": "Measure",
+    "short_description": "Nonfatal overdose rate by setting and drug group; see levels.",
+    "levels": {
+      "dose_ed_rate_alldrug": { "source_id": "dose_ed_rate_alldrug", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_opioid": { "source_id": "dose_ed_rate_opioid", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_fentanyl": { "source_id": "dose_ed_rate_fentanyl", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_heroin": { "source_id": "dose_ed_rate_heroin", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_stimulant": { "source_id": "dose_ed_rate_stimulant", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_cocaine": { "source_id": "dose_ed_rate_cocaine", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_methamphetamine": { "source_id": "dose_ed_rate_methamphetamine", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_ed_rate_benzodiazepine": { "source_id": "dose_ed_rate_benzodiazepine", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_alldrug": { "source_id": "dose_hosp_rate_alldrug", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_opioid": { "source_id": "dose_hosp_rate_opioid", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_fentanyl": { "source_id": "dose_hosp_rate_fentanyl", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_heroin": { "source_id": "dose_hosp_rate_heroin", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_stimulant": { "source_id": "dose_hosp_rate_stimulant", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_cocaine": { "source_id": "dose_hosp_rate_cocaine", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_methamphetamine": { "source_id": "dose_hosp_rate_methamphetamine", "measure_type": "Rate", "unit": "Per 100,000 population" },
+      "dose_hosp_rate_benzodiazepine": { "source_id": "dose_hosp_rate_benzodiazepine", "measure_type": "Rate", "unit": "Per 100,000 population" }
+    }
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|value": {
+    "short_name": "Rate per 100,000",
+    "short_description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population. NA where CDC suppressed it (suppressed = 1).",
+    "measure_type": "Rate",
+    "unit": "Per 100,000 population"
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|n": {
+    "short_name": "Count",
+    "short_description": "Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it.",
+    "measure_type": "Count",
+    "unit": "Count"
+  },
+  "bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet|suppressed": {
+    "short_name": "Suppressed flag",
+    "short_description": "1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.",
+    "measure_type": "Binary",
+    "unit": "Binary indicator"
   },
   "bundle_injury_overdose/dist/overdose_by_geography_and_source_state_year.parquet|value": {
     "source_id": "bundle_injury_overdose/dist/overdose_by_geography_and_source.parquet|value"
@@ -413,6 +479,7 @@
     "sources": [
       "brfss",
       "cms_mmd",
+      "dose_dis",
       "epic_chronic",
       "epic_injury",
       "gtrends",
@@ -451,37 +518,44 @@
         "source_files": ["nchs_mortality/standard/data_county.csv.gz"]
       },
       "overdose_by_geography_and_source.parquet": {
-        "sources": ["cms_mmd", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
+        "sources": ["cms_mmd", "dose_dis", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
         "source_files": [
           "nchs_mortality/standard/data.csv.gz",
           "nchs_mortality/standard/data_county.csv.gz",
           "gtrends/standard/data_year.csv.gz",
           "wisqars/standard/data.csv.gz",
           "epic_injury/standard/yearly_injury.csv.gz",
-          "cms_mmd/standard/data_state_county_age.csv.gz"
+          "cms_mmd/standard/data_state_county_age.csv.gz",
+          "dose_dis/standard/data_annual.csv.gz"
         ]
       },
       "overdose_by_geography_and_source_county.parquet": {
-        "sources": ["cms_mmd", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
+        "sources": ["cms_mmd", "dose_dis", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
         "source_files": [
           "nchs_mortality/standard/data.csv.gz",
           "nchs_mortality/standard/data_county.csv.gz",
           "gtrends/standard/data_year.csv.gz",
           "wisqars/standard/data.csv.gz",
           "epic_injury/standard/yearly_injury.csv.gz",
-          "cms_mmd/standard/data_state_county_age.csv.gz"
+          "cms_mmd/standard/data_state_county_age.csv.gz",
+          "dose_dis/standard/data_county.csv.gz"
         ]
       },
       "overdose_by_geography_and_source_state_year.parquet": {
-        "sources": ["cms_mmd", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
+        "sources": ["cms_mmd", "dose_dis", "epic_injury", "gtrends", "nchs_mortality", "wisqars"],
         "source_files": [
           "nchs_mortality/standard/data.csv.gz",
           "nchs_mortality/standard/data_county.csv.gz",
           "gtrends/standard/data_year.csv.gz",
           "wisqars/standard/data.csv.gz",
           "epic_injury/standard/yearly_injury.csv.gz",
-          "cms_mmd/standard/data_state_county_age.csv.gz"
+          "cms_mmd/standard/data_state_county_age.csv.gz",
+          "dose_dis/standard/data_annual.csv.gz"
         ]
+      },
+      "overdose_ed_hosp_by_drug_state_year.parquet": {
+        "sources": ["dose_dis"],
+        "source_files": ["dose_dis/standard/data_annual.csv.gz"]
       },
       "firearms_by_demographics.parquet": {
         "sources": ["wisqars"],

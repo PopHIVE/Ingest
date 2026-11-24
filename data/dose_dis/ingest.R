@@ -1,0 +1,246 @@
+# =============================================================================
+# DOSE-DIS Data Ingestion
+# Source: CDC Drug Overdose Surveillance and Epidemiology (DOSE) Discharge data
+#   https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html
+#   Workbook linked from the accessible dashboard page:
+#   https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html
+#
+# Nonfatal drug overdose emergency department (ED) visits and inpatient
+# hospitalizations (HOSP) from billing/discharge data, 2018 onward, for
+# participating jurisdictions (34 states + DC as of the 2026 update).
+#
+# Workbook sheets used:
+#   "Jurisdiction Counts & Rates" - state + "US" by month and year, 8 drug groups
+#   "Overall by Sex & Age"        - "US" only, by sex x age, month and year
+#   "County Counts & Rates"       - county ED all-drug, 1-year and 5-year
+#
+# Notes behind the parsing choices:
+# - "US" in the workbook is the total of the jurisdictions that submitted data
+#   that period, not the whole country. It is written as geography "00" and the
+#   measure_info descriptions say so. The set of jurisdictions changes by year
+#   and differs between ED and HOSP.
+# - Counts of 1-9 and rates based on 1-19 visits are "suppressed" by CDC. They
+#   are written as NA with a matching <column>_suppressed flag of 1. No values
+#   are imputed.
+# - "NA" in the source means not available: fentanyl before Oct 2020 and
+#   methamphetamine before Oct 2022 (no ICD-10-CM code yet), or the
+#   jurisdiction did not submit that setting. These stay NA with flag 0.
+# =============================================================================
+
+library(dplyr)
+library(tidyr)
+
+process <- dcf::dcf_process_record()
+
+# -----------------------------------------------------------------------------
+# 1. Download raw data
+# -----------------------------------------------------------------------------
+# The workbook file name carries a date stamp that changes with each release,
+# so find the current link on the accessible dashboard page first. Fall back to
+# the last known URL if the page cannot be read.
+PAGE_URL <- "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html"
+FALLBACK_URL <- "https://www.cdc.gov/overdose-prevention/data-dashboards/dose-discharge-dashboard/data/DOSE_dx_Dashboard_011325.xlsx"
+raw_file <- "raw/DOSE_dx_Dashboard.xlsx"
+
+xlsx_url <- tryCatch({
+  page <- paste(readLines(PAGE_URL, warn = FALSE), collapse = "\n")
+  link <- regmatches(page, regexpr("(https://www\\.cdc\\.gov)?/[^\"' ]*DOSE_dx_Dashboard[^\"' ]*\\.xlsx", page))
+  if (length(link) != 1) stop("workbook link not found on the page")
+  if (startsWith(link, "/")) paste0("https://www.cdc.gov", link) else link
+}, error = function(e) {
+  # A stale fallback URL may still serve an older release, so make it visible.
+  warning("dose_dis: could not read the workbook link from ", PAGE_URL, " (",
+          conditionMessage(e), "); using ", FALLBACK_URL, call. = FALSE)
+  FALLBACK_URL
+})
+
+tmp_file <- tempfile(fileext = ".xlsx")
+download.file(xlsx_url, tmp_file, mode = "wb", quiet = TRUE)
+if (!readxl::format_from_signature(tmp_file) %in% "xlsx") {
+  stop("dose_dis: download from ", xlsx_url, " is not an xlsx workbook.")
+}
+file.copy(tmp_file, raw_file, overwrite = TRUE)
+
+raw_state <- list(url = xlsx_url, hash = unname(tools::md5sum(raw_file)))
+
+# -----------------------------------------------------------------------------
+# 2. Process if changed
+# -----------------------------------------------------------------------------
+if (!identical(process$raw_state, raw_state)) {
+
+  all_fips <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types = FALSE)
+  state_fips_lookup <- all_fips %>%
+    filter(nchar(geography) == 2, geography != "00") %>%
+    select(geography, state)
+
+  DRUGS <- c("alldrug", "opioid", "fentanyl", "heroin", "stimulant",
+             "cocaine", "methamphetamine", "benzodiazepine")
+  SUPPRESSED_MARKER <- "suppressed"
+  NOT_AVAILABLE_MARKERS <- c("NA", ".")
+
+  read_sheet <- function(sheet) {
+    readxl::read_excel(raw_file, sheet = sheet, col_types = "text")
+  }
+
+  # Stop if a value cell holds anything other than a number, the suppression
+  # marker, or a not-available marker, so a new CDC code is never silently NA.
+  check_values <- function(x, label) {
+    bad <- unique(x[!is.na(x) & !(x %in% c(SUPPRESSED_MARKER, NOT_AVAILABLE_MARKERS)) &
+                      is.na(suppressWarnings(as.numeric(x)))])
+    if (length(bad)) {
+      stop("dose_dis: unrecognized value(s) in ", label, ": ",
+           paste(head(bad, 10), collapse = ", "), call. = FALSE)
+    }
+  }
+  to_num <- function(x) suppressWarnings(as.numeric(ifelse(x %in% NOT_AVAILABLE_MARKERS, NA, x)))
+
+  # Long table of (index columns, dataset, measure, value, suppressed) from a
+  # sheet with count_<drug> / rate_<drug> columns.
+  lengthen <- function(d, id_cols, label) {
+    value_cols <- grep("^(count|rate)_", names(d), value = TRUE)
+    unknown <- setdiff(value_cols, c(paste0("count_", DRUGS), paste0("rate_", DRUGS)))
+    if (length(unknown)) {
+      stop("dose_dis: new value column(s) in ", label, ": ", paste(unknown, collapse = ", "),
+           ". Add them to DRUGS and measure_info.json.", call. = FALSE)
+    }
+    for (v in value_cols) check_values(d[[v]], paste(label, v))
+    d %>%
+      select(all_of(c(id_cols, "dataset", value_cols))) %>%
+      pivot_longer(all_of(value_cols), names_to = "measure", values_to = "raw") %>%
+      mutate(
+        suppressed = as.integer(raw %in% SUPPRESSED_MARKER),
+        value = to_num(ifelse(suppressed == 1, NA, raw)),
+        setting = recode(dataset, ED = "ed", HOSP = "hosp"),
+        name = paste0("dose_", setting, "_", measure)
+      )
+  }
+
+  # Wide format: one value column and one <column>_suppressed flag per measure.
+  widen <- function(long, id_cols) {
+    if (any(!long$setting %in% c("ed", "hosp"))) {
+      stop("dose_dis: unexpected dataset value(s): ",
+           paste(unique(long$dataset[!long$setting %in% c("ed", "hosp")]), collapse = ", "))
+    }
+    dups <- long %>% count(across(all_of(c(id_cols, "name")))) %>% filter(n > 1)
+    if (nrow(dups)) stop("dose_dis: duplicate rows for ", nrow(dups), " key(s).")
+
+    values <- long %>%
+      select(all_of(id_cols), name, value) %>%
+      pivot_wider(names_from = name, values_from = value)
+    flags <- long %>%
+      mutate(name = paste0(name, "_suppressed")) %>%
+      select(all_of(id_cols), name, suppressed) %>%
+      pivot_wider(names_from = name, values_from = suppressed, values_fill = 0L)
+
+    value_cols <- sort(setdiff(names(values), id_cols))
+    out <- values %>% left_join(flags, by = id_cols)
+    # Flag columns for settings a key never had (e.g. HOSP-only state rows) are
+    # filled with 0 so every flag column is 0/1.
+    flag_cols <- paste0(value_cols, "_suppressed")
+    out[setdiff(flag_cols, names(out))] <- 0L
+    out %>%
+      mutate(across(all_of(flag_cols), ~ coalesce(as.integer(.x), 0L))) %>%
+      select(all_of(id_cols), all_of(as.vector(rbind(value_cols, flag_cols))))
+  }
+
+  # Time: annual -> YYYY-12-31, monthly -> last day of month.
+  # Computed as the day before the first of the following month (or year).
+  make_time <- function(year, month) {
+    if (!all(month %in% c("all", as.character(1:12)))) {
+      stop("dose_dis: unexpected month value(s): ",
+           paste(setdiff(unique(month), c("all", 1:12)), collapse = ", "))
+    }
+    y <- as.integer(year)
+    m <- suppressWarnings(as.integer(month))
+    roll <- month == "all" | m == 12
+    next_y <- ifelse(roll, y + 1L, y)
+    next_m <- ifelse(roll, 1L, m + 1L)
+    format(as.Date(sprintf("%d-%02d-01", next_y, next_m)) - 1, "%Y-%m-%d")
+  }
+
+  # ---------------------------------------------------------------------------
+  # 3. Jurisdiction (state + participating-jurisdiction total)
+  # ---------------------------------------------------------------------------
+  jur <- read_sheet("Jurisdiction Counts & Rates")
+
+  unknown_jur <- setdiff(unique(jur$jurisdiction), c("US", state_fips_lookup$state))
+  if (length(unknown_jur)) stop("dose_dis: unknown jurisdiction(s): ", paste(unknown_jur, collapse = ", "))
+  if (!all(jur$time_frame %in% c("annual", "monthly")) ||
+      any((jur$time_frame == "annual") != (jur$month == "all"))) {
+    stop("dose_dis: time_frame and month disagree in Jurisdiction Counts & Rates.")
+  }
+
+  jur <- jur %>%
+    left_join(state_fips_lookup, by = c("jurisdiction" = "state")) %>%
+    mutate(
+      geography = if_else(jurisdiction == "US", "00", geography),
+      time = make_time(year, month),
+      age = "Overall",
+      sex = "Overall"
+    )
+
+  # ---------------------------------------------------------------------------
+  # 4. Participating-jurisdiction total by sex x age
+  # ---------------------------------------------------------------------------
+  agesex <- read_sheet("Overall by Sex & Age")
+  if (!all(agesex$jurisdiction == "US")) stop("dose_dis: non-US rows in Overall by Sex & Age.")
+  unknown_sex <- setdiff(unique(agesex$sex), c("F", "M", "Missing"))
+  if (length(unknown_sex)) stop("dose_dis: unknown sex value(s): ", paste(unknown_sex, collapse = ", "))
+
+  agesex <- agesex %>%
+    mutate(
+      geography = "00",
+      time = make_time(year, month),
+      sex = recode(sex, F = "Female", M = "Male")
+    )
+
+  id_cols <- c("geography", "time", "age", "sex")
+  combined <- bind_rows(
+    lengthen(jur, c(id_cols, "time_frame"), "Jurisdiction Counts & Rates"),
+    lengthen(agesex, c(id_cols, "time_frame"), "Overall by Sex & Age")
+  )
+
+  for (tf in c("annual", "monthly")) {
+    out <- combined %>%
+      filter(time_frame == tf) %>%
+      widen(id_cols) %>%
+      arrange(geography, time, age, sex)
+    vroom::vroom_write(out, sprintf("standard/data_%s.csv.gz", tf), delim = ",")
+  }
+
+  # ---------------------------------------------------------------------------
+  # 5. County (ED all-drug only)
+  # ---------------------------------------------------------------------------
+  county <- read_sheet("County Counts & Rates")
+  check_values(county$count_alldrug, "County count_alldrug")
+  check_values(county$rate_alldrug, "County rate_alldrug")
+  if (!all(county$dataset == "ED")) stop("dose_dis: non-ED rows in County Counts & Rates.")
+  if (!all(county$type %in% c("1 year", "5 year"))) stop("dose_dis: unexpected county rate type.")
+  if (any(!grepl("^[0-9]{5}$", county$fips))) stop("dose_dis: malformed county FIPS code(s).")
+
+  county_long <- county %>%
+    mutate(
+      geography = fips,
+      # 5-year rows ("2020-2024") are dated at the end of the period
+      time = sprintf("%s-12-31", sub("^.*-", "", year)),
+      suffix = if_else(type == "5 year", "_5yr", "")
+    ) %>%
+    select(geography, time, suffix, count_alldrug, rate_alldrug) %>%
+    pivot_longer(c(count_alldrug, rate_alldrug), names_to = "measure", values_to = "raw") %>%
+    mutate(
+      suppressed = as.integer(raw %in% SUPPRESSED_MARKER),
+      value = to_num(ifelse(suppressed == 1, NA, raw)),
+      setting = "ed",
+      name = paste0("dose_ed_", measure, suffix)
+    )
+
+  county_out <- widen(county_long, c("geography", "time")) %>%
+    arrange(geography, time)
+  vroom::vroom_write(county_out, "standard/data_county.csv.gz", delim = ",")
+
+  # ---------------------------------------------------------------------------
+  # 6. Record processed state
+  # ---------------------------------------------------------------------------
+  process$raw_state <- raw_state
+  dcf::dcf_process_record(updated = process)
+}

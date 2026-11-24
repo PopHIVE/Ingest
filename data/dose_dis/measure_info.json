@@ -1,0 +1,157 @@
+{
+  "dose_{category}_count_{variant}": {
+    "id": "dose_{category}_count_{variant}",
+    "short_name": "{category.short_name}: {variant.short_name} overdose count",
+    "long_name": "Nonfatal {variant.short_name} overdose {category.long_name} (count)",
+    "category": "injury",
+    "short_description": "Number of nonfatal {variant.short_name} overdose {category.long_name}.",
+    "long_description": "Number of nonfatal {variant.short_name} overdose {category.long_name} among in-state residents, from hospital discharge (billing) records. Counts of 1-9 are suppressed by CDC (NA, with the matching _suppressed column set to 1). Drug groups overlap, so one visit can count in several. {variant.note} Geography 00 is the total of the jurisdictions that submitted data that year, not the whole country; CDC does not publish this total's 2024 counts.",
+    "statement": "In {location}, there were {value} nonfatal {variant.short_name} overdose {category.long_name} in {time}.",
+    "measure_type": "Count",
+    "unit": "Count",
+    "time_resolution": "Month|Year",
+    "categories": {
+      "ed": { "short_name": "ED", "long_name": "emergency department visits" },
+      "hosp": { "short_name": "Inpatient", "long_name": "inpatient hospitalizations" }
+    },
+    "variants": {
+      "alldrug": { "short_name": "all-drug", "note": "" },
+      "opioid": { "short_name": "opioid-involved", "note": "" },
+      "fentanyl": { "short_name": "fentanyl-involved", "note": "Available from October 2020, when the ICD-10-CM fentanyl code was introduced." },
+      "heroin": { "short_name": "heroin-involved", "note": "" },
+      "stimulant": { "short_name": "stimulant-involved", "note": "" },
+      "cocaine": { "short_name": "cocaine-involved", "note": "" },
+      "methamphetamine": { "short_name": "methamphetamine-involved", "note": "Available from October 2022, when the ICD-10-CM methamphetamine code was introduced." },
+      "benzodiazepine": { "short_name": "benzodiazepine-involved", "note": "" }
+    },
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "dose_{category}_rate_{variant}": {
+    "id": "dose_{category}_rate_{variant}",
+    "short_name": "{category.short_name}: {variant.short_name} overdose rate",
+    "long_name": "Nonfatal {variant.short_name} overdose {category.long_name} per 100,000 population",
+    "category": "injury",
+    "short_description": "Rate of nonfatal {variant.short_name} overdose {category.long_name} per 100,000 population.",
+    "long_description": "Nonfatal {variant.short_name} overdose {category.long_name} among in-state residents per 100,000 population, from hospital discharge (billing) records. Rates based on 1-19 visits are suppressed by CDC (NA, with the matching _suppressed column set to 1). {variant.note} Geography 00 is the rate for the jurisdictions that submitted data that year, not the whole country, and its set of jurisdictions changes from year to year.",
+    "statement": "In {location}, there were {value} nonfatal {variant.short_name} overdose {category.long_name} per 100,000 people in {time}.",
+    "measure_type": "Rate",
+    "unit": "Per 100,000 population",
+    "time_resolution": "Month|Year",
+    "categories": {
+      "ed": { "short_name": "ED", "long_name": "emergency department visits" },
+      "hosp": { "short_name": "Inpatient", "long_name": "inpatient hospitalizations" }
+    },
+    "variants": {
+      "alldrug": { "short_name": "all-drug", "note": "" },
+      "opioid": { "short_name": "opioid-involved", "note": "" },
+      "fentanyl": { "short_name": "fentanyl-involved", "note": "Available from October 2020, when the ICD-10-CM fentanyl code was introduced." },
+      "heroin": { "short_name": "heroin-involved", "note": "" },
+      "stimulant": { "short_name": "stimulant-involved", "note": "" },
+      "cocaine": { "short_name": "cocaine-involved", "note": "" },
+      "methamphetamine": { "short_name": "methamphetamine-involved", "note": "Available from October 2022, when the ICD-10-CM methamphetamine code was introduced." },
+      "benzodiazepine": { "short_name": "benzodiazepine-involved", "note": "" }
+    },
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "dose_ed_count_alldrug_5yr": {
+    "id": "dose_ed_count_alldrug_5yr",
+    "short_name": "ED: all-drug overdose count, 5 years",
+    "long_name": "Nonfatal all-drug overdose emergency department visits, 2020-2024 total (count)",
+    "category": "injury",
+    "short_description": "Number of nonfatal all-drug overdose ED visits over 2020-2024, by county.",
+    "long_description": "Total nonfatal all-drug overdose emergency department visits by county residents over 2020-2024, dated 2024-12-31. Only for jurisdictions that submitted all 5 years. Counts of 1-9 are suppressed by CDC.",
+    "statement": "In {location}, there were {value} nonfatal drug overdose emergency department visits from 2020 to 2024.",
+    "measure_type": "Count",
+    "unit": "Count",
+    "time_resolution": "5 years",
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "dose_ed_rate_alldrug_5yr": {
+    "id": "dose_ed_rate_alldrug_5yr",
+    "short_name": "ED: all-drug overdose rate, 5 years",
+    "long_name": "Nonfatal all-drug overdose emergency department visits per 100,000 person-years, 2020-2024",
+    "category": "injury",
+    "short_description": "Rate of nonfatal all-drug overdose ED visits per 100,000 person-years over 2020-2024, by county.",
+    "long_description": "Nonfatal all-drug overdose emergency department visits by county residents per 100,000 person-years over 2020-2024, dated 2024-12-31. Only for jurisdictions that submitted all 5 years. Rates based on 1-19 visits are suppressed by CDC.",
+    "statement": "In {location}, there were {value} nonfatal drug overdose emergency department visits per 100,000 person-years from 2020 to 2024.",
+    "measure_type": "Rate",
+    "unit": "Per 100,000 person-years",
+    "time_resolution": "5 years",
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "dose_{category}_{variant}_suppressed": {
+    "id": "dose_{category}_{variant}_suppressed",
+    "short_name": "Suppressed: dose_{category}_{variant}",
+    "long_name": "Flag: dose_{category}_{variant} suppressed by CDC",
+    "category": "injury",
+    "short_description": "1 if CDC suppressed dose_{category}_{variant} for this row, 0 otherwise.",
+    "long_description": "1 where CDC suppressed dose_{category}_{variant} (counts of 1-9, rates based on 1-19 visits) and the value is NA; 0 otherwise. A value that is NA with this flag at 0 was not available (drug code not yet in use, or no data submitted).",
+    "measure_type": "Indicator",
+    "unit": "0/1 flag",
+    "time_resolution": "Month|Year",
+    "categories": {
+      "ed_count": {},
+      "ed_rate": {},
+      "hosp_count": {},
+      "hosp_rate": {}
+    },
+    "variants": {
+      "alldrug": {},
+      "opioid": {},
+      "fentanyl": {},
+      "heroin": {},
+      "stimulant": {},
+      "cocaine": {},
+      "methamphetamine": {},
+      "benzodiazepine": {}
+    },
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "dose_ed_{variant}_alldrug_5yr_suppressed": {
+    "id": "dose_ed_{variant}_alldrug_5yr_suppressed",
+    "short_name": "Suppressed: dose_ed_{variant}_alldrug_5yr",
+    "long_name": "Flag: dose_ed_{variant}_alldrug_5yr suppressed by CDC",
+    "category": "injury",
+    "short_description": "1 if CDC suppressed dose_ed_{variant}_alldrug_5yr for this county, 0 otherwise.",
+    "long_description": "1 where CDC suppressed dose_ed_{variant}_alldrug_5yr (counts of 1-9, rates based on 1-19 visits) and the value is NA; 0 otherwise.",
+    "measure_type": "Indicator",
+    "unit": "0/1 flag",
+    "time_resolution": "5 years",
+    "variants": {
+      "count": {},
+      "rate": {}
+    },
+    "sources": [{ "id": "cdc_dose_dis" }]
+  },
+
+  "_sources": {
+    "cdc_dose_dis": {
+      "name": "CDC DOSE Nonfatal Overdose Discharge Data (DOSE-DIS)",
+      "url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html",
+      "organization": "Centers for Disease Control and Prevention",
+      "organization_url": "https://www.cdc.gov/overdose-prevention/",
+      "location": "DOSE-DIS dashboard data download (accessible version)",
+      "location_url": "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html",
+      "description": "Nonfatal drug overdose emergency department (ED) visits and inpatient hospitalizations from hospital discharge (billing) data, collected through CDC's Drug Overdose Surveillance and Epidemiology Discharge Surveillance (DOSE-DIS) system. Visits are initial encounters with an ICD-10-CM poisoning code (T36-T50) of unintentional or undetermined intent, for in-state residents. Counts and rates are monthly and annual from 2018, for all drugs, opioids, fentanyl, heroin, stimulants, cocaine, methamphetamine and benzodiazepines, by state, and for the combined participating jurisdictions by sex and age. County ED all-drug counts and rates are annual and for 2020-2024. Only participating jurisdictions are covered (34 states and DC in the 2026 release; 3 of them send inpatient data only), so the combined total is not nationally representative and its make-up changes by year. Counts of 1-9 and rates based on 1-19 visits are suppressed. Data are updated once a year, roughly 8-10 months after the year ends.",
+      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
+      "date_accessed": 2026
+    }
+  },
+
+  "_catalog": {
+    "name": "Nonfatal Drug Overdose ED Visits and Hospitalizations (CDC DOSE-DIS)",
+    "summary": "Monthly and yearly counts and rates of nonfatal drug overdose emergency department visits and hospital stays since 2018, by drug type, for participating states and counties.",
+    "search_terms": ["Injury", "overdose", "opioid", "fentanyl"],
+    "bucket": [],
+    "files": {
+      "data_annual.csv.gz": "State yearly rates by drug; combined by age and sex",
+      "data_monthly.csv.gz": "State monthly rates by drug; combined by age and sex",
+      "data_county.csv.gz": "County ED all-drug rates, 1-year and 5-year"
+    }
+  }
+}

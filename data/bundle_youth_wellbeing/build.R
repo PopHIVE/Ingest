@@ -24,8 +24,8 @@
 #     for none at youth ages.
 #
 # Scope: youth only. Age bands entirely under 18 are kept, plus bands that
-# straddle 18 where the source cannot split them any finer (WISQARS/NHTSA
-# 15-24, Epic Injury 15-25). Two exceptions keep a straddling 0-24 total even
+# straddle 18 where the source cannot split them any finer (WISQARS/NHTSA/
+# DOSE-DIS 15-24, Epic Injury 15-25). Two exceptions keep a straddling 0-24 total even
 # though the source also splits it: drowning and Epic Mental Health, where 0-24
 # is the youth headline figure on the dashboard. Crisis Text Line also keeps its
 # 18-24 band as a young-adult comparison. Datasets with no age
@@ -74,6 +74,7 @@ AGE_EPIC_CC <- c('<1 Years' = '<1 year', '1-4 Years' = '1-4 years', '5-9 Years' 
                  'Overall' = 'All ages')
 AGE_DROWN   <- c('<1' = '<1 year', '1-4' = '1-4 years', '5-14' = '5-14 years',
                  '15-24' = '15-24 years', '0-24' = '0-24 years')
+AGE_DOSE    <- c('0-14' = '0-14 years', '15-24' = '15-24 years')
 AGE_YRBSS   <- c('14' = '14 years', '15' = '15 years', '16' = '16 years',
                  '17' = '17 years', 'Overall' = 'Overall')
 # NSCH 'Overall' is every child 0-17, so it is a true youth total.
@@ -260,6 +261,13 @@ SPEC <- bind_rows(
      c('epic_n_ed_firearm', 'epic_rate_ed_firearm')),
   sp('epic_injury', 'Substance abuse', 'Overdose trends',
      c('epic_rate_ed_opioid', 'epic_n_ed_opioid')),
+
+  # ---- CDC DOSE-DIS (not in the workbook) -- nonfatal overdose ED visit and
+  # hospitalization rates by drug group ----
+  sp('dose_dis', 'Substance abuse', 'Overdose trends',
+     as.vector(outer(c('dose_ed_rate_', 'dose_hosp_rate_'),
+                     c('alldrug', 'opioid', 'fentanyl', 'heroin', 'stimulant',
+                       'cocaine', 'methamphetamine', 'benzodiazepine'), paste0))),
   sp('epic_injury', 'Chronic disease', 'Environmental health',
      c('epic_rate_ed_heat', 'epic_n_ed_heat')),
 
@@ -1285,7 +1293,35 @@ drowning_read('data_county.csv.gz') %>%
 
 
 # =============================================================================
-# 13. MAIN PAGE -- PLACEHOLDER
+# 13. DOSE-DIS -- nonfatal overdose ED visits and hospitalizations, age x sex
+#
+#   dist/dose_dis_national_age_sex_year.parquet
+#
+# CDC publishes age and sex only for the combined total of the jurisdictions
+# that submitted data (geography '00'), not by state. That total covers 29-35
+# states, changing by year, so it is not a whole-country figure; the
+# measure_info entry says so. Age bands 0-14 and 15-24 are kept (15-24
+# straddles 18, as in WISQARS). Sex is Female/Male only: CDC gives no both-sexes
+# row for these ages. Only rates are carried; suppressed rates (NA in the
+# source) are dropped.
+# =============================================================================
+
+dose_measures <- SPEC %>% filter(dataset == 'dose_dis') %>% pull(measure) %>% unique()
+
+vroom::vroom('../dose_dis/standard/data_annual.csv.gz', show_col_types = FALSE,
+             col_types = vroom::cols(geography = 'c', time = 'c')) %>%
+  filter(geography == '00', age %in% names(AGE_DOSE), sex %in% c('Female', 'Male')) %>%
+  mutate(age = unname(AGE_DOSE[age]), time = as.Date(time)) %>%
+  tall_simple(dose_measures, c('geography', 'time', 'age', 'sex')) %>%
+  rename(fips = geography) %>%
+  filter(!is.na(value)) %>%
+  as_state() %>%
+  label('dose_dis', 'CDC DOSE-DIS') %>%
+  write_parquet('dist/dose_dis_national_age_sex_year.parquet')
+
+
+# =============================================================================
+# 14. MAIN PAGE -- PLACEHOLDER
 # =============================================================================
 # TODO: to be defined; see the 'Main page' tab of the workbook.
 # Expected output: dist/main_*.parquet
