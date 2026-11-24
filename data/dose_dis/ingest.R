@@ -12,9 +12,15 @@
 # Workbook sheets used:
 #   "Jurisdiction Counts & Rates" - state + "US" by month and year, 8 drug groups
 #   "Overall by Sex & Age"        - "US" only, by sex x age, month and year
+#   "Overall by Race & Ethnicity" - "US" only, by race/ethnicity, year only
 #   "County Counts & Rates"       - county ED all-drug, 1-year and 5-year
 #
 # Notes behind the parsing choices:
+# - The dashboard page links more than one workbook (older releases stay
+#   linked), so every DOSE_dx_Dashboard_*.xlsx link is collected and the one
+#   with the latest date stamp in its file name is used.
+# - "Total" in the sex and age columns is the both-sexes / all-ages total and
+#   is written as "Overall".
 # - "US" in the workbook is the total of the jurisdictions that submitted data
 #   that period, not the whole country. It is written as geography "00" and the
 #   measure_info descriptions say so. The set of jurisdictions changes by year
@@ -39,14 +45,26 @@ process <- dcf::dcf_process_record()
 # so find the current link on the accessible dashboard page first. Fall back to
 # the last known URL if the page cannot be read.
 PAGE_URL <- "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html"
-FALLBACK_URL <- "https://www.cdc.gov/overdose-prevention/data-dashboards/dose-discharge-dashboard/data/DOSE_dx_Dashboard_011325.xlsx"
+FALLBACK_URL <- "https://www.cdc.gov/overdose-prevention/data-dashboards/dose-discharge-dashboard/data/DOSE_dx_Dashboard_11_12_2026.xlsx"
 raw_file <- "raw/DOSE_dx_Dashboard.xlsx"
+
+# Release date from the file name stamp. Two styles have been used:
+# "_011325" (MMDDYY) and "_11_12_2026" (M_D_YYYY). NA if neither matches.
+link_date <- function(link) {
+  stamp <- sub("^.*DOSE_dx_Dashboard_?(.*)\\.xlsx$", "\\1", link)
+  d <- as.Date(stamp, "%m_%d_%Y")
+  d[is.na(d)] <- as.Date(stamp[is.na(d)], "%m%d%y")
+  d
+}
 
 xlsx_url <- tryCatch({
   page <- paste(readLines(PAGE_URL, warn = FALSE), collapse = "\n")
-  link <- regmatches(page, regexpr("(https://www\\.cdc\\.gov)?/[^\"' ]*DOSE_dx_Dashboard[^\"' ]*\\.xlsx", page))
-  if (length(link) != 1) stop("workbook link not found on the page")
-  if (startsWith(link, "/")) paste0("https://www.cdc.gov", link) else link
+  links <- unique(regmatches(page, gregexpr("(https://www\\.cdc\\.gov)?/[^\"' ]*DOSE_dx_Dashboard[^\"' ]*\\.xlsx", page))[[1]])
+  links <- unique(ifelse(startsWith(links, "/"), paste0("https://www.cdc.gov", links), links))
+  if (!length(links)) stop("workbook link not found on the page")
+  dates <- link_date(links)
+  if (anyNA(dates)) stop("unrecognized date stamp in workbook link(s): ", paste(links[is.na(dates)], collapse = ", "))
+  links[which.max(dates)]
 }, error = function(e) {
   # A stale fallback URL may still serve an older release, so make it visible.
   warning("dose_dis: could not read the workbook link from ", PAGE_URL, " (",
@@ -76,7 +94,7 @@ if (!identical(process$raw_state, raw_state)) {
   DRUGS <- c("alldrug", "opioid", "fentanyl", "heroin", "stimulant",
              "cocaine", "methamphetamine", "benzodiazepine")
   SUPPRESSED_MARKER <- "suppressed"
-  NOT_AVAILABLE_MARKERS <- c("NA", ".")
+  NOT_AVAILABLE_MARKERS <- c("NA", ".", "not available")
 
   read_sheet <- function(sheet) {
     readxl::read_excel(raw_file, sheet = sheet, col_types = "text")
@@ -184,14 +202,22 @@ if (!identical(process$raw_state, raw_state)) {
   # ---------------------------------------------------------------------------
   agesex <- read_sheet("Overall by Sex & Age")
   if (!all(agesex$jurisdiction == "US")) stop("dose_dis: non-US rows in Overall by Sex & Age.")
-  unknown_sex <- setdiff(unique(agesex$sex), c("F", "M", "Missing"))
+  unknown_sex <- setdiff(unique(agesex$sex), c("F", "M", "Total", "Missing"))
   if (length(unknown_sex)) stop("dose_dis: unknown sex value(s): ", paste(unknown_sex, collapse = ", "))
+  unknown_age <- setdiff(unique(agesex$age), c("0-14", "15-24", "25-34", "35-54", "55+", "Total", "Missing"))
+  if (length(unknown_age)) stop("dose_dis: unknown age value(s): ", paste(unknown_age, collapse = ", "))
+  # The all-ages, both-sexes total is the "US" row of the jurisdiction sheet;
+  # a Total x Total row here would duplicate it.
+  if (any(agesex$sex == "Total" & agesex$age == "Total")) {
+    stop("dose_dis: Total x Total rows in Overall by Sex & Age would duplicate the US jurisdiction rows.")
+  }
 
   agesex <- agesex %>%
     mutate(
       geography = "00",
       time = make_time(year, month),
-      sex = recode(sex, F = "Female", M = "Male")
+      sex = recode(sex, F = "Female", M = "Male", Total = "Overall"),
+      age = recode(age, Total = "Overall")
     )
 
   id_cols <- c("geography", "time", "age", "sex")
@@ -207,6 +233,40 @@ if (!identical(process$raw_state, raw_state)) {
       arrange(geography, time, age, sex)
     vroom::vroom_write(out, sprintf("standard/data_%s.csv.gz", tf), delim = ",")
   }
+
+  # ---------------------------------------------------------------------------
+  # 4b. Participating-jurisdiction total by race/ethnicity (annual only)
+  # ---------------------------------------------------------------------------
+  # Covers only the jurisdictions whose race/ethnicity data met CDC's quality
+  # bar (jurisdiction_count_figure), a smaller set than the "US" total above.
+  RACE_MAP <- c(
+    "Hispanic, Any Race"                                       = "Hispanic",
+    "Non-Hispanic, White"                                      = "White",
+    "Non-Hispanic, Black or African American"                  = "Black",
+    "Non-Hispanic, Asian"                                      = "Asian",
+    "Non-Hispanic, American Indian or Alaska Native"           = "American Indian/Alaska Native",
+    "Non-Hispanic, Native Hawaiian or Other Pacific Islander"  = "Native Hawaiian/Pacific Islander",
+    "Non-Hispanic, Other or Multiple Race"                     = "Other or Multiple"
+  )
+  race <- read_sheet("Overall by Race & Ethnicity")
+  if (!all(race$jurisdiction == "US")) stop("dose_dis: non-US rows in Overall by Race & Ethnicity.")
+  if (!all(race$time_frame == "annual" & race$month == "all")) {
+    stop("dose_dis: non-annual rows in Overall by Race & Ethnicity.")
+  }
+  unknown_race <- setdiff(unique(race$race_ethnicity_category), names(RACE_MAP))
+  if (length(unknown_race)) stop("dose_dis: unknown race/ethnicity value(s): ", paste(unknown_race, collapse = ", "))
+
+  race_id <- c("geography", "time", "race_ethnicity")
+  race_out <- race %>%
+    mutate(
+      geography = "00",
+      time = make_time(year, month),
+      race_ethnicity = unname(RACE_MAP[race_ethnicity_category])
+    ) %>%
+    lengthen(race_id, "Overall by Race & Ethnicity") %>%
+    widen(race_id) %>%
+    arrange(time, race_ethnicity)
+  vroom::vroom_write(race_out, "standard/data_race_ethnicity.csv.gz", delim = ",")
 
   # ---------------------------------------------------------------------------
   # 5. County (ED all-drug only)

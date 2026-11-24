@@ -218,7 +218,7 @@ epic_year <- vroom::vroom('../../data/epic_injury/standard/yearly_injury.csv.gz'
 
 #### CDC DOSE-DIS: nonfatal overdose ED visits and hospitalizations
 # Geography "00" in DOSE-DIS is the total of the jurisdictions that submitted
-# data that year (29-35 of them, changing by year), not the whole country, so it
+# data that year (24-34 of them, changing by year), not the whole country, so it
 # is left out here rather than shown as a United States figure next to the
 # NCHS and WISQARS national rates. Suppressed values are NA in the source and
 # are dropped.

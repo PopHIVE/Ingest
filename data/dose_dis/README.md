@@ -16,13 +16,17 @@ dcf_process()
 
 ## Data notes
 
-- **Wisconsin 2024 looks incomplete.** In the workbook released with the
-  November 2026 dashboard update (`DOSE_dx_Dashboard_011325.xlsx`), Wisconsin's 2024 ED all-drug rate
-  is 22.5 per 100,000, against 109.2 in 2023 (inpatient: 8.4 against 32.1).
-  Monthly ED all-drug visits fall from about 500 to about 100. These are the
-  values CDC published, so they are kept as is; treat Wisconsin 2024 with
-  caution.
+- **The dashboard page links old releases too.** `ingest.R` collects every
+  `DOSE_dx_Dashboard_*.xlsx` link and uses the one with the latest date stamp
+  (`_011325` = MMDDYY, `_11_12_2026` = M_D_YYYY). A new stamp style stops the
+  script rather than being guessed. An earlier version took the first link and
+  ingested the January 2025 workbook instead of the November 2026 one.
+- **The latest year is partial.** In the November 2026 release, 24
+  jurisdictions report 2025 ED data (30 for 2021-2024) and 27 report inpatient
+  data (34 earlier).
 - **Geography `00` is not the whole country.** It is CDC's total for the
   jurisdictions that submitted data that year, and the set changes by year and
   differs between ED and inpatient. CDC does not publish counts for this total
-  for 2024, only rates.
+  for the latest year (2025), only rates. The race/ethnicity file covers a
+  smaller set (jurisdictions with usable race/ethnicity data), so its rates are
+  not comparable with the age/sex totals.

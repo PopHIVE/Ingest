@@ -1298,11 +1298,12 @@ drowning_read('data_county.csv.gz') %>%
 #   dist/dose_dis_national_age_sex_year.parquet
 #
 # CDC publishes age and sex only for the combined total of the jurisdictions
-# that submitted data (geography '00'), not by state. That total covers 29-35
-# states, changing by year, so it is not a whole-country figure; the
+# that submitted data (geography '00'), not by state. That total covers 24-34
+# jurisdictions, changing by year, so it is not a whole-country figure; the
 # measure_info entry says so. Age bands 0-14 and 15-24 are kept (15-24
-# straddles 18, as in WISQARS). Sex is Female/Male only: CDC gives no both-sexes
-# row for these ages. Only rates are carried; suppressed rates (NA in the
+# straddles 18, as in WISQARS). Sex is Female, Male and the both-sexes total
+# (source 'Overall', written 'All' as in WISQARS/NHTSA; CDC added it in the
+# November 2026 release). Only rates are carried; suppressed rates (NA in the
 # source) are dropped.
 # =============================================================================
 
@@ -1310,8 +1311,9 @@ dose_measures <- SPEC %>% filter(dataset == 'dose_dis') %>% pull(measure) %>% un
 
 vroom::vroom('../dose_dis/standard/data_annual.csv.gz', show_col_types = FALSE,
              col_types = vroom::cols(geography = 'c', time = 'c')) %>%
-  filter(geography == '00', age %in% names(AGE_DOSE), sex %in% c('Female', 'Male')) %>%
-  mutate(age = unname(AGE_DOSE[age]), time = as.Date(time)) %>%
+  filter(geography == '00', age %in% names(AGE_DOSE), sex %in% c('Female', 'Male', 'Overall')) %>%
+  mutate(age = unname(AGE_DOSE[age]), time = as.Date(time),
+         sex = if_else(sex == 'Overall', 'All', sex)) %>%
   tall_simple(dose_measures, c('geography', 'time', 'age', 'sex')) %>%
   rename(fips = geography) %>%
   filter(!is.na(value)) %>%
