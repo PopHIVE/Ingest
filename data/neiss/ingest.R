@@ -34,7 +34,9 @@ standard_files <- c(
   "data_agegroup_diagnosis.csv.gz",
   "data_agegroup_diagnosis_rate.csv.gz",
   "data_agegroup_product.csv.gz",
-  "data_agegroup_product_rate.csv.gz"
+  "data_agegroup_product_rate.csv.gz",
+  "data_infant_product_code.csv.gz",
+  "data_agegroup_product_code.csv.gz"
 )
 
 current_hashes <- lapply(

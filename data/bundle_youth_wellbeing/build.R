@@ -25,7 +25,8 @@
 #
 # Scope: youth only. Age bands entirely under 18 are kept, plus bands that
 # straddle 18 where the source cannot split them any finer (WISQARS/NHTSA/
-# DOSE-DIS 15-24, Epic Injury 15-25). Two exceptions keep a straddling 0-24 total even
+# DOSE-DIS 15-24, and Epic Injury's band labelled 15-25, which is also 15-24).
+# Two exceptions keep a straddling 0-24 total even
 # though the source also splits it: drowning and Epic Mental Health, where 0-24
 # is the youth headline figure on the dashboard. Crisis Text Line also keeps its
 # 18-24 band as a young-adult comparison. Datasets with no age
@@ -57,8 +58,11 @@ county_cw <- all_fips %>%
 
 # Harmonized youth age labels. Bands that are genuinely the same range across
 # sources get the same label: WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'
-# are both '0-14 years'. Epic Injury's 15-25 is wider than WISQARS/NHTSA's
-# 15-24, so it keeps its own label. 'Not stratified' marks a source with no age
+# are both '0-14 years'. Epic Injury's '15-25 Years' is mislabelled upstream:
+# the raw SlicerDicer bucket is '>= 15 and < 25 Years', i.e. ages 15-24. The
+# published label '15-25 years' is kept in dist/ so the existing level is not
+# renamed under pophive.org and the MCP server; measure_info says it covers
+# 15-24, and dashboards display it as 15-24. 'Not stratified' marks a source with no age
 # dimension at all -- deliberately not 'Overall', which would read as a youth
 # total it is not.
 AGE_WISQARS <- c('0-14 Years' = '0-14 years', '15-24 Years' = '15-24 years')
@@ -74,7 +78,9 @@ AGE_EPIC_CC <- c('<1 Years' = '<1 year', '1-4 Years' = '1-4 years', '5-9 Years' 
                  'Overall' = 'All ages')
 AGE_DROWN   <- c('<1' = '<1 year', '1-4' = '1-4 years', '5-14' = '5-14 years',
                  '15-24' = '15-24 years', '0-24' = '0-24 years')
-AGE_DOSE    <- c('0-14' = '0-14 years', '15-24' = '15-24 years')
+# 'Overall' (every age) is kept as 'All ages' so the file has an all-groups
+# row, as for Epic Mental Health and Epic Concussions.
+AGE_DOSE    <- c('0-14' = '0-14 years', '15-24' = '15-24 years', 'Overall' = 'All ages')
 AGE_YRBSS   <- c('14' = '14 years', '15' = '15 years', '16' = '16 years',
                  '17' = '17 years', 'Overall' = 'Overall')
 # NSCH 'Overall' is every child 0-17, so it is a true youth total.
@@ -97,7 +103,8 @@ YRBSS_RACE <- c('AI/AN'    = 'American Indian/Alaska Native',
 # patients in that stratum -- is below this, or missing. Only epic_chronic
 # carries an Epic patient count (n_patients_*). Epic Concussions and Epic
 # Mental Health have ED visit counts rather than patient counts, and Epic
-# Injury's rates are per 100,000 population, so none of those are filtered.
+# Injury's rates are per 100,000 Epic ED patients (not population) and are
+# already suppressed at source, so none of those are filtered.
 EPIC_MIN_DENOM <- 100
 
 # Canonical column order; each file carries the subset that applies to it.
@@ -702,8 +709,7 @@ epic_chronic_tall('county_year.csv.gz') %>%
 #   dist/epic_concussions_state_age_sex.parquet
 #
 # Age bands entirely under 18 (Epic Concussions' own bands: <1, 1-4, 5-9,
-# 10-13, 14-17 Years -- none straddle 18, so no relabeling compromise is needed
-# the way Epic Injury's 15-25 band requires one), plus the source's Overall row
+# 10-13, 14-17 Years -- none straddle 18), plus the source's Overall row
 # (every age, adults included) as 'All ages'.
 #
 # epic_n_ed_encounters (the all-diagnosis ED denominator behind
@@ -1298,10 +1304,13 @@ drowning_read('data_county.csv.gz') %>%
 #   dist/dose_dis_national_age_sex_year.parquet
 #
 # CDC publishes age and sex only for the combined total of the jurisdictions
-# that submitted data (geography '00'), not by state. That total covers 24-34
-# jurisdictions, changing by year, so it is not a whole-country figure; the
+# that submitted data (geography '00'), not by state. 34 states and
+# Washington, DC share discharge data with DOSE-DIS (31 states and DC share
+# both ED and inpatient data, 3 states inpatient only), and not every one
+# reports every year, so the total is not a whole-country figure; the
 # measure_info entry says so. Age bands 0-14 and 15-24 are kept (15-24
-# straddles 18, as in WISQARS). Sex is Female, Male and the both-sexes total
+# straddles 18, as in WISQARS), plus the all-ages total as 'All ages' so the
+# file has an all-groups row. Sex is Female, Male and the both-sexes total
 # (source 'Overall', written 'All' as in WISQARS/NHTSA; CDC added it in the
 # November 2026 release). Only rates are carried; suppressed rates (NA in the
 # source) are dropped.

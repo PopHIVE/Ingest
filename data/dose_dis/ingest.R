@@ -7,7 +7,10 @@
 #
 # Nonfatal drug overdose emergency department (ED) visits and inpatient
 # hospitalizations (HOSP) from billing/discharge data, 2018 onward, for
-# participating jurisdictions (34 states + DC as of the 2026 update).
+# participating jurisdictions. Per CDC, 34 states and Washington, DC share
+# discharge data with DOSE-DIS: 31 states and DC share both ED and inpatient
+# hospitalization discharge data, no states share only ED discharge data, and
+# 3 states share only inpatient hospitalization discharge data.
 #
 # Workbook sheets used:
 #   "Jurisdiction Counts & Rates" - state + "US" by month and year, 8 drug groups

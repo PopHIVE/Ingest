@@ -120,14 +120,16 @@ cms <- vroom::vroom('../../data/cms_mmd/standard/data_state_county_age.csv.gz') 
   dplyr::select(geography, time, age,cms_alcohol_use_disorder, cms_drug_use_disorder,
                 cms_opioid_use_disorder_dx_px_based, cms_opioid_use_disorder_overarching,
                 cms_tobacco_use_disorder ) %>%
-  mutate(year=year(time),
+  # as.integer: lubridate::year() returns double in some versions, which would
+  # change the published integer `year` column depending on who builds.
+  mutate(year = as.integer(year(time)),
          time = as.Date(paste(year, '07','01', sep='-'))
   )
 
 #export to parquet; add in Epic county here later
 cms %>%
   filter(age =='65+ Years') %>%
-  mutate(year=year(time)) %>%
+  mutate(year = as.integer(year(time))) %>%
   rename(opioid_rate = cms_opioid_use_disorder_overarching) %>%
   dplyr::select(year, geography,opioid_rate) %>%
   mutate(source='Medicare FFS') %>%
@@ -217,19 +219,55 @@ epic_year <- vroom::vroom('../../data/epic_injury/standard/yearly_injury.csv.gz'
   )
 
 #### CDC DOSE-DIS: nonfatal overdose ED visits and hospitalizations
-# Geography "00" in DOSE-DIS is the total of the jurisdictions that submitted
-# data that year (24-34 of them, changing by year), not the whole country, so it
-# is left out here rather than shown as a United States figure next to the
-# NCHS and WISQARS national rates. Suppressed values are NA in the source and
-# are dropped.
-dose_annual <- vroom::vroom('../dose_dis/standard/data_annual.csv.gz',
-                            col_types = vroom::cols(geography = "c", time = "c"),
-                            show_col_types = FALSE) %>%
+# 34 states and Washington, DC share discharge data with DOSE-DIS (31 states and
+# DC share both ED and inpatient data, 3 states inpatient only), and not every
+# one reports every year. Geography "00" in DOSE-DIS is CDC's total for the
+# jurisdictions that reported that year, not the whole country, so it is left
+# out of the multi-source comparison files rather than shown as a United States
+# figure next to the NCHS and WISQARS national rates. The DOSE-only files below
+# keep it, named "DOSE participating jurisdictions". Suppressed values are NA in
+# the source.
+dose_read <- function(file) {
+  vroom::vroom(file.path('../dose_dis/standard', file),
+               col_types = vroom::cols(geography = 'c', time = 'c', age = 'c', sex = 'c',
+                                       race_ethnicity = 'c', .default = 'd'),
+               show_col_types = FALSE)
+}
+dose_annual_all <- dose_read('data_annual.csv.gz')
+dose_monthly    <- dose_read('data_monthly.csv.gz')
+dose_race       <- dose_read('data_race_ethnicity.csv.gz')
+dose_county     <- dose_read('data_county.csv.gz')
+
+dose_annual <- dose_annual_all %>%
   filter(age == 'Overall', sex == 'Overall', geography != '00')
 
-dose_county <- vroom::vroom('../dose_dis/standard/data_county.csv.gz',
-                            col_types = vroom::cols(geography = "c", time = "c"),
-                            show_col_types = FALSE)
+# Wide dose_<setting>_<count|rate>_<drug>[_suppressed] columns to one row per
+# key and rate measure, with the matching count in `n` and suppressed = 1 when
+# CDC suppressed the rate (1-19 visits) or the count (1-9 visits). Suppressed
+# rows are kept with an NA value; not-available rows (drug code not yet in use,
+# setting not submitted) are dropped.
+dose_long <- function(d, id_cols) {
+  d %>%
+    dplyr::select(all_of(id_cols), starts_with('dose_')) %>%
+    pivot_longer(-all_of(id_cols), names_to = 'col', values_to = 'v') %>%
+    mutate(field = if_else(grepl('_suppressed$', col), 'flag', 'value'),
+           col = sub('_suppressed$', '', col)) %>%
+    tidyr::extract(col, c('setting', 'stat', 'drug'), '^dose_(ed|hosp)_(rate|count)_([a-z0-9_]+)$') %>%
+    pivot_wider(names_from = c(stat, field), values_from = v) %>%
+    transmute(across(all_of(id_cols)),
+              measure = paste0('dose_', setting, '_rate_', drug),
+              setting = recode(setting, ed = 'ED visits', hosp = 'Hospitalizations'),
+              source = 'CDC/DOSE',
+              value = rate_value,
+              n = count_value,
+              suppressed = as.integer(rate_flag == 1 | count_flag == 1)) %>%
+    filter(!is.na(value) | suppressed == 1)
+}
+
+# State names, with the DOSE total named for what it is.
+dose_geo <- state_cw %>%
+  dplyr::select(fips = geography, geography = geography_name) %>%
+  mutate(geography = if_else(fips == '00', 'DOSE participating jurisdictions', geography))
 
 # All-drug rates go into the multi-source comparison, matching the all-drug
 # NCHS/WISQARS death rates; county data exist only for ED all-drug visits.
@@ -251,31 +289,58 @@ dose_od <- bind_rows(
   mutate(age = 'Total',
          time = as.Date(paste(substr(time, 1, 4), '07', '01', sep = '-')))
 
-# State detail by drug group and setting: one row per state, year and
-# dose_<setting>_rate_<drug> measure, with the matching count in `n`. Rows the
-# source suppressed are kept with suppressed = 1; not-available rows (drug code
-# not yet in use, setting not submitted) are dropped.
+# State detail by drug group and setting (states only): one row per state, year
+# and dose_<setting>_rate_<drug> measure.
 dose_annual %>%
-  dplyr::select(geography, time, starts_with('dose_')) %>%
-  pivot_longer(-c(geography, time), names_to = 'col', values_to = 'v') %>%
-  mutate(field = if_else(grepl('_suppressed$', col), 'flag', 'value'),
-         col = sub('_suppressed$', '', col)) %>%
-  tidyr::extract(col, c('setting', 'stat', 'drug'), '^dose_(ed|hosp)_(rate|count)_([a-z]+)$') %>%
-  pivot_wider(names_from = c(stat, field), values_from = v) %>%
-  transmute(fips = geography,
-            year = as.integer(substr(time, 1, 4)),
-            measure = paste0('dose_', setting, '_rate_', drug),
-            setting = recode(setting, ed = 'ED visits', hosp = 'Hospitalizations'),
-            source = 'CDC/DOSE',
-            value = rate_value,
-            n = count_value,
-            suppressed = as.integer(rate_flag == 1 | count_flag == 1)) %>%
-  filter(!is.na(value) | suppressed == 1) %>%
+  dose_long(c('geography', 'time')) %>%
+  transmute(fips = geography, year = as.integer(substr(time, 1, 4)),
+            measure, setting, source, value, n, suppressed) %>%
   left_join(state_cw %>% dplyr::select(geography, geography_name), by = c('fips' = 'geography')) %>%
   rename(geography = geography_name) %>%
   relocate(geography, fips) %>%
   arrange(geography, year, setting, measure) %>%
   write_parquet('./dist/overdose_ed_hosp_by_drug_state_year.parquet')
+
+# Everything annual: states and the DOSE total, by drug group and setting; the
+# total also by age x sex and by race/ethnicity. Each stratifier has an
+# 'Overall' row. Race/ethnicity rows cover only the jurisdictions with usable
+# race/ethnicity data, a smaller set than the 'Overall' total.
+bind_rows(
+  dose_annual_all %>% mutate(race_ethnicity = 'Overall'),
+  dose_race %>% mutate(age = 'Overall', sex = 'Overall')
+) %>%
+  dose_long(c('geography', 'time', 'age', 'sex', 'race_ethnicity')) %>%
+  transmute(fips = geography, year = as.integer(substr(time, 1, 4)), age, sex, race_ethnicity,
+            setting, measure, source, value, n, suppressed) %>%
+  inner_join(dose_geo, by = 'fips') %>%
+  relocate(geography, fips) %>%
+  arrange(geography, year, age, sex, race_ethnicity, setting, measure) %>%
+  write_parquet('./dist/dose_overdose_annual.parquet')
+
+# Everything monthly: states and the DOSE total (also by age x sex), dated the
+# last day of the month.
+dose_monthly %>%
+  dose_long(c('geography', 'time', 'age', 'sex')) %>%
+  transmute(fips = geography, time = as.Date(time), age, sex,
+            setting, measure, source, value, n, suppressed) %>%
+  inner_join(dose_geo, by = 'fips') %>%
+  relocate(geography, fips) %>%
+  arrange(geography, time, age, sex, setting, measure) %>%
+  write_parquet('./dist/dose_overdose_monthly.parquet')
+
+# County ED all-drug visits: 1-year (dose_ed_rate_alldrug) and latest 5-year
+# period (dose_ed_rate_alldrug_5yr, year = last year of the period).
+dose_county %>%
+  dose_long(c('geography', 'time')) %>%
+  transmute(fips = geography, year = as.integer(substr(time, 1, 4)),
+            setting, measure, source, value, n, suppressed) %>%
+  inner_join(all_fips %>%
+               filter(nchar(geography) == 5) %>%
+               transmute(fips = geography, geography = paste0(geography_name, ', ', state)),
+             by = 'fips') %>%
+  relocate(geography, fips) %>%
+  arrange(fips, year, measure) %>%
+  write_parquet('./dist/dose_overdose_county.parquet')
 
 ## trends in overdoses
 combine_long <- function() {
