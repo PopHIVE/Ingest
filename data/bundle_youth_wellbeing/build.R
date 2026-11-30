@@ -58,14 +58,14 @@ county_cw <- all_fips %>%
 
 # Harmonized youth age labels. Bands that are genuinely the same range across
 # sources get the same label: WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'
-# are both '0-14 years'. Epic Injury's '15-25 Years' is mislabelled upstream:
-# the raw SlicerDicer bucket is '>= 15 and < 25 Years', i.e. ages 15-24, so it
-# is published as '15-24 years'. 'Not stratified' marks a source with no age
+# are both '0-14 years'. 'Not stratified' marks a source with no age
 # dimension at all -- deliberately not 'Overall', which would read as a youth
 # total it is not.
 AGE_WISQARS <- c('0-14 Years' = '0-14 years', '15-24 Years' = '15-24 years')
 AGE_NHTSA   <- c('0-14'       = '0-14 years', '15-24'       = '15-24 years')
-AGE_EPIC_I  <- c('<15 Years'  = '0-14 years', '15-25 Years' = '15-24 years')
+# '15-25 Years' is the old upstream label; epic_preprocessing now writes '15-24 Years'.
+AGE_EPIC_I  <- c('<15 Years'  = '0-14 years', '15-24 Years' = '15-24 years',
+                 '15-25 Years' = '15-24 years')
 AGE_EPIC_C  <- c('<18 Years'  = '0-17 years')
 AGE_EPIC_MH <- c('0-9' = '0-9 years', '10-14' = '10-14 years', '15-19' = '15-19 years',
                  '20-24' = '20-24 years', '0-24' = '0-24 years', 'Overall' = 'All ages')

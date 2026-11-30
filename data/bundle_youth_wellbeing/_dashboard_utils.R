@@ -56,9 +56,8 @@ epic_chronic_state  <- read_parquet("dist/epic_chronic_state_age.parquet")
 drowning_state  <- read_parquet("dist/drowning_state_age.parquet")
 epic_injury_year  <- read_parquet("dist/epic_injury_state_age_year.parquet")
 epic_injury_month <- read_parquet("dist/epic_injury_state_age_month.parquet")
-# Epic Injury's band is the raw ">= 15 and < 25" bucket, i.e. ages 15-24.
-# Older bundle builds publish it as "15-25 years"; build.R now writes
-# "15-24 years". Normalize so either build works.
+# Older bundle builds publish Epic Injury's 15-24 band as "15-25 years";
+# normalize so either build works.
 epic_injury_year  <- epic_injury_year  %>% mutate(age = if_else(age == "15-25 years", "15-24 years", age))
 epic_injury_month <- epic_injury_month %>% mutate(age = if_else(age == "15-25 years", "15-24 years", age))
 medicaid    <- read_parquet("dist/medicaid_state_payer.parquet")
