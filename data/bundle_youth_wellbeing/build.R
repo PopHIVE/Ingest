@@ -25,7 +25,7 @@
 #
 # Scope: youth only. Age bands entirely under 18 are kept, plus bands that
 # straddle 18 where the source cannot split them any finer (WISQARS/NHTSA/
-# DOSE-DIS 15-24, and Epic Injury's band labelled 15-25, which is also 15-24).
+# DOSE-DIS/Epic Injury 15-24).
 # Two exceptions keep a straddling 0-24 total even
 # though the source also splits it: drowning and Epic Mental Health, where 0-24
 # is the youth headline figure on the dashboard. Crisis Text Line also keeps its
@@ -59,15 +59,13 @@ county_cw <- all_fips %>%
 # Harmonized youth age labels. Bands that are genuinely the same range across
 # sources get the same label: WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'
 # are both '0-14 years'. Epic Injury's '15-25 Years' is mislabelled upstream:
-# the raw SlicerDicer bucket is '>= 15 and < 25 Years', i.e. ages 15-24. The
-# published label '15-25 years' is kept in dist/ so the existing level is not
-# renamed under pophive.org and the MCP server; measure_info says it covers
-# 15-24, and dashboards display it as 15-24. 'Not stratified' marks a source with no age
+# the raw SlicerDicer bucket is '>= 15 and < 25 Years', i.e. ages 15-24, so it
+# is published as '15-24 years'. 'Not stratified' marks a source with no age
 # dimension at all -- deliberately not 'Overall', which would read as a youth
 # total it is not.
 AGE_WISQARS <- c('0-14 Years' = '0-14 years', '15-24 Years' = '15-24 years')
 AGE_NHTSA   <- c('0-14'       = '0-14 years', '15-24'       = '15-24 years')
-AGE_EPIC_I  <- c('<15 Years'  = '0-14 years', '15-25 Years' = '15-25 years')
+AGE_EPIC_I  <- c('<15 Years'  = '0-14 years', '15-25 Years' = '15-24 years')
 AGE_EPIC_C  <- c('<18 Years'  = '0-17 years')
 AGE_EPIC_MH <- c('0-9' = '0-9 years', '10-14' = '10-14 years', '15-19' = '15-19 years',
                  '20-24' = '20-24 years', '0-24' = '0-24 years', 'Overall' = 'All ages')
@@ -1307,8 +1305,9 @@ drowning_read('data_county.csv.gz') %>%
 # that submitted data (geography '00'), not by state. 34 states and
 # Washington, DC share discharge data with DOSE-DIS (31 states and DC share
 # both ED and inpatient data, 3 states inpatient only), and not every one
-# reports every year, so the total is not a whole-country figure; the
-# measure_info entry says so. Age bands 0-14 and 15-24 are kept (15-24
+# reports every year, so the total is not a whole-country figure. It keeps
+# fips '00' but is named 'DOSE participating jurisdictions' (as in
+# bundle_injury_overdose), not 'United States'; the measure_info entry says so. Age bands 0-14 and 15-24 are kept (15-24
 # straddles 18, as in WISQARS), plus the all-ages total as 'All ages' so the
 # file has an all-groups row. Sex is Female, Male and the both-sexes total
 # (source 'Overall', written 'All' as in WISQARS/NHTSA; CDC added it in the
@@ -1327,6 +1326,8 @@ vroom::vroom('../dose_dis/standard/data_annual.csv.gz', show_col_types = FALSE,
   rename(fips = geography) %>%
   filter(!is.na(value)) %>%
   as_state() %>%
+  # Not the whole country: name it as bundle_injury_overdose does.
+  mutate(geography = if_else(fips == '00', 'DOSE participating jurisdictions', geography)) %>%
   label('dose_dis', 'CDC DOSE-DIS') %>%
   write_parquet('dist/dose_dis_national_age_sex_year.parquet')
 

@@ -53,13 +53,19 @@ raw_file <- "raw/DOSE_dx_Dashboard.xlsx"
 
 # Release date from the file name stamp. Two styles have been used:
 # "_011325" (MMDDYY) and "_11_12_2026" (M_D_YYYY). NA if neither matches.
+# Each format is applied only to a stamp of exactly that shape: as.Date's %Y
+# accepts 1-2 digit years, so "11_10_27" would otherwise parse as year 0027.
 link_date <- function(link) {
   stamp <- sub("^.*DOSE_dx_Dashboard_?(.*)\\.xlsx$", "\\1", link)
-  d <- as.Date(stamp, "%m_%d_%Y")
-  d[is.na(d)] <- as.Date(stamp[is.na(d)], "%m%d%y")
+  d <- as.Date(rep(NA_character_, length(stamp)))
+  long  <- grepl("^\\d{1,2}_\\d{1,2}_\\d{4}$", stamp)
+  short <- grepl("^\\d{6}$", stamp)
+  d[long]  <- as.Date(stamp[long], "%m_%d_%Y")
+  d[short] <- as.Date(stamp[short], "%m%d%y")
   d
 }
 
+used_fallback <- FALSE
 xlsx_url <- tryCatch({
   page <- paste(readLines(PAGE_URL, warn = FALSE), collapse = "\n")
   links <- unique(regmatches(page, gregexpr("(https://www\\.cdc\\.gov)?/[^\"' ]*DOSE_dx_Dashboard[^\"' ]*\\.xlsx", page))[[1]])
@@ -72,6 +78,7 @@ xlsx_url <- tryCatch({
   # A stale fallback URL may still serve an older release, so make it visible.
   warning("dose_dis: could not read the workbook link from ", PAGE_URL, " (",
           conditionMessage(e), "); using ", FALLBACK_URL, call. = FALSE)
+  used_fallback <<- TRUE
   FALLBACK_URL
 })
 
@@ -83,6 +90,15 @@ if (!readxl::format_from_signature(tmp_file) %in% "xlsx") {
 file.copy(tmp_file, raw_file, overwrite = TRUE)
 
 raw_state <- list(url = xlsx_url, hash = unname(tools::md5sum(raw_file)))
+
+# If the page could not be read and the fallback is the workbook already
+# processed, a newer CDC release would be missed without notice. Fail the run
+# so the problem shows in the build status instead of as a buried warning.
+if (used_fallback && identical(process$raw_state$hash, raw_state$hash)) {
+  stop("dose_dis: could not find the current workbook on ", PAGE_URL,
+       ", and the fallback (", FALLBACK_URL, ") is the release already processed. ",
+       "Check the page and update PAGE_URL or FALLBACK_URL.")
+}
 
 # -----------------------------------------------------------------------------
 # 2. Process if changed
