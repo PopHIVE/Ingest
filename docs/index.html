@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: November 29, 2026</span>
+          <span class="navbar-text text-light">Last updated: November 30, 2026</span>
         </div>
       </div>
     </nav>
@@ -107,6 +107,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#delphi-sleepcycle">Delphi Sleepcycle</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#dose-dis">Dose Dis</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#drowning">Drowning</a>
@@ -11426,6 +11429,2020 @@
                 </table>
               </div>
             </section>
+            <section id="dose-dis" class="mb-5">
+              <h2 class="border-bottom pb-2">Dose Dis</h2>
+              <p class="small mb-3">
+                <a href="https://github.com/PopHIVE/Ingest/tree/main/data/dose_dis" target="_blank" rel="noopener">
+                  View on GitHub: 
+                  <code>data/dose_dis</code>
+                </a>
+              </p>
+              <p class="lead">Nonfatal drug overdose emergency department (ED) visits and inpatient hospitalizations from hospital discharge (billing) data, collected through CDC's Drug Overdose Surveillance and Epidemiology Discharge Surveillance (DOSE-DIS) system. Visits are initial encounters with an ICD-10-CM poisoning code (T36-T50) of unintentional or undetermined intent, for in-state residents. Counts and rates are monthly and annual from 2018, for all drugs, opioids, fentanyl, heroin, stimulants, cocaine, methamphetamine and benzodiazepines, by state, and for the combined participating jurisdictions by sex and age (monthly and annual) and by race and Hispanic ethnicity (annual; race groups are non-Hispanic, and only jurisdictions with usable race/ethnicity data are included). County ED all-drug counts and rates are annual and for the latest 5-year period. Only participating jurisdictions are covered: 34 states and Washington, DC share discharge data with DOSE-DIS (31 states and DC share both ED and inpatient hospitalization discharge data, no states share only ED discharge data, and 3 states share only inpatient hospitalization discharge data), so the combined total is not nationally representative and its make-up changes by year. The latest year is usually incomplete: in the November 2026 release, 24 jurisdictions report 2025 ED data, against 30 for 2021-2024. Counts of 1-9 and rates based on 1-19 visits are suppressed. Data are updated once a year, roughly 8-10 months after the year ends.</p>
+              <h5>Sources</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.cdc.gov/overdose-prevention/" target="_blank">Centers for Disease Control and Prevention</a>
+                   | 
+                  <a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html" target="_blank">API/Data Location</a>
+                </li>
+              </ul>
+              <div class="alert alert-warning">
+                <strong>Restrictions: </strong>
+                Public domain. CDC data is generally not subject to copyright restrictions.
+              </div>
+              <h4 class="mt-4">Variables</h4>
+              <h5 class="mt-3">
+                <code>data_annual.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age Group</td>
+                      <td>Age group category</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Sex category (Male, Female, Overall)</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_county.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_5yr</code>
+                      </td>
+                      <td>ED: all-drug overdose count, 5 years</td>
+                      <td>Number of nonfatal all-drug overdose ED visits over the latest 5 years, by county.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_5yr_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_alldrug_5yr</td>
+                      <td>1 if CDC suppressed dose_ed_count_alldrug_5yr for this county, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_5yr</code>
+                      </td>
+                      <td>ED: all-drug overdose rate, 5 years</td>
+                      <td>Rate of nonfatal all-drug overdose ED visits per 100,000 person-years over the latest 5 years, by county.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 person-years</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_5yr_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_alldrug_5yr</td>
+                      <td>1 if CDC suppressed dose_ed_rate_alldrug_5yr for this county, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_monthly.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age Group</td>
+                      <td>Age group category</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Sex category (Male, Female, Overall)</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_race_ethnicity.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>race_ethnicity</code>
+                      </td>
+                      <td>Race/Ethnicity</td>
+                      <td>Race/ethnicity category</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose emergency department visits.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_ed_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_ed_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Number of nonfatal all-drug overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Number of nonfatal cocaine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Number of nonfatal heroin-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Number of nonfatal opioid-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Number of nonfatal stimulant-involved overdose inpatient hospitalizations.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_count_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_count_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug</code>
+                      </td>
+                      <td>all-drug</td>
+                      <td>Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_alldrug_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_alldrug</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine</code>
+                      </td>
+                      <td>benzodiazepine-involved</td>
+                      <td>Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_benzodiazepine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_benzodiazepine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine</code>
+                      </td>
+                      <td>cocaine-involved</td>
+                      <td>Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_cocaine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_cocaine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl</code>
+                      </td>
+                      <td>fentanyl-involved</td>
+                      <td>Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_fentanyl_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_fentanyl</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin</code>
+                      </td>
+                      <td>heroin-involved</td>
+                      <td>Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_heroin_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_heroin</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine</code>
+                      </td>
+                      <td>methamphetamine-involved</td>
+                      <td>Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_methamphetamine_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_methamphetamine</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid</code>
+                      </td>
+                      <td>opioid-involved</td>
+                      <td>Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_opioid_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_opioid</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant</code>
+                      </td>
+                      <td>stimulant-involved</td>
+                      <td>Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>dose_hosp_rate_stimulant_suppressed</code>
+                      </td>
+                      <td>Suppressed: dose_hosp_rate_stimulant</td>
+                      <td>1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.</td>
+                      <td>Indicator</td>
+                      <td>0/1 flag</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <section id="drowning" class="mb-5">
               <h2 class="border-bottom pb-2">Drowning</h2>
               <p class="small mb-3">
@@ -11709,7 +13726,7 @@
                   <code>data/epic_birth_vaccines</code>
                 </a>
               </p>
-              <p class="lead">Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. As such, it should be considered a lower bound and the dataset with all patients with linked birthing parent information can be considered an upper bound. Due to privacy protections, counts fewer than 10 are suppressed and imputed.</p>
+              <p class="lead">Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. It covers fewer patients than the first dataset, but its percentages are not a lower bound: Vitamin K and RSV coverage are usually slightly higher than in the first dataset, and hepatitis B coverage is much lower. Due to privacy protections, counts of 10 or fewer are suppressed and imputed.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -22630,6 +24647,123 @@
                 </table>
               </div>
               <h5 class="mt-3">
+                <code>data_agegroup_product_code.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age</td>
+                      <td>Patient age: age in completed months (00-23 months) in the infant files; a standard age band in the age-group files.</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Patient sex (Male, Female, Unknown).</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product_code</code>
+                      </td>
+                      <td>Product code</td>
+                      <td>CPSC product code of a consumer product involved in the injury (data_*_product_code files).</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product</code>
+                      </td>
+                      <td>Product</td>
+                      <td>CPSC's title for the product code, from the NEISS_FMT sheet of the yearly workbook.</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_injuries</code>
+                      </td>
+                      <td>Injury visits involving the product (sampled)</td>
+                      <td>Raw count of NEISS-sampled ED injury visits with the product among any of the record's three products.</td>
+                      <td>Count</td>
+                      <td>visits</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_injuries_weighted</code>
+                      </td>
+                      <td>Injury visits involving the product (national estimate)</td>
+                      <td>Weighted national estimate of ED injury visits involving the product (any of the record's three products).</td>
+                      <td>Count</td>
+                      <td>visits</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_pct_of_all</code>
+                      </td>
+                      <td>Share of all injury visits involving the product</td>
+                      <td>Weighted visits involving the product as a percent of all weighted injury visits in the year x age x sex cell.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_rank</code>
+                      </td>
+                      <td>Product rank</td>
+                      <td>Rank of the product within the year x age x sex cell by weighted estimate (1 = most visits); NA for 9999 uncategorized.</td>
+                      <td>Rank</td>
+                      <td>rank</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_unstable</code>
+                      </td>
+                      <td>Unstable estimate flag</td>
+                      <td>1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 national visits, else 0.</td>
+                      <td>Flag</td>
+                      <td>0/1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
                 <code>data_agegroup_product_rate.csv.gz</code>
               </h5>
               <div class="table-responsive">
@@ -24119,6 +26253,123 @@
                       <td>Survey-weighted national estimate of ED injury visits with a primary diagnosis of radiation burns in the stratum.</td>
                       <td>Count</td>
                       <td>visits</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_infant_product_code.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age</td>
+                      <td>Patient age: age in completed months (00-23 months) in the infant files; a standard age band in the age-group files.</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Patient sex (Male, Female, Unknown).</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product_code</code>
+                      </td>
+                      <td>Product code</td>
+                      <td>CPSC product code of a consumer product involved in the injury (data_*_product_code files).</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product</code>
+                      </td>
+                      <td>Product</td>
+                      <td>CPSC's title for the product code, from the NEISS_FMT sheet of the yearly workbook.</td>
+                      <td>categorical</td>
+                      <td>category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_injuries</code>
+                      </td>
+                      <td>Injury visits involving the product (sampled)</td>
+                      <td>Raw count of NEISS-sampled ED injury visits with the product among any of the record's three products.</td>
+                      <td>Count</td>
+                      <td>visits</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_injuries_weighted</code>
+                      </td>
+                      <td>Injury visits involving the product (national estimate)</td>
+                      <td>Weighted national estimate of ED injury visits involving the product (any of the record's three products).</td>
+                      <td>Count</td>
+                      <td>visits</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_pct_of_all</code>
+                      </td>
+                      <td>Share of all injury visits involving the product</td>
+                      <td>Weighted visits involving the product as a percent of all weighted injury visits in the year x age x sex cell.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_rank</code>
+                      </td>
+                      <td>Product rank</td>
+                      <td>Rank of the product within the year x age x sex cell by weighted estimate (1 = most visits); NA for 9999 uncategorized.</td>
+                      <td>Rank</td>
+                      <td>rank</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>neiss_product_unstable</code>
+                      </td>
+                      <td>Unstable estimate flag</td>
+                      <td>1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 national visits, else 0.</td>
+                      <td>Flag</td>
+                      <td>0/1</td>
                     </tr>
                   </tbody>
                 </table>
@@ -44322,10 +46573,12 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 9 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 12 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
+                <a href="#epic-birth-vaccines" class="bundle-source-link">Epic Birth Vaccines</a>
+                ; 
                 <a href="#nis" class="bundle-source-link">NIS</a>
                 ; 
                 <a href="#schoolvax-washpost" class="bundle-source-link">Schoolvax Washpost</a>
@@ -44333,6 +46586,344 @@
                 <a href="#schoolvaxview" class="bundle-source-link">Schoolvaxview</a>
               </p>
               <h4 class="mt-4">Output Files (dist/)</h4>
+              <h5 class="mt-3">
+                <code>epic_birth_vaccines_cpt_birth.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/epic_birth_vaccines/standard/data_cpt_birth.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>epic_birth_vaccines/standard/data_cpt_birth.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Year of the estimate, coded as the last day of the year (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_vitamin_k</code>
+                      </td>
+                      <td>epic_pct_vitamin_k</td>
+                      <td>(source variable: epic_pct_vitamin_k)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_vitamin_k_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_vitamin_k_suppressed_flag</td>
+                      <td>(source variable: epic_pct_vitamin_k_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv</code>
+                      </td>
+                      <td>epic_pct_rsv</td>
+                      <td>(source variable: epic_pct_rsv)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_rsv_suppressed_flag</td>
+                      <td>(source variable: epic_pct_rsv_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_hepb</code>
+                      </td>
+                      <td>epic_pct_hepb</td>
+                      <td>(source variable: epic_pct_hepb)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_hepb_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_hepb_suppressed_flag</td>
+                      <td>(source variable: epic_pct_hepb_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_patients</code>
+                      </td>
+                      <td>epic_n_patients</td>
+                      <td>(source variable: epic_n_patients)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_patients_suppressed_flag</code>
+                      </td>
+                      <td>epic_n_patients_suppressed_flag</td>
+                      <td>(source variable: epic_n_patients_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>epic_birth_vaccines_long.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/epic_birth_vaccines/standard/data.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>epic_birth_vaccines/standard/data.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/epic_birth_vaccines/standard/data_cpt_birth.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>epic_birth_vaccines/standard/data_cpt_birth.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Year of the estimate, coded as the last day of the year (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Epic Cosmos</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to. Names ending in _cpt_birth come from standard/data_cpt_birth.csv.gz, the others from standard/data.csv.gz.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_vitamin_k</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_rsv</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_hepb</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_n_patients</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_vitamin_k_cpt_birth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_rsv_cpt_birth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_pct_hepb_cpt_birth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">epic_n_patients_cpt_birth</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Percent or patient count for the measure named in the measure column. RSV rows start in 2023.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed_flag</code>
+                      </td>
+                      <td>Suppressed</td>
+                      <td>1 if Epic Cosmos suppressed the value and it was imputed, 0 otherwise.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>epic_birth_vaccines.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/epic_birth_vaccines/standard/data.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>epic_birth_vaccines/standard/data.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Year of the estimate, coded as the last day of the year (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_vitamin_k</code>
+                      </td>
+                      <td>epic_pct_vitamin_k</td>
+                      <td>(source variable: epic_pct_vitamin_k)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_vitamin_k_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_vitamin_k_suppressed_flag</td>
+                      <td>(source variable: epic_pct_vitamin_k_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv</code>
+                      </td>
+                      <td>epic_pct_rsv</td>
+                      <td>(source variable: epic_pct_rsv)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_rsv_suppressed_flag</td>
+                      <td>(source variable: epic_pct_rsv_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_hepb</code>
+                      </td>
+                      <td>epic_pct_hepb</td>
+                      <td>(source variable: epic_pct_hepb)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_hepb_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_hepb_suppressed_flag</td>
+                      <td>(source variable: epic_pct_hepb_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_patients</code>
+                      </td>
+                      <td>epic_n_patients</td>
+                      <td>(source variable: epic_n_patients)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_patients_suppressed_flag</code>
+                      </td>
+                      <td>epic_n_patients_suppressed_flag</td>
+                      <td>(source variable: epic_n_patients_suppressed_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <h5 class="mt-3">
                 <code>nis_insurance.parquet</code>
               </h5>
@@ -48943,13 +51534,15 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 17 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 21 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
                 <a href="#brfss" class="bundle-source-link">BRFSS</a>
                 ; 
                 <a href="#cms-mmd" class="bundle-source-link">CMS Mmd</a>
+                ; 
+                <a href="#dose-dis" class="bundle-source-link">Dose Dis</a>
                 ; 
                 <a href="#epic-chronic" class="bundle-source-link">Epic Chronic</a>
                 ; 
@@ -49263,6 +51856,454 @@
                       <td>Count of injury deaths by cause of death and age group.</td>
                       <td>Count</td>
                       <td>Deaths</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>dose_overdose_annual.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_race_ethnicity.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_race_ethnicity.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>State name, or 'DOSE participating jurisdictions' for geography 00. Geography 00, named 'DOSE participating jurisdictions', is CDC's total for the jurisdictions that reported that year and setting, not the whole country; the set changes by year.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>2-digit state FIPS code; 00 for the DOSE participating-jurisdiction total.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year. The latest year is partial: fewer jurisdictions report it.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age group</td>
+                      <td>Age group (0-14, 15-24, 25-34, 35-54, 55+) or 'Overall'. Age groups are published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Female, Male or 'Overall'. Sex is published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>race_ethnicity</code>
+                      </td>
+                      <td>Race and ethnicity</td>
+                      <td>Race and Hispanic ethnicity (race groups are non-Hispanic) or 'Overall'. Published only for the DOSE total (geography 00), with age and sex 'Overall', and only for jurisdictions with usable race/ethnicity data, a smaller set than the 'Overall' total, so these rates are not comparable with it.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>setting</code>
+                      </td>
+                      <td>Care setting</td>
+                      <td>ED visits or Hospitalizations (inpatient).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Nonfatal overdose rate by setting and drug group; see levels.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_benzodiazepine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_benzodiazepine</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Rate per 100,000</td>
+                      <td>Nonfatal overdose ED visits or hospitalizations per 100,000 population. NA where CDC suppressed it (suppressed = 1).</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>n</code>
+                      </td>
+                      <td>Count</td>
+                      <td>Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.</td>
+                      <td>Binary</td>
+                      <td>Binary indicator</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>dose_overdose_county.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_county.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>County name and state abbreviation. Only counties in jurisdictions that share ED data with DOSE-DIS.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>5-digit county FIPS code.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year for dose_ed_rate_alldrug; for dose_ed_rate_alldrug_5yr, the last year of the latest 5-year period.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>setting</code>
+                      </td>
+                      <td>Care setting</td>
+                      <td>ED visits or Hospitalizations (inpatient).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Nonfatal all-drug overdose ED visit rate: 1-year, or the latest 5-year period (only for jurisdictions that submitted all 5 years); see levels.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug_5yr</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Rate per 100,000</td>
+                      <td>Nonfatal all-drug overdose ED visits per 100,000 population (1-year) or per 100,000 person-years (5-year). NA where CDC suppressed it (suppressed = 1).</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>n</code>
+                      </td>
+                      <td>Count</td>
+                      <td>Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.</td>
+                      <td>Binary</td>
+                      <td>Binary indicator</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>dose_overdose_monthly.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_monthly.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_monthly.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>State name, or 'DOSE participating jurisdictions' for geography 00. Geography 00, named 'DOSE participating jurisdictions', is CDC's total for the jurisdictions that reported that year and setting, not the whole country; the set changes by year.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>2-digit state FIPS code; 00 for the DOSE participating-jurisdiction total.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Month</td>
+                      <td>Last day of the month. The latest year is partial: fewer jurisdictions report it.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age group</td>
+                      <td>Age group (0-14, 15-24, 25-34, 35-54, 55+) or 'Overall'. Age groups are published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Female, Male or 'Overall'. Sex is published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>setting</code>
+                      </td>
+                      <td>Care setting</td>
+                      <td>ED visits or Hospitalizations (inpatient).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Nonfatal overdose rate by setting and drug group; see levels.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_benzodiazepine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_benzodiazepine</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Rate per 100,000</td>
+                      <td>Nonfatal overdose ED visits or hospitalizations per 100,000 population in the month. NA where CDC suppressed it (suppressed = 1).</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>n</code>
+                      </td>
+                      <td>Count</td>
+                      <td>Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.</td>
+                      <td>Binary</td>
+                      <td>Binary indicator</td>
                     </tr>
                   </tbody>
                 </table>
@@ -50090,6 +53131,9 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/cms_mmd/standard/data_state_county_age.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>cms_mmd/standard/data_state_county_age.csv.gz</code>
                 </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_county.csv.gz</code>
+                </a>
               </div>
               <div class="table-responsive">
                 <table class="table table-striped table-sm">
@@ -50155,6 +53199,7 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/WISQARS</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Epic Cosmos</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Medicare FFS</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE ED visits</span>
                         </div>
                       </td>
                       <td></td>
@@ -50196,6 +53241,9 @@
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/cms_mmd/standard/data_state_county_age.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>cms_mmd/standard/data_state_county_age.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
                 </a>
               </div>
               <div class="table-responsive">
@@ -50253,6 +53301,8 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/WISQARS</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Epic Cosmos</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Medicare FFS</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE ED visits</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE hospitalizations</span>
                         </div>
                       </td>
                       <td></td>
@@ -50294,6 +53344,9 @@
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/cms_mmd/standard/data_state_county_age.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>cms_mmd/standard/data_state_county_age.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
                 </a>
               </div>
               <div class="table-responsive">
@@ -50351,6 +53404,8 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/WISQARS</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Epic Cosmos</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Medicare FFS</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE ED visits</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE hospitalizations</span>
                         </div>
                       </td>
                       <td></td>
@@ -50506,6 +53561,144 @@
                       <td>Annual overdose deaths per 100,000 population from NCHS provisional data.</td>
                       <td>Rate</td>
                       <td>Deaths per 100,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>overdose_ed_hosp_by_drug_state_year.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>State</td>
+                      <td>State name. Only states that submit data to CDC DOSE-DIS are included; there are no national rows.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>State FIPS code</td>
+                      <td>2-digit state FIPS code.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year</td>
+                      <td>date</td>
+                      <td>year</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Nonfatal overdose rate by setting and drug group; see levels.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_benzodiazepine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_benzodiazepine</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>setting</code>
+                      </td>
+                      <td>Care setting</td>
+                      <td>ED visits or Hospitalizations (inpatient).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC/DOSE</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Rate per 100,000</td>
+                      <td>Nonfatal overdose ED visits or hospitalizations per 100,000 population. NA where CDC suppressed it (suppressed = 1).</td>
+                      <td>Rate</td>
+                      <td>Per 100,000 population</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>n</code>
+                      </td>
+                      <td>Count</td>
+                      <td>Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it.</td>
+                      <td>Count</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.</td>
+                      <td>Binary</td>
+                      <td>Binary indicator</td>
                     </tr>
                   </tbody>
                 </table>
@@ -57005,7 +60198,7 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 23 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 24 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
@@ -57014,6 +60207,8 @@
                 <a href="#county-health-rankings" class="bundle-source-link">County Health Rankings</a>
                 ; 
                 <a href="#crisis-text-line" class="bundle-source-link">Crisis Text Line</a>
+                ; 
+                <a href="#dose-dis" class="bundle-source-link">Dose Dis</a>
                 ; 
                 <a href="#drowning" class="bundle-source-link">Drowning</a>
                 ; 
@@ -57113,7 +60308,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -57219,7 +60414,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -57334,7 +60529,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -57507,6 +60702,162 @@
                       </td>
                       <td>Value</td>
                       <td>Percent (0-100) of Crisis Text Line conversations with at least one issue tag that were tagged with the topic. Topics overlap, so they do not sum to 100. Cells suppressed for privacy, or with no tagged conversations, are not in this file, so a series can skip quarters; do not draw a line across a missing quarter. True zeros are published but counts of 1-3 are suppressed, so in small groups (e.g. 0-13 years in a single state) the values shown lean toward exact zeros or relatively large shares.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>dose_dis_national_age_sex_year.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>'DOSE participating jurisdictions': CDC's combined total for the jurisdictions that reported to DOSE-DIS that year, not the whole country. 34 states and Washington, DC share discharge data with DOSE-DIS: 31 states and DC share both ED and inpatient hospitalization discharge data, no states share only ED discharge data, and 3 states share only inpatient hospitalization discharge data. Not every one reports every year. CDC does not publish age or sex by state.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>'00' for the combined total of participating jurisdictions (named 'DOSE participating jurisdictions', not 'United States').</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>End of the calendar year the rate covers (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year of `time`, for convenience.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age group</td>
+                      <td>Age band: 0-14 or 15-24 years (15-24 straddles 18, as in WISQARS), or 'All ages', the total over every age, adults included.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Female, Male, or All (both sexes combined).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>section</code>
+                      </td>
+                      <td>Dashboard section</td>
+                      <td>Dashboard page this row belongs to: Injury and violence, Substance abuse, Mental health, Chronic disease, Preventative health and wellness, or Social determinants of health.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>focus_area</code>
+                      </td>
+                      <td>Focus area</td>
+                      <td>Topic grouping within the section. A measure mapped to two section/focus_area pairs appears once per pair.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Source</td>
+                      <td>
+                        Data source the row came from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC DOSE-DIS</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Tall-format measure identifier; see levels for each measure's metadata.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_benzodiazepine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_benzodiazepine</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Nonfatal overdose ED visits or hospitalizations per 100,000 population in the age and sex group. Rows CDC suppressed (rates based on 1-19 visits) are left out.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -57913,7 +61264,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -58067,7 +61418,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -58365,7 +61716,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -58503,7 +61854,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -58799,7 +62150,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -58977,7 +62328,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -59521,7 +62872,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -59655,7 +63006,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -59798,7 +63149,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -59940,7 +63291,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -60301,7 +63652,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -60473,7 +63824,7 @@
                         <code>age</code>
                       </td>
                       <td>Age group</td>
-                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '&lt;15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
+                      <td>Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '&lt;15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is &gt;= 15 and &lt; 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.</td>
                       <td></td>
                       <td></td>
                     </tr>
