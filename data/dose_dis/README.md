@@ -21,6 +21,9 @@ dcf_process()
   (`_011325` = MMDDYY, `_11_12_2026` = M_D_YYYY). A new stamp style stops the
   script rather than being guessed. An earlier version took the first link and
   ingested the January 2025 workbook instead of the November 2026 one.
+- **Only the used sheets are kept.** The workbook (~2 MB) is not saved; the four
+  sheets `ingest.R` reads are written to `raw/*.csv.gz` as text, exactly as in
+  the workbook (blank cells empty, CDC's "NA" kept as "NA").
 - **The latest year is partial.** In the November 2026 release, 24
   jurisdictions report 2025 ED data (30 for 2021-2024) and 27 report inpatient
   data (34 earlier).

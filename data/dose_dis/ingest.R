@@ -17,6 +17,8 @@
 #   "Overall by Sex & Age"        - "US" only, by sex x age, month and year
 #   "Overall by Race & Ethnicity" - "US" only, by race/ethnicity, year only
 #   "County Counts & Rates"       - county ED all-drug, 1-year and 5-year
+# Only these four sheets are kept in raw/, each as a gzipped csv (RAW_SHEETS);
+# the workbook itself is not saved.
 #
 # Notes behind the parsing choices:
 # - The dashboard page links more than one workbook (older releases stay
@@ -49,7 +51,13 @@ process <- dcf::dcf_process_record()
 # the last known URL if the page cannot be read.
 PAGE_URL <- "https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html"
 FALLBACK_URL <- "https://www.cdc.gov/overdose-prevention/data-dashboards/dose-discharge-dashboard/data/DOSE_dx_Dashboard_11_12_2026.xlsx"
-raw_file <- "raw/DOSE_dx_Dashboard.xlsx"
+# Workbook sheet -> raw file it is saved to
+RAW_SHEETS <- c(
+  "Jurisdiction Counts & Rates" = "raw/jurisdiction.csv.gz",
+  "Overall by Sex & Age"        = "raw/overall_sex_age.csv.gz",
+  "Overall by Race & Ethnicity" = "raw/overall_race_ethnicity.csv.gz",
+  "County Counts & Rates"       = "raw/county.csv.gz"
+)
 
 # Release date from the file name stamp. Two styles have been used:
 # "_011325" (MMDDYY) and "_11_12_2026" (M_D_YYYY). NA if neither matches.
@@ -87,9 +95,26 @@ download.file(xlsx_url, tmp_file, mode = "wb", quiet = TRUE)
 if (!readxl::format_from_signature(tmp_file) %in% "xlsx") {
   stop("dose_dis: download from ", xlsx_url, " is not an xlsx workbook.")
 }
-file.copy(tmp_file, raw_file, overwrite = TRUE)
 
-raw_state <- list(url = xlsx_url, hash = unname(tools::md5sum(raw_file)))
+# Keep only the sheets used below, as gzipped csv (the full workbook is ~2 MB).
+# Cells are read as text so values are stored exactly as in the workbook. Blank
+# cells are written as empty fields, keeping them apart from the literal "NA"
+# CDC uses for not available.
+missing_sheets <- setdiff(names(RAW_SHEETS), readxl::excel_sheets(tmp_file))
+if (length(missing_sheets)) {
+  stop("dose_dis: sheet(s) missing from ", xlsx_url, ": ", paste(missing_sheets, collapse = ", "))
+}
+for (sheet in names(RAW_SHEETS)) {
+  vroom::vroom_write(
+    readxl::read_excel(tmp_file, sheet = sheet, col_types = "text"),
+    RAW_SHEETS[[sheet]], delim = ",", na = ""
+  )
+}
+unlink(tmp_file)
+
+# Change detection on the extracted sheets, not the workbook, so a re-export
+# with unchanged data does not trigger a rebuild.
+raw_state <- list(url = xlsx_url, hash = unname(tools::md5sum(unname(RAW_SHEETS))))
 
 # If the page could not be read and the fallback is the workbook already
 # processed, a newer CDC release would be missed without notice. Fail the run
@@ -116,7 +141,8 @@ if (!identical(process$raw_state, raw_state)) {
   NOT_AVAILABLE_MARKERS <- c("NA", ".", "not available")
 
   read_sheet <- function(sheet) {
-    readxl::read_excel(raw_file, sheet = sheet, col_types = "text")
+    vroom::vroom(RAW_SHEETS[[sheet]], delim = ",", col_types = vroom::cols(.default = "c"),
+                 na = "", show_col_types = FALSE, altrep = FALSE)
   }
 
   # Stop if a value cell holds anything other than a number, the suppression
