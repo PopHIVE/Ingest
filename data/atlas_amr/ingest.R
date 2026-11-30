@@ -25,6 +25,8 @@
 # cleanly, so dcf_build() still works for people without access.
 # =============================================================================
 
+library(dplyr)
+
 process <- dcf::dcf_process_record()
 
 # Upstream path -> local path. measure_info.json is copied as-is; it already
@@ -91,6 +93,64 @@ fetched <- if (nzchar(token) || nzchar(local_repo)) {
 }
 
 # -----------------------------------------------------------------------------
+# Small-cell disclosure check on an upstream file, independent of how upstream
+# suppressed it. The files publish totals along two margins (age "Overall" and
+# geography "00"), and totals are exact sums of their parts. For each total:
+#   - if it is published, total minus the published parts is the combined size
+#     of the suppressed parts. It must be >= SUPPRESSION_THRESHOLD and larger
+#     than the number of suppressed parts (absent rows are zeros, so every
+#     suppressed row holds >= 1 isolate; k parts summing to k are each 1).
+#   - if it is suppressed, at least one part must be suppressed too, otherwise
+#     it is the sum of the published parts.
+# This line-by-line check is complete only because no row is both state- and
+# age-specific (so no cell sits on two linked margins); that is checked too.
+# -----------------------------------------------------------------------------
+SUPPRESSION_THRESHOLD <- 10
+
+check_suppression <- function(path, size_col, strata) {
+  d <- vroom::vroom(path, show_col_types = FALSE, altrep = FALSE)
+  value_cols <- setdiff(names(d), c("geography", "age", strata, "suppressed_flag"))
+  sup <- d$suppressed_flag == 1
+  problems <- character(0)
+  if (any(sup & rowSums(!is.na(d[value_cols])) > 0)) {
+    problems <- c(problems, "suppressed rows with published values")
+  }
+  if (any(!sup & d[[size_col]] < SUPPRESSION_THRESHOLD, na.rm = TRUE)) {
+    problems <- c(problems, paste("published rows with", size_col, "<", SUPPRESSION_THRESHOLD))
+  }
+  if (any(d$geography != "00" & d$age != "Overall")) {
+    problems <- c(problems, "state-by-age rows present; this check does not cover two linked margins")
+  }
+  for (dim in list(c(col = "age", total = "Overall"), c(col = "geography", total = "00"))) {
+    lines <- d %>%
+      mutate(.is_total = .data[[dim[["col"]]]] == dim[["total"]]) %>%
+      group_by(across(all_of(c(setdiff(c("geography", "age"), dim[["col"]]), strata)))) %>%
+      filter(any(.is_total), any(!.is_total)) %>%
+      summarise(
+        total_sup = any(.is_total & suppressed_flag == 1),
+        k = sum(!.is_total & suppressed_flag == 1),
+        resid = sum(.data[[size_col]][.is_total]) -
+          sum(.data[[size_col]][!.is_total & suppressed_flag == 0]),
+        .groups = "drop"
+      )
+    n_bad <- sum(with(lines,
+      (!total_sup & k > 0 & (resid < SUPPRESSION_THRESHOLD | resid <= k)) |
+        (total_sup & k == 0)
+    ))
+    if (n_bad) {
+      problems <- c(problems, sprintf(
+        "%d %s totals from which suppressed cells can be worked out", n_bad, dim[["col"]]
+      ))
+    }
+  }
+  if (length(problems)) {
+    stop("Upstream ", basename(path), " fails the disclosure check: ",
+         paste(problems, collapse = "; "), ". Not publishing it.")
+  }
+  invisible(TRUE)
+}
+
+# -----------------------------------------------------------------------------
 # 2. Copy into place only if anything changed upstream
 # -----------------------------------------------------------------------------
 if (isTRUE(fetched)) {
@@ -108,6 +168,17 @@ if (isTRUE(fetched)) {
              paste(missing, collapse = ", "))
       }
     }
+
+    # Disclosure check: refuse to publish if a suppressed cell can be worked
+    # out from the totals (see check_suppression above).
+    check_suppression(
+      tmp_paths[["standard/data_antibiotics.csv.gz"]], "n_tested",
+      c("time", "antibiotic", "species", "family")
+    )
+    check_suppression(
+      tmp_paths[["standard/data_genes.csv.gz"]], "count",
+      c("time", "species", "family", "gene", "resistance_pattern")
+    )
 
     dir.create("standard", showWarnings = FALSE)
     for (f in names(upstream_files)) {
