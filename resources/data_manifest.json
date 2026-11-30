@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T16:04:42Z",
+  "generated": "2026-11-30T20:00:34Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -2149,6 +2149,286 @@
       "name": "bundle_childhood_immunizations",
       "display_name": "Bundle: Childhood Immunizations",
       "dist_files": [
+        {
+          "filename": "epic_birth_vaccines_cpt_birth.parquet",
+          "path": "data/bundle_childhood_immunizations/dist/epic_birth_vaccines_cpt_birth.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_childhood_immunizations/dist/epic_birth_vaccines_cpt_birth.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Year of the estimate, coded as the last day of the year (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_vitamin_k",
+              "short_name": "epic_pct_vitamin_k",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_vitamin_k_suppressed_flag",
+              "short_name": "epic_pct_vitamin_k_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv",
+              "short_name": "epic_pct_rsv",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv_suppressed_flag",
+              "short_name": "epic_pct_rsv_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_hepb",
+              "short_name": "epic_pct_hepb",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_hepb_suppressed_flag",
+              "short_name": "epic_pct_hepb_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_n_patients",
+              "short_name": "epic_n_patients",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_n_patients_suppressed_flag",
+              "short_name": "epic_n_patients_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "epic_birth_vaccines_long.parquet",
+          "path": "data/bundle_childhood_immunizations/dist/epic_birth_vaccines_long.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_childhood_immunizations/dist/epic_birth_vaccines_long.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Year of the estimate, coded as the last day of the year (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "Dataset the row comes from.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "Epic Cosmos": {}
+              }
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Measure the row's value belongs to. Names ending in _cpt_birth come from standard/data_cpt_birth.csv.gz, the others from standard/data.csv.gz.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "epic_pct_vitamin_k": {
+                  "short_name": "Vitamin K prophylaxis, all patients with birthing parent information",
+                  "source_id": "epic_pct_vitamin_k",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_pct_rsv": {
+                  "short_name": "RSV immunization, all patients with birthing parent information",
+                  "source_id": "epic_pct_rsv",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_pct_hepb": {
+                  "short_name": "HepB vaccination, all patients with birthing parent information",
+                  "source_id": "epic_pct_hepb",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_n_patients": {
+                  "short_name": "Patients with birthing parent, all patients with birthing parent information",
+                  "source_id": "epic_n_patients",
+                  "measure_type": "Count",
+                  "unit": "Count"
+                },
+                "epic_pct_vitamin_k_cpt_birth": {
+                  "short_name": "Vitamin K prophylaxis, patients with a billed birth procedure (CPT 99460-99465, 99468, 99477)",
+                  "source_id": "epic_pct_vitamin_k",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_pct_rsv_cpt_birth": {
+                  "short_name": "RSV immunization, patients with a billed birth procedure (CPT 99460-99465, 99468, 99477)",
+                  "source_id": "epic_pct_rsv",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_pct_hepb_cpt_birth": {
+                  "short_name": "HepB vaccination, patients with a billed birth procedure (CPT 99460-99465, 99468, 99477)",
+                  "source_id": "epic_pct_hepb",
+                  "measure_type": "Percent",
+                  "unit": "Percent"
+                },
+                "epic_n_patients_cpt_birth": {
+                  "short_name": "Patients with birthing parent, patients with a billed birth procedure (CPT 99460-99465, 99468, 99477)",
+                  "source_id": "epic_n_patients",
+                  "measure_type": "Count",
+                  "unit": "Count"
+                }
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Value",
+              "description": "Percent or patient count for the measure named in the measure column. RSV rows start in 2023.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed",
+              "description": "1 if Epic Cosmos suppressed the value and it was imputed, 0 otherwise.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "epic_birth_vaccines.parquet",
+          "path": "data/bundle_childhood_immunizations/dist/epic_birth_vaccines.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_childhood_immunizations/dist/epic_birth_vaccines.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Year of the estimate, coded as the last day of the year (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_vitamin_k",
+              "short_name": "epic_pct_vitamin_k",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_vitamin_k_suppressed_flag",
+              "short_name": "epic_pct_vitamin_k_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv",
+              "short_name": "epic_pct_rsv",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv_suppressed_flag",
+              "short_name": "epic_pct_rsv_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_hepb",
+              "short_name": "epic_pct_hepb",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_hepb_suppressed_flag",
+              "short_name": "epic_pct_hepb_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_n_patients",
+              "short_name": "epic_n_patients",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_n_patients_suppressed_flag",
+              "short_name": "epic_n_patients_suppressed_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
         {
           "filename": "nis_insurance.parquet",
           "path": "data/bundle_childhood_immunizations/dist/nis_insurance.parquet",
@@ -6297,6 +6577,462 @@
           ]
         },
         {
+          "filename": "dose_overdose_annual.parquet",
+          "path": "data/bundle_injury_overdose/dist/dose_overdose_annual.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_injury_overdose/dist/dose_overdose_annual.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "State name, or 'DOSE participating jurisdictions' for geography 00. Geography 00, named 'DOSE participating jurisdictions', is CDC's total for the jurisdictions that reported that year and setting, not the whole country; the set changes by year.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "2-digit state FIPS code; 00 for the DOSE participating-jurisdiction total.",
+              "measure_type": "identifier",
+              "unit": "FIPS code",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year. The latest year is partial: fewer jurisdictions report it.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Age group",
+              "description": "Age group (0-14, 15-24, 25-34, 35-54, 55+) or 'Overall'. Age groups are published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Female, Male or 'Overall'. Sex is published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "race_ethnicity",
+              "short_name": "Race and ethnicity",
+              "description": "Race and Hispanic ethnicity (race groups are non-Hispanic) or 'Overall'. Published only for the DOSE total (geography 00), with age and sex 'Overall', and only for jurisdictions with usable race/ethnicity data, a smaller set than the 'Overall' total, so these rates are not comparable with it.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "setting",
+              "short_name": "Care setting",
+              "description": "ED visits or Hospitalizations (inpatient).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Nonfatal overdose rate by setting and drug group; see levels.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_alldrug": {
+                  "source_id": "dose_hosp_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_opioid": {
+                  "source_id": "dose_ed_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_opioid": {
+                  "source_id": "dose_hosp_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_fentanyl": {
+                  "source_id": "dose_ed_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_fentanyl": {
+                  "source_id": "dose_hosp_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_heroin": {
+                  "source_id": "dose_ed_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_heroin": {
+                  "source_id": "dose_hosp_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_stimulant": {
+                  "source_id": "dose_ed_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_stimulant": {
+                  "source_id": "dose_hosp_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_cocaine": {
+                  "source_id": "dose_ed_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_cocaine": {
+                  "source_id": "dose_hosp_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_methamphetamine": {
+                  "source_id": "dose_ed_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_methamphetamine": {
+                  "source_id": "dose_hosp_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_benzodiazepine": {
+                  "source_id": "dose_ed_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_benzodiazepine": {
+                  "source_id": "dose_hosp_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                }
+              }
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC/DOSE": {}
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Rate per 100,000",
+              "description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population. NA where CDC suppressed it (suppressed = 1).",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population",
+              "levels": {}
+            },
+            {
+              "name": "n",
+              "short_name": "Count",
+              "description": "Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.",
+              "measure_type": "Count",
+              "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Suppressed flag",
+              "description": "1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "dose_overdose_county.parquet",
+          "path": "data/bundle_injury_overdose/dist/dose_overdose_county.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_injury_overdose/dist/dose_overdose_county.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "County name and state abbreviation. Only counties in jurisdictions that share ED data with DOSE-DIS.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "5-digit county FIPS code.",
+              "measure_type": "identifier",
+              "unit": "FIPS code",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year for dose_ed_rate_alldrug; for dose_ed_rate_alldrug_5yr, the last year of the latest 5-year period.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "setting",
+              "short_name": "Care setting",
+              "description": "ED visits or Hospitalizations (inpatient).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Nonfatal all-drug overdose ED visit rate: 1-year, or the latest 5-year period (only for jurisdictions that submitted all 5 years); see levels.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_alldrug_5yr": {
+                  "source_id": "dose_ed_rate_alldrug_5yr",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 person-years"
+                }
+              }
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC/DOSE": {}
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Rate per 100,000",
+              "description": "Nonfatal all-drug overdose ED visits per 100,000 population (1-year) or per 100,000 person-years (5-year). NA where CDC suppressed it (suppressed = 1).",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population",
+              "levels": {}
+            },
+            {
+              "name": "n",
+              "short_name": "Count",
+              "description": "Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.",
+              "measure_type": "Count",
+              "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Suppressed flag",
+              "description": "1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "dose_overdose_monthly.parquet",
+          "path": "data/bundle_injury_overdose/dist/dose_overdose_monthly.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_injury_overdose/dist/dose_overdose_monthly.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "State name, or 'DOSE participating jurisdictions' for geography 00. Geography 00, named 'DOSE participating jurisdictions', is CDC's total for the jurisdictions that reported that year and setting, not the whole country; the set changes by year.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "2-digit state FIPS code; 00 for the DOSE participating-jurisdiction total.",
+              "measure_type": "identifier",
+              "unit": "FIPS code",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Month",
+              "description": "Last day of the month. The latest year is partial: fewer jurisdictions report it.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Age group",
+              "description": "Age group (0-14, 15-24, 25-34, 35-54, 55+) or 'Overall'. Age groups are published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Female, Male or 'Overall'. Sex is published only for the DOSE participating-jurisdiction total (geography 00); state rows are 'Overall'.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "setting",
+              "short_name": "Care setting",
+              "description": "ED visits or Hospitalizations (inpatient).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Nonfatal overdose rate by setting and drug group; see levels.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_alldrug": {
+                  "source_id": "dose_hosp_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_opioid": {
+                  "source_id": "dose_ed_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_opioid": {
+                  "source_id": "dose_hosp_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_fentanyl": {
+                  "source_id": "dose_ed_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_fentanyl": {
+                  "source_id": "dose_hosp_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_heroin": {
+                  "source_id": "dose_ed_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_heroin": {
+                  "source_id": "dose_hosp_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_stimulant": {
+                  "source_id": "dose_ed_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_stimulant": {
+                  "source_id": "dose_hosp_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_cocaine": {
+                  "source_id": "dose_ed_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_cocaine": {
+                  "source_id": "dose_hosp_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_methamphetamine": {
+                  "source_id": "dose_ed_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_methamphetamine": {
+                  "source_id": "dose_hosp_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_benzodiazepine": {
+                  "source_id": "dose_ed_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_benzodiazepine": {
+                  "source_id": "dose_hosp_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                }
+              }
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC/DOSE": {}
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Rate per 100,000",
+              "description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population in the month. NA where CDC suppressed it (suppressed = 1).",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population",
+              "levels": {}
+            },
+            {
+              "name": "n",
+              "short_name": "Count",
+              "description": "Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it (1-9 visits) or did not publish it.",
+              "measure_type": "Count",
+              "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Suppressed flag",
+              "description": "1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
+              "levels": {}
+            }
+          ]
+        },
+        {
           "filename": "firearms_by_demographics.parquet",
           "path": "data/bundle_injury_overdose/dist/firearms_by_demographics.parquet",
           "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_injury_overdose/dist/firearms_by_demographics.parquet",
@@ -6932,6 +7668,9 @@
                 },
                 "Medicare FFS": {
                   "source_id": "cms_opioid_use_disorder_overarching"
+                },
+                "CDC/DOSE ED visits": {
+                  "source_id": "dose_ed_rate_alldrug"
                 }
               }
             },
@@ -6995,6 +7734,12 @@
                 },
                 "Medicare FFS": {
                   "source_id": "cms_opioid_use_disorder_overarching"
+                },
+                "CDC/DOSE ED visits": {
+                  "source_id": "dose_ed_rate_alldrug"
+                },
+                "CDC/DOSE hospitalizations": {
+                  "source_id": "dose_hosp_rate_alldrug"
                 }
               }
             },
@@ -7058,6 +7803,12 @@
                 },
                 "Medicare FFS": {
                   "source_id": "cms_opioid_use_disorder_overarching"
+                },
+                "CDC/DOSE ED visits": {
+                  "source_id": "dose_ed_rate_alldrug"
+                },
+                "CDC/DOSE hospitalizations": {
+                  "source_id": "dose_hosp_rate_alldrug"
                 }
               }
             },
@@ -7161,6 +7912,168 @@
               "description": "Annual overdose deaths per 100,000 population from NCHS provisional data.",
               "measure_type": "Rate",
               "unit": "Deaths per 100,000",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "overdose_ed_hosp_by_drug_state_year.parquet",
+          "path": "data/bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_injury_overdose/dist/overdose_ed_hosp_by_drug_state_year.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "State",
+              "description": "State name. Only states that submit data to CDC DOSE-DIS are included; there are no national rows.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "State FIPS code",
+              "description": "2-digit state FIPS code.",
+              "measure_type": "identifier",
+              "unit": "FIPS code",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year",
+              "measure_type": "date",
+              "unit": "year",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Nonfatal overdose rate by setting and drug group; see levels.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_opioid": {
+                  "source_id": "dose_ed_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_fentanyl": {
+                  "source_id": "dose_ed_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_heroin": {
+                  "source_id": "dose_ed_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_stimulant": {
+                  "source_id": "dose_ed_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_cocaine": {
+                  "source_id": "dose_ed_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_methamphetamine": {
+                  "source_id": "dose_ed_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_ed_rate_benzodiazepine": {
+                  "source_id": "dose_ed_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_alldrug": {
+                  "source_id": "dose_hosp_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_opioid": {
+                  "source_id": "dose_hosp_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_fentanyl": {
+                  "source_id": "dose_hosp_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_heroin": {
+                  "source_id": "dose_hosp_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_stimulant": {
+                  "source_id": "dose_hosp_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_cocaine": {
+                  "source_id": "dose_hosp_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_methamphetamine": {
+                  "source_id": "dose_hosp_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                },
+                "dose_hosp_rate_benzodiazepine": {
+                  "source_id": "dose_hosp_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population"
+                }
+              }
+            },
+            {
+              "name": "setting",
+              "short_name": "Care setting",
+              "description": "ED visits or Hospitalizations (inpatient).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC/DOSE": {}
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Rate per 100,000",
+              "description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population. NA where CDC suppressed it (suppressed = 1).",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population",
+              "levels": {}
+            },
+            {
+              "name": "n",
+              "short_name": "Count",
+              "description": "Number of nonfatal overdose ED visits or hospitalizations behind the rate. NA where CDC suppressed it.",
+              "measure_type": "Count",
+              "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Suppressed flag",
+              "description": "1 if CDC suppressed the rate (based on 1-19 visits) or the count (1-9 visits) for this row, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
               "levels": {}
             }
           ]
@@ -16940,7 +17853,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17019,7 +17932,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17106,7 +18019,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17253,6 +18166,264 @@
               "name": "value",
               "short_name": "Value",
               "description": "Percent (0-100) of Crisis Text Line conversations with at least one issue tag that were tagged with the topic. Topics overlap, so they do not sum to 100. Cells suppressed for privacy, or with no tagged conversations, are not in this file, so a series can skip quarters; do not draw a line across a missing quarter. True zeros are published but counts of 1-3 are suppressed, so in small groups (e.g. 0-13 years in a single state) the values shown lean toward exact zeros or relatively large shares.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "dose_dis_national_age_sex_year.parquet",
+          "path": "data/bundle_youth_wellbeing/dist/dose_dis_national_age_sex_year.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_youth_wellbeing/dist/dose_dis_national_age_sex_year.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "'DOSE participating jurisdictions': CDC's combined total for the jurisdictions that reported to DOSE-DIS that year, not the whole country. 34 states and Washington, DC share discharge data with DOSE-DIS: 31 states and DC share both ED and inpatient hospitalization discharge data, no states share only ED discharge data, and 3 states share only inpatient hospitalization discharge data. Not every one reports every year. CDC does not publish age or sex by state.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "'00' for the combined total of participating jurisdictions (named 'DOSE participating jurisdictions', not 'United States').",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "End of the calendar year the rate covers (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year of `time`, for convenience.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Age group",
+              "description": "Age band: 0-14 or 15-24 years (15-24 straddles 18, as in WISQARS), or 'All ages', the total over every age, adults included.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Female, Male, or All (both sexes combined).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "section",
+              "short_name": "Dashboard section",
+              "description": "Dashboard page this row belongs to: Injury and violence, Substance abuse, Mental health, Chronic disease, Preventative health and wellness, or Social determinants of health.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "focus_area",
+              "short_name": "Focus area",
+              "description": "Topic grouping within the section. A measure mapped to two section/focus_area pairs appears once per pair.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Source",
+              "description": "Data source the row came from.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC DOSE-DIS": {}
+              }
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Tall-format measure identifier; see levels for each measure's metadata.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_opioid": {
+                  "source_id": "dose_ed_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_fentanyl": {
+                  "source_id": "dose_ed_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_heroin": {
+                  "source_id": "dose_ed_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_stimulant": {
+                  "source_id": "dose_ed_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_cocaine": {
+                  "source_id": "dose_ed_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_methamphetamine": {
+                  "source_id": "dose_ed_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_benzodiazepine": {
+                  "source_id": "dose_ed_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_alldrug": {
+                  "source_id": "dose_hosp_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_opioid": {
+                  "source_id": "dose_hosp_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_fentanyl": {
+                  "source_id": "dose_hosp_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_heroin": {
+                  "source_id": "dose_hosp_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_stimulant": {
+                  "source_id": "dose_hosp_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_cocaine": {
+                  "source_id": "dose_hosp_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_methamphetamine": {
+                  "source_id": "dose_hosp_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_benzodiazepine": {
+                  "source_id": "dose_hosp_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Value",
+              "description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population in the age and sex group. Rows CDC suppressed (rates based on 1-19 visits) are left out.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17563,7 +18734,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17703,7 +18874,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -17977,7 +19148,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -18115,7 +19286,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -18399,7 +19570,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -18553,7 +19724,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -19105,7 +20276,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -19215,7 +20386,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -19333,7 +20504,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -19452,7 +20623,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -19823,7 +20994,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20159,7 +21330,7 @@
             {
               "name": "age",
               "short_name": "Age group",
-              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA 15-24, Epic Injury 15-25). '0-14 years' is shared by WISQARS/NHTSA '0-14' and Epic Injury '<15 Years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
+              "description": "Age band. Youth only: bands entirely under 18, plus bands that straddle 18 where the source cannot split them further (WISQARS/NHTSA/DOSE-DIS/Epic Injury 15-24). '0-14 years' is shared by WISQARS/NHTSA and Epic Injury '<15 Years'. Epic Injury labels its band '15-25 Years', but it covers ages 15-24 (the source bucket is >= 15 and < 25), so it is published as '15-24 years'. 'Overall' (YRBSS) means all high school students. 'Not stratified' means the source has no age dimension at all -- deliberately not 'Overall', which would read as a youth total it is not.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -28419,6 +29590,1524 @@
         }
       ]
     },
+    "dose_dis": {
+      "name": "dose_dis",
+      "display_name": "Dose Dis",
+      "description": "Nonfatal drug overdose emergency department (ED) visits and inpatient hospitalizations from hospital discharge (billing) data, collected through CDC's Drug Overdose Surveillance and Epidemiology Discharge Surveillance (DOSE-DIS) system. Visits are initial encounters with an ICD-10-CM poisoning code (T36-T50) of unintentional or undetermined intent, for in-state residents. Counts and rates are monthly and annual from 2018, for all drugs, opioids, fentanyl, heroin, stimulants, cocaine, methamphetamine and benzodiazepines, by state, and for the combined participating jurisdictions by sex and age (monthly and annual) and by race and Hispanic ethnicity (annual; race groups are non-Hispanic, and only jurisdictions with usable race/ethnicity data are included). County ED all-drug counts and rates are annual and for the latest 5-year period. Only participating jurisdictions are covered: 34 states and Washington, DC share discharge data with DOSE-DIS (31 states and DC share both ED and inpatient hospitalization discharge data, no states share only ED discharge data, and 3 states share only inpatient hospitalization discharge data), so the combined total is not nationally representative and its make-up changes by year. The latest year is usually incomplete: in the November 2026 release, 24 jurisdictions report 2025 ED data, against 30 for 2021-2024. Counts of 1-9 and rates based on 1-19 visits are suppressed. Data are updated once a year, roughly 8-10 months after the year ends.",
+      "standard_files": [
+        {
+          "filename": "data_annual.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "age",
+              "short_name": "Age Group",
+              "description": "Age group category",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Sex category (Male, Female, Overall)",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "dose_ed_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_count_alldrug",
+              "description": "1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_cocaine",
+              "description": "1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_count_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_count_heroin",
+              "description": "1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_count_opioid",
+              "description": "1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_count_stimulant",
+              "description": "1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_alldrug",
+              "description": "1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_cocaine",
+              "description": "1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_heroin",
+              "description": "1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_opioid",
+              "description": "1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_stimulant",
+              "description": "1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_heroin",
+              "description": "1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_opioid",
+              "description": "1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_heroin",
+              "description": "1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_opioid",
+              "description": "1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            }
+          ]
+        },
+        {
+          "filename": "data_county.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "dose_ed_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_count_alldrug",
+              "description": "1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_alldrug_5yr",
+              "short_name": "ED: all-drug overdose count, 5 years",
+              "description": "Number of nonfatal all-drug overdose ED visits over the latest 5 years, by county.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_alldrug_5yr_suppressed",
+              "short_name": "Suppressed: dose_ed_count_alldrug_5yr",
+              "description": "1 if CDC suppressed dose_ed_count_alldrug_5yr for this county, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_alldrug",
+              "description": "1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_5yr",
+              "short_name": "ED: all-drug overdose rate, 5 years",
+              "description": "Rate of nonfatal all-drug overdose ED visits per 100,000 person-years over the latest 5 years, by county.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 person-years"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_5yr_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_alldrug_5yr",
+              "description": "1 if CDC suppressed dose_ed_rate_alldrug_5yr for this county, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            }
+          ]
+        },
+        {
+          "filename": "data_monthly.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "age",
+              "short_name": "Age Group",
+              "description": "Age group category",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Sex category (Male, Female, Overall)",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "dose_ed_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_count_alldrug",
+              "description": "1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_cocaine",
+              "description": "1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_count_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_count_heroin",
+              "description": "1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_count_opioid",
+              "description": "1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_count_stimulant",
+              "description": "1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_alldrug",
+              "description": "1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_cocaine",
+              "description": "1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_heroin",
+              "description": "1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_opioid",
+              "description": "1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_stimulant",
+              "description": "1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_heroin",
+              "description": "1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_opioid",
+              "description": "1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_heroin",
+              "description": "1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_opioid",
+              "description": "1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            }
+          ]
+        },
+        {
+          "filename": "data_race_ethnicity.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "race_ethnicity",
+              "short_name": "Race/Ethnicity",
+              "description": "Race/ethnicity category",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "dose_ed_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_count_alldrug",
+              "description": "1 if CDC suppressed dose_ed_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_cocaine",
+              "description": "1 if CDC suppressed dose_ed_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_count_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_count_heroin",
+              "description": "1 if CDC suppressed dose_ed_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_count_opioid",
+              "description": "1 if CDC suppressed dose_ed_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose emergency department visits.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_ed_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_count_stimulant",
+              "description": "1 if CDC suppressed dose_ed_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_alldrug",
+              "description": "1 if CDC suppressed dose_ed_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_ed_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_cocaine",
+              "description": "1 if CDC suppressed dose_ed_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_ed_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_heroin",
+              "description": "1 if CDC suppressed dose_ed_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_ed_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_opioid",
+              "description": "1 if CDC suppressed dose_ed_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_ed_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose emergency department visits per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_ed_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_ed_rate_stimulant",
+              "description": "1 if CDC suppressed dose_ed_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_alldrug",
+              "short_name": "all-drug",
+              "description": "Number of nonfatal all-drug overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_count_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Number of nonfatal benzodiazepine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_count_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Number of nonfatal cocaine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_count_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Number of nonfatal fentanyl-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_count_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_heroin",
+              "short_name": "heroin-involved",
+              "description": "Number of nonfatal heroin-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_heroin",
+              "description": "1 if CDC suppressed dose_hosp_count_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Number of nonfatal methamphetamine-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_count_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_opioid",
+              "short_name": "opioid-involved",
+              "description": "Number of nonfatal opioid-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_opioid",
+              "description": "1 if CDC suppressed dose_hosp_count_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_count_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Number of nonfatal stimulant-involved overdose inpatient hospitalizations.",
+              "measure_type": "Count",
+              "unit": "Count"
+            },
+            {
+              "name": "dose_hosp_count_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_count_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_count_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug",
+              "short_name": "all-drug",
+              "description": "Rate of nonfatal all-drug overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_alldrug_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_alldrug",
+              "description": "1 if CDC suppressed dose_hosp_rate_alldrug for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine",
+              "short_name": "benzodiazepine-involved",
+              "description": "Rate of nonfatal benzodiazepine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_benzodiazepine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_benzodiazepine",
+              "description": "1 if CDC suppressed dose_hosp_rate_benzodiazepine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine",
+              "short_name": "cocaine-involved",
+              "description": "Rate of nonfatal cocaine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_cocaine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_cocaine",
+              "description": "1 if CDC suppressed dose_hosp_rate_cocaine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl",
+              "short_name": "fentanyl-involved",
+              "description": "Rate of nonfatal fentanyl-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_fentanyl_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_fentanyl",
+              "description": "1 if CDC suppressed dose_hosp_rate_fentanyl for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_heroin",
+              "short_name": "heroin-involved",
+              "description": "Rate of nonfatal heroin-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_heroin_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_heroin",
+              "description": "1 if CDC suppressed dose_hosp_rate_heroin for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine",
+              "short_name": "methamphetamine-involved",
+              "description": "Rate of nonfatal methamphetamine-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_methamphetamine_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_methamphetamine",
+              "description": "1 if CDC suppressed dose_hosp_rate_methamphetamine for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_opioid",
+              "short_name": "opioid-involved",
+              "description": "Rate of nonfatal opioid-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_opioid_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_opioid",
+              "description": "1 if CDC suppressed dose_hosp_rate_opioid for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant",
+              "short_name": "stimulant-involved",
+              "description": "Rate of nonfatal stimulant-involved overdose inpatient hospitalizations per 100,000 population.",
+              "measure_type": "Rate",
+              "unit": "Per 100,000 population"
+            },
+            {
+              "name": "dose_hosp_rate_stimulant_suppressed",
+              "short_name": "Suppressed: dose_hosp_rate_stimulant",
+              "description": "1 if CDC suppressed dose_hosp_rate_stimulant for this row, 0 otherwise.",
+              "measure_type": "Indicator",
+              "unit": "0/1 flag"
+            }
+          ]
+        }
+      ]
+    },
     "drowning": {
       "name": "drowning",
       "display_name": "Drowning",
@@ -28607,7 +31296,7 @@
     "epic_birth_vaccines": {
       "name": "epic_birth_vaccines",
       "display_name": "Epic Birth Vaccines",
-      "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. As such, it should be considered a lower bound and the dataset with all patients with linked birthing parent information can be considered an upper bound. Due to privacy protections, counts fewer than 10 are suppressed and imputed.",
+      "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. It covers fewer patients than the first dataset, but its percentages are not a lower bound: Vitamin K and RSV coverage are usually slightly higher than in the first dataset, and hepatitis B coverage is much lower. Due to privacy protections, counts of 10 or fewer are suppressed and imputed.",
       "standard_files": [
         {
           "filename": "data_cpt_birth.csv.gz",
@@ -35870,6 +38559,88 @@
           ]
         },
         {
+          "filename": "data_agegroup_product_code.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "age",
+              "short_name": "Age",
+              "description": "Patient age: age in completed months (00-23 months) in the infant files; a standard age band in the age-group files.",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Patient sex (Male, Female, Unknown).",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "product_code",
+              "short_name": "Product code",
+              "description": "CPSC product code of a consumer product involved in the injury (data_*_product_code files).",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "product",
+              "short_name": "Product",
+              "description": "CPSC's title for the product code, from the NEISS_FMT sheet of the yearly workbook.",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "neiss_product_injuries",
+              "short_name": "Injury visits involving the product (sampled)",
+              "description": "Raw count of NEISS-sampled ED injury visits with the product among any of the record's three products.",
+              "measure_type": "Count",
+              "unit": "visits"
+            },
+            {
+              "name": "neiss_product_injuries_weighted",
+              "short_name": "Injury visits involving the product (national estimate)",
+              "description": "Weighted national estimate of ED injury visits involving the product (any of the record's three products).",
+              "measure_type": "Count",
+              "unit": "visits"
+            },
+            {
+              "name": "neiss_product_pct_of_all",
+              "short_name": "Share of all injury visits involving the product",
+              "description": "Weighted visits involving the product as a percent of all weighted injury visits in the year x age x sex cell.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            },
+            {
+              "name": "neiss_product_rank",
+              "short_name": "Product rank",
+              "description": "Rank of the product within the year x age x sex cell by weighted estimate (1 = most visits); NA for 9999 uncategorized.",
+              "measure_type": "Rank",
+              "unit": "rank"
+            },
+            {
+              "name": "neiss_product_unstable",
+              "short_name": "Unstable estimate flag",
+              "description": "1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 national visits, else 0.",
+              "measure_type": "Flag",
+              "unit": "0/1"
+            }
+          ]
+        },
+        {
           "filename": "data_agegroup_product_rate.csv.gz",
           "columns": [
             {
@@ -36992,6 +39763,88 @@
               "description": "Survey-weighted national estimate of ED injury visits with a primary diagnosis of radiation burns in the stratum.",
               "measure_type": "Count",
               "unit": "visits"
+            }
+          ]
+        },
+        {
+          "filename": "data_infant_product_code.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "age",
+              "short_name": "Age",
+              "description": "Patient age: age in completed months (00-23 months) in the infant files; a standard age band in the age-group files.",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Patient sex (Male, Female, Unknown).",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "product_code",
+              "short_name": "Product code",
+              "description": "CPSC product code of a consumer product involved in the injury (data_*_product_code files).",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "product",
+              "short_name": "Product",
+              "description": "CPSC's title for the product code, from the NEISS_FMT sheet of the yearly workbook.",
+              "measure_type": "categorical",
+              "unit": "category"
+            },
+            {
+              "name": "neiss_product_injuries",
+              "short_name": "Injury visits involving the product (sampled)",
+              "description": "Raw count of NEISS-sampled ED injury visits with the product among any of the record's three products.",
+              "measure_type": "Count",
+              "unit": "visits"
+            },
+            {
+              "name": "neiss_product_injuries_weighted",
+              "short_name": "Injury visits involving the product (national estimate)",
+              "description": "Weighted national estimate of ED injury visits involving the product (any of the record's three products).",
+              "measure_type": "Count",
+              "unit": "visits"
+            },
+            {
+              "name": "neiss_product_pct_of_all",
+              "short_name": "Share of all injury visits involving the product",
+              "description": "Weighted visits involving the product as a percent of all weighted injury visits in the year x age x sex cell.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            },
+            {
+              "name": "neiss_product_rank",
+              "short_name": "Product rank",
+              "description": "Rank of the product within the year x age x sex cell by weighted estimate (1 = most visits); NA for 9999 uncategorized.",
+              "measure_type": "Rank",
+              "unit": "rank"
+            },
+            {
+              "name": "neiss_product_unstable",
+              "short_name": "Unstable estimate flag",
+              "description": "1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 national visits, else 0.",
+              "measure_type": "Flag",
+              "unit": "0/1"
             }
           ]
         },
