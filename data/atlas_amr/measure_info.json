@@ -1,17 +1,176 @@
 {
-  "example_variable": {
-    "id": "example_variable",
-    "short_name": "",
-    "long_name": "",
-    "category": "",
-    "short_description": "",
-    "long_description": "",
-    "statement": "",
-    "measure_type": "",
-    "unit": "",
+  "n_tested": {
+    "id": "n_tested",
+    "short_name": "Isolates tested",
+    "long_name": "Number of isolates tested against the antibiotic",
+    "category": "infectious disease",
+    "short_description": "Isolates with a measured MIC for the antibiotic.",
+    "long_description": "Number of bacterial isolates in the group (geography, year, age, species, family) that were tested against the antibiotic, defined as having a non-missing MIC. Found in data_antibiotics.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates were tested against {antibiotic} in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "n_resistant": {
+    "id": "n_resistant",
+    "short_name": "Resistant isolates",
+    "long_name": "Number of isolates interpreted as resistant",
+    "category": "infectious disease",
+    "short_description": "Tested isolates interpreted as Resistant.",
+    "long_description": "Number of tested isolates whose MIC was interpreted as Resistant under the applicable CLSI breakpoint. Isolates with no established breakpoint count toward n_tested but not toward n_resistant, n_susceptible, or n_intermediate, so these three need not sum to n_tested. Found in data_antibiotics.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates were resistant to {antibiotic} in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "n_susceptible": {
+    "id": "n_susceptible",
+    "short_name": "Susceptible isolates",
+    "long_name": "Number of isolates interpreted as susceptible",
+    "category": "infectious disease",
+    "short_description": "Tested isolates interpreted as Susceptible.",
+    "long_description": "Number of tested isolates whose MIC was interpreted as Susceptible under the applicable CLSI breakpoint. Isolates with no established breakpoint are not counted. Found in data_antibiotics.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates were susceptible to {antibiotic} in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "n_intermediate": {
+    "id": "n_intermediate",
+    "short_name": "Intermediate isolates",
+    "long_name": "Number of isolates interpreted as intermediate",
+    "category": "infectious disease",
+    "short_description": "Tested isolates interpreted as Intermediate.",
+    "long_description": "Number of tested isolates whose MIC was interpreted as Intermediate under the applicable CLSI breakpoint. Isolates with no established breakpoint are not counted. Found in data_antibiotics.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates had intermediate susceptibility to {antibiotic} in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "n_mic_{variant}": {
+    "id": "n_mic_{variant}",
+    "short_name": "Isolates with {variant.short_name} MIC",
+    "long_name": "Number of isolates with a {variant.short_name} minimum inhibitory concentration",
+    "category": "infectious disease",
+    "short_description": "Isolates whose MIC falls in the {variant.short_name} range.",
+    "long_description": "Number of tested isolates whose MIC falls in the {variant.short_name} range: {variant.range}. On unsuppressed rows the three levels sum exactly to n_tested. A '<=' reading is binned at its stated value; a '>' reading is binned one two-fold dilution higher, since the true MIC exceeds the stated value (so '>2' is moderate and '>8' is high). Found in data_antibiotics.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates had a {variant.short_name} MIC for {antibiotic} in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }],
+    "variants": {
+      "low": { "short_name": "low", "range": "<0.5 to 2 mg/L" },
+      "moderate": { "short_name": "moderate", "range": "4 to 8 mg/L" },
+      "high": { "short_name": "high", "range": "16 to >64 mg/L" }
+    }
+  },
+  "count": {
+    "id": "count",
+    "short_name": "Isolates with resistance pattern",
+    "long_name": "Number of isolates with the resistance pattern for the gene",
+    "category": "infectious disease",
+    "short_description": "Isolates carrying a given value of a resistance gene.",
+    "long_description": "Number of isolates in the group (geography, year, age, species, family) with the given resistance_pattern for the given gene. gene is one of the resistance gene columns AMPC through GIM in the ATLAS extract, and resistance_pattern is each distinct non-missing value in that column (e.g. SHV-1, SHV-11, or a negative result such as SHV-Neg). Isolates not tested for the gene are not counted. Found in data_genes.csv.gz.",
+    "statement": "In {location}, {value} {species} isolates had resistance pattern {resistance_pattern} for the {gene} gene in {time}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "suppressed_flag": {
+    "id": "suppressed_flag",
+    "short_name": "Suppressed",
+    "long_name": "Flag: counts suppressed for small cell size",
+    "category": "infectious disease",
+    "short_description": "1 if the counts on this row are suppressed, 0 otherwise.",
+    "long_description": "1 where all counts on the row are withheld (missing), 0 otherwise. A row is suppressed when it has fewer than 10 isolates (n_tested in data_antibiotics.csv.gz, count in data_genes.csv.gz), or when it would let a suppressed row be worked out from the age Overall or national total.",
+    "measure_type": "Indicator",
+    "unit": "0/1 flag",
+    "time_resolution": "Year",
+    "sources": [{ "id": "atlas" }]
+  },
+  "antibiotic": {
+    "id": "antibiotic",
+    "short_name": "Antibiotic",
+    "long_name": "Antibiotic tested",
+    "category": "infectious disease",
+    "short_description": "Antibiotic the isolates were tested against.",
+    "long_description": "Antibiotic name as given in the ATLAS extract. Found in data_antibiotics.csv.gz.",
+    "measure_type": "Category",
+    "unit": "Antibiotic",
     "time_resolution": "",
-    "restrictions": "",
-    "sources": [],
-    "citations": []
+    "sources": [{ "id": "atlas" }]
+  },
+  "species": {
+    "id": "species",
+    "short_name": "Species",
+    "long_name": "Bacterial species",
+    "category": "infectious disease",
+    "short_description": "Species of the bacterial isolates.",
+    "long_description": "Organism species as given in the ATLAS extract. Each species belongs to one family.",
+    "measure_type": "Category",
+    "unit": "Species",
+    "time_resolution": "",
+    "sources": [{ "id": "atlas" }]
+  },
+  "family": {
+    "id": "family",
+    "short_name": "Family",
+    "long_name": "Organism family or group",
+    "category": "infectious disease",
+    "short_description": "Family or organism group ATLAS assigns to the species.",
+    "long_description": "Family or organism group as given in the ATLAS extract. ATLAS renamed Enterobacteriaceae to Enterobacterales and Non-Enterobacteriaceae to Non-Enterobacterales during 2021; earlier years use the new names here so each species stays in one series.",
+    "measure_type": "Category",
+    "unit": "Family",
+    "time_resolution": "",
+    "sources": [{ "id": "atlas" }]
+  },
+  "gene": {
+    "id": "gene",
+    "short_name": "Resistance gene",
+    "long_name": "Resistance gene tested",
+    "category": "infectious disease",
+    "short_description": "Resistance gene the isolates were tested for.",
+    "long_description": "One of the resistance gene columns AMPC through GIM in the ATLAS extract. Found in data_genes.csv.gz.",
+    "measure_type": "Category",
+    "unit": "Gene",
+    "time_resolution": "",
+    "sources": [{ "id": "atlas" }]
+  },
+  "resistance_pattern": {
+    "id": "resistance_pattern",
+    "short_name": "Resistance pattern",
+    "long_name": "Result for the resistance gene",
+    "category": "infectious disease",
+    "short_description": "Gene variant found, or a negative result.",
+    "long_description": "Each distinct non-missing value in the gene's column in the ATLAS extract, such as SHV-1, SHV-11, or a negative result such as SHV-Neg. Found in data_genes.csv.gz.",
+    "measure_type": "Category",
+    "unit": "Pattern",
+    "time_resolution": "",
+    "sources": [{ "id": "atlas" }]
+  },
+  "_sources": {
+    "atlas": {
+      "name": "Pfizer ATLAS (Antimicrobial Testing Leadership and Surveillance)",
+      "url": "https://amr.vivli.org",
+      "organization": "Pfizer, obtained through the Vivli AMR Register",
+      "organization_url": "https://amr.vivli.org",
+      "description": "ATLAS is Pfizer's global antimicrobial surveillance program. This aggregated dataset presents information on the resistance status and inhibitory concentration (MIC) for each of 49 antibiotics, plus results for resistance genes (AMPC through GIM). The ingest aggregates isolates into counts by year, state, age group, species, and family, with state/national and age/overall totals computed from the isolate-level records. Counts from fewer than 10 isolates are suppressed, along with any cell that would reveal one.",
+      "restrictions": "Access granted by Vivli under an approved data request. Any publication or presentation using this data must include the acknowledgement: 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'."
+    }
+  },
+  "_catalog": {
+    "summary": "ATLAS tracks antibiotic resistance in bacteria from U.S. patients. It reports how many isolates have resistance to specific antibiotics and which resistance genes they carry.",
+    "search_terms": ["Antimicrobial resistance", "antibiotic", "amr", "mic", "resistance genes"],
+    "bucket": ["Infectious disease"],
+    "files": {
+      "data_antibiotics.csv.gz": "Antibiotic resistance by antibiotic, age, and pathogen",
+      "data_genes.csv.gz": "Resistance gene counts by resistance pattern, age, and pathogen"
+    }
   }
 }
