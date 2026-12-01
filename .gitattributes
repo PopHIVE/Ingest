@@ -1,3 +1,12 @@
+# Text files are checked out with LF on every OS. dcf records md5 hashes of
+# measure_info.json and other files in process.json, so a CRLF working copy on
+# Windows produces hashes that do not match the committed files.
+* text=auto eol=lf
+
+# Raw downloads committed with CRLF; keep them byte for byte
+data/measles_age_cdc2/raw/measles_structured.csv -text
+data/yrbss/raw/yrbss_catalog_reference.csv -text
+
 # Binary files - no line ending conversion
 *.parquet binary
 *.csv.gz binary
