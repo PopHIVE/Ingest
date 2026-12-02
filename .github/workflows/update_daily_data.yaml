@@ -60,6 +60,10 @@ jobs:
       - run: Rscript -e "dcf::dcf_process('kinsa_ili')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('epic_health_alerts')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('nnds')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+      # CDPH serves only the latest week of CalCAT, so a missed week is lost.
+      # Run even if an earlier step failed.
+      - if: ${{ !cancelled() }}
+        run: Rscript -e "dcf::dcf_process('calcat')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('bundle_respiratory', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('bundle_sti', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
 
