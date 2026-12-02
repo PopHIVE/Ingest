@@ -2102,6 +2102,84 @@
     "measure_type": "Percent",
     "unit": "Percent"
   },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|geography": {
+    "short_name": "Geography",
+    "short_description": "Always 'United States'. NEISS is a national sample of about 100 emergency departments and has no state breakdown."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|fips": {
+    "short_name": "FIPS code",
+    "short_description": "Always '00' (national)."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|time": {
+    "short_name": "Time",
+    "short_description": "End of the treatment year (YYYY-12-31)."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|year": {
+    "short_name": "Year",
+    "short_description": "Calendar year of `time`."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|age": {
+    "short_name": "Age",
+    "short_description": "'All ages' (every age, adults included), then completed months of age ('00 months' to '23 months') under 2, then '2-4 years', '5-9 years', '10-14 years' and '15-19 years'. The levels other than 'All ages' do not overlap. 'All ages' is summed here from NEISS's age bands (under 2 through 80+), ranked by estimated visits and flagged with the same thresholds as the other ages."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|sex": {
+    "short_name": "Sex",
+    "short_description": "'Male', 'Female' or 'Unknown' as reported by NEISS, plus 'All' (includes Unknown)."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|product_code": {
+    "short_name": "CPSC product code",
+    "short_description": "CPSC product code (e.g. 1842 for stairs or steps)."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|product": {
+    "short_name": "Product",
+    "short_description": "CPSC product title for `product_code`. A visit counts under each of the up to three products on its record."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|section": {
+    "short_name": "Dashboard section",
+    "short_description": "Always 'Injury and violence' in this file."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|focus_area": {
+    "short_name": "Focus area",
+    "short_description": "Always 'Consumer product injuries' in this file."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|source": {
+    "short_name": "Source",
+    "short_description": "Always 'CPSC NEISS' in this file."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|rank": {
+    "short_name": "Rank",
+    "short_description": "Rank of the product within its age x sex x year cell by estimated visits (1 = most). Only the top 10 per cell are kept, so the set of products varies by cell; uncategorized product 9999 is not ranked or included."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|measure": {
+    "short_name": "Measure",
+    "short_description": "Tall-format measure identifier; see levels for each measure's metadata.",
+    "levels": {
+      "neiss_product_injuries_weighted": {
+        "source_id": "neiss_product_injuries_weighted",
+        "measure_type": "Count",
+        "unit": "visits",
+        "sources": [{ "id": "neiss" }]
+      },
+      "neiss_product_pct_of_all": {
+        "source_id": "neiss_product_pct_of_all",
+        "measure_type": "Percent",
+        "unit": "Percent",
+        "sources": [{ "id": "neiss" }]
+      }
+    }
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|value": {
+    "short_name": "Value",
+    "short_description": "For neiss_product_injuries_weighted, the estimated national number of ED injury visits involving the product. For neiss_product_pct_of_all, those visits as a percent of all estimated ED injury visits in the same age x sex x year cell; shares can sum to more than 100 within a cell, because a visit can involve up to three products."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|sample_size": {
+    "short_name": "Sampled ED visits",
+    "short_description": "Number of NEISS-sampled visits involving the product in the cell, the same for both measures. A sample size, not a national figure."
+  },
+  "bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet|unstable_flag": {
+    "short_name": "Unstable estimate flag",
+    "short_description": "1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 estimated visits, else 0. The same for both measures."
+  },
   "bundle_youth_wellbeing/dist/neiss_diagnosis_age_sex_year.parquet|geography": {
     "short_name": "Geography",
     "short_description": "Always 'United States'. NEISS is a national probability sample of ~100 emergency departments and has no state breakdown."
@@ -2242,6 +2320,12 @@
     "short_name": "Upper 95% CI",
     "short_description": "Upper bound of the 95% confidence interval of the rate, as reported by CDC WONDER."
   },
+  "bundle_youth_wellbeing/dist/drowning_state_age.parquet|deaths": {
+    "short_name": "Deaths",
+    "short_description": "Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.",
+    "measure_type": "Count",
+    "unit": "Deaths"
+  },
   "bundle_youth_wellbeing/dist/drowning_state_age.parquet|suppressed": {
     "short_name": "Suppressed flag",
     "short_description": "1 if CDC WONDER suppressed the death count (fewer than 10 deaths) but still published a value for the row."
@@ -2313,6 +2397,12 @@
     "short_name": "Upper 95% CI",
     "short_description": "Upper bound of the 95% confidence interval of the rate. Missing for the ten-year age bands, where the county rate is derived from a summed population."
   },
+  "bundle_youth_wellbeing/dist/drowning_county_age.parquet|deaths": {
+    "short_name": "Deaths",
+    "short_description": "Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.",
+    "measure_type": "Count",
+    "unit": "Deaths"
+  },
   "bundle_youth_wellbeing/dist/drowning_county_age.parquet|suppressed": {
     "short_name": "Suppressed flag",
     "short_description": "1 if CDC WONDER suppressed the death count (fewer than 10 deaths) but still published a value for the row."
@@ -2381,6 +2471,71 @@
   "bundle_youth_wellbeing/dist/dose_dis_national_age_sex_year.parquet|value": {
     "short_name": "Value",
     "short_description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population in the age and sex group. Rows CDC suppressed (rates based on 1-19 visits) are left out."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|geography": {
+    "short_name": "Geography",
+    "short_description": "State name, or 'DOSE participating jurisdictions' for CDC's combined total of the jurisdictions that reported that year (not the whole country). Only states that shared data that year appear."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|fips": {
+    "short_name": "FIPS code",
+    "short_description": "2-digit state FIPS code; '00' for the combined total of participating jurisdictions."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|time": {
+    "short_name": "Time",
+    "short_description": "End of the calendar year the rate covers (YYYY-12-31)."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|year": {
+    "short_name": "Year",
+    "short_description": "Calendar year of `time`."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|age": {
+    "short_name": "Age group",
+    "short_description": "Always 'All ages' (adults included). CDC does not publish age by state."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|sex": {
+    "short_name": "Sex",
+    "short_description": "Always 'All'. CDC does not publish sex by state."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|section": {
+    "short_name": "Dashboard section",
+    "short_description": "Dashboard page this row belongs to."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|focus_area": {
+    "short_name": "Focus area",
+    "short_description": "Topic grouping within the section."
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|source": {
+    "short_name": "Source",
+    "short_description": "Data source the row came from.",
+    "levels": {
+      "CDC DOSE-DIS": {}
+    }
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|measure": {
+    "short_name": "Measure",
+    "short_description": "Tall-format measure identifier; see levels for each measure's metadata.",
+    "levels": {
+      "dose_ed_rate_alldrug": { "source_id": "dose_ed_rate_alldrug", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_opioid": { "source_id": "dose_ed_rate_opioid", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_fentanyl": { "source_id": "dose_ed_rate_fentanyl", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_heroin": { "source_id": "dose_ed_rate_heroin", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_stimulant": { "source_id": "dose_ed_rate_stimulant", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_cocaine": { "source_id": "dose_ed_rate_cocaine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_methamphetamine": { "source_id": "dose_ed_rate_methamphetamine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_ed_rate_benzodiazepine": { "source_id": "dose_ed_rate_benzodiazepine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_alldrug": { "source_id": "dose_hosp_rate_alldrug", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_opioid": { "source_id": "dose_hosp_rate_opioid", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_fentanyl": { "source_id": "dose_hosp_rate_fentanyl", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_heroin": { "source_id": "dose_hosp_rate_heroin", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_stimulant": { "source_id": "dose_hosp_rate_stimulant", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_cocaine": { "source_id": "dose_hosp_rate_cocaine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_methamphetamine": { "source_id": "dose_hosp_rate_methamphetamine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] },
+      "dose_hosp_rate_benzodiazepine": { "source_id": "dose_hosp_rate_benzodiazepine", "measure_type": "Rate", "unit": "Per 100,000 population", "sources": [{ "id": "cdc_dose_dis" }] }
+    }
+  },
+  "bundle_youth_wellbeing/dist/dose_dis_state_year.parquet|value": {
+    "short_name": "Value",
+    "short_description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population, all ages. Rows CDC suppressed are left out."
   },
   "_sources": {
     "wisqars": {
@@ -2639,6 +2794,15 @@
           "neiss/standard/data_infant_product.csv.gz"
         ]
       },
+      "neiss_product_code_age_sex_year.parquet": {
+        "sources": [
+          "neiss"
+        ],
+        "source_files": [
+          "neiss/standard/data_agegroup_product_code.csv.gz",
+          "neiss/standard/data_infant_product_code.csv.gz"
+        ]
+      },
       "neiss_diagnosis_age_sex_year.parquet": {
         "sources": [
           "neiss"
@@ -2697,6 +2861,14 @@
         ]
       },
       "dose_dis_national_age_sex_year.parquet": {
+        "sources": [
+          "dose_dis"
+        ],
+        "source_files": [
+          "dose_dis/standard/data_annual.csv.gz"
+        ]
+      },
+      "dose_dis_state_year.parquet": {
         "sources": [
           "dose_dis"
         ],

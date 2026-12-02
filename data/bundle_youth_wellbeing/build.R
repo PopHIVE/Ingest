@@ -110,7 +110,7 @@ COL_ORDER <- c('geography', 'fips', 'state', 'time', 'year',
                'age', 'sex', 'race', 'ethnicity', 'race_ethnicity', 'payer',
                'population_match', 'domain',
                'vaccine', 'product', 'diagnosis', 'forecast_day',
-               'section', 'focus_area', 'source', 'measure', 'measure_stem', 'rank', 'value', 'pct_captured',               'pct_of_all', 'value_lcl', 'value_ucl', 'pct_25', 'pct_75', 'sample_size', 'n_sampled',
+               'section', 'focus_area', 'source', 'measure', 'measure_stem', 'rank', 'value', 'pct_captured',               'pct_of_all', 'value_lcl', 'value_ucl', 'deaths', 'pct_25', 'pct_75', 'sample_size', 'n_sampled',
                'suppressed', 'not_asked', 'unreliable', 'low_coverage_flag', 'unstable_flag',
                'percent_surveyed', 'survey_type')
 
@@ -201,6 +201,8 @@ SPEC <- bind_rows(
      'neiss_injuries_weighted'),
   sp('neiss_diagnosis', 'Injury and violence', 'Injury diagnoses',
      'neiss_injuries_weighted'),
+  sp('neiss_product_code', 'Injury and violence', 'Consumer product injuries',
+     c('neiss_product_injuries_weighted', 'neiss_product_pct_of_all')),
 
   # ---- Drowning (CDC WONDER underlying cause of death) ----
   sp('drowning', 'Injury and violence', 'Drowning',
@@ -1059,6 +1061,7 @@ read_parquet('../bundle_childhood_immunizations/dist/overall_rates_by_source.par
 #
 #   dist/neiss_product_age_sex_year.parquet
 #   dist/neiss_diagnosis_age_sex_year.parquet
+#   dist/neiss_product_code_age_sex_year.parquet  (section 11b)
 #
 # NEISS is a national probability sample of ~100 EDs, so there is one geography
 # ('United States') and no state breakdown. The source files are stratified by
@@ -1248,6 +1251,102 @@ neiss_build('data_agegroup_diagnosis.csv.gz', 'data_infant_diagnosis.csv.gz',
             'neiss_diagnosis', 'diagnosis', NEISS_DIAGNOSIS_LABEL) %>%
   write_parquet('dist/neiss_diagnosis_age_sex_year.parquet')
 
+# -----------------------------------------------------------------------------
+# 11b. NEISS individual products (CPSC product codes)
+#
+#   dist/neiss_product_code_age_sex_year.parquet
+#
+# One row per individual CPSC product code (e.g. 1842 'Stairs or steps') rather
+# than the reconstructed product groups above. Unlike the group file this one
+# is long, in the shape the MCP server reads: a `measure` column with two
+# measures, one `value`, the sampled count as `sample_size`, and an 'All ages'
+# row. The neiss repo already ranks, flags and computes shares for each age
+# band, and those are carried through as published:
+#   - a visit counts under each of the (up to three) products on its record, so
+#     neiss_product_pct_of_all can sum to more than 100 within a cell;
+#   - rank is over every product in the cell (ties share the lower rank);
+#     9999 'uncategorized product' is unranked (NA) and dropped here;
+#   - unstable_flag is the neiss repo's flag: fewer than 20 sampled visits OR a
+#     national estimate below 1,200 (thresholds set in the neiss repo's
+#     ingest.R), not n < 20 alone.
+# Ages are the same as the group file (months under 2, then 2-19 in bands;
+# 'Under 2' is dropped for the month rows that partition it), plus 'All ages'.
+#
+# 'All ages' covers every age, adults included, as 'All ages' does in the Epic
+# files. The source has no such cell, so it is built here the same way the
+# neiss repo builds its cells: each product's sampled and weighted visits are
+# summed over the age-group file's bands (Under 2 through 80+, which do not
+# overlap), ranked with ties sharing the lower rank, and flagged with the same
+# thresholds. The share's denominator is the cell's total weighted visits,
+# taken from the product-group file, whose categories give each visit exactly
+# one primary product. That total matches the one behind the source's
+# per-band shares to within rounding.
+# Only each cell's top 10 products are kept, as in the group file.
+# -----------------------------------------------------------------------------
+
+neiss_code_read <- function(file) {
+  vroom::vroom(file.path('../neiss/standard', file), show_col_types = FALSE,
+               col_types = vroom::cols(geography = 'c', age = 'c', sex = 'c',
+                                       product = 'c', time = 'D', .default = 'd'))
+}
+
+neiss_code_agegroup <- neiss_code_read('data_agegroup_product_code.csv.gz')
+
+# Total weighted ED injury visits per year x sex over every age band.
+neiss_all_age_total <- vroom::vroom('../neiss/standard/data_agegroup_product.csv.gz',
+                                    show_col_types = FALSE,
+                                    col_types = vroom::cols(time = 'D', sex = 'c')) %>%
+  group_by(time, sex) %>%
+  summarize(total = sum(across(starts_with('neiss_wt_')), na.rm = TRUE), .groups = 'drop')
+neiss_all_age_total <- bind_rows(
+  neiss_all_age_total,
+  neiss_all_age_total %>% group_by(time) %>% summarize(total = sum(total)) %>% mutate(sex = 'All')
+)
+
+neiss_code_all_ages <- neiss_code_agegroup %>%
+  group_by(geography, time, sex, product_code, product) %>%
+  summarize(n = sum(neiss_product_injuries), wt = sum(neiss_product_injuries_weighted),
+            .groups = 'drop') %>%
+  inner_join(neiss_all_age_total, by = c('time', 'sex')) %>%
+  group_by(time, sex) %>%
+  mutate(neiss_product_rank = if_else(
+    product_code == 9999, NA_integer_,
+    as.integer(rank(if_else(product_code == 9999, Inf, -wt), ties.method = 'min')))) %>%
+  ungroup() %>%
+  transmute(geography, time, age = 'All ages', sex, product_code, product,
+            neiss_product_injuries          = n,
+            neiss_product_injuries_weighted = wt,
+            neiss_product_pct_of_all        = round(100 * wt / total, 2),
+            neiss_product_rank,
+            neiss_product_unstable          = as.integer(n < 20 | wt < 1200))
+
+NEISS_CODE_AGE_LEVELS <- c('All ages', NEISS_AGE_LEVELS)
+
+bind_rows(
+  neiss_code_all_ages,
+  neiss_code_agegroup %>%
+    filter(age %in% names(NEISS_AGE_GROUP)) %>%
+    mutate(age = unname(NEISS_AGE_GROUP[age])),
+  neiss_code_read('data_infant_product_code.csv.gz')
+) %>%
+  { stopifnot(all(.$age %in% NEISS_CODE_AGE_LEVELS)); . } %>%
+  filter(!is.na(neiss_product_rank), neiss_product_rank <= 10) %>%
+  transmute(fips          = geography,
+            time, age, sex,
+            product_code  = as.integer(product_code),
+            product,
+            rank          = as.integer(neiss_product_rank),
+            sample_size   = neiss_product_injuries,
+            unstable_flag = as.integer(neiss_product_unstable),
+            neiss_product_injuries_weighted,
+            neiss_product_pct_of_all) %>%
+  pivot_longer(c(neiss_product_injuries_weighted, neiss_product_pct_of_all),
+               names_to = 'measure', values_to = 'value') %>%
+  as_state() %>%
+  label('neiss_product_code', 'CPSC NEISS') %>%
+  arrange(measure, match(age, NEISS_CODE_AGE_LEVELS), sex, time, rank, product_code) %>%
+  write_parquet('dist/neiss_product_code_age_sex_year.parquet')
+
 
 # =============================================================================
 # 12. Drowning -- CDC WONDER death rate, state + county, age
@@ -1266,8 +1365,9 @@ neiss_build('data_agegroup_diagnosis.csv.gz', 'data_infant_diagnosis.csv.gz',
 # The source writes -999 for suppressed cells (WONDER suppresses counts under
 # 10, and rates on counts under 20 are 'unreliable'). Those become NA and are
 # dropped; suppressed = 1 marks the rows the source flagged where a value was
-# still published. Only the crude rate is carried (with its value_lcl/value_ucl); the raw
-# death count is left out as redundant with it.
+# still published. The crude rate is carried (with its value_lcl/value_ucl),
+# plus the published death count as `deaths`, which the dashboard uses for
+# hover text and WONDER's under-20-deaths unreliable flag.
 # =============================================================================
 
 drowning_read <- function(file) {
@@ -1285,7 +1385,12 @@ drowning_read <- function(file) {
               measure = 'drowning_crude_rate',
               value = drowning_crude_rate,
               value_lcl = drowning_crude_rate_lcl,
-              value_ucl = drowning_crude_rate_ucl) %>%
+              value_ucl = drowning_crude_rate_ucl,
+              # Published death count behind the rate; NA where the source
+              # imputed it or wrote a negative sentinel. Under 20 deaths, CDC
+              # WONDER calls the rate unreliable.
+              deaths = if_else(imputed | drowning_deaths < 0, NA_real_,
+                               as.numeric(drowning_deaths))) %>%
     filter(!is.na(value))
 }
 
@@ -1305,6 +1410,7 @@ drowning_read('data_county.csv.gz') %>%
 # 13. DOSE-DIS -- nonfatal overdose ED visits and hospitalizations, age x sex
 #
 #   dist/dose_dis_national_age_sex_year.parquet
+#   dist/dose_dis_state_year.parquet  (section 13b)
 #
 # CDC publishes age and sex only for the combined total of the jurisdictions
 # that submitted data (geography '00'), not by state. 34 states and
@@ -1335,6 +1441,30 @@ vroom::vroom('../dose_dis/standard/data_annual.csv.gz', show_col_types = FALSE,
   mutate(geography = if_else(fips == '00', 'DOSE participating jurisdictions', geography)) %>%
   label('dose_dis', 'CDC DOSE-DIS') %>%
   write_parquet('dist/dose_dis_national_age_sex_year.parquet')
+
+# -----------------------------------------------------------------------------
+# 13b. DOSE-DIS by state
+#
+#   dist/dose_dis_state_year.parquet
+#
+# CDC publishes state values only for all ages and both sexes combined, so
+# age is always 'All ages' and sex 'All'. Only jurisdictions that submitted
+# data that year appear (ED rates need ED data; 3 states share inpatient only).
+# The combined total (fips '00', 'DOSE participating jurisdictions') is kept as
+# a reference line. Suppressed rates (NA at source) are dropped.
+# -----------------------------------------------------------------------------
+
+vroom::vroom('../dose_dis/standard/data_annual.csv.gz', show_col_types = FALSE,
+             col_types = vroom::cols(geography = 'c', time = 'c')) %>%
+  filter(nchar(geography) == 2, age == 'Overall', sex == 'Overall') %>%
+  mutate(age = 'All ages', sex = 'All', time = as.Date(time)) %>%
+  tall_simple(dose_measures, c('geography', 'time', 'age', 'sex')) %>%
+  rename(fips = geography) %>%
+  filter(!is.na(value)) %>%
+  as_state() %>%
+  mutate(geography = if_else(fips == '00', 'DOSE participating jurisdictions', geography)) %>%
+  label('dose_dis', 'CDC DOSE-DIS') %>%
+  write_parquet('dist/dose_dis_state_year.parquet')
 
 
 # =============================================================================
