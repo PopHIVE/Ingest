@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:30:57Z",
+  "generated": "2026-12-02T15:03:27Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -24691,6 +24691,903 @@
               "description": "Upper bound of the 95% confidence interval for percent obesity.",
               "measure_type": "percent",
               "unit": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    "calcat": {
+      "name": "calcat",
+      "display_name": "Calcat",
+      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. The files with archive in their name come from CDPH's historical archives for 2020 to 2024 and do not change. The other files begin with the release of November 27, 2026 and add each later release, because the portal's live tables hold only the most recent one. Nothing is available between January 2025 and August 2026. Every weekly forecast is kept, so the same date appears once for each week in which it was forecast. The exception is the 2020 to 2023 archive, which keeps only the last forecast archived for each date.",
+      "standard_files": [
+        {
+          "filename": "data_forecast_archive_2020_2023_substate.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "geography_name",
+              "short_name": "Region name",
+              "description": "CDPH's name for the public health region.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "state_fips",
+              "short_name": "State FIPS",
+              "description": "FIPS code of California.",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast_archive_2020_2023.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast_archive_2024_substate.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "geography_name",
+              "short_name": "Region name",
+              "description": "CDPH's name for the public health region.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "state_fips",
+              "short_name": "State FIPS",
+              "description": "FIPS code of California.",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast_archive_2024.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast_substate.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "geography_name",
+              "short_name": "Region name",
+              "description": "CDPH's name for the public health region.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "state_fips",
+              "short_name": "State FIPS",
+              "description": "FIPS code of California.",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_rt_archive.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_rt",
+              "short_name": "CalCAT R-effective",
+              "description": "Estimated effective reproduction number, by model.",
+              "measure_type": "Rate",
+              "unit": "Reproduction number"
+            },
+            {
+              "name": "projection_flag",
+              "short_name": "Projected value",
+              "description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
+            }
+          ]
+        },
+        {
+          "filename": "data_rt.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_rt",
+              "short_name": "CalCAT R-effective",
+              "description": "Estimated effective reproduction number, by model.",
+              "measure_type": "Rate",
+              "unit": "Reproduction number"
+            },
+            {
+              "name": "projection_flag",
+              "short_name": "Projected value",
+              "description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
+            }
+          ]
+        },
+        {
+          "filename": "data_variants_archive.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "variant",
+              "short_name": "Variant",
+              "description": "Name of the COVID-19 variant, as published.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_variant_proportion",
+              "short_name": "CalCAT variant proportion",
+              "description": "Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_lcl",
+              "short_name": "CalCAT variant proportion (lower bound)",
+              "description": "2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_ucl",
+              "short_name": "CalCAT variant proportion (upper bound)",
+              "description": "97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
+            }
+          ]
+        },
+        {
+          "filename": "data_variants.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "variant",
+              "short_name": "Variant",
+              "description": "Name of the COVID-19 variant, as published.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_variant_proportion",
+              "short_name": "CalCAT variant proportion",
+              "description": "Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_lcl",
+              "short_name": "CalCAT variant proportion (lower bound)",
+              "description": "2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_ucl",
+              "short_name": "CalCAT variant proportion (upper bound)",
+              "description": "97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
             }
           ]
         }
