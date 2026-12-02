@@ -4,32 +4,36 @@
   "licenses": [],
   "resources": [
     {
-      "bytes": 5281,
-      "encoding": "windows-1252",
-      "md5": "d3c9116608100c1d5b95080d0e2ffa5e",
+      "bytes": 5285,
+      "encoding": "KOI8-R",
+      "md5": "fc6513140bf87883ecca36d5494b9be6",
       "format": "csv",
       "name": "data_cpt_birth.csv",
       "filename": "data_cpt_birth.csv.gz",
       "versions": {
         "hash": [
+          "74d59780831008df6e7278ac4e8939a9db078cc6",
           "e1de7585119fa51793ba2907eb476c907a5c074a",
           "3e587508fa61eb497a52b055ff13f1cc6ba7ed20",
           "d54ef071372dfec7abbc83bda0aa90eb1abf09ab",
           "b2dafaf01218bd62620e456443598f5147ed42aa"
         ],
         "author": [
+          "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>"
         ],
         "date": [
+          "Mon Nov 30 12:19:03 2026 -0500",
           "Sat Nov 21 00:12:58 2026 +0000",
           "Wed Nov 18 17:21:47 2026 -0500",
           "Fri Oct 23 21:16:47 2026 +0000",
           "Wed Oct 21 15:27:42 2026 -0400"
         ],
         "message": [
+          "add cosmos birth vaccines to vaccine bundle (#312)",
           "scheduled data build",
           "update birth vaccine data (#305)",
           "scheduled data build",
@@ -46,8 +50,8 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-11-25 01:56:19.005987",
-      "last_modified": "2026-11-25 01:56:19.005987",
+      "created": "2026-12-02 15:05:40.938104",
+      "last_modified": "2026-12-02 15:05:40.938104",
       "vintage": {},
       "row_count": 416,
       "entity_count": 52,
@@ -170,7 +174,7 @@
               "long_name": "Suppression flag for the Vitamin K prophylaxis percentage",
               "category": "immunization",
               "short_description": "Indicates whether the Vitamin K prophylaxis percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -190,7 +194,7 @@
           },
           {
             "name": "epic_pct_rsv",
-            "duplicates": 262,
+            "duplicates": 261,
             "info": {
               "id": "epic_pct_rsv",
               "short_name": "RSV immunization",
@@ -210,22 +214,22 @@
             },
             "time_range": [5, 7],
             "type": "float",
-            "missing": 261,
-            "mean": 23.315355,
-            "sd": 11.988219,
+            "missing": 260,
+            "mean": 23.18,
+            "sd": 12.068482,
             "min": 1.19,
             "max": 44.02
           },
           {
             "name": "epic_pct_rsv_suppressed_flag",
-            "duplicates": 415,
+            "duplicates": 414,
             "info": {
               "id": "epic_pct_rsv_suppressed_flag",
               "short_name": "Suppressed flag: RSV immunization",
               "long_name": "Suppression flag for the RSV immunization percentage",
               "category": "immunization",
               "short_description": "Indicates whether the RSV immunization percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -238,10 +242,10 @@
             "time_range": [0, 7],
             "type": "integer",
             "missing": 0,
-            "mean": 0,
-            "sd": 0,
+            "mean": 0.002404,
+            "sd": 0.049029,
             "min": 0,
-            "max": 0
+            "max": 1
           },
           {
             "name": "epic_pct_hepb",
@@ -280,7 +284,7 @@
               "long_name": "Suppression flag for the hepatitis B vaccination percentage",
               "category": "immunization",
               "short_description": "Indicates whether the HepB vaccination percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -355,7 +359,7 @@
           }
         ]
       },
-      "sha512": "e812d3f17841bfd4c014b74b4a7ef6ed4fbd8c96ae78d0e3c654c3aa4f242b73eaf397f1b387da745c0f38e4b5ef9ca2dc1d73adbbf18b9e6dc051bf80748e9d"
+      "sha512": "cdef121f48d522fb965ccb533a1987af0c987424ef0e9db5d2707df71872dc36f15f0385745a26d08b5ffee59f13933cdaf306d45d6544ee3704c1262c7d27e6"
     },
     {
       "bytes": 5406,
@@ -400,8 +404,8 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-11-25 01:56:18.832986",
-      "last_modified": "2026-11-25 01:56:18.832986",
+      "created": "2026-12-02 15:05:40.753101",
+      "last_modified": "2026-12-02 15:05:40.753101",
       "vintage": {},
       "row_count": 416,
       "entity_count": 52,
@@ -524,7 +528,7 @@
               "long_name": "Suppression flag for the Vitamin K prophylaxis percentage",
               "category": "immunization",
               "short_description": "Indicates whether the Vitamin K prophylaxis percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -579,7 +583,7 @@
               "long_name": "Suppression flag for the RSV immunization percentage",
               "category": "immunization",
               "short_description": "Indicates whether the RSV immunization percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -634,7 +638,7 @@
               "long_name": "Suppression flag for the hepatitis B vaccination percentage",
               "category": "immunization",
               "short_description": "Indicates whether the HepB vaccination percentage was suppressed by Epic Cosmos.",
-              "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+              "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
               "measure_type": "Binary",
               "unit": "0/1",
               "time_resolution": "Year",
@@ -737,7 +741,7 @@
       "long_name": "Suppression flag for the Vitamin K prophylaxis percentage",
       "category": "immunization",
       "short_description": "Indicates whether the Vitamin K prophylaxis percentage was suppressed by Epic Cosmos.",
-      "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+      "long_description": "This flag is 1 when Epic Cosmos suppressed the Vitamin K percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
       "measure_type": "Binary",
       "unit": "0/1",
       "time_resolution": "Year",
@@ -772,7 +776,7 @@
       "long_name": "Suppression flag for the RSV immunization percentage",
       "category": "immunization",
       "short_description": "Indicates whether the RSV immunization percentage was suppressed by Epic Cosmos.",
-      "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
+      "long_description": "This flag is 1 when Epic Cosmos suppressed the RSV immunization percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed. This flag is 0 for the 2018-2022 rows where epic_pct_rsv is NA. That gap reflects the measure not existing yet (nirsevimab was not approved until 2023), not suppression.",
       "measure_type": "Binary",
       "unit": "0/1",
       "time_resolution": "Year",
@@ -807,7 +811,7 @@
       "long_name": "Suppression flag for the hepatitis B vaccination percentage",
       "category": "immunization",
       "short_description": "Indicates whether the HepB vaccination percentage was suppressed by Epic Cosmos.",
-      "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-'), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
+      "long_description": "This flag is 1 when Epic Cosmos suppressed the HepB vaccination percentage (reported as '-', or left blank in a row with a reported patient count -- suppression covers 10 or fewer patients, including 0), and 0 otherwise. Suppressed percentages are imputed as 5 / epic_n_patients (the standard imputed numerator of 5, over the row's patient count) rather than left missing; the flag stays 1 to mark the value as imputed.",
       "measure_type": "Binary",
       "unit": "0/1",
       "time_resolution": "Year",
@@ -860,7 +864,7 @@
         "date_accessed": 2026,
         "organization": "Epic Systems",
         "organization_url": "https://www.epic.com/",
-        "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. As such, it should be considered a lower bound and the dataset with all patients with linked birthing parent information can be considered an upper bound. Due to privacy protections, counts fewer than 10 are suppressed and imputed.",
+        "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. This source produces two population datasets: standard/data.csv.gz and standard/data_cpt_birth.csv.gz. The first includes all patients with linked birthing parent information and captures records from the child's first year of life, which may include vaccines administered at follow-up appointments after birth. The second is a subset restricted to the specific encounter in which a birth-related billing code was recorded (CPT 99460-99465, 99468, 99477). Because this second dataset is limited to a single encounter, it may exclude vaccines administered at birth under certain circumstances—for example, if an infant was delivered at a non-Epic facility and immediately transferred to an Epic-using site. It covers fewer patients than the first dataset, but its percentages are not a lower bound: Vitamin K and RSV coverage are usually slightly higher than in the first dataset, and hepatitis B coverage is much lower. Due to privacy protections, counts of 10 or fewer are suppressed and imputed.",
         "restrictions": "The data can be re-used with appropriate attribution. A suggested citation relating to this data is 'Results of research performed with Epic Cosmos were obtained from the PopHIVE platform (https://github.com/PopHIVE/Ingest).'"
       },
       "id": "_sources"
@@ -887,7 +891,53 @@
   },
   "change_report": {
     "data_cpt_birth.csv.gz": {
-      "state": "unchanged"
+      "state": "changed",
+      "variables": {
+        "geography": {
+          "status": "present",
+          "same_type": true,
+          "added_levels": [],
+          "dropped_levels": []
+        },
+        "time": {
+          "status": "present",
+          "same_type": true,
+          "added_levels": [],
+          "dropped_levels": []
+        },
+        "epic_pct_vitamin_k": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_vitamin_k_suppressed_flag": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_rsv": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_rsv_suppressed_flag": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_hepb": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_pct_hepb_suppressed_flag": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_n_patients": {
+          "status": "present",
+          "same_type": true
+        },
+        "epic_n_patients_suppressed_flag": {
+          "status": "present",
+          "same_type": true
+        }
+      }
     },
     "data.csv.gz": {
       "state": "unchanged"
