@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T08:42:00Z",
+  "generated": "2026-12-04T15:46:38Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -11118,8 +11118,16 @@
             {
               "name": "suppressed_flag",
               "short_name": "Suppressed flag",
-              "description": "Equals 1 when the number of ED encounters coded J12-J18 was '10 or fewer' (suppressed); 0 otherwise.",
+              "description": "Equals 1 when Epic Cosmos suppressed the number of J12-J18 pneumonia admissions (10 or fewer) and epic_n_ed_j12_j18 was imputed as 5; 0 otherwise.",
               "measure_type": "Flag",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "short_name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "description": "",
+              "measure_type": "",
               "unit": "",
               "levels": {}
             }
@@ -33205,18 +33213,18 @@
           "filename": "monthly_tests.csv.gz",
           "columns": [
             {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
               "name": "geography",
               "short_name": "Geography",
               "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
               "measure_type": "identifier",
               "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
             },
             {
               "name": "age",
@@ -33226,11 +33234,18 @@
               "unit": "years"
             },
             {
-              "name": "epic_pct_rsv_pos_tests",
-              "short_name": "Percent positive",
-              "description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-              "measure_type": "percent",
-              "unit": "%"
+              "name": "epic_n_ed_j12_j18",
+              "short_name": "Pneumonia (J12-J18)",
+              "description": "Number of Pneumonia (J12-J18) patients.",
+              "measure_type": "integer",
+              "unit": "encounters"
+            },
+            {
+              "name": "epic_n_ed_j12_j18_suppressed_flag",
+              "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+              "description": "Indicates whether the value was suppressed and imputed.",
+              "measure_type": "Binary",
+              "unit": "0/1"
             },
             {
               "name": "epic_pct_j12_j18_tested_rsv",
@@ -33240,18 +33255,25 @@
               "unit": "%"
             },
             {
-              "name": "epic_n_ed_j12_j18",
-              "short_name": "Pneumonia (J12-J18)",
-              "description": "Number of Pneumonia (J12-J18) patients.",
-              "measure_type": "integer",
-              "unit": "encounters"
+              "name": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+              "short_name": "Suppressed flag: percent tested for RSV",
+              "description": "Indicates whether the value was suppressed (and left missing).",
+              "measure_type": "Binary",
+              "unit": "0/1"
             },
             {
-              "name": "suppressed_rsv_test",
-              "short_name": "RSV Test Count Suppressed?",
-              "description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-              "measure_type": "binary",
-              "unit": ""
+              "name": "epic_pct_rsv_pos_tests",
+              "short_name": "Percent with positive RSV test",
+              "description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+              "measure_type": "percent",
+              "unit": "%"
+            },
+            {
+              "name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "short_name": "Suppressed flag: percent RSV positive",
+              "description": "Indicates whether the value was suppressed (and left missing).",
+              "measure_type": "Binary",
+              "unit": "0/1"
             }
           ]
         },
