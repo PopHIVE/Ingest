@@ -163,7 +163,7 @@
       "rsv_pos_tests": {
         "default": "rsv_pos_tests",
         "short_name": "RSV Positive Tests",
-        "long_name": "Percent of tests among pneumonia patients in the ED (J12-J18) that are positive for RSV",
+        "long_name": "Percent of hospitalized pneumonia admissions (J12-J18) with a positive RSV test",
         "category": "respiratory"
       },
       "j12_j18_tested_rsv": {
@@ -181,10 +181,10 @@
   },
   "epic_pct_rsv_pos_tests": {
     "id": "epic_pct_rsv_pos_tests",
-    "short_name": "Percent positive",
-    "long_name": "Percent of tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV",
-    "short_description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-    "long_description": "Percent of RSV tests among hospitalized pneumonia admissions (ICD-10: J12-J18) that are positive for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+    "short_name": "Percent with positive RSV test",
+    "long_name": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive RSV test",
+    "short_description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+    "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) with a positive (abnormal) RSV lab result. The denominator is all J12-J18 admissions in the cell (epic_n_ed_j12_j18), not only those tested, so this is not test positivity; test positivity among those tested can be approximated as epic_pct_rsv_pos_tests / epic_pct_j12_j18_tested_rsv * 100. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number of admissions with a positive test (10 or fewer), the value is left missing (not imputed). See epic_pct_rsv_pos_tests_suppressed_flag.",
     "measure_type": "percent",
     "unit": "%",
     "time_resolution": "Month",
@@ -194,14 +194,44 @@
       }
     ]
   },
-  "suppressed_rsv_test": {
-    "id": "suppressed_rsv_test",
-    "short_name": "RSV Test Count Suppressed?",
-    "long_name": "Suppression flag for RSV test encounter count",
-    "short_description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-    "long_description": "Binary indicator: 1 if the count of J12-J18 pneumonia encounters with RSV testing (epic_n_ed_j12_j18) was suppressed due to fewer than 10 cases, in which case the count is imputed as 5. Otherwise 0.",
-    "measure_type": "binary",
-    "unit": "",
+  "epic_pct_rsv_pos_tests_suppressed_flag": {
+    "id": "epic_pct_rsv_pos_tests_suppressed_flag",
+    "short_name": "Suppressed flag: percent RSV positive",
+    "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) with a positive RSV test",
+    "short_description": "Indicates whether the value was suppressed (and left missing).",
+    "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions with a positive RSV test); 0 otherwise. Flagged values are left missing, not imputed.",
+    "measure_type": "Binary",
+    "unit": "0/1",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ]
+  },
+  "epic_pct_j12_j18_tested_rsv_suppressed_flag": {
+    "id": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+    "short_name": "Suppressed flag: percent tested for RSV",
+    "long_name": "Suppression flag for percent of pneumonia admissions (J12-J18) tested for RSV",
+    "short_description": "Indicates whether the value was suppressed (and left missing).",
+    "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions tested for RSV); 0 otherwise. Flagged values are left missing, not imputed.",
+    "measure_type": "Binary",
+    "unit": "0/1",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ]
+  },
+  "epic_n_ed_j12_j18_suppressed_flag": {
+    "id": "epic_n_ed_j12_j18_suppressed_flag",
+    "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+    "long_name": "Suppression flag for number of pneumonia admissions (J12-J18)",
+    "short_description": "Indicates whether the value was suppressed and imputed.",
+    "long_description": "1 when Epic Cosmos suppressed the cell (10 or fewer admissions) and the count was imputed as 5; 0 otherwise. Note: despite the 'ed' in the variable name, epic_n_ed_j12_j18 counts hospital admissions with a J12-J18 diagnosis (Admissions data model), not ED encounters.",
+    "measure_type": "Binary",
+    "unit": "0/1",
     "time_resolution": "Month",
     "sources": [
       {
@@ -274,7 +304,7 @@
     "short_name": "Percent tested",
     "long_name": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV",
     "short_description": "Percent of hospitalized pneumonia admissions (J12-J18) receiving a test for RSV.",
-    "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer.",
+    "long_description": "Percent of hospitalized pneumonia admissions (ICD-10: J12-J18) receiving a test for RSV. This is among hospital admissions, including those that started in the emergency department. Data accessed via Epic Cosmos SlicerDicer (session 2887144, Admissions data model, monthly from January 2018, by age at admission and state of residence). When Epic Cosmos suppressed the number tested (10 or fewer), the value is left missing (not imputed). See epic_pct_j12_j18_tested_rsv_suppressed_flag.",
     "measure_type": "percent",
     "unit": "%",
     "time_resolution": "Month",
@@ -288,7 +318,7 @@
     "epic_cosmos": {
       "name": "Epic Cosmos",
       "url": "https://cosmos.epic.com/",
-      "date_accessed": 2025,
+      "date_accessed": 2026,
       "organization": "Epic Systems",
       "organization_url": "https://www.epic.com/",
       "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from over 300 million patients across more than 1,600 hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. The dataset includes emergency department visits, diagnoses, immunizations, laboratory results, and other clinical data. Due to privacy protections, counts fewer than 10 are suppressed and imputed. Coverage extends across all U.S. states and territories. Note that county-level and city-level stratifications could differ markedly in total sample size due to high levels of missingness of county data in some states.",
