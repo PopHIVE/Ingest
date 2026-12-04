@@ -341,11 +341,11 @@ d2 <- vroom::vroom('../epic_resp_infections/standard/monthly_tests.csv.gz') %>%
  rename(fips = geography) %>%
   left_join(state_name_lookup, by = c("fips" = "geography")) %>%
   mutate(source = 'Epic Cosmos, ED',
-         suppressed_flag = if_else(epic_n_ed_j12_j18 == '10 or fewer',1,0),
+         suppressed_flag = epic_n_ed_j12_j18_suppressed_flag,
          geography = if_else(fips=='00','United States', geography_name)
          )%>%
   rename(date=time) %>%
-  dplyr::select(source, geography,age, date,epic_pct_rsv_pos_tests , epic_pct_j12_j18_tested_rsv, epic_n_ed_j12_j18,suppressed_flag ) %>%
+  dplyr::select(source, geography,age, date,epic_pct_rsv_pos_tests , epic_pct_j12_j18_tested_rsv, epic_n_ed_j12_j18,suppressed_flag, epic_pct_rsv_pos_tests_suppressed_flag ) %>%
   filter(!is.na(age) & !is.na(epic_pct_j12_j18_tested_rsv)) 
   
 arrow::write_parquet(d2, "dist/rsv_testing_pct.parquet")

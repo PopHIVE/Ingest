@@ -33,6 +33,15 @@ for (f in standard_files) {
 
   tryCatch({
     download.file(url, dest, mode = "wb", quiet = TRUE)
+    # suppressed_rsv_test duplicates epic_n_ed_j12_j18_suppressed_flag
+    if (f == "monthly_tests.csv.gz") {
+      mt <- vroom::vroom(dest, col_types = vroom::cols(.default = "c"),
+                         altrep = FALSE, show_col_types = FALSE)
+      if ("suppressed_rsv_test" %in% names(mt)) {
+        mt <- dplyr::select(mt, -suppressed_rsv_test)
+        vroom::vroom_write(mt, dest, delim = ",")
+      }
+    }
     current_hashes[[f]] <- tools::md5sum(dest)
   }, error = function(e) {
     message("Warning: failed to download ", f, ": ", e$message)
@@ -78,6 +87,8 @@ tryCatch({
   for (k in new_keys) {
     mi_resp[[k]] <- mi_gas[[k]]
   }
+
+  mi_resp[["suppressed_rsv_test"]] <- NULL
 
   if (!is.null(local_catalog)) {
     mi_resp[["_catalog"]] <- local_catalog
