@@ -131,7 +131,7 @@ The script reads the monthly and annual rules from the Time Standards section of
 - Age bands: CLAUDE.md lists `0-4`, `5-17`, `18-49`, `50-64`, `65+`. Sources often keep their own bands. Check that bands do not overlap, that the same band is not written two ways (`65+`, `65+ Years`, `>=65 Years`), and that the format matches the bundle the source feeds.
 - Race and ethnicity: CLAUDE.md lists `White`, `Black`, `Hispanic`, `Asian`, `Overall`. Check new labels against the files the source will be combined with.
 
-Where the documents disagree, raise a question and name both sides. Do not settle it in the review. "Guardrail rule" means a rule of `.claude/skills/pophive-code-review-SKILL.md`.
+Where the documents disagree, raise a question and name both sides. Do not settle it in the review. "Guardrail rule" means a rule of `.claude/skills/pophive-code-review/SKILL.md`.
 
 | Topic | SOP | CLAUDE.md and the repo |
 |---|---|---|

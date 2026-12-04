@@ -1057,8 +1057,7 @@ blanked `_catalog.summary` falls back to the extractive stub, which reads as an
 abrupt, often mid-sentence fragment — this has already happened once and
 silently flattened nearly every dataset's hand-written summary in a single
 commit. The sequence must always be: write the real replacement text into
-`_catalog` (or use the `update-data-sources-index` skill, which does this for
-you) **before** running `Rscript scripts/build_docs.R` — never
+`_catalog` **before** running `Rscript scripts/build_docs.R` — never
 blank-then-rebuild-then-fill. `build_docs.R` prints `WARNING: <dataset> has no
 hand-written summary in measure_info.json _catalog` whenever it falls back,
 precisely so this regression is visible in build/CI logs instead of slipping
@@ -1076,9 +1075,6 @@ summary before committing.
 3. **Verify** the generated entry in `docs/data_sources_index.json` and **commit**
    `measure_info.json` together with the regenerated `docs/` and
    `resources/data_manifest.json`.
-
-The `update-data-sources-index` skill automates steps 1–3 (it writes the summary
-and stratification text for you, then rebuilds and verifies).
 
 ---
 
