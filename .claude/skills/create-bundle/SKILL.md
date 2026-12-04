@@ -55,7 +55,8 @@ Establish, for the bundle as a whole and for **each** intended output parquet:
 - **Which source folders** feed the bundle (the `data/<source>/` directory names).
 - **Which specific source files** (`<source>/standard/<file>.csv.gz`) feed **each** output parquet.
 - **What each parquet represents** — its grain (geography level, time resolution, demographic stratification) and its value column(s).
-- Whether outputs are **wide** (one column per measure) or **tall** (a `measure`/`source`/`outcome_name` identifier column + a single `value`), and what the distinct identifier values are.
+- The **measure identifier values** for each output. Outputs are **long (tall)**: a `measure` (or `outcome_name` / `condition`) identifier column plus a single numeric `value` column. Wide output (one column per measure) can't be served by the MCP server; if the user asks for it, flag that and confirm before writing it.
+- The **thematic reason** for grouping these sources (e.g. "respiratory"). Flag a source whose fit with the topic isn't obvious, or one that hasn't been ingested yet.
 
 Read the candidate source files' headers so you know the real column names:
 
@@ -69,9 +70,24 @@ Follow the Bundle `build.R` template in `CLAUDE.md`. Rules specific to bundles:
 
 - Read source files with relative paths from the bundle dir: `vroom::vroom("../<source>/standard/<file>.csv.gz")`. Load FIPS from `"../../resources/all_fips.csv.gz"`.
 - Write **parquet only** to `dist/` (`arrow::write_parquet(df, "dist/<file>.parquet")`). Never write CSV to `dist/`.
-- Keep the standard geography/time conventions (FIPS strings, `"00"` national, ISO dates).
-- For tall outputs, use a single identifier column (commonly `source`, `measure`, or `outcome_name`) plus a `value` column, and derive `value_smooth` / `value_scale` variants where the visualization needs them.
+- Read **only** sources' `standard/` files. Never download data or read a `raw/` folder in `build.R`, and don't hard-code values that belong in a lookup or can be derived from the data.
 - One `build.R` per bundle (integrate all outputs into it, like the single-`ingest.R` rule for sources).
+
+#### Output conventions (pophive.org and the MCP server)
+
+Every `dist/*.parquet` is read by pophive.org and the PopHIVE MCP server. The MCP rules, and which of them are hard failures, are under "MCP bundle rules" in `.claude/skills/ingest-code-review/references/sop-checklist.md`. Write the output so that:
+
+- **File and column names** use only letters, digits and `_` (columns start with a letter). Lowercase, as in the source files.
+- **Shape is long**: one numeric `value` column. Other numeric columns are limited to `value_smooth`, `value_scale`, `value_smooth_scale`, `value_lcl` / `value_ucl` (always as a pair), `sample_size` or `n`, `suppressed_flag` and `is_state_estimate`. Anything else named `value*`, `pct_*`, `rate_*` or `n_*` makes the file wide.
+- **Time** is a column named `time` (`date`, `week_end` or an integer `year` only where an existing bundle already uses them), stored as a date. Every row with a value has a valid date, on the CLAUDE.md conventions (Saturday week end, last day of month, `YYYY-12-31`). No season labels like `2019-2020` in the time column. The dates fall on one cadence: daily, weekly, monthly, quarterly or annual.
+- **Geography** is a column named `geography` holding FIPS codes **as strings** (`"00"` national, 2-digit state, 5-digit county). Never numeric FIPS, and never names without a FIPS column. DC and territories carry their real codes, never a blank. Prefer separate files for state and county levels; the MCP needs one catalog entry per level. Keep the national rows. Include at least one sub-national level where the sources have one.
+- **Source** is a column named `source` with plain labels: 90 characters or fewer, only letters, digits, spaces and `, . % ( ) / + & ' - :`. No quality words ("official", "primary", "gold standard", "authoritative"), no URLs or line breaks. Keep the labels identical between builds: the MCP routes on them.
+- **Units**: one unit per measure. Percents are 0–100, never 0–1, never negative or above 100.
+- **Stratifiers** (`age`, `sex`, `race_ethnicity`, `vaccine`, `payer`, …): one per column, 60 levels or fewer, each with an all-groups level (`Overall`, or `Total` where the bundle already uses it; never both in one column). Every source must have values at the all-groups level of every stratifier. No generic `stratum_type` + `stratum` pair. Labels match those of other PopHIVE bundles.
+- **Suppression**: carry the source's `suppressed_flag` through. Don't fill suppressed cells with 0.
+- **No empty shell rows**: drop rows where `value` is missing, unless they are flagged suppressed cells.
+- **Derived columns** (`value_smooth` = 3-period moving average, `value_scale` / `value_smooth_scale` = 0–100 scaling) are computed **within each series**: grouped by geography, measure, source and every stratifier, and ordered by time. Never across series.
+- **Existing dist files**: never rename, move or delete one, and never drop its columns, category levels, age bands or national rows. pophive.org and the MCP server read them by name. Add a new file or column instead. If stored values change scale or meaning, add an entry to the change log in the README.
 
 ### Phase 4 — Build it and generate process.json
 
@@ -107,17 +123,21 @@ Each column must resolve to a `short_name` **and** a description. There are thre
 
 1. **Index / standard columns** (`geography`, `time`, `date`, `year`, `age`, `sex`, `race_ethnicity`, `fips`, `payer`, `grade`, `vaccine`, `virus`, `serotype`, `survey_type`, …). These already have sensible defaults in `build_docs.R`'s `STANDARD_VARS`, so you may omit them — but **add an explicit entry whenever the bundle's meaning is more specific** than the generic default (e.g. a `geography` column that holds state *names* rather than FIPS codes, or a `payer` column).
 
-2. **Tall-format identifier columns** (`source`, `measure`, `outcome_name`, …). Give them a `levels` block enumerating the distinct values. It is acceptable — and expected — for these to be documented **only** as their value list (rendered as "Values: …" in the docs); a per-column `short_description` is optional here. Inherit each level's metadata from the contributing source's `measure_info.json` with `"source_id": "<measure_in_source>"` when a matching measure exists; use `{}` when the level name is self-explanatory.
+2. **Tall-format identifier columns** (`source`, `measure`, `outcome_name`, …). Give them a `levels` block enumerating the distinct values. It is acceptable — and expected — for these to be documented **only** as their value list (rendered as "Values: …" in the docs); a per-column `short_description` is optional here. Inherit each level's metadata from the contributing source's `measure_info.json` with `"source_id": "<measure_in_source>"` when a matching measure exists.
+
+   **Measure columns (`measure`, `outcome_name`, `condition`) need `measure_type` and `unit` written on every level itself**, even when it also has a `source_id`. The MCP server reads units from the level and does not follow `source_id`; a level without them is left out. A rate's unit names its denominator (`Cases per 100,000`), or the MCP doesn't recognize it. Copy the values from the source's `measure_info.json` and check them against the data.
 
    ```json
-   "bundle_<name>/dist/<file>.parquet|source": {
-     "short_name": "Data source",
+   "bundle_<name>/dist/<file>.parquet|measure": {
+     "short_name": "Measure",
      "levels": {
-       "Epic Cosmos, ED": { "source_id": "epic_pct_rsv" },
-       "CDC NSSP":        { "source_id": "percent_visits_rsv" }
+       "epic_pct_rsv":       { "source_id": "epic_pct_rsv", "measure_type": "Percent", "unit": "Percent" },
+       "percent_visits_rsv": { "source_id": "percent_visits_rsv", "measure_type": "Percent", "unit": "Percent" }
      }
    }
    ```
+
+   `source` levels can stay as `{}` or a `source_id`; they carry no unit.
 
 3. **Value / measure columns** (`value`, `value_smooth`, `pct_resistant`, `wapo_school_mmr_rate`, …). Give a full entry: `short_name`, `long_name`, `short_description`, `long_description` (may reuse short), `measure_type`, `unit`, `time_resolution`, and `sources`. When a value column mirrors a measure that already exists in a source's `measure_info.json`, use the shorthand `{ "source_id": "<measure_in_source>" }` to inherit its documentation instead of duplicating it.
 
@@ -155,17 +175,63 @@ Add a top-level `_bundle` object (a bundle-only extension; `build_docs.R` ignore
 
 Add a `_sources` block only if the bundle introduces sources or restriction wording not already documented in the contributing sources' own `measure_info.json`. Follow the `_sources` schema and special restriction wording in `CLAUDE.md` (Epic Cosmos, Google Health Trends, CDC/CMS, academic).
 
-### Phase 6 — Validate
+### Phase 6 — Compare every dist file with the standard files it came from
+
+A bundle that builds without errors can still have lost, duplicated or changed data. For **each** `dist/*.parquet`, compare it in code with the `standard/` files listed for it in `_bundle.dist_files`. Run the comparison in the session scratch directory, not in the repo, and report the results to the user.
+
+1. **Reshape the standard file the way `build.R` does**, but without derived columns: same filters, the same pivot to long, the same renaming of measures and categories. Then join it to the dist file on every key column (`geography`, `time`, `measure`/`outcome_name`, `source`, every stratifier) and diff `value`:
+
+   ```r
+   library(dplyr)
+   std  <- vroom::vroom("data/<source>/standard/<file>.csv.gz", show_col_types = FALSE,
+                        col_types = vroom::cols(geography = "c", time = "c"))
+   dist <- arrow::read_parquet("data/bundle_<name>/dist/<file>.parquet") |>
+     mutate(geography = as.character(geography), time = as.character(time))
+
+   std_long <- std |>
+     # same filters and renames as build.R
+     tidyr::pivot_longer(c(<value columns>), names_to = "measure", values_to = "value_std")
+
+   keys <- c("geography", "time", "measure", <stratifiers>)
+   d <- dist |> filter(source == "<label for this source>")
+   cmp <- full_join(d, std_long, by = keys)
+
+   cmp |> summarise(
+     dist_rows        = sum(!is.na(value)),
+     std_rows         = sum(!is.na(value_std)),
+     only_in_dist     = sum(!is.na(value) & is.na(value_std)),
+     only_in_standard = sum(is.na(value) & !is.na(value_std)),
+     mismatched       = sum(abs(value - value_std) > 1e-9 * pmax(1, abs(value_std)), na.rm = TRUE)
+   )
+   cmp |> filter(abs(value - value_std) > 1e-9 * pmax(1, abs(value_std))) |> head(20)  # examples
+   ```
+
+   Also check there are no duplicate rows on the keys on either side before the join (`count(..., keys) |> filter(n > 1)`), or the join multiplies rows.
+2. **Every difference is explained.** `only_in_standard` rows must be deliberate filters in `build.R` (say which). `only_in_dist` should be zero unless `build.R` computes new rows (aggregates, national averages). `mismatched` should be zero unless `build.R` deliberately transforms values (e.g. ×100 to a percent); undo the transform and compare again.
+3. **Coverage matches**: the same geographies, the same first and **latest** date (a bundle older than its standard file means it wasn't rebuilt), and every measure and stratifier level of the standard file appears in the dist file, with labels mapped faithfully.
+4. **Suppression carried over**: the count of rows with `suppressed_flag = 1` and of missing values match the standard file for the rows the bundle keeps.
+5. **Units**: the dist `value` is on the scale its level's `unit` says (percents 0–100).
+6. **Derived values**: for a few series (national, one state, one stratifier level), recompute `value_smooth` and the scaled columns from `value` within that series and compare. Recompute any aggregate or national average `build.R` calculates from the standard rows.
+
+Report each mismatch with its keys, the dist value and the standard value. If everything matches, say so in one line, along with what was compared.
+
+### Phase 7 — Validate
 
 1. **JSON parses**: `jsonlite::fromJSON("data/bundle_<name>/measure_info.json")` without error.
 2. **Full coverage**: every column of every `dist/*.parquet` either has an entry in `measure_info.json` (direct key, template, or `levels`) or is a `STANDARD_VARS` default. No value column should fall through to a bare column name.
 3. **`_bundle` completeness**: every dist parquet is a key under `_bundle.dist_files`, and every listed `source_file` exists.
-4. **Docs render**: run `Rscript scripts/build_docs.R` from the repo root and confirm the bundle's section on the generated `docs/index.html` shows a short name + description (or "Values: …") for every variable.
-5. Consider adding the bundle to the daily flow if it is not already picked up by `dcf::dcf_build()`.
+4. **`process.json`**: `type` is `"bundle"`, `scripts` points to `build.R`, and `source_files` lists every file `build.R` reads (and nothing it doesn't). The last run in `last_status` succeeded with no warnings; investigate any.
+5. **Docs render and manifest**: run `Rscript scripts/build_docs.R` from the repo root. Confirm the bundle's section in `docs/index.html` shows a short name + description (or "Values: …") for every variable, and that every dist file is listed in `resources/data_manifest.json` (the MCP server defers files that aren't).
+6. **Automated checks**: run the `ingest-code-review` script on the bundle and fix every `FAIL` and `WARN`, or explain why it stays:
+   ```
+   Rscript .claude/skills/ingest-code-review/scripts/review_checks.R data/bundle_<name> --base main
+   ```
+7. **Plots**: plot each dist file's time series by measure and source (national plus a few states, with `ggplot2` faceted by measure), saved to the scratch directory, not the repo. `render_plots.R` in `ingest-code-review` only reads standard CSV files, so use it for the source files, not the parquet. Look for gaps (long straight segments), outliers and sudden jumps, and raise them with the user.
+8. Consider adding the bundle to the daily flow if it is not already picked up by `dcf::dcf_build()`.
 
-### Phase 7 — Commit
+### Phase 8 — Hand off for commit and review
 
-Commit `build.R`, `measure_info.json`, `process.json`, the `dist/*.parquet` files, and the regenerated `docs/` + `resources/data_manifest.json`.
+Claude doesn't commit, push or open pull requests. Tell the user which files to commit: `build.R`, `measure_info.json`, `process.json`, the `dist/*.parquet` files, and the regenerated `docs/` + `resources/data_manifest.json`. They should work on a branch, open a PR, and run `/ingest-code-review <PR number>` before merging (squash-merge, then delete the branch). If the change alters values already published, add a change log entry in the README. After merging, check how the data looks on pophive.org. New dist files also need a catalog entry from the MCP team.
 
 ## Reference: a worked example (bundle_youth_wellbeing)
 
@@ -214,3 +280,6 @@ Sources `medicaid_quality` + `cms_mmd`; four tall parquets each with an `outcome
 - **`build_docs.R` needs a UTF-8 locale** — run it with `LANG=en_US.UTF-8` (on macOS `Rscript` may not inherit one). Otherwise en-dashes in preserved `summary` fields are written out as `<U+2013>`, and because those fields are preserved the damage survives later rebuilds.
 - **Never hand-copy a source `process.json`** into a bundle — use `dcf_add_bundle` so `type`/`scripts` are correct.
 - **Read real columns** from the built parquets; do not infer them from `build.R` alone.
+- **Long, not wide.** The MCP server can't serve a wide dist file.
+- **Units on every measure level.** The MCP server ignores `source_id` when looking for `measure_type` and `unit`.
+- **Existing dist files are a public interface.** Don't rename, move or delete them, or drop their columns or levels.

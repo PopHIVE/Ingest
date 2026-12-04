@@ -843,7 +843,15 @@ Before a PR is merged, run the `ingest-code-review` skill on it (`/ingest-code-r
 ## Validating a New Dataset (Visual QA Report)
 
 `scripts/validate_dataset.Rmd` is a parameterized R Markdown report for visually
-QA-ing any standardized dataset. It tabulates demographic categories (and diffs
+QA-ing any standardized dataset. It opens with a **QC SOP checklist**: one
+PASS / FAIL / WARN / REVIEW line per item of the team's QC SOP (raw vs standard
+missing and suppressed counts, complete dates per stratum, age bands, date
+conventions, category labels against the other datasets in the same bundle, percents
+per 100, a scan for gaps / flat runs / jumps / outliers, `measure_info.json` and
+`_sources`, `process.json`), each linked to its detail section. Set `raw_filter`
+(the `ingest.R` filters) and `raw_value_cols` to make the raw-vs-standard count a
+hard check, and `compare_categories: false` to skip the cross-dataset label
+comparison. It also tabulates demographic categories (and diffs
 them against a prior version — by default the **previous git version of the same
 file**, pulled automatically: working-tree edits vs the last commit, otherwise
 the last commit vs the one before, so you can see whether variables or demographic
@@ -1049,8 +1057,7 @@ blanked `_catalog.summary` falls back to the extractive stub, which reads as an
 abrupt, often mid-sentence fragment — this has already happened once and
 silently flattened nearly every dataset's hand-written summary in a single
 commit. The sequence must always be: write the real replacement text into
-`_catalog` (or use the `update-data-sources-index` skill, which does this for
-you) **before** running `Rscript scripts/build_docs.R` — never
+`_catalog` **before** running `Rscript scripts/build_docs.R` — never
 blank-then-rebuild-then-fill. `build_docs.R` prints `WARNING: <dataset> has no
 hand-written summary in measure_info.json _catalog` whenever it falls back,
 precisely so this regression is visible in build/CI logs instead of slipping
@@ -1068,9 +1075,6 @@ summary before committing.
 3. **Verify** the generated entry in `docs/data_sources_index.json` and **commit**
    `measure_info.json` together with the regenerated `docs/` and
    `resources/data_manifest.json`.
-
-The `update-data-sources-index` skill automates steps 1–3 (it writes the summary
-and stratification text for you, then rebuilds and verifies).
 
 ---
 

@@ -106,13 +106,13 @@ Bundles
 |---|---|
 | B00 | context: schema of the dist file, value range by measure. Its `PASS` line lists the checks that raised nothing on the file |
 | B01 | a file in `dist/` is not parquet |
-| B02 | file has no rows, or a column name the MCP server rejects |
-| B03 | no time column, dates stored as text, cadence not detectable |
-| B04 | no geography column, missing geography, names with no FIPS column, or FIPS stored as a number |
+| B02 | file has no rows, a column name or file path the MCP server rejects, or the file is not in `resources/data_manifest.json` |
+| B03 | no time column, dates stored as text, dates that do not parse on rows with a value, cadence not detectable, newest period covers far fewer geographies than usual |
+| B04 | no geography column, missing geography, names with no FIPS column, FIPS stored as a number, national rows only, state and county rows in one file (INFO) |
 | B05 | no `source` column, or a source label the MCP server rejects |
-| B06 | no numeric `value`, or extra numeric columns (wide file) |
-| B07 | a stratifier column with no all-groups row, or more than 60 levels |
-| B08 | no measure column, measure values with no level in `measure_info.json`, levels without `measure_type` and `unit` |
+| B06 | no numeric `value`, extra numeric columns (wide file), a confidence bound without its pair, more than 10% of rows with no value (empty shell rows) |
+| B07 | a stratifier column with no all-groups row, more than 60 levels, or a source with no value at the all-groups slice |
+| B08 | no measure column, measure values with no level in `measure_info.json`, levels without `measure_type` and `unit`, percent slices outside 0 to 100, stored as 0-1, or mixing the two |
 | B09 | `build.R` reads a file not in `source_files`, listed files not read or missing, raw data read in a bundle |
 | B10 | the `_bundle` block of the bundle's `measure_info.json` is missing, or its `dist_files` list does not match `dist/` |
 | B11 | `build.R` changed but every dist file is identical to base |
@@ -131,7 +131,7 @@ The script reads the monthly and annual rules from the Time Standards section of
 - Age bands: CLAUDE.md lists `0-4`, `5-17`, `18-49`, `50-64`, `65+`. Sources often keep their own bands. Check that bands do not overlap, that the same band is not written two ways (`65+`, `65+ Years`, `>=65 Years`), and that the format matches the bundle the source feeds.
 - Race and ethnicity: CLAUDE.md lists `White`, `Black`, `Hispanic`, `Asian`, `Overall`. Check new labels against the files the source will be combined with.
 
-Where the documents disagree, raise a question and name both sides. Do not settle it in the review. "Guardrail rule" means a rule of `.claude/skills/pophive-code-review-SKILL.md`.
+Where the documents disagree, raise a question and name both sides. Do not settle it in the review. "Guardrail rule" means a rule of `.claude/skills/pophive-code-review/SKILL.md`.
 
 | Topic | SOP | CLAUDE.md and the repo |
 |---|---|---|
@@ -140,9 +140,6 @@ Where the documents disagree, raise a question and name both sides. Do not settl
 | Suppressed values | placeholder of 5 with a flag | the Epic example in CLAUDE.md imputes half the minimum. The files use 5 |
 | All-groups label | not stated | `Overall` in CLAUDE.md, `Total` in many age columns |
 | Bundle time column | not stated | `date`, `week_end` or an integer `year` in older bundles, `time` in recent ones |
-| New source location | inside Ingest with dcf | guardrail rule 3 says one repository per source |
-| Raw files | commit unless large or proprietary | guardrail rule 10 says never commit them |
-| Bundle shape | not stated | guardrail rules 5 and 11 and the MCP server expect long, the `create-bundle` skill allows wide |
 
 ## Reconciling raw and standard counts (SOP item 3)
 
@@ -185,16 +182,63 @@ An entry is needed when values already published change for a reason other than 
 
 ## MCP bundle rules (SOP item 18)
 
-The MCP repository has no written checklist. These rules come from `verify/onboarding.py` (`draft_file`) and `docs/upstream_data_issues.md` in `DISSC-yale/sp-pophive-mcp`, at commit `12a610b` (October 2026). The MCP server can add a new dist file on its own only when:
+Source: the MCP team's written checklist, "What an Ingest file needs to be servable by the PopHIVE MCP server" (derived from `catalog.py`, `loader.py`, `verify/onboarding.py` and `tests/test_catalog_integrity.py` in `DISSC-yale/sp-pophive-mcp`, 2026-11-09), plus the label and unit details in `verify/onboarding.py` at commit `12a610b`. The checklist tags each rule:
 
-- the path uses letters, digits, `_`, `.` and `-`, column names start with a letter and use letters, digits and `_` (64 characters at most), and the file has rows (B01, B02)
-- there is a `time`, `date`, `week_end` or `year` column, and the most common gap between dates is daily, weekly, monthly, quarterly or annual (B03). A file with a single date fails, and so does one whose most common gap is outside those bands (YRBSS, every two years)
-- there is a `geography`, `fips` or `geography_fips` column with FIPS codes, state names or state abbreviations. County names with no FIPS column fail, and so does a file with only national rows (B04). Missing geography does not stop the server, but it is a known data issue, so the script fails it
-- there is a `source` column whose labels are 90 characters or fewer and use only letters, digits, spaces and `, . % ( ) / + & ' - :`. An underscore or `*` fails. So do a URL, `@`, a bracket or brace, the words `system`, `prompt`, `instruction`, `ignore` or `override`, and phrases such as "the official", "the primary", "the standard", "authoritative", "gold standard" or "definitive" (B05)
-- there is one numeric `value` column. Other numeric columns are limited to `value_lcl`/`value_ucl` (or `lcl`/`ucl`), `sample_size` or `n`, `suppressed_flag` or `suppressed`, and `is_state_estimate`. Anything else named `value*`, `pct_*`, `rate_*`, `n_*` or `percent_*` makes the file wide (B06). A `stratum_type` + `stratum` pair is not accepted
-- every stratifier column with more than one level (age, sex, race, ethnicity, vaccine, dose, grade, insurance, urban, payer, cause, type and similar) has 60 levels or fewer and contains one of `Total`, `Overall`, `All`, `All ages`, `All Ages`, `Both sexes`, `All races` (B07)
-- the file has a `measure`, `outcome_name` or `condition` column, and its values have a level in the bundle `measure_info.json` with `measure_type` or `unit` written on the level itself. The server does not follow `source_id`. A file with none of these columns is not added, whatever the `value` entry says. A value with no units is left out, and the file fails only when no value, or no value of one source, has units. Recognised: Percent or `%`, a unit with `per <number>`, Count, cases, deaths, births, Cumulative Count, `Proportion (0-1)`. A `measure_type` of Rate with no `per <number>` in the unit is not recognised (B08). The script asks for both `measure_type` and `unit` on each level, which is this repo's own rule
-- the file is listed in `resources/data_manifest.json`, which `scripts/build_docs.R` regenerates
+- **HARD**: fails catalog load, `validate_catalog` or `make test`. The file cannot be served until it is fixed or the issue is documented in the catalog entry's `data_quality` block.
+- **AUTO-DRAFT**: needed for the weekly onboarding report to draft the catalog entry itself. Without it a maintainer writes the entry by hand.
+- untagged: good practice. The server copes, but with more hand configuration or a caveat in every answer.
+
+File and shape
+
+- HARD: published under `bundle_*/dist/*.parquet`. Path and column names use only `[A-Za-z0-9_]` (plus `. - /` in the path). At least one row (B01, B02). The script also requires column names to start with a letter and be 64 characters at most.
+- AUTO-DRAFT: listed in `resources/data_manifest.json`, which `scripts/build_docs.R` regenerates. Until then the onboarding report marks the file deferred (B02).
+- HARD: tall (long) shape, one numeric value column. A second column named `value*`, `pct_*`, `rate_*` or `n_*` makes it a wide file, set aside for hand authoring (B06). Accepted companions: `value_lcl`/`value_ucl` (always as a pair, B06), `sample_size` or `n`, `suppressed_flag`, `is_state_estimate`, and the smoothed and 0 to 100 scaled columns `value_smooth`, `value_scale` and `value_smooth_scale` (the team wants these, and the MCP team knows about them).
+- The bundle's `measure_info.json` describes the file. Later changes are caught by the MCP's measure-info drift gate (M10, C02, C03 here).
+
+Time column (waived only for a true cross-sectional snapshot)
+
+- HARD: one column that parses as a date, or a bare integer year (B03).
+- HARD: the most common gap between distinct dates falls in a band: 1 day, 6 to 8 (weekly), 27 to 35 (monthly), 85 to 95 (quarterly), 350 to 380 (annual). School-year and birth-cohort series detect as annual. A union of differently anchored annual series detects wrongly or not at all. A file with one date fails, and so does a two-yearly series such as YRBSS (B03).
+- HARD: no unparseable dates on rows that carry a value, unless documented under `data_quality.nat_dates` (B03). Season labels such as `2019-2020` in a `year` column count as unparseable.
+- AUTO-DRAFT: the column is named `time`, `date`, `week_end` or `year` (B03).
+
+Geography column
+
+- HARD: one encoding per served entry: full state names, USPS codes, 2-digit state FIPS, 4- or 5-digit county FIPS, or county names. National rows use a sentinel: `United States`, `US`, `USA`, `National`, `Total`, `00` or `00000`.
+- State and county rows in one column need one catalog entry per level (D-131; B04 INFO). County names with no FIPS column cannot be joined to the crosswalk (D-79; B04).
+- At least one sub-national level. A national-only file can still be served, but its entry is written by hand (B04).
+- AUTO-DRAFT: the column is named `geography`, `fips` or `geography_fips`, and FIPS codes are preferred over names (B04). FIPS stored as a number loses leading zeros (B04).
+- DC and territories carry a real geography value, never blank (B04, missing geography).
+
+Source column
+
+- HARD: every source the catalog declares, prefers or overrides appears verbatim in the `source` column. A label that disappears or is renamed is caught as drift and dropped from routing (C03 on the dist file).
+- Labels are plain: 90 characters or fewer, only letters, digits, spaces and `, . % ( ) / + & ' - :`. No quality language ("official", "primary", "gold standard", "authoritative", "definitive"), no URL, `@`, brackets, line breaks or control characters, and not the words `system`, `prompt`, `instruction`, `ignore` or `override` (B05).
+- A file with no `source` column can still be served through a hand-written `source_map` (B05 WARN). Mislabelled sources (FluSurv-NET rows tagged as RSV-NET) should be fixed here rather than patched with `source_labels` on the MCP side.
+
+Value column and unit
+
+- HARD: numeric, or coercible to numeric. A text marker such as `NReq` becomes missing (B06, D10).
+- HARD: one unit per served slice (percent, rate per N, count, cumulative count or scaled index). A file that mixes units needs a `measure`, `outcome_name` or `condition` column and a unit per level (B08).
+- HARD: percent slices lie in 0 to 100. The MCP accepts a consistent 0-1 fraction if `scale: fraction` is declared, and declines to rescale a slice that goes above 1.5. The SOP wants 0 to 100, so the script warns on 0-1 slices and on slices that look mixed (B08).
+- HARD: no negative or above-100 percents and no percent over a zero denominator, unless documented under `data_quality.value_out_of_range` (B08 for the range. Check zero denominators by hand when the file carries counts).
+- AUTO-DRAFT: each level of the measure column in `measure_info.json` carries `measure_type` and `unit` on the level itself. The server does not follow `source_id`. Recognised units: Percent or `%`, a unit with `per <number>`, Count, cases, deaths, births, Cumulative Count, `Proportion (0-1)`. A Rate with no `per <number>` in the unit is not recognised (B08). The script asks for both `measure_type` and `unit` on each level, which is this repo's own rule.
+
+Stratifiers and filters
+
+- HARD: every demographic-looking column (age, sex, race, ethnicity, vaccine, dose, grade, insurance, urban, payer, cause, type and similar) with more than one value is declared as stratifier, filter or metadata in the catalog, or the resolver averages across strata.
+- HARD: each stratifier has an all-groups row (`Total`, `Overall`, `All`, `All ages`, `All Ages`, `Both sexes`, `All races`) to pin as the default slice (D-124; B07).
+- A stratifier has 60 levels or fewer (B07). No generic `stratum_type` + `stratum` pair: one stratifier per column (B06 INFO).
+- The preferred source keeps at least one row after the default filters, i.e. has values at the all-groups level of every stratifier (B07).
+
+Data hygiene
+
+- No empty shell rows (missing value with populated keys) at scale (B06 warns above 10% of rows).
+- Series kind is consistent per source: incident, cumulative (resets each year) or level. A cumulative series treated as incident breaks percent change. Read it from the plots and `measure_info.json`, and say which it is in the report.
+- The newest period is not an early-reporting sliver of geographies, or the catalog entry sets `min_geos_for_slice` (B03).
+- Recent-week revision behaviour is known, so the MCP team can set `preliminary_window_weeks`. Ask the author when the source revises recent weeks.
+
+After the file passes, the MCP team still writes the catalog entry (disease, view, `geo_levels`, measure, `preferred_source`, caveats, pophive.org deeplink) and runs `make test`, `make fixtures` and `make manifest`. That is their step, not part of this review. Decision numbers (D-79, D-124, D-131) refer to `DECISIONS.md` in the MCP repository.
 
 Files the server already serves are configured by hand on its side, so a `B` finding on an existing file is for information.
 
