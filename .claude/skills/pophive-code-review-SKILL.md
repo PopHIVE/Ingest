@@ -1,7 +1,7 @@
 ---
 name: pophive-code-review
 description: >-
-  Data quality and GitHub best-practice guardrails for working in any repository under the PopHIVE GitHub organization (including PopHIVE/Ingest and PopHIVE/us-rates). Use this whenever writing, editing, or reviewing code, ingest scripts, measure_info.json, bundles (e.g. bundle_chronic_diseases, bundle_respiratory), or commits/branches for PopHIVE — even if the user doesn't explicitly ask for a "review." Make sure to consult this before touching PopHIVE code, proposing a git commit or branch, adding a new data source, building or reviewing a bundle, or judging whether data is wide vs. long format. Covers never assuming variable meaning, branch hygiene, the one-repo-per-source convention, avoiding hard-coded values, wide/long format conventions, bundle conventions (reading from existing ingest outputs rather than raw sources, standard bundle output pattern, scope clarity), data integrity and small-cell suppression checks, flagging unrelated commits/dead code/redundant comments, and a hard rule that Claude never commits or pushes.
+  Data quality and GitHub best-practice guardrails for working in any repository under the PopHIVE GitHub organization (including PopHIVE/Ingest and PopHIVE/us-rates). Use this whenever writing, editing, or reviewing code, ingest scripts, measure_info.json, bundles (e.g. bundle_chronic_diseases, bundle_respiratory), or commits/branches for PopHIVE — even if the user doesn't explicitly ask for a "review." Make sure to consult this before touching PopHIVE code, proposing a git commit or branch, adding a new data source, building or reviewing a bundle, or judging whether data is wide vs. long format. Covers never assuming variable meaning, branch hygiene, adding new sources inside PopHIVE/Ingest with dcf, avoiding hard-coded values, wide/long format conventions, bundle conventions (reading from existing ingest outputs rather than raw sources, standard bundle output pattern, scope clarity, MCP server servability), data integrity and small-cell suppression checks, verifying standardized values against the original raw/published source, measure_info.json and process.json review, PR/merge/changelog practice, flagging unrelated commits/dead code/redundant comments, and a hard rule that Claude never commits or pushes.
 ---
 
 # PopHIVE Code Review
@@ -29,13 +29,13 @@ Before writing or editing any files in a PopHIVE repo:
 - If it's `main` (or `master`), flag it before proceeding: work should happen on a separate feature/topic branch, never directly on `main`.
 - Claude can suggest a branch name and the `git checkout -b <name>` command, but per the absolute rule above, Claude does not run branch-creation or checkout commands that alter repo state on the user's behalf without them explicitly running/confirming it themselves — surface the command, let the user execute it.
 
-## 3. One repository per new data source
+## 3. New data sources go in `PopHIVE/Ingest`, created with `dcf`
 
-**Current convention (as of this skill):** every newly ingested data source gets its **own standalone GitHub repository** under the PopHIVE org — not a new folder inside `PopHIVE/Ingest`.
+A new data source is a folder `data/<source_name>/` inside `PopHIVE/Ingest`, created with `dcf::dcf_add_source("<source_name>")` (see `ingest-source` and CLAUDE.md). Flag:
+- a source folder, `process.json`, `ingest.R` or `measure_info.json` written by hand or copied from another folder instead of made by `dcf_add_source()`;
+- a new source scaffolded as its own standalone repository without a reason. The exception (SOP): when the raw data is very large relative to the standard file, or proprietary, the first processing happens outside Ingest, and Ingest keeps a thin pull script that mirrors the standard files in (the `ingest-source` "source lives in its own repo" pattern, e.g. `arbonet`).
 
-Note: this is a departure from the older pattern (still reflected in the `ingest-source` skill and existing folders like `data/<source_name>/` inside `PopHIVE/Ingest`). Until `ingest-source` itself is updated, treat this as a flag-worthy inconsistency:
-- If a user (or Claude, via `ingest-source`) is about to scaffold a new source as a folder inside `PopHIVE/Ingest`, flag the mismatch and confirm which convention they want to follow for this instance before proceeding.
-- If they confirm the new-repo convention, remind them that Claude doesn't create/push to a new GitHub repo itself (absolute rule above) — Claude can prepare the file contents and README locally, and give the user the `gh repo create` command to run themselves.
+Claude doesn't create or push a new GitHub repo itself (absolute rule above). For the exception, prepare the files locally and give the user the `gh repo create` command to run.
 
 ## 4. Don't hard-code
 
@@ -49,7 +49,7 @@ Hard-coding is acceptable when there's a genuine reason (a fixed schema constant
 ## 5. Format conventions: wide vs. long
 
 - **`ingest.R` output (`data/<source_name>/standard/`)** → **wide format**: index columns (`geography`, `time`, and optionally `age`/`sex`/`race_ethnicity`) plus one column per measure (this is a hard requirement in `ingest-source` — flag any new ingest output that isn't wide).
-- **`build.R` output (`data/bundle_<topic>/dist/`)** → **long format**: one row per (geography, time, indicator) with a single `value` column (plus optional `value_smooth`, `value_smooth_scale`, `suppressed_flag`) rather than a column per measure — flag a bundle's `dist/` output if it's wide instead. See rule 11.
+- **`build.R` output (`data/bundle_<topic>/dist/`)** → **long format**: one row per (geography, time, indicator) with a single `value` column (plus optional `value_smooth`, `value_smooth_scale`, `suppressed_flag`) rather than a column per measure — flag a bundle's `dist/` output if it's wide instead. See rule 10.
 - **`PopHIVE/us-rates`** → output should be **long format**.
 - **Any other PopHIVE repo**: don't assume — ask, or apply whichever convention the user has already established in that repo's existing files.
 
@@ -72,6 +72,12 @@ Keep flags concise — one line per issue, pointing at the specific file/line/se
 - **Unit vs. scale mismatch**: check that `measure_info.json`'s `unit` field actually matches the scale of the values in the data (e.g., don't let "Percent" sit next to values like 0.34 without confirming that's intentional).
 - **Date/time sanity**: dates out of order, gaps in an expected weekly/monthly/annual cadence, or duplicate time points for the same geography.
 - **Geography coverage gaps**: unexpectedly missing states/counties, or geography codes that don't match `resources/all_fips.csv.gz`.
+- **Missing and suppressed counts**: the number of missing and suppressed values in the standard file should match the raw file. If they differ, find the cause and fix it (see rule 11).
+- **Complete time series per stratum**: every date should be present for every stratum (geography × demographic group). If dates are missing, decide whether to impute and by which convention (e.g. a suppressed `<10` or `1-10` cell is often set to a placeholder of 5). Any imputed value needs a `suppressed_flag` column marking it.
+- **Time convention**: weekly data uses the Saturday that ends the week; monthly and annual data use the last day of the period.
+- **Age categories**: age group ranges fit the project spec (see CLAUDE.md) and line up with the age groups other PopHIVE datasets use.
+- **Other categorical variables** (race/ethnicity, income, insurance, etc.): labels are consistent with other PopHIVE datasets, and every recoding from the raw label is faithful. Example of a bad one: "Medicaid + CHIP" collapsed into "Medicaid". List each raw → standard mapping and check it.
+- **Plots**: plot time series and maps (the `ingest-code-review` skill's `render_plots.R` or `scripts/validate_dataset.Rmd`). Look for gaps (often long straight segments spanning several time points), outliers, and sudden jumps. Raise any of these with the user; they often mean an ingest bug.
 
 ## 8. Privacy and small-cell suppression
 
@@ -86,13 +92,11 @@ Don't assume a specific suppression threshold applies without checking the sourc
 Cross-check the standardized output against its `measure_info.json` (schema defined in `ingest-source`):
 - Every value column has a matching entry, and there are no orphaned entries for columns that no longer exist.
 - Flag undocumented schema drift — column names, types, or categories that changed from a prior version of the ingest without being called out.
+- **Read `measure_info.json` by hand, entry by entry.** Many things downstream (docs, the MCP server, the website) rely on it, so errors cascade. Check that each variable is described correctly, the `unit` and `measure_type` are right, and the `_sources` entry describes the source correctly, including its data use restrictions.
+- **Sources with several datasets** (e.g. NSSP ED visits and labs): only the description of the *first* dataset in `_sources` is used, so check that it describes the whole source, not just one file.
+- **`process.json` is well formed**: for a source, `name` matches the folder, `type` is `"source"` and `scripts` points to `ingest.R` (see CLAUDE.md, "Source not running during dcf_build()"). For a bundle, `source_files` lists every file `build.R` reads.
 
-## 10. Repo hygiene for public health data
-
-- **Don't commit raw source files.** Raw data should be downloaded at runtime by `ingest.R` (e.g., via `dcf::dcf_download_cdc()` or `download.file()`), not checked into git — flag if raw files are being added directly to a commit/PR. This keeps the repo light and avoids committing files with unclear redistribution rights.
-- **License/restrictions documented.** Flag if a new source's `_sources.restrictions` field in `measure_info.json` is empty or missing when the source clearly has usage terms (e.g., a CDC data use agreement, an API terms-of-service).
-
-## 11. Bundle conventions (`data/bundle_*/` inside `PopHIVE/Ingest`)
+## 10. Bundle conventions (`data/bundle_*/` inside `PopHIVE/Ingest`)
 
 A bundle combines multiple **already-ingested** sources into a single production-ready dataset — it lives inside `PopHIVE/Ingest` at `data/bundle_<topic>/` (e.g. `bundle_respiratory`, `bundle_chronic_diseases`), it is not a separate repo and not the same thing as a new source ingest. Per-bundle structure:
 
@@ -110,9 +114,45 @@ Checks to apply:
 - **Bundle output is long format.** `dist/` files use an indicator + `value` structure — one row per (geography, time, indicator), with a single `value` column (plus optional `value_smooth`, `value_smooth_scale`, `suppressed_flag`) — not a wide layout with one column per measure like source `standard/` files. Flag a bundle output that's wide instead. See rule 5.
 - **Build with `dcf_build()`** run from the parent (repo root) directory — not by manually re-running each source's `ingest.R`.
 - **Scope clarity**: a bundle should have a clear thematic reason for grouping its source files (e.g. "respiratory," "chronic diseases") — flag if a source's inclusion in a bundle isn't obviously related to the bundle's stated topic, or if the source it depends on hasn't actually been ingested yet.
+- **Bundles served by the MCP server**: every `dist/*.parquet` must meet the MCP team's checklist. The full rules, with which are hard failures, are under "MCP bundle rules" in `.claude/skills/ingest-code-review/references/sop-checklist.md`, and `review_checks.R` there checks most of them (B01–B08). In short:
+  - path and column names use only letters, digits and `_`; the file has rows and is listed in `resources/data_manifest.json` (rerun `scripts/build_docs.R`);
+  - long shape: one numeric `value` column; other numeric columns only `value_smooth`, `value_scale`, `value_smooth_scale`, `value_lcl`/`value_ucl` (as a pair), `sample_size`/`n`, `suppressed_flag`, `is_state_estimate`;
+  - a `time`, `date`, `week_end` or `year` column whose dates all parse on rows with a value and fall on a daily, weekly, monthly, quarterly or annual cadence;
+  - a `geography`/`fips` column with FIPS codes as strings, one encoding per level, at least one sub-national level, no blank geography for DC or territories;
+  - a `source` column with plain labels (no "official", "primary", "gold standard", no URLs or line breaks) that stay the same between builds;
+  - a `measure`, `outcome_name` or `condition` column whose levels each carry `measure_type` and `unit` in the bundle `measure_info.json`; one unit per measure; percents 0–100;
+  - every stratifier (age, sex, race, vaccine, payer, …) has 60 levels or fewer and an all-groups row (`Overall`/`Total`/`All`), and every source has values at the all-groups slice; no generic `stratum_type`/`stratum` pair;
+  - no mass of empty rows (missing value with populated keys), no newest period covering only a sliver of geographies, and a known series kind (incident, cumulative or level).
+
+  Never rename, move or delete an existing dist file, or drop its columns, category levels or national rows: the MCP server and pophive.org read them by name.
+
+## 11. Verify against the original data source
+
+Plausible-looking output is not proof that the data copied over correctly. After a standard file is produced, or when reviewing a changed one, trace it back to the original source and confirm that the values survived the ingest unchanged, apart from documented transformations.
+
+- **Where to compare from**: the file in `raw/`. If raw isn't kept in Ingest (large or proprietary sources processed elsewhere and mirrored in), ask the user for the original file or the processing script; don't skip the check.
+- **Row and stratum accounting**: compare raw and standard counts of geographies, time points, and levels of each demographic variable. Every raw stratum should map to a standard one, or its removal should be a deliberate, explained filter. Flag rows silently lost in joins (e.g. a FIPS lookup that returns `NA` because of a name mismatch) or duplicated by them.
+- **Value spot checks, in code**: join raw to standard on the row keys and diff the values, after undoing the documented transformations (×100 percent scaling, date moved to Saturday, renamed categories). Do this with a script, not by eye. Cover every measure column, national and at least two states (and counties if present), the earliest and latest dates, and every demographic level. Report each mismatch with its keys, the raw value and the standard value.
+- **Totals and derived values**: where the source publishes totals (national or "Overall" rows), compare them to the standard file. Where the ingest computes aggregates or national averages itself, recompute a few from raw.
+- **Missing and suppressed values**: the counts match between raw and standard, and every imputed value has `suppressed_flag = 1` (rule 7).
+- **Category mapping**: build the raw label → standard label table and confirm each mapping is faithful (rule 7).
+- **Date range**: the first and last dates match the raw file, and the latest date matches what the source currently publishes, so the data isn't stale.
+- **Against the published source**: where the source has a public dashboard, table or report, compare a few headline numbers to it. This catches errors in the download itself, such as a wrong dataset ID or a filter in the API query, which a raw-vs-standard check can't see.
+
+Run these checks in a scratch directory. Don't write into the repo or re-run the ingest to do them. Report mismatches with enough detail to reproduce them; if everything matches, say so in one line along with what was compared.
+
+## 12. Running, merging and logging changes
+
+- **Add new sources with the `dcf` package** (`dcf::dcf_add_source()`). `dcf` expects a specific folder and file structure (`ingest.R`, `process.json`, `measure_info.json`, etc.), and a folder that doesn't follow it breaks the pipeline.
+- **Run the code and check for warnings and errors.** Investigate every message; running it line by line the first time helps catch them. Note: once an ingest has run successfully, it skips reprocessing until the source data changes. After editing the script, clear the stored state in `process.json` or run the code inside the change-detection conditional by hand, or the edit won't actually be tested.
+- **Large or proprietary raw data**: if the raw data is very large relative to the standard file, or proprietary, do the first processing outside Ingest and mirror only the standard files into it.
+- **Pull requests**: work on a branch (rule 2), open a PR, and get an AI-assisted review of both general logic and these checks before merging (`/ingest-code-review <PR number>`).
+- **Merging is the user's job** (absolute rule), but remind them: squash-merge a branch with several commits, and delete the branch after merging.
+- **Datasets that feed pophive.org**: after merging, check how the data looks on the site.
+- **Changelog**: if a fix changes the output data in a significant way, add a note to the change log at the bottom of the Ingest README. Flag a PR like this that has no changelog entry.
 
 ## How to apply this in practice
 
-- Treat this as a lens over normal work, not a separate deliverable. If a user asks you to write an `ingest.R` script, apply rules 1, 3, 4, 5, 7, 8, 9, and 10 as you write it — don't wait until the end to review your own output. If a user asks you to build or edit a bundle (`build.R`, bundle `process.json`, or anything in `data/bundle_*/`), apply rules 1, 4, 6, 7, 8, and 11.
-- If asked to review someone else's existing code/PR, walk the checklist in order (1→11) and report only the flags that actually apply, referencing specific lines/files.
+- Treat this as a lens over normal work, not a separate deliverable. If a user asks you to write an `ingest.R` script, apply rules 1, 3, 4, 5, 7, 8, 9, 11 and 12 as you write it — don't wait until the end to review your own output. If a user asks you to build or edit a bundle (`build.R`, bundle `process.json`, or anything in `data/bundle_*/`), apply rules 1, 4, 6, 7, 8, 10 and 11 (bundle `dist/` values against the sources' `standard/` files).
+- If asked to review someone else's existing code/PR, walk the checklist in order (1→12) and report only the flags that actually apply, referencing specific lines/files.
 - If nothing is wrong, say so briefly — don't manufacture a flag to seem thorough.

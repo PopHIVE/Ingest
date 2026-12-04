@@ -843,7 +843,15 @@ Before a PR is merged, run the `ingest-code-review` skill on it (`/ingest-code-r
 ## Validating a New Dataset (Visual QA Report)
 
 `scripts/validate_dataset.Rmd` is a parameterized R Markdown report for visually
-QA-ing any standardized dataset. It tabulates demographic categories (and diffs
+QA-ing any standardized dataset. It opens with a **QC SOP checklist**: one
+PASS / FAIL / WARN / REVIEW line per item of the team's QC SOP (raw vs standard
+missing and suppressed counts, complete dates per stratum, age bands, date
+conventions, category labels against the other datasets in the same bundle, percents
+per 100, a scan for gaps / flat runs / jumps / outliers, `measure_info.json` and
+`_sources`, `process.json`), each linked to its detail section. Set `raw_filter`
+(the `ingest.R` filters) and `raw_value_cols` to make the raw-vs-standard count a
+hard check, and `compare_categories: false` to skip the cross-dataset label
+comparison. It also tabulates demographic categories (and diffs
 them against a prior version — by default the **previous git version of the same
 file**, pulled automatically: working-tree edits vs the last commit, otherwise
 the last commit vs the one before, so you can see whether variables or demographic

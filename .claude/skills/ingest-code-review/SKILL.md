@@ -29,7 +29,7 @@ In this file "the user" is whoever asked for the review, "the author" is whoever
 - Run `git status --porcelain` and keep the output. The last step compares against it.
 - Read only these sections of `CLAUDE.md`: Standard Data Format Specification (columns, geography, time), `_sources Field Requirements`, and Bundle measure_info.json Schema if a bundle is touched.
 - Read [references/sop-checklist.md](references/sop-checklist.md).
-- Read `.claude/skills/pophive-code-review-SKILL.md` (the guardrail skill) and apply its general coding rules: never assume what a variable means, no hard-coding, scope creep, small-cell suppression. Do not repeat it in the report. It disagrees with the SOP or with repo practice on three points: one repository per source, never committing raw files, and bundles always long. The checklist names both sides of each. Report them as questions.
+- Read `.claude/skills/pophive-code-review-SKILL.md` (the guardrail skill) and apply its general coding rules: never assume what a variable means, no hard-coding, scope creep, small-cell suppression. Do not repeat it in the report. Where it disagrees with the SOP or with repo practice, the checklist names both sides. Report those as questions.
 
 ### 2. Resolve what is being reviewed
 
