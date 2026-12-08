@@ -124,6 +124,9 @@ The Epic Cosmos RSV testing data among pneumonia (J12-J18) hospital admissions (
 
 In `rsv_testing_pct.parquet`, `suppressed_flag` is now read from the source's admissions flag instead of a text comparison that never matched, and a new `epic_pct_rsv_pos_tests_suppressed_flag` column marks the 19,732 of 25,886 rows where the percent positive was suppressed.
 
+**December 8, 2026**
+In `nchs_mortality`, `pct_pending_invest` in `standard/data.csv.gz` was a copy of `pct_complete` and now holds the percent of records pending investigation (7,314 of 7,314 rows changed). The county file no longer has 150 duplicate county and month rows (independent cities that share a FIPS code with their county), 235,800 rows before and 235,650 after. Monthly dates in `data.csv.gz` and `data_county.csv.gz` are now the last day of the month instead of the first, so `bundle_injury_overdose` will show its December rows on `YYYY-12-31` after its next build.
+
 # Guide to adding data and rebuilding the bundle
 
 ## Steps for adding new datasets
