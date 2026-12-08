@@ -124,6 +124,11 @@ The Epic Cosmos RSV testing data among pneumonia (J12-J18) hospital admissions (
 
 In `rsv_testing_pct.parquet`, `suppressed_flag` is now read from the source's admissions flag instead of a text comparison that never matched, and a new `epic_pct_rsv_pos_tests_suppressed_flag` column marks the 19,732 of 25,886 rows where the percent positive was suppressed.
 
+**December 8, 2026**
+NNDSS counts (`nnds/standard/data.csv.gz`) that the source leaves blank because the condition was not reportable (`N`) or the data were unavailable (`U`) are now left blank instead of being written as 0. Only the source's `-` flag (no reported cases) is still stored as 0. 364,701 cells changed from 0 to blank, and no other value changed. Downstream, `bundle_flu/dist/flu_rt_and_mortality.parquet` drops rows with no value, so it went from 225,128 to 178,154 rows. 46,973 of the 46,974 rows removed held 0, nearly all in the novel influenza A series, and the other is Ohio's unavailable week of 2023-02-11 in the pediatric flu deaths series. The other bundles that read `nnds` (enteric diseases, measles, respiratory, STI, vector-borne) were not rebuilt in this change and will lose their rows with no value on their next build.
+
+In `nchs_mortality`, `pct_pending_invest` in `standard/data.csv.gz` was a copy of `pct_complete` and now holds the percent of records pending investigation (7,314 of 7,314 rows changed). The county file no longer has 150 duplicate county and month rows (independent cities that share a FIPS code with their county), 235,800 rows before and 235,650 after. Monthly dates in `data.csv.gz` and `data_county.csv.gz` are now the last day of the month instead of the first, so `bundle_injury_overdose` will show its December rows on `YYYY-12-31` after its next build.
+
 # Guide to adding data and rebuilding the bundle
 
 ## Steps for adding new datasets
