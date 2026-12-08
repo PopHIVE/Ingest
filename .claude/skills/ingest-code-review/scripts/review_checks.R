@@ -321,7 +321,9 @@ MCP_LABEL_BAD <- "http|www\\.|\\b(ignore|instructions?|system|assistant|prompt|y
 META_RE <- "^date_|_date$|scraped|updated|accessed|^vintage$"
 NUM_TYPE <- "^(double|float|halffloat|int|uint|decimal)"
 MCP_EXTRA <- c("value", "value_lcl", "value_ucl", "lcl", "ucl", "sample_size", "n", "suppressed_flag",
-               "suppressed", "is_state_estimate")
+               "suppressed", "is_state_estimate",
+               # smoothed and 0-100 scaled companions, accepted by the MCP team
+               "value_smooth", "value_scale", "value_smooth_scale")
 COUNT_RE <- "(^|_)(n|count|counts|cases|deaths|visits|admissions|events|births|hospitalizations)(_|$)"
 PCT_NAME <- "(^|_)(pct|percent)(_|$)"
 PCT_SKIP_NAME <- "_pct_[0-9]+$|percentile"
@@ -1396,7 +1398,7 @@ check_structure <- function(dir_rel, kind, files, base_files) {
     }
     if (!is.null(BASE_REF) && nrow(new_raw)) {
       emit("ASK", "S06", file.path(dir_rel, "raw"),
-           "raw files are added. Repo practice commits them, the guardrail skill says not to. Confirm they are not proprietary and may be redistributed",
+           "raw files are added, which is repo practice. Confirm they are not proprietary and may be redistributed",
            sprintf("files=%d; mb=%.1f", nrow(new_raw), add_mb))
     }
   }
@@ -1642,6 +1644,15 @@ check_raw <- function(dir_rel, files, std_tabs, std_rels, script_path, same_scri
 # -----------------------------------------------------------------------------
 # Bundles
 # -----------------------------------------------------------------------------
+MANIFEST_CACHE <- new.env()
+manifest_txt <- function() {
+  if (!exists("txt", envir = MANIFEST_CACHE, inherits = FALSE)) {
+    p <- fetch("head", "resources/data_manifest.json")
+    assign("txt", if (is.null(p)) NULL else paste(readLines(p, warn = FALSE, encoding = "UTF-8"), collapse = "\n"), envir = MANIFEST_CACHE)
+  }
+  get("txt", envir = MANIFEST_CACHE, inherits = FALSE)
+}
+
 check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
   d <- tab$d
   n <- names(d)
@@ -1656,8 +1667,23 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
   if (!tab$rows) add(acc, "FAIL", "B02", rel, "file has no rows", key = "empty")
   bad <- n[!grepl("^[A-Za-z][A-Za-z0-9_]{0,63}$", n)]
   if (length(bad)) add(acc, "FAIL", "B02", rel, "column names the MCP server rejects", paste0("columns=", some(bad)), key = paste(bad, collapse = ","))
+  if (!grepl("^[A-Za-z0-9_./-]+$", rel)) add(acc, "FAIL", "B02", rel, "file path has characters the MCP server rejects (allowed: letters, digits and _ . - /)", key = "path")
+  mt <- manifest_txt()
+  if (!is.null(mt) && !grepl(paste0("\"", file_id, "\""), mt, fixed = TRUE) &&
+      !grepl(paste0("\"data/", file_id, "\""), mt, fixed = TRUE)) {
+    add(acc, "WARN", "B02", rel, "file is not listed in resources/data_manifest.json, the MCP onboarding report defers it until scripts/build_docs.R is rerun", key = "manifest")
+  }
+  has_val <- if ("value" %in% n) !is.na(num(d$value)) else rep(TRUE, nrow(d))
 
   tcol <- intersect(c("time", "date", "week_end", "year"), n)[1]
+  if (!is.na(tcol) && tab$rows) {
+    tv <- d[[tcol]]
+    ok <- if (tcol == "year") grepl("^[0-9]{4}$", tv)
+          else grepl(ISO, tv) & !is.na(suppressWarnings(as.Date(tv, format = "%Y-%m-%d")))
+    nat <- sum(has_val & !ok)
+    if (nat) add(acc, "FAIL", "B03", paste0(rel, ":", tcol), "dates that do not parse on rows that carry a value (allowed only if documented under data_quality.nat_dates in the MCP catalog)",
+                 sprintf("rows=%d; examples=%s", nat, some(tv[has_val & !ok], 3)), key = "nat", n = nat)
+  }
   if (is.na(tcol)) {
     add(acc, "FAIL", "B03", rel, "no time column (time, date, week_end or year)", key = "time")
   } else if (tcol != "year") {
@@ -1680,6 +1706,11 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
     }
     codes <- any(vapply(gcols, function(g) isTRUE(mean(geo_class(d[[g]]) %in% c("national", "state", "county")) > 0.9), NA))
     if (tab$rows && !codes) add(acc, "WARN", "B04", rel, "geography is stored as names with no FIPS column next to it", key = "names")
+    gcl <- unique(geo_class(d[[gcols[1]]][!is.na(d[[gcols[1]]])]))
+    if (tab$rows && codes && identical(setdiff(gcl, "NA"), "national"))
+      add(acc, "WARN", "B04", rel, "national rows only, the MCP server can serve this but its catalog entry has to be written by hand", key = "national_only")
+    if (all(c("state", "county") %in% gcl))
+      say("INFO", "B04", rel, "state and county rows in one file, the MCP catalog needs one entry per level (D-131)")
   }
 
   if (!"source" %in% n) {
@@ -1695,7 +1726,7 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
   }
 
   if (!"value" %in% n || !is_num[["value"]]) {
-    add(acc, "ASK", "B06", rel, "no numeric value column, so this is a wide file. create-bundle allows wide files, the guardrail skill and the MCP server expect long",
+    add(acc, "ASK", "B06", rel, "no numeric value column, so this is a wide file. Bundles are long (create-bundle, the guardrail skill and the MCP server)",
         key = "novalue")
   } else {
     extra <- setdiff(n[is_num & grepl("^(value|pct_|rate_|n_|percent_)", n)], MCP_EXTRA)
@@ -1703,14 +1734,38 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
                            paste0("columns=", some(extra, 6)), key = paste(sort(extra), collapse = ","))
   }
   if (all(c("stratum_type", "stratum") %in% n)) say("INFO", "B06", rel, "generic stratum_type and stratum pair, the MCP server does not draft these")
+  for (p in list(c("value_lcl", "value_ucl"), c("lcl", "ucl"))) {
+    if (sum(p %in% n) == 1) add(acc, "WARN", "B06", rel, "a confidence bound without its pair, the MCP server expects lower and upper together",
+                                paste0("present=", intersect(p, n)), key = paste(p, collapse = ","))
+  }
+  if ("value" %in% n && tab$rows) {
+    # a flagged suppressed cell is accounted for, not an empty shell row
+    supp <- if ("suppressed_flag" %in% n) is_on(d$suppressed_flag) else rep(FALSE, nrow(d))
+    shell <- sum(!has_val & !supp)
+    if (shell / tab$rows > 0.1) {
+      add(acc, "WARN", "B06", paste0(rel, ":value"), "many rows with no value (empty shell rows inflate row counts and stall latest-period detection in the MCP server)",
+          sprintf("rows=%d of %d; flagged suppressed rows not counted: %d", shell, tab$rows, sum(!has_val & supp)), key = "shell", n = shell)
+    }
+  }
 
+  agg_strat <- character()
   for (s in n[grepl(MCP_STRAT, n, ignore.case = TRUE) & !is_num]) {
     lv <- unique(d[[s]][!is.na(d[[s]])])
     if (length(lv) < 2) next
+    if (any(AGG %in% lv)) agg_strat <- c(agg_strat, s)
     if (length(lv) > 60) add(acc, "WARN", "B07", paste0(rel, ":", s), "more than 60 levels in a stratifier column", sprintf("levels=%d", length(lv)), key = paste(s, "many"))
     else if (!any(AGG %in% lv)) add(acc, "WARN", "B07", paste0(rel, ":", s),
       "no all-groups row (Total, Overall, All, All ages, All Ages, Both sexes or All races), the MCP server needs one per stratifier",
       sprintf("levels=%s", some(lv, 6)), key = paste(s, "noagg"))
+  }
+  # The MCP server pins every stratifier to its all-groups level by default, so
+  # each source needs at least one row with a value at that slice.
+  if ("source" %in% n && length(agg_strat) && tab$rows && !tab$cut) {
+    at_agg <- Reduce(`&`, lapply(agg_strat, function(s) is.na(d[[s]]) | d[[s]] %in% AGG)) & has_val
+    empty_src <- setdiff(unique(d$source[!is.na(d$source)]), unique(d$source[at_agg]))
+    if (length(empty_src)) add(acc, "WARN", "B07", paste0(rel, ":source"),
+      "sources with no value at the all-groups slice, the MCP default filters would leave them empty",
+      sprintf("stratifiers=%s; sources=%s", some(agg_strat), some(empty_src, 4)), key = "agg_source", items = empty_src)
   }
 
   disc <- intersect(c("measure", "outcome_name", "condition"), n)
@@ -1740,6 +1795,46 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
     rg <- tapply(v, by, function(x) if (all(is.na(x))) "all missing" else sprintf("%.4g..%.4g (missing %d)", min(x, na.rm = TRUE), max(x, na.rm = TRUE), sum(is.na(x))))
     say("INFO", "B00", paste0(rel, ":value"), if (length(disc)) paste0("value range by ", disc[1]) else "value range",
         paste0(paste(utils::head(paste0(names(rg), " ", rg), 12), collapse = "; "), if (length(rg) > 12) sprintf("; (+%d more)", length(rg) - 12) else ""))
+
+    # Percent slices: 0 to 100 (SOP), never negative or above 100, one scale per slice.
+    unit_of <- function(lvl) {
+      e <- if (length(disc)) rendered[[paste0(file_id, "|", disc[1])]]$levels[[lvl]] else rendered[[paste0(file_id, "|value")]]
+      paste(txt(e$unit), txt(e$measure_type))
+    }
+    is_pct <- function(u) grepl("percent|%", u, ignore.case = TRUE) && !grepl("percent change|percentile", u, ignore.case = TRUE)
+    out_rng <- low_scale <- mixed <- character()
+    for (lvl in unique(by[!is.na(by)])) {
+      if (!is_pct(unit_of(lvl))) next
+      x <- v[by %in% lvl & !is.na(v)]
+      if (!length(x)) next
+      if (min(x) < 0 || max(x) > 100) out_rng <- c(out_rng, sprintf("%s %.4g..%.4g", lvl, min(x), max(x)))
+      else if (max(x) <= 1) low_scale <- c(low_scale, lvl)
+      else if (stats::quantile(x, 0.9) <= 1) mixed <- c(mixed, lvl)
+    }
+    if (length(out_rng)) add(acc, "FAIL", "B08", paste0(rel, ":value"), "percent values below 0 or above 100 (allowed only if documented under data_quality.value_out_of_range in the MCP catalog)",
+                             some(out_rng, 4), key = "pct_range", items = out_rng)
+    if (length(low_scale)) add(acc, "WARN", "B08", paste0(rel, ":value"), "percent slices with every value at or below 1: 0-1 fractions (the SOP uses 0-100), or a percent that is always small",
+                               paste0("slices=", some(low_scale, 5)), key = "pct_fraction", items = low_scale)
+    if (length(mixed)) add(acc, "WARN", "B08", paste0(rel, ":value"), "percent slices that look like a mix of 0-1 and 0-100 values, the MCP loader declines to rescale these",
+                           paste0("slices=", some(mixed, 5)), key = "pct_mixed", items = mixed)
+  }
+
+  # The newest period should not be an early-reporting sliver of geographies.
+  if (!is.na(tcol) && length(gcols) && tab$rows > 0 && !tab$cut) {
+    grp <- if ("source" %in% n) d$source else rep("all", nrow(d))
+    thin <- character()
+    for (g in unique(grp[!is.na(grp)])) {
+      w <- grp %in% g & has_val
+      if (!any(w)) next
+      per <- tapply(d[[gcols[1]]][w], d[[tcol]][w], function(x) length(unique(x)))
+      if (length(per) < 4) next
+      per <- per[order(names(per))]
+      last <- per[length(per)]
+      typical <- stats::median(utils::tail(per[-length(per)], 8))
+      if (typical >= 5 && last < 0.5 * typical) thin <- c(thin, sprintf("%s: %s has %d geographies, typical %g", g, names(last), last, typical))
+    }
+    if (length(thin)) add(acc, "WARN", "B03", rel, "the newest period covers far fewer geographies than usual, the MCP catalog entry would need min_geos_for_slice",
+                          some(thin, 3), key = "sliver", items = thin)
   }
 
   kc <- n[!is_num | n %in% c("year", tcol, gcols) | grepl(MCP_STRAT, n, ignore.case = TRUE) | grepl(NUM_STRAT, n)]

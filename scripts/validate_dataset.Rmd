@@ -31,6 +31,19 @@ params:
   #   blank to auto-match measures that share the same column name.
   main_measures: ""
   compare_measures: ""
+  # ----- QC SOP checks ------------------------------------------------------
+  #   Raw file to compare missing / suppressed counts with. Blank = the newest
+  #   readable file in the source's raw/ folder.
+  raw_file: ""
+  #   R expression applied to the raw rows before counting, written as in
+  #   ingest.R (raw columns are read as text), e.g.
+  #   Type == "Unadjusted Rate" & Sex == "Overall"
+  raw_filter: ""
+  #   Comma-separated raw value columns. When set, the report asserts that raw
+  #   missing + suppressed cells equal standard missing + flagged cells.
+  raw_value_cols: ""
+  #   Compare category labels with every other standard file in data/.
+  compare_categories: true
   # ----- Paths / behaviour -------------------------------------------------
   project_root: ".."     # resolved relative to this .Rmd's directory
   n_map_measures: 5      # max measures to map (random sample if more exist)
@@ -82,6 +95,7 @@ DEMO_COLS <- c("age", "sex", "race_ethnicity", "race", "ethnicity", "virus")
 
 BOUND_RE <- "_(lcl|ucl|lower|upper|lb|ub|ci_lower|ci_upper|low|high)$"
 FLAG_RE  <- "_(suppressed|suppression|not_asked|not_collected|not_reported|flag|missing|imputed)$"
+FLAG_ANY <- "(^|_)(suppressed|suppression|suppress|not_asked|not_collected|not_reported|flag|imputed)(_|$)"
 
 classify_columns <- function(d) {
   nms <- names(d)
@@ -100,7 +114,8 @@ classify_columns <- function(d) {
   is_measure_like <- function(x) is.numeric(x) || (is.logical(x) && all(is.na(x)))
   measure_cols <- measure_cols[vapply(d[measure_cols], is_measure_like, logical(1))]
   bounds <- grep(BOUND_RE, measure_cols, value = TRUE)
-  flags  <- grep(FLAG_RE,  measure_cols, value = TRUE)
+  # a flag word at the end (x_suppressed) or anywhere (lab_suppressed_flag_covid)
+  flags  <- measure_cols[grepl(FLAG_RE, measure_cols) | grepl(FLAG_ANY, measure_cols)]
   values <- setdiff(measure_cols, c(bounds, flags))
   list(id = intersect(ID_COLS, nms), demo = demo,
        values = values, bounds = bounds, flags = flags)
@@ -136,8 +151,9 @@ representative_level <- function(x, col_name = NULL) {
 hold_overall <- function(d, demo, keep = character(0)) {
   notes <- character(0)
   for (col in setdiff(demo, keep)) {
+    if (all(is.na(d[[col]]))) next   # column not used in this subset
     rep <- representative_level(d[[col]], col_name = col)
-    d <- d[d[[col]] == rep$level, , drop = FALSE]
+    d <- d[d[[col]] %in% rep$level, , drop = FALSE]
     if (!rep$is_overall) notes <- c(notes, sprintf("%s = %s (overall)", col, rep$level))
   }
   attr(d, "held_notes") <- notes
@@ -179,22 +195,6 @@ make_label_fns <- function(measure_info) {
     }, character(1), USE.NAMES = FALSE)
   }
   list(short_name = short_name, label = label)
-}
-
-# Reports how many value measures have a confidence-bound/flag counterpart,
-# e.g. "- **Confidence bounds:** 3/5 value measures have them — missing for: x, y".
-report_coverage <- function(values, cols, re, label, verb) {
-  if (length(cols) == 0) {
-    cat(sprintf("- **%s:** none present (not applicable)\n", label))
-    return(invisible(NULL))
-  }
-  present <- intersect(values, unique(sub(re, "", cols)))
-  miss <- setdiff(values, present)
-  cat(sprintf("- **%s:** %d/%d value measures %s%s\n",
-              label, length(present), length(values), verb,
-              if (length(miss))
-                sprintf(" — **missing for:** %s", paste(miss, collapse = ", "))
-              else " (all present)"))
 }
 
 # ---------------------------------------------------------------------------
@@ -261,61 +261,678 @@ dat <- read_standard(data_path)
 roles <- classify_columns(dat)
 
 # Load measure_info.json for short-name lookups (gracefully absent)
-label_fns      <- make_label_fns(load_measure_info(data_path))
+mi             <- load_measure_info(data_path)
+label_fns      <- make_label_fns(mi)
 short_name_fn  <- label_fns$short_name
 measure_label  <- label_fns$label
 ```
 
-# 1. Overview {#overview}
+```{r sop-compute}
+# ===========================================================================
+# QC SOP checks. Everything is computed here so the checklist near the top can
+# summarize it; the sections further down print the detail.
+# ===========================================================================
+SRC_DIR   <- dirname(dirname(data_path))
+SRC_NAME  <- basename(SRC_DIR)
+IS_BUNDLE <- grepl("^bundle_", SRC_NAME)
 
-```{r overview, results='asis'}
-cat(sprintf("- **File:** `%s`\n", params$data_file))
-cat(sprintf("- **Rows:** %s &nbsp;&nbsp; **Columns:** %s\n",
-            format(nrow(dat), big.mark = ","), ncol(dat)))
-cat(sprintf("- **ID columns:** %s\n", paste(roles$id, collapse = ", ")))
-cat(sprintf("- **Demographic columns:** %s\n",
-            if (length(roles$demo)) paste(roles$demo, collapse = ", ") else "_none_"))
-cat(sprintf("- **Value measures (%d):** %s\n", length(roles$values),
-            paste(roles$values, collapse = ", ")))
+SOP <- data.frame(item = integer(), check = character(), status = character(),
+                  detail = character(), section = character(), stringsAsFactors = FALSE)
+sop_add <- function(item, check, status, detail, section) {
+  SOP[nrow(SOP) + 1, ] <<- list(as.integer(item), check, status, detail, section)
+}
 
-# Confidence-bound / flag coverage: rather than listing every bound/flag column,
-# check whether any value measure is MISSING its bounds or flag (only meaningful
-# if the dataset uses them at all).
-report_coverage(roles$values, roles$bounds, BOUND_RE, "Confidence bounds", "have them")
-report_coverage(roles$values, roles$flags,  FLAG_RE,  "Flag columns", "have at least one flag")
+as_num    <- function(x) suppressWarnings(as.numeric(gsub(",", "", as.character(x))))
+safe_date <- function(x) as.Date(as.character(x), format = "%Y-%m-%d")
+some      <- function(x, n = 5) {
+  x <- unique(as.character(x))
+  paste0(paste(head(x, n), collapse = ", "), if (length(x) > n) sprintf(" (+%d more)", length(x) - n) else "")
+}
 
-# Geographic coverage
-gl <- nchar(dat$geography)
-geo_levels <- c("national (00)" = sum(dat$geography == "00"),
-                "state (2-digit)" = sum(gl == 2 & dat$geography != "00"),
-                "county (5-digit)" = sum(gl == 5))
-geo_levels <- geo_levels[geo_levels > 0]
-cat(sprintf("- **Geographic coverage:** %s\n",
-            paste(sprintf("%s rows %s", format(geo_levels, big.mark=","), names(geo_levels)),
-                  collapse = "; ")))
-cat(sprintf("- **Time range:** %s to %s (%d distinct periods)\n",
-            min(dat$time), max(dat$time), length(unique(dat$time))))
+# --- flags ------------------------------------------------------------------
+# Flags are matched to value columns by the name parts they share once the
+# flag words are removed: lab_suppressed_flag_covid -> {lab, covid} covers
+# lab_positive_count_covid. A value column keeps the flag(s) sharing the most
+# parts; a flag with no parts left (suppressed_flag) covers every value column
+# that has no better match.
+FLAG_WORDS <- c("suppressed", "suppress", "suppression", "flag", "is", "not", "asked",
+                "collected", "reported", "imputed", "missing")
+FLAG_OF <- local({
+  out <- stats::setNames(vector("list", length(roles$values)), roles$values)
+  if (!length(roles$flags)) return(out)
+  for (m in roles$values) {
+    mt <- strsplit(m, "_")[[1]]
+    score <- vapply(roles$flags, function(f) {
+      tk <- setdiff(strsplit(f, "_")[[1]], FLAG_WORDS)
+      if (!length(tk)) 0 else if (all(tk %in% mt)) length(tk) else -1
+    }, numeric(1))
+    if (max(score) >= 0) out[[m]] <- roles$flags[score == max(score)]
+  }
+  out
+})
+measure_flag_cols <- function(m) {
+  f <- FLAG_OF[[m]]
+  if (is.null(f)) character(0) else f
+}
+# Per-row logical: was this measure suppressed / not asked / not collected?
+flagged_vec <- function(d, m) {
+  fcs <- measure_flag_cols(m)
+  if (!length(fcs)) return(rep(FALSE, nrow(d)))
+  mat <- vapply(fcs, function(fc) {
+    v <- suppressWarnings(as.numeric(d[[fc]]))
+    !is.na(v) & v == 1
+  }, logical(nrow(d)))
+  rowSums(matrix(mat, nrow = nrow(d))) > 0
+}
+supp_vec <- function(d, m) {
+  fcs <- measure_flag_cols(m)
+  fcs <- fcs[grepl("suppress|imputed", fcs)]
+  if (!length(fcs)) return(rep(FALSE, nrow(d)))
+  rowSums(matrix(vapply(fcs, function(fc) as_num(d[[fc]]) %in% 1, logical(nrow(d))), nrow = nrow(d))) > 0
+}
+
+# --- dates --------------------------------------------------------------------
+cadence_of <- function(dt) {
+  if (length(dt) < 2) return("single")
+  mg <- as.numeric(names(which.max(table(as.numeric(diff(dt))))))
+  if (mg == 1) "daily" else if (mg >= 6 && mg <= 8) "weekly" else if (mg >= 27 && mg <= 35) "monthly" else
+    if (mg >= 85 && mg <= 95) "quarterly" else if (mg >= 350 && mg <= 380) "annual" else "irregular"
+}
+last_of_month <- function(d) as.Date(format(as.Date(format(d, "%Y-%m-01")) + 32, "%Y-%m-01")) - 1
+DATES_ALL <- sort(unique(stats::na.omit(safe_date(dat$time))))
+CADENCE   <- cadence_of(DATES_ALL)
+
+# --- measure_info lookup (direct key, or a {template} key) --------------------
+mi_keys <- if (is.null(mi)) character() else names(mi)[!startsWith(names(mi), "_")]
+re_esc  <- function(s) gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", s)
+mi_entry <- function(col) {
+  if (col %in% mi_keys) return(list(how = "direct", e = mi[[col]]))
+  for (k in mi_keys[grepl("{", mi_keys, fixed = TRUE)]) {
+    parts <- strsplit(k, "\\{[^}]*\\}")[[1]]
+    re <- paste0("^", paste(re_esc(parts), collapse = ".+"), if (grepl("\\}$", k)) ".+", "$")
+    if (grepl(re, col)) return(list(how = paste0("template ", k), e = mi[[k]]))
+  }
+  list(how = "none", e = NULL)
+}
+mtext <- function(x) if (is.null(x)) "" else paste(unlist(x), collapse = " ")
+
+# ---------------------------------------------------------------------------
+# SOP 1. Missing and suppressed counts, raw against standard
+# ---------------------------------------------------------------------------
+read_raw <- function(p) {
+  lp <- tolower(p)
+  if (grepl("\\.parquet$", lp)) {
+    d <- as.data.frame(arrow::read_parquet(p))
+    return(as.data.frame(lapply(d, as.character), stringsAsFactors = FALSE, check.names = FALSE))
+  }
+  if (grepl("\\.xlsx?$", lp)) {
+    if (!requireNamespace("readxl", quietly = TRUE)) stop("the readxl package is needed for Excel files")
+    return(as.data.frame(readxl::read_excel(p, col_types = "text"), check.names = FALSE))
+  }
+  as.data.frame(vroom(p, col_types = cols(.default = col_character()), na = c("", "NA"),
+                      show_col_types = FALSE, progress = FALSE), check.names = FALSE)
+}
+# Which cells read as a number. Works on the distinct values, so a raw file
+# with millions of rows is classified in seconds.
+is_numlike <- function(x) {
+  u <- unique(x)
+  (!is.na(as_num(sub("%$", "", u))))[match(x, u)]
+}
+RAW_OK <- "\\.(csv|tsv|txt)(\\.(gz|xz|bz2|zip))?$|\\.zip$|\\.parquet$|\\.xlsx?$"
+std_tally <- bind_rows(lapply(roles$values, function(m) {
+  v <- dat[[m]]; f <- supp_vec(dat, m)
+  data.frame(column = m, rows = length(v), missing = sum(is.na(v)), flagged = sum(f),
+             missing_or_flagged = sum(is.na(v) | f), flagged_holding_0 = sum(f & v %in% 0),
+             stringsAsFactors = FALSE)
+}))
+raw_res <- local({
+  rdir <- file.path(SRC_DIR, "raw")
+  all_raw <- if (dir.exists(rdir)) list.files(rdir, full.names = TRUE, recursive = TRUE) else character()
+  readable <- all_raw[grepl(RAW_OK, all_raw, ignore.case = TRUE)]
+  p <- if (nzchar(params$raw_file)) proj_path(params$raw_file) else
+    if (length(readable)) readable[which.max(file.mtime(readable))] else ""
+  if (!nzchar(p) || !file.exists(p)) {
+    return(list(ok = FALSE, msg = if (length(all_raw))
+      sprintf("No readable raw file (found: %s). Set `raw_file`, or reconcile by hand.", some(basename(all_raw)))
+      else "No raw/ folder or raw file for this dataset. Reconcile against the original source by hand."))
+  }
+  raw <- tryCatch(read_raw(p), error = function(e) e)
+  if (inherits(raw, "error")) return(list(ok = FALSE, msg = paste("Could not read", basename(p), ":", conditionMessage(raw))))
+  n0 <- nrow(raw)
+  if (nzchar(params$raw_filter)) {
+    raw <- tryCatch(dplyr::filter(raw, !!rlang::parse_expr(params$raw_filter)), error = function(e) e)
+    if (inherits(raw, "error")) return(list(ok = FALSE, msg = paste("raw_filter failed:", conditionMessage(raw))))
+  }
+  explicit <- trimws(strsplit(params$raw_value_cols, ",")[[1]])
+  explicit <- explicit[nzchar(explicit)]
+  id_like <- "(^|_)(year|week|month|date|time|fips|code|id|geoid|zip|mmwr|season|epiweek|week_end|lat|lon)(_|$)"
+  vcols <- if (length(explicit)) intersect(explicit, names(raw)) else names(raw)[vapply(names(raw), function(c) {
+    x <- raw[[c]][!is.na(raw[[c]])]
+    length(x) > 0 && mean(is_numlike(x)) >= 0.5 && !grepl(id_like, tolower(c))
+  }, logical(1))]
+  tally <- bind_rows(lapply(vcols, function(c) {
+    x <- raw[[c]]
+    mk <- !is.na(x) & !is_numlike(x)
+    tb <- sort(table(x[mk]), decreasing = TRUE)
+    data.frame(column = c, rows = length(x), missing = sum(is.na(x)), markers = sum(mk),
+               missing_or_markers = sum(is.na(x) | mk),
+               marker_values = if (length(tb)) paste(head(sprintf("%s (%d)", names(tb), tb), 6), collapse = "; ") else "-",
+               stringsAsFactors = FALSE)
+  }))
+  cats <- names(raw)[vapply(names(raw), function(c) {
+    x <- unique(raw[[c]][!is.na(raw[[c]])])
+    !c %in% vcols && length(x) >= 2 && length(x) <= 60 && mean(is.na(as_num(x))) > 0.5
+  }, logical(1))]
+  list(ok = TRUE, path = p, others = setdiff(basename(readable), basename(p)), rows_read = n0,
+       rows_kept = nrow(raw), tally = tally, explicit = length(explicit) > 0,
+       missing_cols = setdiff(explicit, names(raw)),
+       cats = lapply(stats::setNames(cats, cats), function(c) sort(unique(raw[[c]][!is.na(raw[[c]])]))))
+})
+local({
+  zero_flag <- sum(std_tally$flagged_holding_0)
+  if (!raw_res$ok) {
+    sop_add(1, "Missing / suppressed counts match raw", "REVIEW", raw_res$msg, "#raw")
+  } else if (raw_res$explicit && length(raw_res$missing_cols) == 0) {
+    r <- sum(raw_res$tally$missing_or_markers); s <- sum(std_tally$missing_or_flagged)
+    sop_add(1, "Missing / suppressed counts match raw", if (r == s && !zero_flag) "PASS" else "WARN",
+            sprintf("raw missing + markers = %s; standard missing or flagged = %s%s", format(r, big.mark = ","),
+                    format(s, big.mark = ","), if (zero_flag) sprintf("; %d flagged cells hold 0", zero_flag) else ""), "#raw")
+  } else {
+    sop_add(1, "Missing / suppressed counts match raw", if (zero_flag) "WARN" else "REVIEW",
+            sprintf("tallies shown for %s; set `raw_filter` and `raw_value_cols` to assert the match%s",
+                    basename(raw_res$path), if (zero_flag) sprintf("; %d flagged cells hold 0", zero_flag) else ""), "#raw")
+  }
+})
+
+# ---------------------------------------------------------------------------
+# SOP 2. Every date present for every stratum; imputation flagged
+# ---------------------------------------------------------------------------
+series_keys <- c("geography", roles$demo)
+completeness <- local({
+  if (length(DATES_ALL) < 2) return(NULL)
+  s <- dat %>% transmute(across(all_of(series_keys)), t = safe_date(time)) %>%
+    filter(!is.na(t)) %>% distinct()
+  s$idx <- match(s$t, DATES_ALL)
+  s %>% group_by(across(all_of(series_keys))) %>%
+    summarise(first = min(t), last = max(t), n_dates = n(),
+              expected = max(idx) - min(idx) + 1L, .groups = "drop") %>%
+    mutate(missing_dates = expected - n_dates,
+           starts_late = first > min(DATES_ALL), ends_early = last < max(DATES_ALL))
+})
+strata_gaps <- local({
+  if (!length(roles$demo)) return(NULL)
+  combos <- dat %>% distinct(across(all_of(roles$demo))) %>% nrow()
+  dat %>% distinct(across(all_of(series_keys))) %>% count(geography, name = "strata") %>%
+    filter(strata < combos) %>% mutate(of = combos)
+})
+unflagged_na <- bind_rows(lapply(roles$values, function(m) {
+  v <- dat[[m]]; f <- flagged_vec(dat, m)
+  data.frame(column = m, missing_not_flagged = sum(is.na(v) & !f),
+             flagged_values = { t <- sort(table(v[f & !is.na(v)]), decreasing = TRUE)
+                                if (length(t)) paste(head(sprintf("%s (%d)", names(t), t), 4), collapse = "; ") else "-" },
+             stringsAsFactors = FALSE)
+}))
+local({
+  gaps <- if (is.null(completeness)) 0 else sum(completeness$missing_dates)
+  ns   <- if (is.null(completeness)) 0 else sum(completeness$missing_dates > 0)
+  st   <- if (is.null(strata_gaps)) 0 else nrow(strata_gaps)
+  zero <- sum(std_tally$flagged_holding_0)
+  det <- c(sprintf("%s missing dates inside %d series", format(gaps, big.mark = ","), ns),
+           if (st) sprintf("%d geographies lack some strata", st),
+           sprintf("%s missing values with no flag", format(sum(unflagged_na$missing_not_flagged), big.mark = ",")),
+           if (zero) sprintf("%d flagged cells hold 0", zero))
+  sop_add(2, "All dates for all strata; imputed values flagged",
+          if (is.null(completeness)) "REVIEW" else if (gaps || st || zero) "WARN"
+          else if (sum(unflagged_na$missing_not_flagged)) "REVIEW" else "PASS",
+          paste(det, collapse = "; "), "#completeness")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 3. Age categories against the project spec
+# ---------------------------------------------------------------------------
+AGE_SPEC <- c("0-4", "5-17", "18-49", "50-64", "65+")   # CLAUDE.md
+age_bounds <- function(s) {
+  x <- tolower(trimws(s))
+  x <- gsub("–|—", "-", x)
+  x <- gsub("≥", ">=", gsub("≤", "<=", x))
+  x <- trimws(gsub("\\s+", " ", gsub("years?|yrs?|ages?|old", "", x)))
+  n <- as.numeric(regmatches(x, gregexpr("[0-9]+", x))[[1]])
+  if (grepl("^[0-9]+ ?(-|to) ?[0-9]+$", x)) return(c(n[1], n[2]))
+  if (grepl("^[0-9]+ ?(\\+|and (over|older|up)|or (older|more))$", x)) return(c(n[1], Inf))
+  if (grepl("^>= ?[0-9]+$", x)) return(c(n[1], Inf))
+  if (grepl("^> ?[0-9]+$", x)) return(c(n[1] + 1, Inf))
+  if (grepl("^(<=) ?[0-9]+$", x)) return(c(0, n[1]))
+  if (grepl("^(<|under|less than) ?[0-9]+$", x)) return(c(0, n[1] - 1))
+  if (grepl("^[0-9]+$", x)) return(c(n[1], n[1]))
+  c(NA, NA)
+}
+age_res <- local({
+  if (!"age" %in% names(dat)) return(NULL)
+  lv <- sort(unique(as.character(stats::na.omit(dat$age))))
+  tot <- intersect(OVERALL_LABELS, lv)
+  bands <- setdiff(lv, tot)
+  b <- t(vapply(bands, age_bounds, numeric(2)))
+  tab <- data.frame(label = bands, lo = if (length(bands)) b[, 1] else numeric(),
+                    hi = if (length(bands)) b[, 2] else numeric(), stringsAsFactors = FALSE)
+  # A band is in spec when its range equals a spec band, whatever its wording.
+  spec_b <- t(vapply(AGE_SPEC, age_bounds, numeric(2)))
+  spec_key <- paste(spec_b[, 1], spec_b[, 2])
+  tab$spec_band <- AGE_SPEC[match(paste(tab$lo, tab$hi), spec_key)]
+  tab$in_spec <- !is.na(tab$spec_band)
+  tab$spec_band[is.na(tab$spec_band)] <- ""
+  parsed <- tab[!is.na(tab$lo), , drop = FALSE]
+  dup <- parsed %>% group_by(lo, hi) %>% filter(n() > 1) %>%
+    summarise(labels = paste(label, collapse = " = "), .groups = "drop")
+  ov <- character()
+  if (nrow(parsed) > 1) {
+    for (i in seq_len(nrow(parsed) - 1)) for (j in (i + 1):nrow(parsed)) {
+      a <- parsed[i, ]; z <- parsed[j, ]
+      if (a$lo == z$lo && a$hi == z$hi) next
+      nested <- (a$lo >= z$lo && a$hi <= z$hi) || (z$lo >= a$lo && z$hi <= a$hi)
+      if (!nested && a$lo <= z$hi && z$lo <= a$hi) ov <- c(ov, paste(a$label, "/", z$label))
+    }
+  }
+  list(levels = lv, totals = tot, tab = tab, unparsed = tab$label[is.na(tab$lo)],
+       dup = dup, overlaps = ov, off_spec = tab$label[!tab$in_spec & !is.na(tab$lo)],
+       reworded = tab$label[tab$in_spec & tab$label != tab$spec_band])
+})
+local({
+  if (is.null(age_res)) return(sop_add(3, "Age categories fit the project spec", "PASS", "no age column", "#age"))
+  a <- age_res
+  warn <- c(if (length(a$totals) > 1) sprintf("both %s used", paste(a$totals, collapse = " and ")),
+            if (!length(a$totals)) "no all-ages level (Overall)",
+            if (nrow(a$dup)) sprintf("same band written two ways: %s", paste(a$dup$labels, collapse = "; ")),
+            if (length(a$unparsed)) sprintf("labels not read as an age range: %s", some(a$unparsed)),
+            if (length(a$overlaps)) sprintf("overlapping bands: %s", some(a$overlaps, 3)))
+  rev <- c(if (length(a$off_spec)) sprintf("bands not in the CLAUDE.md spec: %s", some(a$off_spec, 8)),
+           if (length(a$reworded)) sprintf("spec bands worded differently: %s", some(a$reworded, 5)))
+  sop_add(3, "Age categories fit the project spec", if (length(warn)) "WARN" else if (length(rev)) "REVIEW" else "PASS",
+          paste(c(warn, rev, if (!length(warn) && !length(rev)) "all bands in spec"), collapse = "; "), "#age")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 4. Date conventions
+# ---------------------------------------------------------------------------
+date_res <- local({
+  d <- DATES_ALL
+  school <- grepl("school|exemption", SRC_NAME) || "grade" %in% names(dat)
+  bad <- switch(CADENCE,
+    weekly    = d[as.POSIXlt(d)$wday != 6],
+    monthly   = d[d != last_of_month(d)],
+    quarterly = d[d != last_of_month(d) | !(as.POSIXlt(d)$mon + 1) %in% c(3, 6, 9, 12)],
+    annual    = d[!format(d, "%m-%d") %in% c("12-31", if (school) "09-01")],
+    d[0])
+  rule <- switch(CADENCE, weekly = "Saturday ending the week", monthly = "last day of the month",
+                 quarterly = "last day of the quarter",
+                 annual = if (school) "YYYY-12-31 (YYYY-09-01 accepted for school-year data)" else "YYYY-12-31",
+                 "none (cadence not detected)")
+  wd <- if (length(d)) sort(table(weekdays(d)), decreasing = TRUE) else NULL
+  list(bad = bad, rule = rule, future = d[d > Sys.Date()], weekdays = wd,
+       unparsed = sum(is.na(safe_date(dat$time))),
+       bad_rows = sum(safe_date(dat$time) %in% bad))
+})
+local({
+  r <- date_res
+  st <- if (r$unparsed || length(r$bad)) "FAIL" else if (CADENCE %in% c("irregular", "single") || length(r$future)) "WARN" else "PASS"
+  det <- c(sprintf("cadence %s, rule: %s", CADENCE, r$rule),
+           if (length(r$bad)) sprintf("%d dates (%s rows) break the rule, e.g. %s", length(r$bad),
+                                      format(r$bad_rows, big.mark = ","), some(r$bad, 3)),
+           if (r$unparsed) sprintf("%d rows with a time that is not YYYY-mm-dd", r$unparsed),
+           if (length(r$future)) sprintf("%d dates in the future", length(r$future)))
+  sop_add(4, "Dates: weekly Saturday, monthly/yearly last day", st, paste(det, collapse = "; "), "#date-checks")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 5. Category labels consistent with other PopHIVE datasets
+# ---------------------------------------------------------------------------
+norm_label <- function(x) gsub("[^a-z0-9+<>-]", "", gsub("years?|yrs?", "", tolower(gsub("–", "-", x))))
+cat_res <- local({
+  cols <- roles$demo
+  if (!length(cols)) return(list(skipped = "no stratifier columns"))
+  if (!isTRUE(params$compare_categories)) return(list(skipped = "`compare_categories` is off"))
+  # Compare only with the other standard files of the bundles this source
+  # feeds (their process.json source_files): those are the files it is
+  # combined with, so their labels are the ones that have to match.
+  data_dir <- file.path(PROJECT_ROOT, "data")
+  feeds <- character(); files <- character()
+  for (bp in Sys.glob(file.path(data_dir, "bundle_*", "process.json"))) {
+    sf <- tryCatch(names(jsonlite::read_json(bp)$source_files), error = function(e) character())
+    mine_listed <- IS_BUNDLE && basename(dirname(bp)) == SRC_NAME || any(startsWith(sf, paste0(SRC_NAME, "/")))
+    if (!mine_listed) next
+    feeds <- c(feeds, basename(dirname(bp)))
+    files <- c(files, file.path(data_dir, sf[!startsWith(sf, paste0(SRC_NAME, "/"))]))
+  }
+  if (!length(feeds)) return(list(skipped = sprintf("%s is not listed in any bundle's source_files", SRC_NAME)))
+  files <- unique(files[file.exists(files) & grepl("\\.csv(\\.gz)?$", files)])
+  if (!length(files)) return(list(skipped = sprintf("the bundles it feeds (%s) read no other source", paste(unique(feeds), collapse = ", "))))
+  files <- files[file.size(files) < 60e6]
+  hdr <- lapply(files, function(f) tryCatch(names(vroom(f, n_max = 0, col_types = cols(.default = "c"),
+                                                         show_col_types = FALSE)), error = function(e) character()))
+  out <- list()
+  for (col in cols) {
+    use <- files[vapply(hdr, function(h) col %in% h, logical(1))]
+    other <- bind_rows(lapply(use, function(f) {
+      x <- tryCatch(vroom(f, col_select = all_of(col), col_types = cols(.default = "c"),
+                          show_col_types = FALSE, progress = FALSE)[[1]], error = function(e) character())
+      lv <- unique(stats::na.omit(x))
+      if (length(lv)) data.frame(dataset = basename(dirname(dirname(f))), level = lv, stringsAsFactors = FALSE)
+    }))
+    mine <- sort(unique(as.character(stats::na.omit(dat[[col]]))))
+    if (!nrow(other)) { out[[col]] <- list(n_other = 0, mine = mine); next }
+    use_n <- other %>% distinct() %>% count(level, name = "datasets")
+    tab <- data.frame(level = mine, stringsAsFactors = FALSE) %>%
+      left_join(use_n, by = "level") %>% mutate(datasets = coalesce(datasets, 0L))
+    tab$similar_elsewhere <- vapply(tab$level, function(l) {
+      hit <- setdiff(use_n$level[norm_label(use_n$level) == norm_label(l)], l)
+      if (length(hit)) paste(hit, collapse = " | ") else ""
+    }, character(1))
+    out[[col]] <- list(n_other = length(unique(other$dataset)), tab = tab,
+                       common = use_n %>% arrange(desc(datasets)) %>% head(15))
+  }
+  list(skipped = NULL, cols = out, feeds = unique(feeds), n_files = length(files))
+})
+no_total <- roles$demo[vapply(roles$demo, function(c) {
+  lv <- unique(stats::na.omit(dat[[c]])); length(lv) > 1 && !any(OVERALL_LABELS %in% lv)
+}, logical(1))]
+local({
+  if (!is.null(cat_res$skipped)) {
+    return(sop_add(5, "Other categories consistent with PopHIVE", if (length(no_total)) "WARN" else "REVIEW",
+                   paste(c(cat_res$skipped, if (length(no_total)) sprintf("no all-groups level in: %s", some(no_total))), collapse = "; "),
+                   "#consistency"))
+  }
+  variants <- unlist(lapply(names(cat_res$cols), function(c) {
+    t <- cat_res$cols[[c]]$tab; if (is.null(t)) return(NULL)
+    t <- t[nzchar(t$similar_elsewhere), ]
+    if (nrow(t)) sprintf("%s: %s vs %s", c, t$level, t$similar_elsewhere)
+  }))
+  unique_lv <- unlist(lapply(names(cat_res$cols), function(c) {
+    t <- cat_res$cols[[c]]$tab; if (is.null(t)) return(NULL)
+    if (any(t$datasets > 0)) t$level[t$datasets == 0 & !nzchar(t$similar_elsewhere)]
+  }))
+  det <- c(if (length(variants)) sprintf("spelled differently elsewhere: %s", some(variants, 3)),
+           if (length(unique_lv)) sprintf("labels no other dataset uses: %s", some(unique_lv, 6)),
+           if (length(no_total)) sprintf("no all-groups level in: %s", some(no_total)),
+           "check every recoding from the raw labels by hand")
+  sop_add(5, "Other categories consistent with PopHIVE",
+          if (length(variants) || length(no_total)) "WARN" else "REVIEW", paste(det, collapse = "; "), "#consistency")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 6. Percentages per 100
+# ---------------------------------------------------------------------------
+pct_res <- bind_rows(lapply(roles$values, function(m) {
+  e <- mi_entry(m)$e
+  u <- paste(mtext(e$unit), mtext(e$measure_type))
+  by_info <- grepl("percent|%", u, ignore.case = TRUE) && !grepl("percent change|percentile", u, ignore.case = TRUE)
+  by_name <- grepl("(^|_)(pct|percent)(_|$)", m) && !grepl("(^|_)pct_[0-9]+$|percentile|sample_size", m)
+  if (!by_info && !by_name) return(NULL)
+  v <- dat[[m]][!is.na(dat[[m]])]
+  if (!length(v)) return(NULL)
+  status <- if (min(v) < 0 || max(v) > 100) "FAIL: outside 0-100" else
+    if (max(v) <= 1) "WARN: never above 1 (per 1, or a percent that is always small?)" else "PASS"
+  data.frame(column = m, why = if (by_info) paste("unit:", trimws(u)) else "name", min = min(v),
+             median = stats::median(v), max = max(v), status = status, stringsAsFactors = FALSE)
+}))
+local({
+  if (!nrow(pct_res)) return(sop_add(6, "Percentages per 100, not per 1", "PASS", "no percent columns (by unit or name)", "#percent"))
+  bad <- pct_res$column[pct_res$status != "PASS"]
+  sop_add(6, "Percentages per 100, not per 1",
+          if (any(startsWith(pct_res$status, "FAIL"))) "FAIL" else if (length(bad)) "WARN" else "PASS",
+          if (length(bad)) sprintf("check %s", some(bad)) else sprintf("%d percent columns all within 0-100 and above 1", nrow(pct_res)),
+          "#percent")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 7. Plots: automatic scan for gaps, flat runs, jumps and outliers
+# ---------------------------------------------------------------------------
+# Each finding is one row: where (geography, measure), what (issue), when
+# (start/end dates, so plots can mark it) and a plain-language sentence.
+GEO_NAMES <- local({
+  p <- file.path(PROJECT_ROOT, "resources", "all_fips.csv.gz")
+  if (!file.exists(p)) return(character())
+  f <- vroom(p, col_types = cols(.default = "c"), show_col_types = FALSE)
+  stats::setNames(f$geography_name, f$geography)
+})
+geo_name <- function(g) {
+  nm <- unname(GEO_NAMES[as.character(g)])   # territories have no name in all_fips
+  ifelse(is.na(nm), g, nm)
+}
+period_word <- function(n, cadence = CADENCE) {
+  u <- switch(cadence, daily = "day", weekly = "week", monthly = "month",
+              quarterly = "quarter", annual = "year", "period")
+  sprintf("%d %s%s", n, u, if (n == 1) "" else "s")
+}
+fmt_v <- function(x) format(signif(x, 3), big.mark = ",", scientific = FALSE, trim = TRUE)
+ISSUES <- c("Gap", "Flat run", "Jump", "Outlier", "Erratic")
+
+anom_series <- local({
+  d <- dat %>% filter(nchar(geography) == 2)
+  if (length(roles$demo)) d <- hold_overall(d, roles$demo)
+  if (!nrow(d)) return(data.frame())
+  bind_rows(lapply(roles$values, function(m) {
+    fl <- flagged_vec(d, m); v <- d[[m]]; v[fl] <- NA
+    data.frame(geography = d$geography, measure = m, t = safe_date(d$time), v = v, fl = fl, stringsAsFactors = FALSE)
+  })) %>% filter(!is.na(t))
+})
+# The dates each measure reports on, in any row of the file. Gaps are counted
+# and lines are broken against these, not against every date in the file, so
+# a monthly measure in a file that also has weekly ones is not all gaps.
+MEASURE_DATES <- bind_rows(lapply(roles$values, function(m) {
+  t <- safe_date(dat$time[!is.na(dat[[m]]) | flagged_vec(dat, m)])
+  data.frame(measure = rep(m, length(unique(t[!is.na(t)]))), time = sort(unique(t[!is.na(t)])), stringsAsFactors = FALSE)
+}))
+anom <- local({
+  if (!nrow(anom_series)) return(data.frame())
+  grid <- split(MEASURE_DATES$time, MEASURE_DATES$measure)
+  cads <- lapply(grid, cadence_of)
+  out <- list()
+  hit <- function(g, m, issue, start, end, detail) out[[length(out) + 1]] <<- data.frame(
+    geography = g, measure = m, issue = issue, start = start, end = end, detail = detail, stringsAsFactors = FALSE)
+  for (s in split(anom_series, list(anom_series$geography, anom_series$measure), drop = TRUE)) {
+    g <- s$geography[1]; m <- s$measure[1]
+    ok <- s[!is.na(s$v), ]
+    ok <- ok[order(ok$t), ]
+    if (nrow(ok) < 4) next
+    # Gap: periods with neither a value nor a suppression flag between two
+    # values (a suppressed period is accounted for, not missing)
+    pr <- s[!is.na(s$v) | s$fl, ]
+    pr <- pr[order(pr$t), ]
+    idx <- match(pr$t, grid[[m]])
+    for (i in which(diff(idx) > 1))
+      hit(g, m, "Gap", pr$t[i], pr$t[i + 1],
+          sprintf("No value for %s between %s and %s", period_word(diff(idx)[i] - 1, cads[[m]]), pr$t[i], pr$t[i + 1]))
+    # Flat run: the same non-zero value 6 or more times in a row
+    r <- rle(ok$v); ends <- cumsum(r$lengths)
+    for (k in which(r$lengths >= 6 & r$values != 0)) {
+      a <- ends[k] - r$lengths[k] + 1
+      hit(g, m, "Flat run", ok$t[a], ok$t[ends[k]],
+          sprintf("Same value (%s) for %s in a row", fmt_v(r$values[k]), period_word(r$lengths[k], cads[[m]])))
+    }
+    # Jump: more than tenfold up or down from one period to the next
+    a <- head(ok$v, -1); b <- ok$v[-1]
+    for (i in which(a > 0 & b > 0 & (b / a > 10 | a / b > 10)))
+      hit(g, m, "Jump", ok$t[i], ok$t[i + 1],
+          sprintf("%s %.0f-fold in one step, from %s to %s", if (b[i] > a[i]) "Rose" else "Fell",
+                  max(b[i] / a[i], a[i] / b[i]), fmt_v(a[i]), fmt_v(b[i])))
+    # Outlier: a single value out of line with BOTH of its neighbours (3 times
+    # higher than the larger one, or a third of the smaller one), by more than
+    # a fifth of the series' usual range. Seasonal peaks rise and fall over
+    # several periods, so they are not flagged; a one-row typo is.
+    n <- nrow(ok)
+    if (n >= 3) {
+      rng <- diff(stats::quantile(ok$v, c(0.05, 0.95), names = FALSE))
+      i <- 2:(n - 1)
+      hi_n <- pmax(ok$v[i - 1], ok$v[i + 1]); lo_n <- pmin(ok$v[i - 1], ok$v[i + 1])
+      up <- ok$v[i] > 3 * hi_n & ok$v[i] - hi_n > 0.2 * rng
+      dn <- ok$v[i] < lo_n / 3 & lo_n - ok$v[i] > 0.2 * rng
+      ks <- i[(up | dn) & rng > 0]
+      # Many such swings make the series erratic rather than holding a few
+      # bad rows: report it once instead of marking every point.
+      if (length(ks) > max(3, 0.05 * n)) {
+        hit(g, m, "Erratic", ok$t[min(ks)], ok$t[max(ks)],
+            sprintf("%d one-period spikes or drops between %s and %s", length(ks), ok$t[min(ks)], ok$t[max(ks)]))
+      } else for (k in ks)
+        hit(g, m, "Outlier", ok$t[k], ok$t[k],
+            sprintf("%s, between %s and %s", fmt_v(ok$v[k]), fmt_v(ok$v[k - 1]), fmt_v(ok$v[k + 1])))
+    }
+  }
+  bind_rows(out)
+})
+# The series with the most findings, plotted in the time series section
+ANOM_TOP <- if (nrow(anom)) anom %>% count(geography, measure, sort = TRUE) %>% head(8) else data.frame()
+local({
+  n <- if (nrow(anom)) table(factor(anom$issue, ISSUES)) else integer()
+  n <- n[n > 0]
+  sop_add(7, "Plots: gaps, outliers, jumps", "REVIEW",
+          paste(c(if (length(n)) sprintf("%d series flagged (%s)", nrow(distinct(anom, geography, measure)),
+                                        paste(sprintf("%d %s", n, tolower(names(n))), collapse = ", "))
+                  else "automatic scan found nothing",
+                  "look at the time series and maps"), collapse = "; "), "#timeseries")
+})
+
+# Standard format (CLAUDE.md, not an SOP item): FIPS codes and unique rows
+local({
+  bad_geo <- unique(dat$geography[!grepl("^[0-9]{2}$|^[0-9]{5}$", dat$geography)])
+  dups <- dat %>% count(across(all_of(c(roles$id, roles$demo)))) %>% filter(n > 1)
+  det <- c(if (length(bad_geo)) sprintf("geography codes that are not 2- or 5-digit FIPS: %s", some(bad_geo)),
+           if (nrow(dups)) sprintf("%s duplicate geography/time/stratifier keys", format(nrow(dups), big.mark = ",")))
+  sop_add(11, "Standard format: FIPS codes, one row per key (CLAUDE.md)", if (length(det)) "FAIL" else "PASS",
+          if (length(det)) paste(det, collapse = "; ") else "all geography codes are FIPS; no duplicate rows", "#sop")
+})
+
+# ---------------------------------------------------------------------------
+# SOP 8 and 10. measure_info.json and its _sources
+# ---------------------------------------------------------------------------
+REQ_SRC <- c("name", "url", "organization", "organization_url", "description", "restrictions")
+mi_res <- local({
+  if (is.null(mi)) return(NULL)
+  rows <- bind_rows(lapply(roles$values, function(m) {
+    h <- mi_entry(m); e <- h$e
+    miss <- c(if (!nzchar(mtext(e$short_name))) "short_name",
+              if (!nzchar(mtext(e$measure_type))) "measure_type",
+              if (!nzchar(mtext(e$unit))) "unit",
+              if (!nzchar(mtext(e$short_description)) && !nzchar(mtext(e$description)) &&
+                  !nzchar(mtext(e$long_description))) "description",
+              if (!length(e$sources) && !length(e$source_id)) "sources")
+    data.frame(column = m, entry = h$how, short_name = mtext(e$short_name), measure_type = mtext(e$measure_type),
+               unit = mtext(e$unit),
+               sources = paste(unlist(lapply(e$sources, function(s) if (is.list(s)) s$id else s)), collapse = ", "),
+               description = substr(mtext(if (!is.null(e$short_description)) e$short_description else e$description), 1, 160),
+               missing_fields = if (is.null(e)) "no entry" else paste(miss, collapse = ", "),
+               stringsAsFactors = FALSE)
+  }))
+  folder_cols <- unique(unlist(lapply(list.files(file.path(SRC_DIR, "standard"), pattern = "\\.(csv\\.gz|csv|parquet)$", full.names = TRUE),
+    function(f) tryCatch(if (grepl("parquet$", f)) names(arrow::read_parquet(f, as_data_frame = FALSE))
+                         else names(read_standard_header(f)), error = function(e) character()))))
+  orphans <- mi_keys[!grepl("{", mi_keys, fixed = TRUE) & !grepl("|", mi_keys, fixed = TRUE) & !mi_keys %in% folder_cols]
+  srcs <- mi[["_sources"]]
+  src_tab <- if (length(srcs)) bind_rows(lapply(names(srcs), function(id) {
+    s <- srcs[[id]]
+    data.frame(id = id, name = mtext(s$name), organization = mtext(s$organization),
+               restrictions = mtext(s$restrictions), description = mtext(s$description),
+               missing_fields = paste(REQ_SRC[!vapply(REQ_SRC, function(f) nzchar(mtext(s[[f]])), logical(1))], collapse = ", "),
+               stringsAsFactors = FALSE)
+  })) else data.frame()
+  list(rows = rows, orphans = orphans, sources = src_tab)
+})
+local({
+  if (is.null(mi_res)) {
+    sop_add(8, "measure_info.json: descriptions, units, source, restrictions", "FAIL", "no measure_info.json two folders above the data file", "#measureinfo")
+    sop_add(10, "First _sources description covers the whole source", "REVIEW", "no measure_info.json", "#sources")
+    return(invisible())
+  }
+  gaps <- mi_res$rows$column[nzchar(mi_res$rows$missing_fields)]
+  sgaps <- if (nrow(mi_res$sources)) mi_res$sources$id[nzchar(mi_res$sources$missing_fields)] else character()
+  det <- c(if (length(gaps)) sprintf("entries missing fields: %s", some(gaps)),
+           if (!nrow(mi_res$sources)) "no _sources block",
+           if (length(sgaps)) sprintf("_sources missing fields: %s", some(sgaps)),
+           if (length(mi_res$orphans)) sprintf("entries with no column in standard/: %s", some(mi_res$orphans)),
+           "read every entry against the source's documentation")
+  sop_add(8, "measure_info.json: descriptions, units, source, restrictions",
+          if (length(gaps) || length(sgaps) || !nrow(mi_res$sources)) "FAIL" else if (length(mi_res$orphans)) "WARN" else "REVIEW",
+          paste(det, collapse = "; "), "#measureinfo")
+  s <- mi_res$sources
+  if (nrow(s) <= 1) {
+    sop_add(10, "First _sources description covers the whole source", "PASS",
+            if (nrow(s)) "one source only" else "no _sources", "#sources")
+  } else {
+    first <- tolower(s$description[1])
+    not_named <- s$id[-1][!vapply(seq_len(nrow(s))[-1], function(i) {
+      keys <- tolower(c(s$name[i], s$organization[i], s$id[i]))
+      any(nzchar(keys) & vapply(keys, function(k) grepl(k, first, fixed = TRUE), logical(1)))
+    }, logical(1))]
+    sop_add(10, "First _sources description covers the whole source",
+            if (nchar(first) < 150 || length(not_named)) "WARN" else "REVIEW",
+            paste(c(sprintf("%d sources; only the first (%s) description is shown", nrow(s), s$id[1]),
+                    if (nchar(first) < 150) "first description is under 150 characters",
+                    if (length(not_named)) sprintf("it does not mention: %s", some(not_named))), collapse = "; "),
+            "#sources")
+  }
+})
+
+# ---------------------------------------------------------------------------
+# SOP 9. process.json format
+# ---------------------------------------------------------------------------
+proc_res <- local({
+  p <- file.path(SRC_DIR, "process.json")
+  if (!file.exists(p)) return(list(checks = data.frame(check = "process.json exists", result = "FAIL", stringsAsFactors = FALSE)))
+  txt <- paste(readLines(p, warn = FALSE), collapse = "\n")
+  pj <- tryCatch(jsonlite::fromJSON(txt, simplifyVector = FALSE), error = function(e) e)
+  if (inherits(pj, "error")) return(list(checks = data.frame(check = "process.json parses", result = paste("FAIL:", conditionMessage(pj)), stringsAsFactors = FALSE)))
+  want_type <- if (IS_BUNDLE) "bundle" else "source"
+  want_script <- if (IS_BUNDLE) "build.R" else "ingest.R"
+  sc <- if (length(pj$scripts)) pj$scripts[[1]] else list()
+  log <- mtext(sc$last_status$log)
+  chk <- function(lbl, ok, detail = "") data.frame(check = lbl, result = paste0(if (ok) "PASS" else "FAIL", if (nzchar(detail)) paste0(": ", detail)), stringsAsFactors = FALSE)
+  rows <- rbind(
+    chk("name matches the folder", identical(pj$name, SRC_NAME), sprintf("name = %s", mtext(pj$name))),
+    chk(sprintf("type is \"%s\"", want_type), identical(pj$type, want_type), sprintf("type = %s", mtext(pj$type))),
+    chk(sprintf("first script is %s", want_script), identical(sc$path, want_script), sprintf("path = %s", mtext(sc$path))),
+    chk("script exists", file.exists(file.path(SRC_DIR, want_script))),
+    chk("last run succeeded", isTRUE(sc$last_status$success), mtext(sc$last_run)),
+    data.frame(check = "last run log has no warnings or errors",
+               result = if (grepl("warn|error", log, ignore.case = TRUE)) paste("WARN:", substr(log, 1, 200)) else "PASS",
+               stringsAsFactors = FALSE),
+    data.frame(check = "no absolute paths in the recorded state",
+               result = if (grepl("\"[A-Za-z]:[/\\\\]|\"/Users/|\"/home/", txt)) "WARN" else "PASS", stringsAsFactors = FALSE),
+    if (!IS_BUNDLE) chk("raw_state recorded", !is.null(pj$raw_state) || length(grep("state", names(pj))) > 0),
+    if (IS_BUNDLE) chk("source_files listed and present", length(pj$source_files) > 0 &&
+                         all(file.exists(file.path(dirname(SRC_DIR), names(pj$source_files)))),
+                       some(names(pj$source_files)[!file.exists(file.path(dirname(SRC_DIR), names(pj$source_files)))]))
+  )
+  list(checks = rows)
+})
+local({
+  r <- proc_res$checks$result
+  sop_add(9, "process.json properly formatted",
+          if (any(startsWith(r, "FAIL"))) "FAIL" else if (any(startsWith(r, "WARN"))) "WARN" else "PASS",
+          paste(c(proc_res$checks$check[!startsWith(r, "PASS")], if (all(startsWith(r, "PASS"))) "all checks pass"), collapse = "; "),
+          "#process")
+})
+SOP <- SOP[order(SOP$item), ]
 ```
 
-## Format checks
+# QC SOP checklist {#sop}
 
-```{r overview-format-checks, results='asis'}
-# Basic standard-format sanity checks on the id columns.
-bad_geo <- dat$geography[!grepl("^[0-9]{2}$|^[0-9]{5}$", dat$geography)]
-cat(sprintf("- Geography codes are valid FIPS (2- or 5-digit): %s\n",
-            if (length(bad_geo) == 0) "PASS" else
-              sprintf("FAIL (%d bad, e.g. %s)", length(bad_geo),
-                      paste(head(unique(bad_geo), 5), collapse=", "))))
-parsed <- suppressWarnings(as.Date(dat$time))
-cat(sprintf("- Time parses as YYYY-mm-dd date: %s\n",
-            if (!any(is.na(parsed))) "PASS" else
-              sprintf("FAIL (%d unparseable)", sum(is.na(parsed)))))
-dups <- dat %>% count(across(all_of(c(roles$id, roles$demo)))) %>% filter(n > 1)
-cat(sprintf("- Unique rows per geography/time/demographics: %s\n",
-            if (nrow(dups) == 0) "PASS" else sprintf("FAIL (%d duplicate keys)", nrow(dups))))
+One line per item of the team's "Quality control on new data" SOP. **PASS** and
+**FAIL** come from the checks below; **WARN** needs a look; **REVIEW** means
+the item needs a person's judgment even when nothing was flagged. Follow the
+link for the detail.
+
+```{r sop-summary, results='asis', echo=FALSE}
+cat(sprintf("**File:** `%s`, %s rows, %d columns, %s to %s\n\n", params$data_file,
+            format(nrow(dat), big.mark = ","), ncol(dat),
+            if (length(DATES_ALL)) min(DATES_ALL) else "-", if (length(DATES_ALL)) max(DATES_ALL) else "-"))
+col_status <- function(s) {
+  colr <- c(PASS = "#1a7f37", FAIL = "#cf222e", WARN = "#bc4c00", REVIEW = "#0550ae")[s]
+  sprintf("<span style='color:%s;font-weight:bold'>%s</span>", colr, s)
+}
+print(kable(transmute(SOP, `#` = item, check = sprintf("[%s](%s)", check, section),
+                      status = col_status(status), detail),
+            escape = FALSE, row.names = FALSE))
 ```
 
-# 2. Demographic categories {#categories}
+# 1. Demographic categories {#categories}
 
 For every demographic variable, the number of categories and the categories
 themselves, compared to previous versions if available. 
@@ -410,7 +1027,64 @@ if (!is.null(old_label) && file.exists(old_path)) {
 }
 ```
 
-# 3. Missing / NA values {#missing}
+## Age categories {#age}
+
+Age bands against the project spec in CLAUDE.md (`r paste(AGE_SPEC, collapse = ", ")`,
+plus an all-ages level such as `Overall`). Sources often keep their own bands;
+what matters is that bands don't overlap, the same band isn't written two ways,
+and the labels match the bundle this source feeds.
+
+```{r age-detail, results='asis'}
+if (is.null(age_res)) {
+  cat("_No `age` column._\n")
+} else {
+  cat(sprintf("- **All-ages level:** %s\n", if (length(age_res$totals)) paste(age_res$totals, collapse = ", ") else "**none**"))
+  if (nrow(age_res$dup)) cat(sprintf("- **Same band written two ways:** %s\n", paste(age_res$dup$labels, collapse = "; ")))
+  if (length(age_res$overlaps)) cat(sprintf("- **Overlapping (not nested) bands:** %s\n", paste(age_res$overlaps, collapse = "; ")))
+  if (length(age_res$unparsed)) cat(sprintf("- **Not read as an age range:** %s\n", paste(age_res$unparsed, collapse = ", ")))
+  if (nrow(age_res$tab)) {
+    t <- age_res$tab[order(age_res$tab$lo, age_res$tab$hi), ]
+    t$range <- ifelse(is.na(t$lo), "?", ifelse(is.infinite(t$hi), paste0(t$lo, "+"), paste0(t$lo, "-", t$hi)))
+    print(kable(t[c("label", "range", "spec_band")], row.names = FALSE,
+                col.names = c("label", "range", "matching spec band"), caption = "Age bands"))
+  }
+}
+```
+
+## Consistency with other PopHIVE datasets {#consistency}
+
+Each category label in this file, with the number of other datasets using
+the same label for the same column. Only datasets in the same bundle are
+compared (the other files in the `source_files` of each bundle this source
+feeds), since those are the files it is combined with. A label no other
+dataset uses, or one spelled differently elsewhere, may need renaming. The raw
+file's own category columns are listed at the end, so each recoding from a raw
+label can be checked (e.g. "Medicaid + CHIP" must not become "Medicaid").
+
+```{r consistency-detail, results='asis'}
+if (length(no_total))
+  cat(sprintf("- **Stratifiers with no all-groups level** (Overall, Total, All, ...): %s\n\n", paste(no_total, collapse = ", ")))
+if (!is.null(cat_res$skipped)) {
+  cat(sprintf("_Comparison skipped: %s._\n", cat_res$skipped))
+} else {
+  cat(sprintf("Compared with %d standard files from: %s\n\n", cat_res$n_files, paste(cat_res$feeds, collapse = ", ")))
+  for (col in names(cat_res$cols)) {
+    r <- cat_res$cols[[col]]
+    cat(sprintf("\n**`%s`**: %s\n\n", col, if (r$n_other) sprintf("used by %d other datasets", r$n_other) else "no other dataset has this column"))
+    if (!is.null(r$tab)) {
+      print(kable(r$tab, row.names = FALSE, col.names = c("level", "other datasets using it", "similar label elsewhere")))
+      cat(sprintf("\nMost used labels for `%s` elsewhere: %s\n\n", col,
+                  paste(sprintf("%s (%d)", r$common$level, r$common$datasets), collapse = ", ")))
+    }
+  }
+}
+if (isTRUE(raw_res$ok) && length(raw_res$cats)) {
+  cat(sprintf("\n**Category columns in the raw file** (`%s`), for checking each recoding:\n\n", basename(raw_res$path)))
+  for (c in names(raw_res$cats)) cat(sprintf("- `%s`: %s\n", c, paste(raw_res$cats[[c]], collapse = " | ")))
+}
+```
+
+# 2. Missing / NA values {#missing}
 
 Per-column NA counts and percentages. For datasets that encode missingness with
 flag columns (e.g. `_suppressed`, `_not_collected`), value measures that are
@@ -437,7 +1111,6 @@ if (nrow(na_with) == 0) {
 if (!length(roles$flags)) {
   cat("_No flag columns in this dataset._\n")
 } else {
-  flag_parent <- sub(FLAG_RE, "", roles$flags)
   # Share of rows in which ANY of the given flag columns is 1.
   pct_any <- function(cols) {
     if (!length(cols)) return(0)
@@ -447,9 +1120,9 @@ if (!length(roles$flags)) {
     mean(hit)
   }
   fl <- bind_rows(lapply(roles$values, function(m) {
-    supp_cols <- roles$flags[flag_parent == m & grepl("suppress", roles$flags)]
-    miss_cols <- roles$flags[flag_parent == m &
-                               grepl("not_asked|not_collected|not_reported", roles$flags)]
+    fcs <- measure_flag_cols(m)
+    supp_cols <- fcs[grepl("suppress", fcs)]
+    miss_cols <- fcs[grepl("not_asked|not_collected|not_reported", fcs)]
     data.frame(variable = m,
                pct_not_asked  = pct_any(miss_cols),
                pct_suppressed = pct_any(supp_cols),
@@ -479,33 +1152,192 @@ if (!length(roles$flags)) {
 }
 ```
 
-# 4. National time series {#timeseries}
+## Raw against standard {#raw}
+
+The number of missing and suppressed values should match between the raw and
+standard files. Raw cells are counted as missing (empty or `NA`) or as markers
+(any text that is not a number, such as `*`, `<10` or `Suppressed`). Standard
+cells are counted as missing or flagged (a suppression flag of 1). Filters in
+`ingest.R` change the raw row count, so set `raw_filter` to the same filters
+and `raw_value_cols` to the raw value columns to turn this into a pass/fail
+check. Pivoting long raw data to wide can add empty cells for combinations
+the source never reported; account for those before calling a difference a bug.
+
+```{r raw-detail, results='asis'}
+if (!raw_res$ok) {
+  cat(sprintf("_%s_\n", raw_res$msg))
+} else {
+  cat(sprintf("- **Raw file:** `%s`%s\n", basename(raw_res$path),
+              if (length(raw_res$others)) sprintf(" (other raw files: %s)", some(raw_res$others)) else ""))
+  cat(sprintf("- **Raw rows:** %s read, %s after `raw_filter`%s\n", format(raw_res$rows_read, big.mark = ","),
+              format(raw_res$rows_kept, big.mark = ","), if (nzchar(params$raw_filter)) sprintf(" (`%s`)", params$raw_filter) else " (no filter set)"))
+  if (length(raw_res$missing_cols)) cat(sprintf("- **raw_value_cols not found in the raw file:** %s\n", paste(raw_res$missing_cols, collapse = ", ")))
+  cat(sprintf("- **Raw value columns:** %s\n\n", if (raw_res$explicit) "from `raw_value_cols`" else "guessed (mostly numeric columns)"))
+  if (nrow(raw_res$tally)) print(kable(raw_res$tally, row.names = FALSE, caption = "Raw value columns", format.args = list(big.mark = ",")))
+  cat(sprintf("\n**Totals:** raw missing + markers = %s; standard missing or flagged = %s\n\n",
+              format(sum(raw_res$tally$missing_or_markers), big.mark = ","),
+              format(sum(std_tally$missing_or_flagged), big.mark = ",")))
+}
+if (nrow(std_tally)) print(kable(std_tally, row.names = FALSE, caption = "Standard value columns", format.args = list(big.mark = ",")))
+if (sum(std_tally$flagged_holding_0))
+  cat("\n**Flagged cells holding 0:** a suppressed value must be left missing or set to a placeholder (usually 5), never 0.\n")
+```
+
+## Completeness: every date for every stratum {#completeness}
+
+A series is one geography with one combination of stratifiers. Within each
+series, every date between its first and last value should be present. If
+values are missing, decide whether to impute them and by which convention
+(often a placeholder of 5 for a suppressed `<10` or `1-10` cell); any imputed
+value needs a suppression flag column.
+
+```{r completeness-detail, results='asis'}
+cat(sprintf("- **Cadence:** %s, %d distinct dates from %s to %s\n", CADENCE, length(DATES_ALL),
+            if (length(DATES_ALL)) min(DATES_ALL) else "-", if (length(DATES_ALL)) max(DATES_ALL) else "-"))
+if (is.null(completeness)) {
+  cat("_Fewer than two dates, completeness not checked._\n")
+} else {
+  cat(sprintf("- **Series:** %s; with missing dates inside: %s (%s dates in all)\n",
+              format(nrow(completeness), big.mark = ","), format(sum(completeness$missing_dates > 0), big.mark = ","),
+              format(sum(completeness$missing_dates), big.mark = ",")))
+  cat(sprintf("- **Series starting after the first date:** %s; **ending before the last date:** %s\n\n",
+              format(sum(completeness$starts_late), big.mark = ","), format(sum(completeness$ends_early), big.mark = ",")))
+  worst <- completeness %>% filter(missing_dates > 0 | ends_early) %>%
+    arrange(desc(missing_dates), last) %>% head(25) %>% mutate(first = as.character(first), last = as.character(last))
+  if (nrow(worst)) print(kable(worst, row.names = FALSE, caption = "Series with gaps or that stop early (up to 25)"))
+}
+if (!is.null(strata_gaps) && nrow(strata_gaps)) {
+  print(kable(head(strata_gaps, 25), row.names = FALSE,
+              caption = sprintf("Geographies missing some stratifier combinations (%d in all, up to 25 shown)", nrow(strata_gaps))))
+}
+print(kable(unflagged_na, row.names = FALSE, caption = "Missing values with no flag, and the values flagged cells hold",
+            format.args = list(big.mark = ",")))
+```
+
+# 3. Dates {#date-checks}
+
+Weekly data uses the Saturday that ends the week; monthly and yearly data use
+the last day of the period (CLAUDE.md, Time Standards).
+
+```{r dates-detail, results='asis'}
+cat(sprintf("- **Cadence:** %s; **rule:** %s\n", CADENCE, date_res$rule))
+if (!is.null(date_res$weekdays))
+  cat(sprintf("- **Weekdays of the dates:** %s\n", paste(sprintf("%s (%d)", names(date_res$weekdays), date_res$weekdays), collapse = ", ")))
+cat(sprintf("- **Dates that break the rule:** %s\n", if (length(date_res$bad))
+  sprintf("%d (%s rows), e.g. %s", length(date_res$bad), format(date_res$bad_rows, big.mark = ","), some(date_res$bad, 6)) else "none"))
+cat(sprintf("- **Rows whose time is not YYYY-mm-dd:** %d\n", date_res$unparsed))
+cat(sprintf("- **Dates in the future:** %s\n", if (length(date_res$future)) some(date_res$future) else "none"))
+```
+
+# 4. Percentages {#percent}
+
+Value columns that are percents, by their `measure_info.json` unit or their
+name, should run 0-100 (per 100, not per 1).
+
+```{r percent-detail, results='asis'}
+if (!nrow(pct_res)) {
+  cat("_No percent columns found by unit or name. If a column is a percent, give it `\"unit\": \"Percent\"` in measure_info.json._\n")
+} else {
+  print(kable(pct_res, row.names = FALSE, digits = 4))
+}
+```
+
+# 5. Time series {#timeseries}
+
+## Automatic scan
+
+Every national and state series (stratifiers held at their overall level,
+suppressed values left out) was scanned for four patterns. Each is a lead to
+check, not proof of an error:
+
+| Pattern | What it is | Often means |
+|---|---|---|
+| **Gap** | periods with no value between two values | data dropped in the ingest (a failed join, a filter), or the source didn't report |
+| **Flat run** | the same non-zero value 6 or more times in a row | a value carried forward, a placeholder, or a stuck feed |
+| **Jump** | a tenfold rise or fall from one period to the next | a unit or scale change, a merged source, or a real outbreak |
+| **Outlier** | one value at least 3 times higher (or a third as low) as both values beside it | a typo or unit error in one row, or a real one-period spike |
+| **Erratic** | many such one-period spikes or drops in the same series | small numbers, or suppressed cells that carry no flag |
+
+```{r anomalies-detail, results='asis'}
+if (!nrow(anom)) {
+  cat("_The scan found none of these patterns._\n")
+} else {
+  # One row per measure; each cell says how many states show the pattern, and which
+  cell <- function(g) {
+    nm <- geo_name(unique(g))
+    if (!length(nm)) return("-")
+    paste0(length(nm), ": ", paste(head(nm, 4), collapse = ", "),
+           if (length(nm) > 4) sprintf(" +%d more", length(nm) - 4) else "")
+  }
+  smry <- bind_rows(lapply(sort(unique(anom$measure)), function(m) {
+    a <- anom[anom$measure == m, ]
+    row <- data.frame(measure = measure_label(m), stringsAsFactors = FALSE)
+    for (i in ISSUES) row[[i]] <- cell(a$geography[a$issue == i])
+    row
+  }))
+  print(kable(smry, row.names = FALSE,
+              caption = "Number of series (geographies) showing each pattern, by measure"))
+  cat(sprintf("\nThe %d series with the most findings are plotted below, with each finding marked.\n\n", nrow(ANOM_TOP)))
+}
+```
+
+```{r anomalies-plot, results='asis', fig.width=14, fig.height=if (nrow(ANOM_TOP)) ceiling(nrow(ANOM_TOP) / 2) * 2.8 + 1.4 else 1}
+if (nrow(ANOM_TOP)) {
+  key <- paste(ANOM_TOP$geography, ANOM_TOP$measure)
+  erratic <- with(anom[anom$issue == "Erratic", ], paste(geography, measure))
+  lab <- function(g, m) sprintf("%s: %s%s", geo_name(g), measure_label(m),
+                                ifelse(paste(g, m) %in% erratic, " [erratic]", ""))
+  ser <- ANOM_TOP %>% select(geography, measure) %>%
+    inner_join(MEASURE_DATES %>% rename(t = time), by = "measure", relationship = "many-to-many") %>%
+    left_join(anom_series, by = c("geography", "measure", "t"), relationship = "many-to-many") %>%
+    group_by(geography, measure) %>%
+    filter(any(!is.na(v)), t >= min(t[!is.na(v)]), t <= max(t[!is.na(v)])) %>% ungroup() %>%
+    mutate(series = factor(lab(geography, measure), levels = lab(ANOM_TOP$geography, ANOM_TOP$measure)))
+  f <- anom %>% filter(paste(geography, measure) %in% key) %>%
+    mutate(series = factor(lab(geography, measure), levels = levels(ser$series)),
+           issue = factor(issue, ISSUES))
+  # Erratic is a whole-series pattern, so it is named in the panel title
+  spans <- f %>% filter(issue %in% c("Gap", "Flat run"))
+  pts <- f %>% filter(issue %in% c("Jump", "Outlier")) %>%
+    left_join(ser %>% select(geography, measure, t, v), by = c("geography", "measure", "end" = "t"))
+  colr <- c("Gap" = "#cf222e", "Flat run" = "#bf8700", "Jump" = "#8250df", "Outlier" = "#0969da")
+  p <- ggplot(ser, aes(t, v)) +
+    geom_rect(data = spans, inherit.aes = FALSE,
+              aes(xmin = start, xmax = end, ymin = -Inf, ymax = Inf, fill = issue), alpha = 0.18) +
+    geom_line(linewidth = 0.5, na.rm = TRUE) +
+    geom_point(data = pts, aes(x = end, y = v, color = issue), size = 3, na.rm = TRUE) +
+    scale_fill_manual(values = colr, drop = FALSE, name = NULL) +
+    scale_color_manual(values = colr, drop = FALSE, name = NULL) +
+    facet_wrap(~series, scales = "free_y", ncol = 2) +
+    labs(x = NULL, y = NULL) +
+    theme_bw(base_size = 11) +
+    theme(legend.position = "top", strip.text = element_text(size = 10))
+  print(p)
+
+  # A table of many thousand rows takes pandoc minutes to convert
+  max_rows <- 500
+  cat(sprintf("\n<details><summary>%s findings, one per line</summary>\n\n",
+              if (nrow(anom) > max_rows) sprintf("First %d of %s", max_rows, format(nrow(anom), big.mark = ","))
+              else sprintf("All %d", nrow(anom))))
+  full <- anom %>% arrange(measure, geography, start) %>% head(max_rows) %>%
+    transmute(where = geo_name(geography), measure = measure_label(measure), pattern = issue, finding = detail)
+  print(kable(full, row.names = FALSE))
+  cat("\n</details>\n")
+}
+```
+
+## National
 
 Observations that were suppressed or not asked/collected (flagged 1 in a
-`_suppressed` / `_not_asked` / `_not_collected` column) are drawn as hollow points but dropped from the connecting
-line, so imputed zeros do not distort the trend.
+`_suppressed` / `_not_asked` / `_not_collected` column, or a general
+`suppressed_flag`) are drawn as hollow points but dropped from the connecting
+line, so imputed values do not distort the trend. The line also breaks where
+dates are missing or values are empty, so a gap shows as a break rather than a
+long straight segment.
 
 ```{r ts-helpers}
 plot_measures <- roles$values
 demo_cols <- roles$demo
-
-# Flag columns belonging to a given value measure (e.g. measure_suppressed).
-measure_flag_cols <- function(m) {
-  if (!length(roles$flags)) return(character(0))
-  roles$flags[sub(FLAG_RE, "", roles$flags) == m]
-}
-
-# Per-row logical: was this measure suppressed / not asked / not collected?
-# (any of the measure's flag columns equal to 1).
-flagged_vec <- function(d, m) {
-  fcs <- measure_flag_cols(m)
-  if (!length(fcs)) return(rep(FALSE, nrow(d)))
-  mat <- vapply(fcs, function(fc) {
-    v <- suppressWarnings(as.numeric(d[[fc]]))
-    !is.na(v) & v == 1
-  }, logical(nrow(d)))
-  rowSums(matrix(mat, nrow = nrow(d))) > 0
-}
 
 # Long-format a held subset and draw faceted trends. Flagged (suppressed /
 # not-asked) observations are shown as hollow points but excluded from the line.
@@ -522,16 +1354,29 @@ trend_plot <- function(d, color_col, title, subtitle = NULL, facet_col = NULL) {
 
   # Build the flagged indicator in the SAME row/measure order as val_long.
   flag_df <- as.data.frame(
-    vapply(plot_measures, function(m) flagged_vec(d, m), logical(nrow(d)))
+    lapply(stats::setNames(plot_measures, plot_measures), function(m) flagged_vec(d, m)),
+    check.names = FALSE
   )
-  names(flag_df) <- plot_measures
   flag_long <- bind_cols(d %>% select(all_of(keys)), flag_df) %>%
     pivot_longer(all_of(plot_measures), names_to = "measure", values_to = "flagged")
 
+  grp <- unique(c("measure", if (!is.null(color_col)) color_col, facet_cols))
   long <- val_long %>%
-    mutate(flagged = flag_long$flagged, time = as.Date(time)) %>%
-    filter(!is.na(value)) %>%
-    mutate(value_line = ifelse(flagged, NA_real_, value))  # NA breaks the line
+    mutate(flagged = flag_long$flagged, time = safe_date(time)) %>%
+    filter(!is.na(time))
+  if (!any(!is.na(long$value))) return(invisible(NULL))
+  # Add the dates a series skips (within its own first-to-last range, on the
+  # dates its measure reports on) as empty rows, so the line breaks there
+  # instead of bridging the gap.
+  long <- long %>% distinct(across(all_of(grp))) %>%
+    inner_join(MEASURE_DATES, by = "measure", relationship = "many-to-many") %>%
+    left_join(long, by = c(grp, "time"), relationship = "many-to-many") %>%
+    group_by(across(all_of(grp))) %>%
+    filter(any(!is.na(value)),
+           time >= min(time[!is.na(value)]), time <= max(time[!is.na(value)])) %>%
+    ungroup() %>%
+    mutate(flagged = flagged %in% TRUE,
+           value_line = ifelse(flagged, NA_real_, value))  # NA breaks the line
   if (nrow(long) == 0) return(invisible(NULL))
 
   p <- if (is.null(color_col)) ggplot(long, aes(x = time)) else
@@ -603,11 +1448,27 @@ nat <- dat %>% filter(geography == "00")
 if (nrow(nat) == 0) {
   cat("_No national (geography == \"00\") rows; skipping national trends._\n")
 } else {
-  plot_stratified_trends(nat, demo_cols, title_prefix = "National", header_tag = "h2")
+  plot_stratified_trends(nat, demo_cols, title_prefix = "National", header_tag = "h3")
 }
 ```
 
-# 5. Choropleth maps {#maps}
+## Random states
+
+Four randomly chosen states, stratifiers held at their overall level.
+
+```{r ts-states, results='asis', fig.width=14, fig.height=facet_height(length(roles$values))}
+st_geo <- sort(unique(dat$geography[nchar(dat$geography) == 2 & dat$geography != "00"]))
+if (!length(st_geo)) {
+  cat("_No state rows; skipping state trends._\n")
+} else {
+  pick <- sort(sample(st_geo, min(4, length(st_geo))))
+  sub <- hold_overall(dat %>% filter(geography %in% pick), demo_cols)
+  trend_plot(sub, "geography", "", sprintf("States: %s%s", paste(pick, collapse = ", "),
+                                           if (!is.null(held_subtitle(sub))) paste0(". ", held_subtitle(sub)) else ""))
+}
+```
+
+# 6. Choropleth maps {#maps}
 
 For up to `r params$n_map_measures` measures, each map shows 4 random years in a
 2&times;2 grid (overall demographics). Cells that were suppressed are white
@@ -779,7 +1640,58 @@ if (!map_ok) {
 cat("_Maps disabled (`make_maps: false`)._\n")
 ```
 
-# 6. Comparison with a similar source {#compare}
+# 7. measure_info.json {#measureinfo}
+
+Read every entry by hand: does the description say what the column holds, is
+the unit right for the values (see [Percentages](#percent) and the value
+ranges below), and is the source described correctly, including its data use
+restrictions? Many things downstream (docs, the website, the MCP server) rely
+on this file, so an error here spreads.
+
+```{r measureinfo-detail, results='asis'}
+if (is.null(mi_res)) {
+  cat("_No `measure_info.json` found two folders above the data file._\n")
+} else {
+  rng <- vapply(mi_res$rows$column, function(m) {
+    v <- dat[[m]][!is.na(dat[[m]])]
+    if (length(v)) sprintf("%s to %s", format(min(v), digits = 4), format(max(v), digits = 4)) else "all missing"
+  }, character(1))
+  t <- mi_res$rows %>% mutate(values = rng) %>%
+    select(column, entry, short_name, measure_type, unit, values, sources, description, missing_fields)
+  print(kable(t, row.names = FALSE, caption = "Value columns and their measure_info.json entries"))
+  if (length(mi_res$orphans))
+    cat(sprintf("\n- **Entries with no matching column in any `standard/` file:** %s\n", paste(mi_res$orphans, collapse = ", ")))
+}
+```
+
+## Sources {#sources}
+
+`_sources` entries need a name, url, organization, organization_url,
+description and restrictions. When there are several, only the **first**
+description is shown on the site, so it has to describe the whole source,
+not just one of its datasets.
+
+```{r sources-detail, results='asis'}
+if (is.null(mi_res) || !nrow(mi_res$sources)) {
+  cat("_No `_sources` block._\n")
+} else {
+  for (i in seq_len(nrow(mi_res$sources))) {
+    s <- mi_res$sources[i, ]
+    cat(sprintf("\n**%s%s** (`%s`)%s\n\n", if (i == 1) "[shown] " else "", s$name, s$id,
+                if (nzchar(s$missing_fields)) sprintf(", **missing: %s**", s$missing_fields) else ""))
+    cat(sprintf("- *Organization:* %s\n- *Restrictions:* %s\n- *Description:* %s\n",
+                s$organization, if (nzchar(s$restrictions)) s$restrictions else "**none**", s$description))
+  }
+}
+```
+
+# 8. process.json {#process}
+
+```{r process-detail, results='asis'}
+print(kable(proc_res$checks, row.names = FALSE, caption = sprintf("`%s/process.json`", SRC_NAME)))
+```
+
+# 9. Comparison with a similar source {#compare}
 
 If `compare_file` is supplied, national overall trends for measures present in
 both datasets are overlaid. Measures are matched by column name, or by the
