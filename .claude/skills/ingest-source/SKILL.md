@@ -105,9 +105,10 @@ owned by `dcf` and is updated at runtime through `dcf::dcf_process_record()` ins
 Some sources are ingested into their own standalone repo under the PopHIVE GitHub org instead of
 living inside `PopHIVE/Ingest` as `data/<source_name>/`. Two sources already follow this pattern:
 [`PopHIVE/arbonet`](https://github.com/PopHIVE/arbonet) (CDC ArboNET arboviral disease data) and
-`PopHIVE/crisis-text-line` (Crisis Text Line contact data). Reach for this when the source is more
-naturally maintained on its own — its own release cadence, a separate maintainer, or reuse
-potential outside PopHIVE — not as the default for every new source.
+`PopHIVE/crisis-text-line` (Crisis Text Line contact data). The default for a new
+source is a folder inside Ingest created with `dcf`. Per the team's QC SOP, reach for this
+pattern only when the raw data is very large relative to the standard file, is proprietary, or
+is another documented exception.
 
 This is a two-repo handoff:
 
@@ -395,9 +396,25 @@ If the raw data does not include national-level aggregates, calculate population
 
 #### Data Quality
 
-- Handle suppressed values: flag with `suppressed_flag` column if imputing
+- Handle suppressed values: either leave them missing, or impute a placeholder (usually 5 for a suppressed `<10` or `1-10` cell, never 0) and mark it with `suppressed_flag = 1`. Rates for imputed cells are computed from the placeholder. The number of missing plus flagged cells in the standard file must match the missing and suppressed cells in the raw file
 - Remove or filter irrelevant rows (totals that would cause double-counting, non-standard geographies)
 - Ensure no duplicate rows per (geography, time, demographic) combination
+- Every date is present for every stratum. If the source skips dates, decide with the user whether to impute, and flag any imputed value
+
+#### Conventions Bundles, pophive.org and the MCP Server Rely On
+
+Standard files feed bundles, and bundle `dist/` files are served by pophive.org and the PopHIVE MCP server. The MCP server's checklist (summarized under "MCP bundle rules" in `.claude/skills/ingest-code-review/references/sop-checklist.md`) can only be met downstream if the standard file already follows these:
+
+- **Column names**: lowercase letters, digits and `_` only, starting with a letter.
+- **Geography**: FIPS codes as strings, never numbers. DC (`"11"`) and territories get their real codes, never a blank or `NA`. Keep state and county rows in separate files (`data_state.csv.gz`, `data_county.csv.gz`) when both exist. Keep the national `"00"` rows.
+- **Time**: every value row has a valid `YYYY-mm-dd` date. Never put season or range labels such as `2019-2020` in the time column; map them to a date by the conventions in CLAUDE.md and, if needed, keep the label in a separate column.
+- **All-groups rows**: every stratifier column (`age`, `sex`, `race_ethnicity`, `vaccine`, `insurance`, …) has an all-groups level, `Overall` (or `Total` where the bundle the source feeds already uses it; never both in one file). If the source doesn't publish it, compute it where that's valid, or ask the user.
+- **Stratifiers**: one stratifier per column, 60 levels or fewer each. No generic `stratum_type` + `stratum` pair. Labels match those other PopHIVE datasets use (CLAUDE.md lists age, race/ethnicity and sex labels), and every recoding from the raw label is faithful (don't collapse "Medicaid + CHIP" into "Medicaid").
+- **Values and units**: one unit per value column. Percents are 0–100, never 0–1. No placeholder numbers such as `-999`, and no text markers left in numeric columns.
+- **No empty shell rows**: drop rows where every value column is missing, unless the row is a flagged suppressed cell.
+- **Series kind**: say in the `measure_info.json` description whether a measure is incident, cumulative (and when it resets) or a level.
+- **Revisions**: if the source revises recent weeks, say so in the `_sources` description.
+- **Bounds**: confidence bounds come in pairs (`_lcl` and `_ucl`).
 
 #### Output Writing
 
@@ -450,7 +467,13 @@ If multiple columns share the same structure differing only by a variant (e.g., 
 }
 ```
 
+#### Units and Measure Types
+
+Every value entry needs `measure_type` and `unit` that match the scale of the data (a `Percent` unit next to 0–100 values). A rate's unit names its denominator (`Cases per 100,000`). These carry through to the bundle `measure_info.json`, where the MCP server reads them for each level of the measure column.
+
 #### Always Include `_sources`
+
+If the source has several datasets (e.g. NSSP ED visits and labs), only the first `_sources` description is shown, so write it to cover the whole source.
 
 ```json
 {
@@ -582,7 +605,8 @@ After writing all files:
    `process.json` all exist, and that `process.json` still has `type: "source"`, the correct
    `name`, and `scripts: ["ingest.R"]`. If `process.json` is missing, the source was not created
    with `dcf::dcf_add_source()` — go back to Phase 1 and do so; do not write the file yourself.
-2. **If raw data is available**: Offer to run the ingest.R script to test
+2. **If raw data is available**: Offer to run the ingest.R script to test. Check the output for warnings and errors, and investigate each one. If the script already ran successfully once, it skips reprocessing until the raw data changes, so after an edit clear the stored state in `process.json` (or run the code inside the change-detection conditional by hand) to actually test the edit.
+2a. **Verify against the original source**: after the standard file exists, compare it with the raw file in code, following rule 11 of `.claude/skills/pophive-code-review/SKILL.md`: row and stratum counts, a join-and-diff of values (after undoing documented transformations), totals, missing and suppressed counts, category mapping, date range, and a few numbers against the source's published dashboard or table. Report any mismatch to the user before moving on.
 3. **Run the visual QA report for each standardized output file**: For every `standard/data*.csv.gz` file the ingest produced (e.g. `standard/data.csv.gz`, plus `standard/data_state.csv.gz` / `standard/data_county.csv.gz` if split), render `scripts/validate_dataset.Rmd` against it and open the result as a pop-up browser window — do **not** let the report be written into the repo. Render to the OS temp directory and open it with `browseURL()` instead of the default in-place output:
 
    ```r

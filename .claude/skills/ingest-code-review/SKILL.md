@@ -29,7 +29,7 @@ In this file "the user" is whoever asked for the review, "the author" is whoever
 - Run `git status --porcelain` and keep the output. The last step compares against it.
 - Read only these sections of `CLAUDE.md`: Standard Data Format Specification (columns, geography, time), `_sources Field Requirements`, and Bundle measure_info.json Schema if a bundle is touched.
 - Read [references/sop-checklist.md](references/sop-checklist.md).
-- Read `.claude/skills/pophive-code-review-SKILL.md` (the guardrail skill) and apply its general coding rules: never assume what a variable means, no hard-coding, scope creep, small-cell suppression. Do not repeat it in the report. It disagrees with the SOP or with repo practice on three points: one repository per source, never committing raw files, and bundles always long. The checklist names both sides of each. Report them as questions.
+- Read `.claude/skills/pophive-code-review/SKILL.md` (the guardrail skill) and apply its general coding rules: never assume what a variable means, no hard-coding, scope creep, small-cell suppression. Do not repeat it in the report. Where it disagrees with the SOP or with repo practice, the checklist names both sides. Report those as questions.
 
 ### 2. Resolve what is being reviewed
 
@@ -163,12 +163,12 @@ For a touched bundle, read each `B` line against "MCP bundle rules" in `referenc
 ### 10. Render the plots
 
 ```
-Rscript "${CLAUDE_SKILL_DIR}/scripts/render_plots.R" data/<source>/standard/<file>.csv.gz [...] --base <base> [--head <ref>] [--maps]
+Rscript "${CLAUDE_SKILL_DIR}/scripts/render_plots.R" data/<source>/standard/<file>.csv.gz [data/bundle_<name>/dist/<file>.parquet ...] --base <base> [--head <ref>] [--maps]
 ```
 
-Run it on the changed standard files, four at most unless asked for more: files with a `FAIL` or `WARN` first, then the largest. Add `--maps` when the file has state or county rows (it needs internet). Give the user the html paths. Do not open them and do not describe what they show: looking at the plots is for a person.
+Run it on the changed standard and dist files, four at most unless asked for more: files with a `FAIL` or `WARN` first, then the largest. Add `--maps` when the file has state or county rows (it needs internet). Give the user the html paths. Do not open them and do not describe what they show: looking at the plots is for a person.
 
-The script reads csv only. For a change that touches only `dist/` there is nothing to plot, so say that under "Not checked". If a render fails, pass on the `SKIP` reason and check whether a `D05` or `D10` finding on that file explains it.
+The script reads csv standard files and parquet dist files. A dist file is reshaped to one column per measure and source first, and its `REPORT` line ends with a note on the conversion. The checklist at the top of each report looks for `raw/`, `measure_info.json`, `process.json` and the other standard files beside the data file, so some of its lines describe the copy the script made, not the repo. For a dist file, items 1, 8 and 9 always read as missing. With `--head`, item 1 finds no raw file and item 8 can list the columns of the source's other standard files as entries with no column. Do not report these as findings. If a render fails, pass on the `SKIP` reason and check whether a `D05` or `D10` finding on that file explains it.
 
 ### 11. Report
 
