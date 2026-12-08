@@ -1,9 +1,12 @@
 # =============================================================================
 # Bundle: Antimicrobial Resistance
-# Combines: NARMS Human Clinical, Retail Meats, Animal Pathogen, Food Animals
+# Combines: NARMS (Human Clinical, Retail Meats, Animal Pathogen, Food Animals),
+#           NCBI Pathogen Detection, Pfizer ATLAS, CDC BEAM
 # Output:
-#   1. resistance_by_agent.parquet  - All sources, per-antimicrobial resistance
-#   2. resistance_by_pattern.parquet - Human clinical multi-drug resistance patterns
+#   1. resistance_by_agent.parquet  - NARMS, NCBI and ATLAS per-antimicrobial resistance
+#   2. resistance_by_pattern.parquet - Human clinical multi-drug resistance patterns (NARMS)
+#   3. resistance_by_gene.parquet   - ATLAS resistance gene counts
+#   4. enteric_isolates.parquet     - BEAM monthly enteric pathogen isolate counts
 # =============================================================================
 
 library(dplyr)
@@ -28,9 +31,33 @@ human_pattern <- vroom::vroom("../narms/standard/data_resistance_pattern.csv.gz"
 retail_meats  <- vroom::vroom("../narms/standard/data_retail_meats.csv.gz", show_col_types = FALSE)
 animal_path   <- vroom::vroom("../narms/standard/data_animal_pathogen.csv.gz", show_col_types = FALSE)
 food_animals  <- vroom::vroom("../narms/standard/data_food_animals.csv.gz", show_col_types = FALSE)
+ncbi_human    <- vroom::vroom("../ncbi/standard/data_ast_human_annual.csv.gz",
+                              col_types = vroom::cols(geography = "c", time = "D"))
+ncbi_other    <- vroom::vroom("../ncbi/standard/data_ast_other_annual.csv.gz",
+                              col_types = vroom::cols(geography = "c", time = "D"))
+atlas_abx     <- vroom::vroom("../atlas_amr/standard/data_antibiotics.csv.gz",
+                              col_types = vroom::cols(geography = "c", time = "D"))
+atlas_genes   <- vroom::vroom("../atlas_amr/standard/data_genes.csv.gz",
+                              col_types = vroom::cols(geography = "c", time = "D"))
+beam          <- vroom::vroom("../beam/standard/data.csv.gz",
+                              col_types = vroom::cols(geography = "c", time = "D"))
+
+# Convert FIPS to display names ("00" -> "United States"), as in the NARMS outputs
+fips_to_name <- function(d) {
+  d %>%
+    left_join(state_fips_lookup, by = c("geography" = "fips")) %>%
+    mutate(
+      geography = case_when(
+        geography == "00" ~ "United States",
+        !is.na(geography_name) ~ geography_name,
+        TRUE ~ geography
+      )
+    ) %>%
+    select(-geography_name)
+}
 
 # =============================================================================
-# RESISTANCE BY AGENT (all 4 sources combined)
+# RESISTANCE BY AGENT (NARMS x4, NCBI x2, ATLAS combined)
 # =============================================================================
 
 # -----------------------------------------------------------------------------
@@ -103,24 +130,68 @@ food_long <- food_animals %>%
   )
 
 # -----------------------------------------------------------------------------
+# 3e. NCBI Pathogen Detection (human and non-human isolates)
+# -----------------------------------------------------------------------------
+# n_tested counts isolates with an interpretable result (S, I, R or other,
+# i.e. NS/DD); ND (tested, no breakpoint) is excluded so pct_resistant is not
+# diluted by isolates that cannot be classified. Rows with no usable isolates
+# keep n_tested = 0 and a missing pct_resistant.
+ncbi_long <- function(d, source_label) {
+  if (!"type" %in% names(d)) d$type <- NA_character_
+  d %>%
+    mutate(
+      n_tested = ncbi_ast_tested - ncbi_ast_nd,
+      pct_resistant = if_else(n_tested > 0, 100 * ncbi_ast_r / n_tested, NA_real_)
+    ) %>%
+    transmute(
+      geography, time,
+      source = source_label,
+      genus_species_serotype = organism,
+      antimicrobial = tools::toTitleCase(antibiotic),
+      isolate_type = type,
+      pct_resistant,
+      n_resistant = ncbi_ast_r,
+      n_tested
+    )
+}
+ncbi_human_long <- ncbi_long(ncbi_human, "NCBI Pathogen Detection (Human)")
+ncbi_other_long <- ncbi_long(ncbi_other, "NCBI Pathogen Detection (Non-human)")
+
+# -----------------------------------------------------------------------------
+# 3f. Pfizer ATLAS
+# -----------------------------------------------------------------------------
+# Counts under 10 isolates are suppressed upstream (NA counts, suppressed_flag = 1).
+# ATLAS n_tested includes isolates with no MIC breakpoint, so, as for NCBI, n_tested
+# here is the isolates with an interpretation (S + I + R) and pct_resistant is
+# resistant / that count.
+atlas_long <- atlas_abx %>%
+  mutate(
+    n_tested = n_susceptible + n_intermediate + n_resistant,
+    pct_resistant = if_else(n_tested > 0, 100 * n_resistant / n_tested, NA_real_)
+  ) %>%
+  transmute(
+    geography, time,
+    source = "Pfizer ATLAS",
+    genus_species_serotype = species,
+    antimicrobial = antibiotic,
+    age, family,
+    pct_resistant, n_resistant, n_tested,
+    suppressed_flag
+  )
+
+# -----------------------------------------------------------------------------
 # 4. Combine all sources (bind_rows fills missing columns with NA)
 # -----------------------------------------------------------------------------
 resistance_agent <- bind_rows(
   human_long,
   retail_long,
   animal_long,
-  food_long
+  food_long,
+  ncbi_human_long,
+  ncbi_other_long,
+  atlas_long
 ) %>%
-  # Convert geography FIPS to state names for display
-  left_join(state_fips_lookup, by = c("geography" = "fips")) %>%
-  mutate(
-    geography = case_when(
-      geography == "00" ~ "United States",
-      !is.na(geography_name) ~ geography_name,
-      TRUE ~ geography
-    )
-  ) %>%
-  select(-geography_name) %>%
+  fips_to_name() %>%
   arrange(source, geography, time, antimicrobial)
 
 arrow::write_parquet(
@@ -161,3 +232,47 @@ arrow::write_parquet(
   compression = "snappy"
 )
 message(sprintf("Wrote %d rows to dist/resistance_by_pattern.parquet", nrow(resistance_pattern)))
+
+# =============================================================================
+# RESISTANCE BY GENE (ATLAS) - long format: one `value` per row, `measure` names it
+# =============================================================================
+
+resistance_gene <- atlas_genes %>%
+  mutate(fips = geography, source = "Pfizer ATLAS", measure = "atlas_gene_isolates") %>%
+  fips_to_name() %>%
+  select(
+    geography, fips, time, source, species, family, age,
+    gene, resistance_pattern, measure, value = count, suppressed_flag
+  ) %>%
+  arrange(geography, time, species, gene)
+
+arrow::write_parquet(
+  resistance_gene,
+  "dist/resistance_by_gene.parquet",
+  compression = "snappy"
+)
+message(sprintf("Wrote %d rows to dist/resistance_by_gene.parquet", nrow(resistance_gene)))
+
+# =============================================================================
+# ENTERIC ISOLATES (CDC BEAM) - monthly, long format
+# measure = beam_<kind>_<pathogen>, e.g. beam_isolates_salmonella
+# =============================================================================
+
+enteric_isolates <- beam %>%
+  mutate(fips = geography) %>%
+  fips_to_name() %>%
+  tidyr::pivot_longer(
+    starts_with("beam_"),
+    names_to = "measure",
+    values_to = "value"
+  ) %>%
+  mutate(source = "CDC BEAM") %>%
+  select(geography, fips, time, source, measure, value) %>%
+  arrange(geography, measure, time)
+
+arrow::write_parquet(
+  enteric_isolates,
+  "dist/enteric_isolates.parquet",
+  compression = "snappy"
+)
+message(sprintf("Wrote %d rows to dist/enteric_isolates.parquet", nrow(enteric_isolates)))
