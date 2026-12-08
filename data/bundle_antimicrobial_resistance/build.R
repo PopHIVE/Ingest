@@ -1,12 +1,11 @@
 # =============================================================================
 # Bundle: Antimicrobial Resistance
 # Combines: NARMS (Human Clinical, Retail Meats, Animal Pathogen, Food Animals),
-#           NCBI Pathogen Detection, Pfizer ATLAS, CDC BEAM
+#           NCBI Pathogen Detection, Pfizer ATLAS
 # Output:
 #   1. resistance_by_agent.parquet  - NARMS, NCBI and ATLAS per-antimicrobial resistance
 #   2. resistance_by_pattern.parquet - Human clinical multi-drug resistance patterns (NARMS)
 #   3. resistance_by_gene.parquet   - ATLAS resistance gene counts
-#   4. enteric_isolates.parquet     - BEAM monthly enteric pathogen isolate counts
 # =============================================================================
 
 library(dplyr)
@@ -39,8 +38,6 @@ atlas_abx     <- vroom::vroom("../atlas_amr/standard/data_antibiotics.csv.gz",
                               col_types = vroom::cols(geography = "c", time = "D"))
 atlas_genes   <- vroom::vroom("../atlas_amr/standard/data_genes.csv.gz",
                               col_types = vroom::cols(geography = "c", time = "D"))
-beam          <- vroom::vroom("../beam/standard/data.csv.gz",
-                              col_types = vroom::cols(geography = "c", time = "D"))
 
 # Convert FIPS to display names ("00" -> "United States"), as in the NARMS outputs
 fips_to_name <- function(d) {
@@ -54,6 +51,38 @@ fips_to_name <- function(d) {
       )
     ) %>%
     select(-geography_name)
+}
+
+# One name per drug. Sources spell the same drug differently (e.g. ATLAS
+# "Amoxycillin clavulanate", NARMS "Amoxicillin-Clavulanic Acid", FDA
+# "Amoxicillin/Clavulanic Acid"); combinations use a hyphen and title case.
+# Anything not listed keeps its source spelling.
+antimicrobial_names <- c(
+  "Amoxycillin clavulanate"          = "Amoxicillin-Clavulanic Acid",
+  "Amoxicillin-clavulanic acid"      = "Amoxicillin-Clavulanic Acid",
+  "Amoxicillin/Clavulanic Acid"      = "Amoxicillin-Clavulanic Acid",
+  "Ampicillin sulbactam"             = "Ampicillin-Sulbactam",
+  "Ampicillin/Sulbactam"             = "Ampicillin-Sulbactam",
+  "Ceftazidime avibactam"            = "Ceftazidime-Avibactam",
+  "Ceftolozane tazobactam"           = "Ceftolozane-Tazobactam",
+  "Meropenem vaborbactam"            = "Meropenem-Vaborbactam",
+  "Nalidixic acid"                   = "Nalidixic Acid",
+  "Piperacillin tazobactam"          = "Piperacillin-Tazobactam",
+  "Piperacillin/Tazobactam"          = "Piperacillin-Tazobactam",
+  "Polymyxin b"                      = "Polymyxin B",
+  "Polymyxin-B"                      = "Polymyxin B",
+  "Quinupristin dalfopristin"        = "Quinupristin-Dalfopristin",
+  "Quinupristin-dalfopristin"        = "Quinupristin-Dalfopristin",
+  "Ticarcillin/clavulanic Acid"      = "Ticarcillin-Clavulanic Acid",
+  "Ticarcillin/Clavulanic Acid"      = "Ticarcillin-Clavulanic Acid",
+  "Trimethoprim sulfa"               = "Trimethoprim-Sulfamethoxazole",
+  "Trimethoprim-sulfamethoxazole"    = "Trimethoprim-Sulfamethoxazole",
+  "Trimethoprim/Sulfamethoxazole"    = "Trimethoprim-Sulfamethoxazole"
+)
+antimicrobial_names_lc <- setNames(unname(antimicrobial_names), tolower(names(antimicrobial_names)))
+harmonize_antimicrobial <- function(x) {
+  hit <- unname(antimicrobial_names_lc[tolower(x)])
+  if_else(is.na(hit), x, hit)
 }
 
 # =============================================================================
@@ -133,9 +162,10 @@ food_long <- food_animals %>%
 # 3e. NCBI Pathogen Detection (human and non-human isolates)
 # -----------------------------------------------------------------------------
 # n_tested counts isolates with an interpretable result (S, I, R or other,
-# i.e. NS/DD); ND (tested, no breakpoint) is excluded so pct_resistant is not
-# diluted by isolates that cannot be classified. Rows with no usable isolates
-# keep n_tested = 0 and a missing pct_resistant.
+# i.e. NS/DD); ND (not defined) is excluded so pct_resistant is not diluted by
+# isolates that are not classed as S, I or R. Rows with no usable isolates keep
+# n_tested = 0 and a missing pct_resistant. Rows with no interpretable isolates (zero-filled
+# years, or all ND) are flagged no_isolates_tested, as in NARMS.
 ncbi_long <- function(d, source_label) {
   if (!"type" %in% names(d)) d$type <- NA_character_
   d %>%
@@ -151,7 +181,8 @@ ncbi_long <- function(d, source_label) {
       isolate_type = type,
       pct_resistant,
       n_resistant = ncbi_ast_r,
-      n_tested
+      n_tested,
+      narms_flag = if_else(n_tested == 0, "no_isolates_tested", "tested")
     )
 }
 ncbi_human_long <- ncbi_long(ncbi_human, "NCBI Pathogen Detection (Human)")
@@ -192,6 +223,7 @@ resistance_agent <- bind_rows(
   atlas_long
 ) %>%
   fips_to_name() %>%
+  mutate(antimicrobial = harmonize_antimicrobial(antimicrobial)) %>%
   arrange(source, geography, time, antimicrobial)
 
 arrow::write_parquet(
@@ -252,27 +284,3 @@ arrow::write_parquet(
   compression = "snappy"
 )
 message(sprintf("Wrote %d rows to dist/resistance_by_gene.parquet", nrow(resistance_gene)))
-
-# =============================================================================
-# ENTERIC ISOLATES (CDC BEAM) - monthly, long format
-# measure = beam_<kind>_<pathogen>, e.g. beam_isolates_salmonella
-# =============================================================================
-
-enteric_isolates <- beam %>%
-  mutate(fips = geography) %>%
-  fips_to_name() %>%
-  tidyr::pivot_longer(
-    starts_with("beam_"),
-    names_to = "measure",
-    values_to = "value"
-  ) %>%
-  mutate(source = "CDC BEAM") %>%
-  select(geography, fips, time, source, measure, value) %>%
-  arrange(geography, measure, time)
-
-arrow::write_parquet(
-  enteric_isolates,
-  "dist/enteric_isolates.parquet",
-  compression = "snappy"
-)
-message(sprintf("Wrote %d rows to dist/enteric_isolates.parquet", nrow(enteric_isolates)))

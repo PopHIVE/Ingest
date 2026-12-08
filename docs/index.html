@@ -22534,7 +22534,7 @@
                   <code>data/ncbi</code>
                 </a>
               </p>
-              <p class="lead">Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or other sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.</p>
+              <p class="lead">Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or unknown-host sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -22545,7 +22545,7 @@
               </ul>
               <div class="alert alert-warning">
                 <strong>Restrictions: </strong>
-                NCBI data are in the public domain; see https://www.ncbi.nlm.nih.gov/home/about/policies/. Isolates reflect submissions to NCBI and are not a random or complete sample of infections.
+                Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections.
               </div>
               <h4 class="mt-4">Variables</h4>
               <h5 class="mt-3">
@@ -22712,7 +22712,7 @@
                         <code>type</code>
                       </td>
                       <td>Isolate source</td>
-                      <td>animal, food or other.</td>
+                      <td>animal, food or unknown host.</td>
                       <td>Category</td>
                       <td>None</td>
                     </tr>
@@ -45570,7 +45570,7 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 4 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 3 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
@@ -45579,120 +45579,8 @@
                 <a href="#ncbi" class="bundle-source-link">Ncbi</a>
                 ; 
                 <a href="#atlas-amr" class="bundle-source-link">Atlas AMR</a>
-                ; 
-                <a href="#beam" class="bundle-source-link">Beam</a>
               </p>
               <h4 class="mt-4">Output Files (dist/)</h4>
-              <h5 class="mt-3">
-                <code>enteric_isolates.parquet</code>
-              </h5>
-              <div class="mb-2 small">
-                <span class="text-muted">
-                  <em>Source files: </em>
-                </span>
-                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/beam/standard/data.csv.gz" target="_blank" class="me-2 text-decoration-none">
-                  <code>beam/standard/data.csv.gz</code>
-                </a>
-              </div>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>Geographic area as a display name: 'United States' for national, or the full state name.</td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>fips</code>
-                      </td>
-                      <td>Geography FIPS code</td>
-                      <td>FIPS code of the geography: '00' national, 2-digit state.</td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Month</td>
-                      <td>Month of the data, as an end-of-month date (YYYY-mm-dd).</td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>source</code>
-                      </td>
-                      <td>Data source</td>
-                      <td>
-                        Source of the isolate counts.
-                        <div class="mt-1">
-                          <small class="text-muted">
-                            <em>Values: </em>
-                          </small>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC BEAM</span>
-                        </div>
-                      </td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>measure</code>
-                      </td>
-                      <td>Measure</td>
-                      <td>
-                        Identifies what `value` holds: isolate counts, isolate rates, or outbreak-associated isolate counts, by pathogen. Definitions follow the BEAM source entries.
-                        <div class="mt-1">
-                          <small class="text-muted">
-                            <em>Values: </em>
-                          </small>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_campylobacter</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_rate_campylobacter</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_outbreak_isolates_campylobacter</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_salmonella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_rate_salmonella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_outbreak_isolates_salmonella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_shigella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_rate_shigella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_outbreak_isolates_shigella</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_stec</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_rate_stec</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_outbreak_isolates_stec</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_vibrio</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_isolates_rate_vibrio</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">beam_outbreak_isolates_vibrio</span>
-                        </div>
-                      </td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>value</code>
-                      </td>
-                      <td>Value</td>
-                      <td>Value of the measure named in `measure`, in that measure's unit.</td>
-                      <td></td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
               <h5 class="mt-3">
                 <code>resistance_by_agent.parquet</code>
               </h5>
@@ -45789,7 +45677,7 @@
                         <code>antimicrobial</code>
                       </td>
                       <td>Antimicrobial agent</td>
-                      <td>Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline).</td>
+                      <td>Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline). Spelling variants of the same drug across sources are merged to one name (e.g. Amoxicillin-Clavulanic Acid, Trimethoprim-Sulfamethoxazole); combinations use a hyphen.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -45923,7 +45811,7 @@
                           </small>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">animal</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">food</span>
-                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">other</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">unknown host</span>
                         </div>
                       </td>
                       <td></td>

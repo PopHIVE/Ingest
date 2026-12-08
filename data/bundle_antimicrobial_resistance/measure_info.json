@@ -30,7 +30,7 @@
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|antimicrobial": {
     "short_name": "Antimicrobial agent",
-    "short_description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline)."
+    "short_description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline). Spelling variants of the same drug across sources are merged to one name (e.g. Amoxicillin-Clavulanic Acid, Trimethoprim-Sulfamethoxazole); combinations use a hyphen."
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|test_method": {
     "short_name": "Test method",
@@ -132,7 +132,7 @@
     "short_name": "Measurement status",
     "long_name": "Why a measurement is present or absent",
     "short_description": "Categorical flag explaining whether the values on this row are real measurements.",
-    "long_description": "NARMS rows only (empty for NCBI Pathogen Detection and Pfizer ATLAS). Records whether the value columns on this row hold a real measurement, and if not, why not. tested: isolates were tested and results came back; a 0 percent means none were resistant. no_isolates_tested: the antimicrobial was tracked for that organism, geography and year but no isolates were available, so n_tested is 0 and the percentage of 0 is 0 out of 0, not a resistance finding; exclude these rows from averages. not_tested: the antimicrobial was not on the panel for that combination, so all value columns are NA (recent years are preliminary and some will resolve to tested). tested_no_mic: counts and percentage are real but no MIC was published (FDA food-producing animals file, mostly streptomycin). To select all real resistance measurements, match both tested and tested_no_mic.",
+    "long_description": "NARMS and NCBI Pathogen Detection rows (empty for Pfizer ATLAS). Records whether the value columns on this row hold a real measurement, and if not, why not. tested: isolates were tested and results came back; a 0 percent means none were resistant. no_isolates_tested: the antimicrobial was tracked for that organism, geography and year but no isolates with an interpretable result were available, so n_tested is 0 and the percentage is not a resistance finding (NARMS shows 0 out of 0; NCBI leaves pct_resistant missing, for zero-filled years and for rows where every isolate is ND); exclude these rows from averages. not_tested: the antimicrobial was not on the panel for that combination, so all value columns are NA (recent years are preliminary and some will resolve to tested). tested_no_mic: counts and percentage are real but no MIC was published (FDA food-producing animals file, mostly streptomycin). To select all real resistance measurements, match both tested and tested_no_mic.",
     "category": "antimicrobial_resistance",
     "measure_type": "Category",
     "unit": "",
@@ -165,7 +165,7 @@
     "levels": {
       "animal": {},
       "food": {},
-      "other": {}
+      "unknown host": {}
     }
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|age": {
@@ -241,159 +241,10 @@
     "short_name": "Suppressed flag",
     "short_description": "1 if the value was suppressed and is missing; 0 otherwise."
   },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|geography": {
-    "short_name": "Geography",
-    "short_description": "Geographic area as a display name: 'United States' for national, or the full state name."
-  },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|fips": {
-    "short_name": "Geography FIPS code",
-    "short_description": "FIPS code of the geography: '00' national, 2-digit state."
-  },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|time": {
-    "short_name": "Month",
-    "short_description": "Month of the data, as an end-of-month date (YYYY-mm-dd)."
-  },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|source": {
-    "short_name": "Data source",
-    "short_description": "Source of the isolate counts.",
-    "levels": {
-      "CDC BEAM": {}
-    }
-  },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|measure": {
-    "short_name": "Measure",
-    "short_description": "Identifies what `value` holds: isolate counts, isolate rates, or outbreak-associated isolate counts, by pathogen. Definitions follow the BEAM source entries.",
-    "levels": {
-      "beam_isolates_campylobacter": {
-        "short_name": "BEAM: Campylobacter isolates",
-        "long_name": "Number of Campylobacter isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_rate_campylobacter": {
-        "short_name": "BEAM: Campylobacter isolate rate",
-        "long_name": "Campylobacter isolates reported to SEDRIC per 100,000 population",
-        "category": "enteric",
-        "measure_type": "Rate",
-        "unit": "Isolates per 100,000 population",
-        "time_resolution": "Month"
-      },
-      "beam_outbreak_isolates_campylobacter": {
-        "short_name": "BEAM: Campylobacter outbreak-associated isolates",
-        "long_name": "Number of outbreak-associated Campylobacter isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_salmonella": {
-        "short_name": "BEAM: Salmonella isolates",
-        "long_name": "Number of Salmonella isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_rate_salmonella": {
-        "short_name": "BEAM: Salmonella isolate rate",
-        "long_name": "Salmonella isolates reported to SEDRIC per 100,000 population",
-        "category": "enteric",
-        "measure_type": "Rate",
-        "unit": "Isolates per 100,000 population",
-        "time_resolution": "Month"
-      },
-      "beam_outbreak_isolates_salmonella": {
-        "short_name": "BEAM: Salmonella outbreak-associated isolates",
-        "long_name": "Number of outbreak-associated Salmonella isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_shigella": {
-        "short_name": "BEAM: Shigella isolates",
-        "long_name": "Number of Shigella isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_rate_shigella": {
-        "short_name": "BEAM: Shigella isolate rate",
-        "long_name": "Shigella isolates reported to SEDRIC per 100,000 population",
-        "category": "enteric",
-        "measure_type": "Rate",
-        "unit": "Isolates per 100,000 population",
-        "time_resolution": "Month"
-      },
-      "beam_outbreak_isolates_shigella": {
-        "short_name": "BEAM: Shigella outbreak-associated isolates",
-        "long_name": "Number of outbreak-associated Shigella isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_stec": {
-        "short_name": "BEAM: Shiga toxin-producing E. coli (STEC) isolates",
-        "long_name": "Number of Shiga toxin-producing E. coli (STEC) isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_rate_stec": {
-        "short_name": "BEAM: Shiga toxin-producing E. coli (STEC) isolate rate",
-        "long_name": "Shiga toxin-producing E. coli (STEC) isolates reported to SEDRIC per 100,000 population",
-        "category": "enteric",
-        "measure_type": "Rate",
-        "unit": "Isolates per 100,000 population",
-        "time_resolution": "Month"
-      },
-      "beam_outbreak_isolates_stec": {
-        "short_name": "BEAM: Shiga toxin-producing E. coli (STEC) outbreak-associated isolates",
-        "long_name": "Number of outbreak-associated Shiga toxin-producing E. coli (STEC) isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_vibrio": {
-        "short_name": "BEAM: Vibrio isolates",
-        "long_name": "Number of Vibrio isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      },
-      "beam_isolates_rate_vibrio": {
-        "short_name": "BEAM: Vibrio isolate rate",
-        "long_name": "Vibrio isolates reported to SEDRIC per 100,000 population",
-        "category": "enteric",
-        "measure_type": "Rate",
-        "unit": "Isolates per 100,000 population",
-        "time_resolution": "Month"
-      },
-      "beam_outbreak_isolates_vibrio": {
-        "short_name": "BEAM: Vibrio outbreak-associated isolates",
-        "long_name": "Number of outbreak-associated Vibrio isolates reported to SEDRIC",
-        "category": "enteric",
-        "measure_type": "Count",
-        "unit": "Number of isolates",
-        "time_resolution": "Month"
-      }
-    }
-  },
-  "bundle_antimicrobial_resistance/dist/enteric_isolates.parquet|value": {
-    "short_name": "Value",
-    "short_description": "Value of the measure named in `measure`, in that measure's unit."
-  },
 
   "_bundle": {
     "name": "bundle_antimicrobial_resistance",
-    "sources": ["narms", "ncbi", "atlas_amr", "beam"],
+    "sources": ["narms", "ncbi", "atlas_amr"],
     "dist_files": {
       "resistance_by_agent.parquet": {
         "sources": ["narms", "ncbi", "atlas_amr"],
@@ -416,10 +267,6 @@
       "resistance_by_gene.parquet": {
         "sources": ["atlas_amr"],
         "source_files": ["atlas_amr/standard/data_genes.csv.gz"]
-      },
-      "enteric_isolates.parquet": {
-        "sources": ["beam"],
-        "source_files": ["beam/standard/data.csv.gz"]
       }
     }
   },
@@ -430,8 +277,8 @@
       "url": "https://www.cdc.gov/narms/data/index.html",
       "organization": "Centers for Disease Control and Prevention",
       "organization_url": "https://www.cdc.gov",
-      "description": "Antimicrobial resistance and related isolate data for the United States, combining seven datasets. NARMS (CDC human clinical isolates via NARMS Now; FDA retail meats, animal pathogen and food-producing animal programs) gives resistance by agent and, for human isolates, by multi-drug resistance pattern. NCBI Pathogen Detection gives antibiotic susceptibility test results for human and non-human isolates of priority organisms. Pfizer ATLAS gives resistance by antibiotic and age group, plus resistance gene counts. The CDC BEAM Dashboard gives monthly counts of sequenced enteric pathogen isolates. Coverage, definitions and limitations differ by source; see each source entry.",
-      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
+      "description": "Antimicrobial resistance and related isolate data for the United States, combining six datasets. NARMS (CDC human clinical isolates via NARMS Now; FDA retail meats, animal pathogen and food-producing animal programs) gives resistance by agent and, for human isolates, by multi-drug resistance pattern. NCBI Pathogen Detection gives antibiotic susceptibility test results for human and non-human isolates of priority organisms. Pfizer ATLAS gives resistance by antibiotic and age group, plus resistance gene counts. Coverage, definitions and limitations differ by source; see each source entry.",
+      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions. Pfizer ATLAS data are not public domain: any publication or presentation using them must include the acknowledgement 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'. NCBI Pathogen Detection data are submitted by contributing laboratories: see the NCBI entry.",
       "date_accessed": 2026
     },
     "narms_retail_meats": {
@@ -467,7 +314,7 @@
       "organization": "Pfizer, obtained through the Vivli AMR Register",
       "organization_url": "https://amr.vivli.org",
       "description": "ATLAS is Pfizer's global antimicrobial surveillance program. This aggregated dataset presents information on the resistance status and inhibitory concentration (MIC) for each of 49 antibiotics, plus results for resistance genes (AMPC through GIM). The ingest aggregates isolates into counts by year, state, age group, species, and family, with state/national and age/overall totals computed from the isolate-level records. Counts from fewer than 10 isolates are suppressed, along with any cell that would reveal one.",
-      "restrictions": "Access granted by Vivli under an approved data request. Any publication or presentation using this data must include the acknowledgement: 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'."
+      "restrictions": "Not public domain. Pfizer ATLAS aggregates are shown on pophive.org under the Vivli data use agreement, which permits the aggregates. Any publication or presentation using this data must include the acknowledgement: 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'."
     },
     "ncbi_pathogen_detection": {
       "name": "NCBI Pathogen Detection",
@@ -476,18 +323,7 @@
       "organization_url": "https://www.ncbi.nlm.nih.gov/",
       "description": "Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or other sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.",
       "caveats": "Isolates often reach NCBI years after they were collected (median about 1.3 years; about 10% arrive 8 or more years later), often in large batch uploads. For human isolates collected in 2021 or earlier, only about 26% were in NCBI within 2 years of collection and about 70% within 3 years, so roughly the last three collection years are substantially incomplete and will rise as more isolates are submitted; they should not be read as a decline. Older years can also change when archived collections are uploaded. Delays differ by organism (Neisseria gonorrhoeae is usually submitted within months; most Acinetobacter baumannii isolates arrived about 10 years after collection), so comparisons between organisms in recent years are especially affected. Counts reflect what laboratories chose to sequence and submit, not the number of infections. Many state-level cells are small (fewer than 10 isolates).",
-      "restrictions": "NCBI data are in the public domain; see https://www.ncbi.nlm.nih.gov/home/about/policies/. Isolates reflect submissions to NCBI and are not a random or complete sample of infections."
-    },
-    "beam": {
-      "name": "BEAM Dashboard - Report Data",
-      "url": "https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/BEAM-Dashboard-Report-Data/jbhn-e8xn/about_data",
-      "organization": "Centers for Disease Control and Prevention",
-      "organization_url": "https://www.cdc.gov/",
-      "location": "BEAM (Bacteria, Enterics, Amoeba, and Mycotics) Dashboard",
-      "location_url": "https://www.cdc.gov/beam/dashboard/",
-      "description": "The BEAM Dashboard is an interactive tool built on the System for Enteric Disease Response, Investigation, and Coordination (SEDRIC) that provides timely data on enteric pathogen trends and serotype details to support prevention of illnesses from food, water, and animal contact. This source uses the state-level 'Report Data' export (dataset jbhn-e8xn) rather than the HHS-region export, so isolate counts can be represented with standard state FIPS codes. Raw records are aggregated across source type (human, food, animal, environment), source site, and serotype/species to produce a monthly isolate count per state and pathogen. National values are computed by PopHIVE/Ingest as the sum across all reporting states. Isolate rates per 100,000 population use a single 2021 Census population denominator for all years. Counts reflect isolates sequenced and reported by participating state and local public health laboratories, which varies by jurisdiction and pathogen, so trends should not be interpreted as complete disease incidence.",
-      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
-      "date_accessed": 2026
+      "restrictions": "Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections."
     }
   }
 }

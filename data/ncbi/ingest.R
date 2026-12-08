@@ -27,6 +27,10 @@
 #
 # Set NCBI_PATHOGENS_GROUPS="Candidozyma_auris,Neisseria_gonorrhoeae" to test
 # on a subset of organism groups.
+#
+# Set NCBI_MODE=skip to leave the standard files as they are (no download).
+# The Tue/Fri data build does this: a new NCBI release means ~950 MB of
+# downloads, so ncbi runs on its own schedule (.github/workflows/update_ncbi.yaml).
 # =============================================================================
 
 library(dplyr)
@@ -62,8 +66,11 @@ list_dir <- function(url) {
 
 # Process record
 process <- dcf::dcf_process_record()
+skip <- identical(Sys.getenv("NCBI_MODE"), "skip")
 
 # --- 1. Discover organism groups and their current metadata file ---
+# (skipped in NCBI_MODE=skip so the data build makes no NCBI requests)
+if (!skip) {
 all_groups <- sub("/$", "", grep("/$", list_dir(base_url), value = TRUE))
 all_groups <- all_groups[!grepl("^(\\.|http)", all_groups)]
 group_map <- bind_rows(lapply(seq_len(nrow(organisms)), function(i) {
@@ -86,9 +93,13 @@ metadata_files <- vapply(group_map$group, function(g) {
 # The file name carries the release (e.g. PDG000000067.736), so it changes
 # whenever NCBI publishes a new release for that group.
 raw_state <- as.list(metadata_files)
+} else {
+  raw_state <- process$raw_state
+}
 
 # --- 2. Check for changes (or outputs not yet written) ---
-if (!identical(process$raw_state, raw_state) || !all(file.exists(outputs))) {
+if (skip) message("NCBI_MODE=skip: not downloading or re-standardizing NCBI data")
+if (!skip && (!identical(process$raw_state, raw_state) || !all(file.exists(outputs)))) {
 
   # --- 3. Download (only groups whose release changed) and save US + AST raw ---
   dir.create("raw", showWarnings = FALSE)
@@ -160,13 +171,15 @@ if (!identical(process$raw_state, raw_state) || !all(file.exists(outputs))) {
   # When an isolate lists the same antibiotic more than once, keep the most
   # resistant result. NCBI phenotypes: R resistant, NS nonsusceptible,
   # I intermediate, DD susceptible-dose dependent, S susceptible,
-  # ND not defined (tested, but no interpretive breakpoint).
+  # ND not defined (the names NCBI lists on its Pathogen Detection help page).
   # Susceptible-dose dependent is also written SDD, or SSD in NCBI's help pages.
   phenotype_synonyms <- c(SDD = "DD", SSD = "DD")
   phenotype_rank <- c(R = 1, NS = 2, I = 3, DD = 4, S = 5, ND = 6)
 
   # Non-human isolates: host when it names an animal, then source_type, then
   # retail meat named in isolation_source (NARMS retail samples have neither).
+  # Isolates with a blank host and nothing else to place them (some are wound,
+  # blood or respiratory specimens) are "unknown host".
   food_words <- "beef|pork|chicken|turkey|meat|poultry"
   isolate_type <- function(host, source_type, isolation_source) {
     animal_host <- !is.na(host) & !host %in% c("Homo sapiens", "Food", "not provided")
@@ -176,7 +189,7 @@ if (!identical(process$raw_state, raw_state) || !all(file.exists(outputs))) {
       source_type %in% "food" | host %in% "Food" |
         grepl(food_words, isolation_source, ignore.case = TRUE) ~ "food",
       source_type %in% "animal" ~ "animal",
-      TRUE ~ "other"
+      TRUE ~ "unknown host"
     )
   }
 

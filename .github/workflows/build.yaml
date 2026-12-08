@@ -3,6 +3,11 @@ on:
     - cron: '0 18 * * 2,5'
   workflow_dispatch:
 
+# One data push at a time: build, NARMS-style and NCBI jobs all rebase and push to main
+concurrency:
+  group: data-push
+  cancel-in-progress: false
+
 jobs:
   process:
     runs-on: ubuntu-22.04
@@ -104,6 +109,9 @@ jobs:
           # The NARMS Now scrape (2-3 h) has its own monthly workflow,
           # update_narms.yaml; here narms only re-standardizes its raw files.
           NARMS_NOW_MODE: standardize
+          # NCBI Pathogen Detection is ~950 MB to download whenever NCBI publishes
+          # a release, so it has its own schedule, update_ncbi.yaml.
+          NCBI_MODE: skip
 
       - id: diff
         run: |

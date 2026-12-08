@@ -29,7 +29,8 @@ if (!identical(process$raw_state, raw_state)) {
 
   all_fips <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types = FALSE)
   state_fips_lookup <- all_fips %>%
-    filter(nchar(geography) == 2) %>%
+    # 50 states and DC only: territories (PR 72, GU 66, VI 78) are left out
+    filter(nchar(geography) == 2, state %in% c(state.abb, "DC")) %>%
     select(geography, state)
 
   # 2021 Census population, used as a single-year reference denominator for

@@ -1,0 +1,139 @@
+name: Update NCBI Pathogen Detection
+
+# NCBI publishes new Pathogen Detection releases almost daily and every release
+# means re-downloading ~950 MB of per-organism metadata (raw/ is not committed),
+# so ncbi runs here on its own monthly schedule instead of inside the Tue/Fri
+# data build, which sets NCBI_MODE=skip. See data/ncbi/ingest.R.
+
+on:
+  schedule:
+    - cron: '0 6 8 * *'   # 06:00 UTC on the 8th of each month
+  workflow_dispatch:
+
+# One data push at a time: build, NARMS-style and NCBI jobs all rebase and push to main
+concurrency:
+  group: data-push
+  cancel-in-progress: false
+
+jobs:
+  update-ncbi:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      RENV_PATHS_CACHE: /home/runner/.local/share/renv/cache
+    permissions:
+      contents: write
+    # bash with pipefail, so a step piped through tee still fails when R does
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          fetch-depth: 0
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            gfortran \
+            libcurl4-openssl-dev \
+            libharfbuzz-dev \
+            libfribidi-dev \
+            libfreetype6-dev \
+            libpng-dev \
+            libtiff5-dev \
+            libjpeg-dev \
+            libudunits2-dev \
+            libproj-dev \
+            libgdal-dev \
+            libgeos-dev \
+            cmake \
+            libnode-dev \
+            libfontconfig1-dev
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4'
+          use-public-rspm: false
+
+      - name: Cache renv packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.RENV_PATHS_CACHE }}
+          key: ${{ runner.os }}-renv-3-${{ hashFiles('renv.lock') }}
+          restore-keys: ${{ runner.os }}-renv-3-
+
+      - name: Restore Renv
+        run: |
+          options(repos = c(CRAN = "https://cloud.r-project.org"))
+          if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
+          renv::restore()
+        shell: Rscript {0}
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dcf
+        # Same retry as build.yaml: api.github.com calls can hit GitHub's
+        # secondary rate limit on shared Actions runners.
+        run: |
+          for attempt in 1 2 3; do
+            Rscript -e "renv::install('dissc-yale/dcf')" && exit 0
+            echo "install failed (attempt $attempt); retrying after backoff"
+            sleep $((attempt * 15))
+          done
+          echo "::error::failed to install dcf after 3 attempts"
+          exit 1
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download NCBI data and rebuild the ncbi source
+        # Output is kept in a log so the last step can tell whether the source
+        # failed: dcf_process() exits 0 even when ingest.R errors.
+        run: Rscript -e "dcf::dcf_process('ncbi')" 2>&1 | tee "$RUNNER_TEMP/process.log"
+
+      - name: Rebuild bundle that uses ncbi
+        run: Rscript -e "dcf::dcf_process('bundle_antimicrobial_resistance', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+
+      # Runs before the commit so a failed download leaves nothing on main.
+      - name: Check for failed sources
+        run: Rscript scripts/check_build_status.R "$RUNNER_TEMP/process.log"
+
+      - id: diff
+        run: |
+          if git diff --exit-code; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Rebuild documentation and manifest
+        run: Rscript scripts/build_docs.R
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Rebuild data table
+        run: Rscript scripts/build_data_table.R
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Commit and push
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git add -A
+          git commit -m "scheduled NCBI Pathogen Detection update"
+          # Same non-fast-forward hazard as build.yaml: rebase and retry.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            git fetch origin
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+          done
+          echo "::error::could not push NCBI update after 3 attempts"
+          exit 1
