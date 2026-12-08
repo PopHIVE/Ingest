@@ -1739,11 +1739,12 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
                                 paste0("present=", intersect(p, n)), key = paste(p, collapse = ","))
   }
   if ("value" %in% n && tab$rows) {
-    shell <- sum(!has_val)
+    # a flagged suppressed cell is accounted for, not an empty shell row
+    supp <- if ("suppressed_flag" %in% n) is_on(d$suppressed_flag) else rep(FALSE, nrow(d))
+    shell <- sum(!has_val & !supp)
     if (shell / tab$rows > 0.1) {
-      flagged <- if ("suppressed_flag" %in% n) sum(!has_val & is_on(d$suppressed_flag)) else 0
       add(acc, "WARN", "B06", paste0(rel, ":value"), "many rows with no value (empty shell rows inflate row counts and stall latest-period detection in the MCP server)",
-          sprintf("rows=%d of %d; of which suppressed_flag=1: %d", shell, tab$rows, flagged), key = "shell", n = shell)
+          sprintf("rows=%d of %d; flagged suppressed rows not counted: %d", shell, tab$rows, sum(!has_val & supp)), key = "shell", n = shell)
     }
   }
 
@@ -1812,7 +1813,7 @@ check_dist <- function(tab, rel, rendered, acc, quiet = FALSE) {
     }
     if (length(out_rng)) add(acc, "FAIL", "B08", paste0(rel, ":value"), "percent values below 0 or above 100 (allowed only if documented under data_quality.value_out_of_range in the MCP catalog)",
                              some(out_rng, 4), key = "pct_range", items = out_rng)
-    if (length(low_scale)) add(acc, "WARN", "B08", paste0(rel, ":value"), "percent slices stored as 0-1 fractions, the SOP uses 0-100",
+    if (length(low_scale)) add(acc, "WARN", "B08", paste0(rel, ":value"), "percent slices with every value at or below 1: 0-1 fractions (the SOP uses 0-100), or a percent that is always small",
                                paste0("slices=", some(low_scale, 5)), key = "pct_fraction", items = low_scale)
     if (length(mixed)) add(acc, "WARN", "B08", paste0(rel, ":value"), "percent slices that look like a mix of 0-1 and 0-100 values, the MCP loader declines to rescale these",
                            paste0("slices=", some(mixed, 5)), key = "pct_mixed", items = mixed)

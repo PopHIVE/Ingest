@@ -226,7 +226,11 @@ Report each mismatch with its keys, the dist value and the standard value. If ev
    ```
    Rscript .claude/skills/ingest-code-review/scripts/review_checks.R data/bundle_<name> --base main
    ```
-7. **Plots**: plot each dist file's time series by measure and source (national plus a few states, with `ggplot2` faceted by measure), saved to the scratch directory, not the repo. `render_plots.R` in `ingest-code-review` only reads standard CSV files, so use it for the source files, not the parquet. Look for gaps (long straight segments), outliers and sudden jumps, and raise them with the user.
+7. **Plots**: plot each dist file's time series by measure and source (national plus a few states). `render_plots.R` in `ingest-code-review` does this for a parquet file and writes the report to the temp folder, not the repo:
+   ```
+   Rscript .claude/skills/ingest-code-review/scripts/render_plots.R data/bundle_<name>/dist/<file>.parquet --base none
+   ```
+   Ignore items 1, 8 and 9 of the checklist at the top of that report: they look for `raw/`, `measure_info.json` and `process.json` beside the converted copy. Look for gaps (long straight segments), outliers and sudden jumps, and raise them with the user.
 8. Consider adding the bundle to the daily flow if it is not already picked up by `dcf::dcf_build()`.
 
 ### Phase 8 — Hand off for commit and review

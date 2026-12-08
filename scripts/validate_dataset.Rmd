@@ -197,22 +197,6 @@ make_label_fns <- function(measure_info) {
   list(short_name = short_name, label = label)
 }
 
-# Reports how many value measures have a confidence-bound/flag counterpart,
-# e.g. "- **Confidence bounds:** 3/5 value measures have them — missing for: x, y".
-report_coverage <- function(values, cols, re, label, verb) {
-  if (length(cols) == 0) {
-    cat(sprintf("- **%s:** none present (not applicable)\n", label))
-    return(invisible(NULL))
-  }
-  present <- intersect(values, unique(sub(re, "", cols)))
-  miss <- setdiff(values, present)
-  cat(sprintf("- **%s:** %d/%d value measures %s%s\n",
-              label, length(present), length(values), verb,
-              if (length(miss))
-                sprintf(" — **missing for:** %s", paste(miss, collapse = ", "))
-              else " (all present)"))
-}
-
 # ---------------------------------------------------------------------------
 # Git history: extract the previous committed version of the SAME data file so
 # its variables and demographic levels can be diffed automatically. Returns
@@ -388,6 +372,12 @@ read_raw <- function(p) {
   as.data.frame(vroom(p, col_types = cols(.default = col_character()), na = c("", "NA"),
                       show_col_types = FALSE, progress = FALSE), check.names = FALSE)
 }
+# Which cells read as a number. Works on the distinct values, so a raw file
+# with millions of rows is classified in seconds.
+is_numlike <- function(x) {
+  u <- unique(x)
+  (!is.na(as_num(sub("%$", "", u))))[match(x, u)]
+}
 RAW_OK <- "\\.(csv|tsv|txt)(\\.(gz|xz|bz2|zip))?$|\\.zip$|\\.parquet$|\\.xlsx?$"
 std_tally <- bind_rows(lapply(roles$values, function(m) {
   v <- dat[[m]]; f <- supp_vec(dat, m)
@@ -418,11 +408,11 @@ raw_res <- local({
   id_like <- "(^|_)(year|week|month|date|time|fips|code|id|geoid|zip|mmwr|season|epiweek|week_end|lat|lon)(_|$)"
   vcols <- if (length(explicit)) intersect(explicit, names(raw)) else names(raw)[vapply(names(raw), function(c) {
     x <- raw[[c]][!is.na(raw[[c]])]
-    length(x) > 0 && mean(!is.na(as_num(sub("%$", "", x)))) >= 0.5 && !grepl(id_like, tolower(c))
+    length(x) > 0 && mean(is_numlike(x)) >= 0.5 && !grepl(id_like, tolower(c))
   }, logical(1))]
   tally <- bind_rows(lapply(vcols, function(c) {
     x <- raw[[c]]
-    mk <- !is.na(x) & is.na(as_num(sub("%$", "", x)))
+    mk <- !is.na(x) & !is_numlike(x)
     tb <- sort(table(x[mk]), decreasing = TRUE)
     data.frame(column = c, rows = length(x), missing = sum(is.na(x)), markers = sum(mk),
                missing_or_markers = sum(is.na(x) | mk),
@@ -674,18 +664,20 @@ pct_res <- bind_rows(lapply(roles$values, function(m) {
   e <- mi_entry(m)$e
   u <- paste(mtext(e$unit), mtext(e$measure_type))
   by_info <- grepl("percent|%", u, ignore.case = TRUE) && !grepl("percent change|percentile", u, ignore.case = TRUE)
-  by_name <- grepl("(^|_)(pct|percent)(_|$)", m) && !grepl("_pct_[0-9]+$|percentile", m)
+  by_name <- grepl("(^|_)(pct|percent)(_|$)", m) && !grepl("(^|_)pct_[0-9]+$|percentile|sample_size", m)
   if (!by_info && !by_name) return(NULL)
   v <- dat[[m]][!is.na(dat[[m]])]
   if (!length(v)) return(NULL)
-  status <- if (min(v) < 0 || max(v) > 100) "FAIL: outside 0-100" else if (max(v) <= 1) "FAIL: looks like per 1" else "PASS"
+  status <- if (min(v) < 0 || max(v) > 100) "FAIL: outside 0-100" else
+    if (max(v) <= 1) "WARN: never above 1 (per 1, or a percent that is always small?)" else "PASS"
   data.frame(column = m, why = if (by_info) paste("unit:", trimws(u)) else "name", min = min(v),
              median = stats::median(v), max = max(v), status = status, stringsAsFactors = FALSE)
 }))
 local({
   if (!nrow(pct_res)) return(sop_add(6, "Percentages per 100, not per 1", "PASS", "no percent columns (by unit or name)", "#percent"))
   bad <- pct_res$column[pct_res$status != "PASS"]
-  sop_add(6, "Percentages per 100, not per 1", if (length(bad)) "FAIL" else "PASS",
+  sop_add(6, "Percentages per 100, not per 1",
+          if (any(startsWith(pct_res$status, "FAIL"))) "FAIL" else if (length(bad)) "WARN" else "PASS",
           if (length(bad)) sprintf("check %s", some(bad)) else sprintf("%d percent columns all within 0-100 and above 1", nrow(pct_res)),
           "#percent")
 })
@@ -701,9 +693,12 @@ GEO_NAMES <- local({
   f <- vroom(p, col_types = cols(.default = "c"), show_col_types = FALSE)
   stats::setNames(f$geography_name, f$geography)
 })
-geo_name <- function(g) ifelse(g %in% names(GEO_NAMES), GEO_NAMES[g], g)
-period_word <- function(n) {
-  u <- switch(CADENCE, daily = "day", weekly = "week", monthly = "month",
+geo_name <- function(g) {
+  nm <- unname(GEO_NAMES[as.character(g)])   # territories have no name in all_fips
+  ifelse(is.na(nm), g, nm)
+}
+period_word <- function(n, cadence = CADENCE) {
+  u <- switch(cadence, daily = "day", weekly = "week", monthly = "month",
               quarterly = "quarter", annual = "year", "period")
   sprintf("%d %s%s", n, u, if (n == 1) "" else "s")
 }
@@ -719,8 +714,17 @@ anom_series <- local({
     data.frame(geography = d$geography, measure = m, t = safe_date(d$time), v = v, fl = fl, stringsAsFactors = FALSE)
   })) %>% filter(!is.na(t))
 })
+# The dates each measure reports on, in any row of the file. Gaps are counted
+# and lines are broken against these, not against every date in the file, so
+# a monthly measure in a file that also has weekly ones is not all gaps.
+MEASURE_DATES <- bind_rows(lapply(roles$values, function(m) {
+  t <- safe_date(dat$time[!is.na(dat[[m]]) | flagged_vec(dat, m)])
+  data.frame(measure = rep(m, length(unique(t[!is.na(t)]))), time = sort(unique(t[!is.na(t)])), stringsAsFactors = FALSE)
+}))
 anom <- local({
   if (!nrow(anom_series)) return(data.frame())
+  grid <- split(MEASURE_DATES$time, MEASURE_DATES$measure)
+  cads <- lapply(grid, cadence_of)
   out <- list()
   hit <- function(g, m, issue, start, end, detail) out[[length(out) + 1]] <<- data.frame(
     geography = g, measure = m, issue = issue, start = start, end = end, detail = detail, stringsAsFactors = FALSE)
@@ -733,16 +737,16 @@ anom <- local({
     # values (a suppressed period is accounted for, not missing)
     pr <- s[!is.na(s$v) | s$fl, ]
     pr <- pr[order(pr$t), ]
-    idx <- match(pr$t, DATES_ALL)
+    idx <- match(pr$t, grid[[m]])
     for (i in which(diff(idx) > 1))
       hit(g, m, "Gap", pr$t[i], pr$t[i + 1],
-          sprintf("No value for %s between %s and %s", period_word(diff(idx)[i] - 1), pr$t[i], pr$t[i + 1]))
+          sprintf("No value for %s between %s and %s", period_word(diff(idx)[i] - 1, cads[[m]]), pr$t[i], pr$t[i + 1]))
     # Flat run: the same non-zero value 6 or more times in a row
     r <- rle(ok$v); ends <- cumsum(r$lengths)
     for (k in which(r$lengths >= 6 & r$values != 0)) {
       a <- ends[k] - r$lengths[k] + 1
       hit(g, m, "Flat run", ok$t[a], ok$t[ends[k]],
-          sprintf("Same value (%s) for %s in a row", fmt_v(r$values[k]), period_word(r$lengths[k])))
+          sprintf("Same value (%s) for %s in a row", fmt_v(r$values[k]), period_word(r$lengths[k], cads[[m]])))
     }
     # Jump: more than tenfold up or down from one period to the next
     a <- head(ok$v, -1); b <- ok$v[-1]
@@ -812,7 +816,7 @@ mi_res <- local({
               if (!length(e$sources) && !length(e$source_id)) "sources")
     data.frame(column = m, entry = h$how, short_name = mtext(e$short_name), measure_type = mtext(e$measure_type),
                unit = mtext(e$unit),
-               sources = paste(unlist(lapply(e$sources, function(s) s$id)), collapse = ", "),
+               sources = paste(unlist(lapply(e$sources, function(s) if (is.list(s)) s$id else s)), collapse = ", "),
                description = substr(mtext(if (!is.null(e$short_description)) e$short_description else e$description), 1, 160),
                missing_fields = if (is.null(e)) "no entry" else paste(miss, collapse = ", "),
                stringsAsFactors = FALSE)
@@ -1283,8 +1287,10 @@ if (nrow(ANOM_TOP)) {
   erratic <- with(anom[anom$issue == "Erratic", ], paste(geography, measure))
   lab <- function(g, m) sprintf("%s: %s%s", geo_name(g), measure_label(m),
                                 ifelse(paste(g, m) %in% erratic, " [erratic]", ""))
-  ser <- anom_series %>% filter(paste(geography, measure) %in% key) %>%
-    group_by(geography, measure) %>% tidyr::complete(t = DATES_ALL) %>%
+  ser <- ANOM_TOP %>% select(geography, measure) %>%
+    inner_join(MEASURE_DATES %>% rename(t = time), by = "measure", relationship = "many-to-many") %>%
+    left_join(anom_series, by = c("geography", "measure", "t"), relationship = "many-to-many") %>%
+    group_by(geography, measure) %>%
     filter(any(!is.na(v)), t >= min(t[!is.na(v)]), t <= max(t[!is.na(v)])) %>% ungroup() %>%
     mutate(series = factor(lab(geography, measure), levels = lab(ANOM_TOP$geography, ANOM_TOP$measure)))
   f <- anom %>% filter(paste(geography, measure) %in% key) %>%
@@ -1308,8 +1314,12 @@ if (nrow(ANOM_TOP)) {
     theme(legend.position = "top", strip.text = element_text(size = 10))
   print(p)
 
-  cat(sprintf("\n<details><summary>All %d findings, one per line</summary>\n\n", nrow(anom)))
-  full <- anom %>% arrange(measure, geography, start) %>%
+  # A table of many thousand rows takes pandoc minutes to convert
+  max_rows <- 500
+  cat(sprintf("\n<details><summary>%s findings, one per line</summary>\n\n",
+              if (nrow(anom) > max_rows) sprintf("First %d of %s", max_rows, format(nrow(anom), big.mark = ","))
+              else sprintf("All %d", nrow(anom))))
+  full <- anom %>% arrange(measure, geography, start) %>% head(max_rows) %>%
     transmute(where = geo_name(geography), measure = measure_label(measure), pattern = issue, finding = detail)
   print(kable(full, row.names = FALSE))
   cat("\n</details>\n")
@@ -1344,9 +1354,9 @@ trend_plot <- function(d, color_col, title, subtitle = NULL, facet_col = NULL) {
 
   # Build the flagged indicator in the SAME row/measure order as val_long.
   flag_df <- as.data.frame(
-    vapply(plot_measures, function(m) flagged_vec(d, m), logical(nrow(d)))
+    lapply(stats::setNames(plot_measures, plot_measures), function(m) flagged_vec(d, m)),
+    check.names = FALSE
   )
-  names(flag_df) <- plot_measures
   flag_long <- bind_cols(d %>% select(all_of(keys)), flag_df) %>%
     pivot_longer(all_of(plot_measures), names_to = "measure", values_to = "flagged")
 
@@ -1355,11 +1365,13 @@ trend_plot <- function(d, color_col, title, subtitle = NULL, facet_col = NULL) {
     mutate(flagged = flag_long$flagged, time = safe_date(time)) %>%
     filter(!is.na(time))
   if (!any(!is.na(long$value))) return(invisible(NULL))
-  # Add the dates a series skips (within its own first-to-last range) as
-  # empty rows, so the line breaks there instead of bridging the gap.
-  long <- long %>%
+  # Add the dates a series skips (within its own first-to-last range, on the
+  # dates its measure reports on) as empty rows, so the line breaks there
+  # instead of bridging the gap.
+  long <- long %>% distinct(across(all_of(grp))) %>%
+    inner_join(MEASURE_DATES, by = "measure", relationship = "many-to-many") %>%
+    left_join(long, by = c(grp, "time"), relationship = "many-to-many") %>%
     group_by(across(all_of(grp))) %>%
-    tidyr::complete(time = DATES_ALL) %>%
     filter(any(!is.na(value)),
            time >= min(time[!is.na(value)]), time <= max(time[!is.na(value)])) %>%
     ungroup() %>%

@@ -110,7 +110,7 @@ Bundles
 | B03 | no time column, dates stored as text, dates that do not parse on rows with a value, cadence not detectable, newest period covers far fewer geographies than usual |
 | B04 | no geography column, missing geography, names with no FIPS column, FIPS stored as a number, national rows only, state and county rows in one file (INFO) |
 | B05 | no `source` column, or a source label the MCP server rejects |
-| B06 | no numeric `value`, extra numeric columns (wide file), a confidence bound without its pair, more than 10% of rows with no value (empty shell rows) |
+| B06 | no numeric `value`, extra numeric columns (wide file), a confidence bound without its pair, more than 10% of rows with no value and no suppression flag (empty shell rows) |
 | B07 | a stratifier column with no all-groups row, more than 60 levels, or a source with no value at the all-groups slice |
 | B08 | no measure column, measure values with no level in `measure_info.json`, levels without `measure_type` and `unit`, percent slices outside 0 to 100, stored as 0-1, or mixing the two |
 | B09 | `build.R` reads a file not in `source_files`, listed files not read or missing, raw data read in a bundle |
@@ -233,7 +233,7 @@ Stratifiers and filters
 
 Data hygiene
 
-- No empty shell rows (missing value with populated keys) at scale (B06 warns above 10% of rows).
+- No empty shell rows (missing value with populated keys) at scale (B06 warns above 10% of rows, not counting rows with `suppressed_flag = 1`).
 - Series kind is consistent per source: incident, cumulative (resets each year) or level. A cumulative series treated as incident breaks percent change. Read it from the plots and `measure_info.json`, and say which it is in the report.
 - The newest period is not an early-reporting sliver of geographies, or the catalog entry sets `min_geos_for_slice` (B03).
 - Recent-week revision behaviour is known, so the MCP team can set `preliminary_window_weeks`. Ask the author when the source revises recent weeks.

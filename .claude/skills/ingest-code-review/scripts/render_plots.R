@@ -121,7 +121,8 @@ FIPS_LOOKUP <- NULL
 fips_lookup <- function() {
   if (is.null(FIPS_LOOKUP)) {
     p <- file.path(ROOT, "resources", "all_fips.csv.gz")
-    FIPS_LOOKUP <<- if (file.exists(p)) utils::read.csv(gzfile(p), colClasses = "character") else data.frame()
+    # all_fips.csv.gz is tab-delimited
+    FIPS_LOOKUP <<- if (file.exists(p)) utils::read.delim(gzfile(p), colClasses = "character") else data.frame()
   }
   FIPS_LOOKUP
 }
@@ -235,15 +236,18 @@ for (f in files) {
       next
     }
   } else {
-    # keep the folder layout, the Rmd looks for measure_info.json two levels above the data file
+    # keep the folder layout, the Rmd looks for measure_info.json, process.json
+    # and the script two levels above the data file
     cur <- file.path(out_dir, "head", rel)
     dir.create(dirname(cur), recursive = TRUE, showWarnings = FALSE)
     if (!git_file(opt$head, rel, cur)) {
       cat("SKIP ", rel, " | not found at ", opt$head, "\n", sep = "")
       next
     }
-    mi <- file.path(dirname(dirname(rel)), "measure_info.json")
-    if (!git_file(opt$head, mi, file.path(out_dir, "head", mi))) unlink(file.path(out_dir, "head", mi))
+    for (side in c("measure_info.json", "process.json", "ingest.R")) {
+      sp <- file.path(dirname(dirname(rel)), side)
+      if (!git_file(opt$head, sp, file.path(out_dir, "head", sp))) unlink(file.path(out_dir, "head", sp))
+    }
   }
   old <- ""
   if (!is.null(base)) {
