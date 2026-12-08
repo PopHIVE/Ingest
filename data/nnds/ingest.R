@@ -53,7 +53,13 @@ if (!identical(process$raw_state, raw_state)) {
   data_wide <- data %>%
     left_join(total_grp, by='Label') %>%
     filter(total>0)%>%
-     mutate(`Cumulative YTD Current MMWR Year` = if_else(is.na(`Cumulative YTD Current MMWR Year`),0,`Cumulative YTD Current MMWR Year`),
+     # NNDSS flags a blank count as "-" (no reported cases), "N" (not reportable in
+     # the jurisdiction) or "U" (unavailable). Only "-" is a true zero; "N" and "U"
+     # stay NA so that not-reported weeks are not read as zero cases.
+     mutate(`Cumulative YTD Current MMWR Year` = if_else(
+              is.na(`Cumulative YTD Current MMWR Year`) &
+                `Cumulative YTD Current MMWR Year, flag` %in% "-",
+              0, `Cumulative YTD Current MMWR Year`),
     `Reporting Area` = toupper(`Reporting Area`)
      ) %>%
     filter(!is.na(LOCATION1)|`Reporting Area`%in% c('TOTAL') )%>%
@@ -69,7 +75,8 @@ if (!identical(process$raw_state, raw_state)) {
             TRUE ~ reporting_area
           )) %>%
     group_by(time, mmwr_year, mmwr_week, reporting_area) %>%
-    summarize(across(where(is.numeric), ~sum(.x, na.rm = TRUE)), .groups = 'drop') %>%
+    # sum() of all-NA is 0, so keep NA when no area in the group reported a count
+    summarize(across(where(is.numeric), ~if (all(is.na(.x))) NA_real_ else sum(.x, na.rm = TRUE)), .groups = 'drop') %>%
     left_join(all_fips, by=c('reporting_area'='geography_name')) %>%
     dplyr::relocate(time,mmwr_year,mmwr_week, geography) %>%
     dplyr::select( -reporting_area, -state)

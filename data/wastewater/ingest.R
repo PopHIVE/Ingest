@@ -90,7 +90,9 @@ if (!identical(process$raw_state, raw_state)) {
     mutate(time = format(as.Date(week_end), "%Y-%m-%d")) %>%
     select(geography, time, wastewater_covid, wastewater_flua, wastewater_rsv)
 
-  # Apply 95th percentile cap to suppress occasional extreme values
+  # Apply 95th percentile cap to suppress occasional extreme values. The cap is
+  # the 95th percentile of all state-week values for each pathogen; capped cells
+  # are not flagged. Documented in measure_info.json.
   data <- data %>%
     mutate(
       covid_95 = quantile(wastewater_covid, probs = 0.95, na.rm = TRUE),

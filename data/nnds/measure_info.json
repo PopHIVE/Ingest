@@ -1279,7 +1279,7 @@
     "short_name": "Novel flu A total",
     "long_name": "Cumulative year-to-date reported total cases of novel influenza A virus infections",
     "short_description": "Cumulative year-to-date total count of novel influenza A virus infections (confirmed and probable).",
-    "long_description": "Cumulative year-to-date total number of reported human infections with novel influenza A viruses (non-seasonal subtypes such as H5, H7, or variant viruses), combining confirmed and probable classifications, as reported through the NNDSS.",
+    "long_description": "Cumulative year-to-date total number of reported human infections with novel influenza A viruses (non-seasonal subtypes such as H5, H7, or variant viruses), combining confirmed and probable classifications, as reported through the NNDSS. No probable cases appear in the source, so this series currently equals the confirmed count.",
     "measure_type": "Cumulative Count",
     "unit": "Cumulative cases",
     "time_resolution": "week",
@@ -1709,13 +1709,118 @@
       }
     ]
   },
+  "mmwr_year": {
+    "id": "mmwr_year",
+    "short_name": "MMWR year",
+    "long_name": "MMWR year of the reporting week",
+    "short_description": "MMWR (epidemiological) year of the reporting week.",
+    "long_description": "MMWR year of the reporting week, from the source's Current MMWR Year column. Cumulative counts restart each MMWR year.",
+    "measure_type": "Year",
+    "unit": "Year",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "mmwr_week": {
+    "id": "mmwr_week",
+    "short_name": "MMWR week",
+    "long_name": "MMWR week number of the reporting week",
+    "short_description": "MMWR week number within the MMWR year.",
+    "long_description": "MMWR week number within the MMWR year, from the source's MMWR WEEK column. The time column is the Saturday ending that week.",
+    "measure_type": "Week number",
+    "unit": "Week",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "anthrax": {
+    "id": "anthrax",
+    "short_name": "Anthrax cases",
+    "long_name": "Cumulative year-to-date cases of anthrax",
+    "short_description": "Cumulative year-to-date case count of anthrax.",
+    "long_description": "Cumulative year-to-date number of reported cases of anthrax, as reported through the NNDSS.",
+    "measure_type": "Cumulative Count",
+    "unit": "Cumulative cases",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "plague": {
+    "id": "plague",
+    "short_name": "Plague cases",
+    "long_name": "Cumulative year-to-date cases of plague",
+    "short_description": "Cumulative year-to-date case count of plague.",
+    "long_description": "Cumulative year-to-date number of reported cases of plague, as reported through the NNDSS.",
+    "measure_type": "Cumulative Count",
+    "unit": "Cumulative cases",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "rabies_human": {
+    "id": "rabies_human",
+    "short_name": "Human rabies cases",
+    "long_name": "Cumulative year-to-date cases of human rabies",
+    "short_description": "Cumulative year-to-date case count of human rabies.",
+    "long_description": "Cumulative year-to-date number of reported human rabies cases, as reported through the NNDSS. Animal rabies is not included.",
+    "measure_type": "Cumulative Count",
+    "unit": "Cumulative cases",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "rubella_congenital_syndrome": {
+    "id": "rubella_congenital_syndrome",
+    "short_name": "Congenital rubella syndrome cases",
+    "long_name": "Cumulative year-to-date cases of congenital rubella syndrome",
+    "short_description": "Cumulative year-to-date case count of congenital rubella syndrome.",
+    "long_description": "Cumulative year-to-date number of reported cases of congenital rubella syndrome, as reported through the NNDSS.",
+    "measure_type": "Cumulative Count",
+    "unit": "Cumulative cases",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
+  "cronobacter_invasive_infection_infants_confirmed": {
+    "id": "cronobacter_invasive_infection_infants_confirmed",
+    "short_name": "Cronobacter infant cases (confirmed)",
+    "long_name": "Cumulative year-to-date confirmed cases of invasive Cronobacter infection in infants",
+    "short_description": "Cumulative year-to-date count of confirmed invasive Cronobacter infections in infants.",
+    "long_description": "Cumulative year-to-date number of confirmed cases of invasive Cronobacter infection in infants, as reported through the NNDSS.",
+    "measure_type": "Cumulative Count",
+    "unit": "Cumulative cases",
+    "time_resolution": "week",
+    "sources": [
+      {
+        "id": "nnds"
+      }
+    ]
+  },
   "_sources": {
     "nnds": {
       "name": "National Notifiable Diseases Surveillance System (NNDSS)",
       "url": "https://www.cdc.gov/nndss/",
       "organization": "Centers for Disease Control and Prevention",
       "organization_url": "https://www.cdc.gov/",
-      "description": "The National Notifiable Diseases Surveillance System (NNDSS) is a nationwide collaboration that enables all levels of public health to share notifiable disease related health information. Public health uses this information to monitor, control, and prevent the occurrence and spread of state-reportable and nationally notifiable infectious and some non-infectious diseases and conditions.",
+      "description": "The National Notifiable Diseases Surveillance System (NNDSS) is a nationwide collaboration that enables all levels of public health to share notifiable disease related health information. Public health uses this information to monitor, control, and prevent the occurrence and spread of state-reportable and nationally notifiable infectious and some non-infectious diseases and conditions. Counts are cumulative year-to-date and provisional. Where the source leaves a count blank it gives a reason: '-' means no cases were reported (stored here as 0); 'N' means the condition was not reportable in the jurisdiction and 'U' means the data were unavailable (both stored as blank, not 0).",
       "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions."
     }
   },
