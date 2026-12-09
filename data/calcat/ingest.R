@@ -12,12 +12,14 @@
 #
 # CDPH serves only the latest week, so each week has to be captured before the
 # next one replaces it. Every run saves the rows it has not seen before to
-# raw/, one file per release date, and the standard files are rebuilt from all
-# of them.
+# raw/, one file per release date.
 #
-# CDPH also publishes two archives, for 2020-2023 and for 2024. They are read
-# once into the _archive standard files (section 4), which are not rebuilt by
-# the weekly run.
+# CDPH also publishes two archives, for 2020-2023 and for 2024. They are kept
+# in raw/archive as parquet (section 4). The standard files are rebuilt from
+# the weekly files and the archives together.
+#
+# Forecasts are stored by lead: for each date, the forecasts made one to five
+# weeks before it and the last value archived once the date had passed.
 #
 # Dates are kept as published. Hospital census, ICU census, R-effective and
 # variant values are for a single day. Only hospital admissions are weekly
@@ -249,11 +251,7 @@ if (length(modified)) {
   )
 }
 
-raw_state <- as.list(tools::md5sum(
-  sort(list.files("raw", raw_pattern, full.names = TRUE))
-))
-
-# --- 3. Standard files -------------------------------------------------------
+# --- 3. Functions that build the standard files -------------------------------
 check_unique <- function(d, keys, label) {
   n_dup <- sum(duplicated(d[keys]))
   if (n_dup > 0) {
@@ -290,10 +288,13 @@ all_fips <- vroom::vroom(
   altrep = FALSE,
   show_col_types = FALSE
 )
+# Place names are matched without regard to case or punctuation. One model
+# writes them as "bay-area" and "california".
+loc_key <- function(x) gsub("[^a-z0-9]+", " ", tolower(trimws(x)))
 county_fips <- all_fips %>%
   filter(nchar(geography) == 5, state == "CA") %>%
   mutate(location = sub(" County$", "", geography_name))
-county_fips <- setNames(county_fips$geography, county_fips$location)
+county_fips <- setNames(county_fips$geography, loc_key(county_fips$location))
 
 # CDPH's six public health regions have no FIPS code. They get a code of their
 # own and go in the _substate files.
@@ -324,14 +325,16 @@ level_class <- c(
 # public health regions. The state itself has been written as "CA".
 add_geography <- function(d, label, regions = FALSE) {
   cls <- unname(level_class[tolower(d$location_level)])
-  d$location[cls %in% "state" & d$location == "CA"] <- "California"
-  cls[cls %in% "state" & d$location != "California"] <- "other_region"
-  is_phr <- cls %in% "phr" & d$location %in% names(phr)
+  key <- loc_key(d$location)
+  is_state <- key == "california" | (cls %in% "state" & key == "ca")
+  cls[cls %in% "state" & !is_state] <- "other_region"
+  phr_key <- setNames(unname(phr), loc_key(names(phr)))
+  is_phr <- cls %in% "phr" & key %in% names(phr_key)
   if (!regions) cls[is_phr] <- "other_region"
   d$geography <- case_when(
-    d$location == "California" ~ "06",
-    is_phr & regions ~ unname(phr[d$location]),
-    cls == "county" & d$location %in% names(county_fips) ~ unname(county_fips[d$location]),
+    is_state ~ "06",
+    is_phr & regions ~ unname(phr_key[key]),
+    cls == "county" & key %in% names(county_fips) ~ unname(county_fips[key]),
     TRUE ~ NA_character_
   )
   other <- is.na(d$geography) & !is.na(cls) & cls == "other_region"
@@ -408,6 +411,31 @@ one_value_per_cell <- function(long, keys, issued, label) {
   }
   long
 }
+# One date is forecast many times. For each lead week one forecast is kept:
+#   forecast_lead -1 to -5  archived 1-7, 8-14, ... 29-35 days before the date.
+#                           If there are several in that week, the earliest,
+#                           which is the closest to k whole weeks ahead.
+#   forecast_lead  0        the last value archived on or after the date.
+# CDPH does not forecast further ahead than five weeks. `est` names the columns
+# that identify an estimate apart from its archive date. `d` needs the Date
+# columns `time` and `archive`.
+add_leads <- function(d, est) {
+  d$days <- as.integer(d$time - d$archive)
+  pick <- function(rows, first) {
+    k <- distinct(rows, across(all_of(c(est, "forecast_lead", "archive"))))
+    k <- if (first) arrange(k, archive) else arrange(k, desc(archive))
+    k <- distinct(k, across(all_of(c(est, "forecast_lead"))), .keep_all = TRUE)
+    semi_join(rows, k, by = c(est, "forecast_lead", "archive"))
+  }
+  ahead <- d %>%
+    filter(days >= 1, days <= 35) %>%
+    mutate(forecast_lead = -((days + 6L) %/% 7L))
+  settled <- d %>%
+    filter(days <= 0) %>%
+    mutate(forecast_lead = 0L)
+  bind_rows(pick(ahead, first = TRUE), pick(settled, first = FALSE)) %>%
+    select(-days)
+}
 
 # R-effective: the most recent estimate for each day.
 build_rt <- function(d, file, label = "rt") {
@@ -438,9 +466,9 @@ build_rt <- function(d, file, label = "rt") {
     write_standard(file, keys)
 }
 
-# Hospital forecasts: one row for each date and each forecast of it. State and
-# county rows go to `file`, public health regions to `file_substate`.
-build_forecast <- function(d, file, file_substate, saturday = TRUE, label = "forecast") {
+# Hospital forecasts: one row for each date and lead. State and county rows go
+# to `file`, public health regions to `file_substate`.
+build_forecast <- function(d, file, file_substate, label = "forecast") {
   d <- prepare(d, label)
   d$q <- quantile_of(d$quantile, label)
   d$measure <- unname(hospital_targets[target_key(d$target)])
@@ -453,31 +481,45 @@ build_forecast <- function(d, file, file_substate, saturday = TRUE, label = "for
 
   # admissions are weekly totals for weeks ending on Saturday
   off_week <- d$measure == "hosp_admissions" & format(d$time, "%u") != "6"
-  if (saturday && any(off_week)) {
+  if (any(off_week)) {
     stop(label, ": ", sum(off_week), " admissions rows are not dated on a Saturday")
   }
+  too_far <- as.integer(d$time - d$archive) > 35
+  if (any(too_far)) {
+    message(label, ": left out ", sum(too_far), " rows forecast more than 35 days ahead")
+  }
 
-  keys <- c("geography", "time", "virus", "model", "forecast_issued")
+  keys <- c("geography", "time", "virus", "model", "forecast_lead")
   long <- d %>%
+    add_leads(c("geography", "time", "virus", "model", "measure")) %>%
     transmute(
-      geography, time, virus, model, forecast_issued = archive,
+      geography, time, virus, model, forecast_lead, forecast_issued = archive,
       name = paste0(
         "calcat_", measure, c(point = "", lcl = "_lcl", ucl = "_ucl")[q]
       ),
       value
     )
   long <- one_value_per_cell(long, keys, "forecast_issued", label)
+  # The measures on one row are sometimes archived a day or two apart. The row
+  # shows the later date.
+  issued <- long %>%
+    arrange(desc(forecast_issued)) %>%
+    distinct(across(all_of(keys)), .keep_all = TRUE) %>%
+    select(all_of(keys), forecast_issued)
   measures <- unique(unname(hospital_targets))
   value_cols <- paste0(
     "calcat_",
     rep(measures, each = 3),
     rep(c("", "_lcl", "_ucl"), times = length(measures))
   )
-  wide <- pivot_wider(long, names_from = name, values_from = value)
+  wide <- long %>%
+    select(-forecast_issued) %>%
+    pivot_wider(names_from = name, values_from = value) %>%
+    left_join(issued, by = keys)
   wide[setdiff(value_cols, names(wide))] <- NA_real_
   wide <- wide %>%
-    select(all_of(c(keys, value_cols))) %>%
-    arrange(geography, virus, model, forecast_issued, time)
+    select(all_of(keys), forecast_issued, all_of(value_cols)) %>%
+    arrange(geography, virus, model, time, forecast_lead)
 
   is_region <- wide$geography %in% phr
   write_standard(wide[!is_region, ], file, keys)
@@ -524,54 +566,13 @@ build_variants <- function(d, file, label = "variants") {
     write_standard(file, keys)
 }
 
-# Rebuild the live files from everything in raw/ when raw/ has changed.
-if (length(raw_state) > 0 && !identical(process$raw_state, raw_state)) {
-  store <- read_store()
-  store$table <- route_rows(store)
-  if (anyNA(store$table)) {
-    lost <- store[is.na(store$table), ]
-    fail(
-      sum(is.na(store$table)), " rows in raw/ are not R-effective, hospital or ",
-      "variant rows (targets: ",
-      paste(utils::head(unique(lost$target), 10), collapse = "; "), "; models: ",
-      paste(utils::head(unique(lost$model), 10), collapse = "; "), ")"
-    )
-  }
-
-  # Each table is built on its own so a problem in one does not hold back the
-  # other two.
-  for (tab in c("rt", "forecast", "variants")) {
-    rows <- store[store$table %in% tab, ]
-    if (!nrow(rows)) next
-    tryCatch(
-      switch(
-        tab,
-        rt = build_rt(rows, "data_rt.csv.gz"),
-        forecast = build_forecast(
-          rows, "data_forecast.csv.gz", "data_forecast_substate.csv.gz"
-        ),
-        variants = build_variants(rows, "data_variants.csv.gz")
-      ),
-      error = function(e) fail(conditionMessage(e))
-    )
-  }
-
-  # Recorded only when everything built, so a failed table is retried on the
-  # next run.
-  if (!length(failures)) {
-    process$raw_state <- raw_state
-    dcf::dcf_process_record(updated = process)
-  }
-}
-
 # --- 4. Archives for 2020-2023 and 2024 (run once, by hand) -------------------
 # Runs only with CALCAT_SEED_ARCHIVE=1. The two zip files on the dataset page
 # are taken from CALCAT_ARCHIVE_DIR if they are there, otherwise downloaded.
-# The _archive files have the same columns as the live files:
-#   - R-effective and variants: the most recent estimate for each day.
-#   - Forecasts 2024: every forecast, as in the live file.
-#   - Forecasts 2020-2023: only the last forecast archived for each date. With
-#     all of them the file would be about 29 million rows.
+# They are saved in raw/archive as parquet, in CDPH's nine columns:
+#   - nowcast, variants and the 2024 forecasts: every archive date.
+#   - forecasts 2020-2023: only the rows add_leads() selects. They were
+#     archived daily, 29 million rows in all.
 if (Sys.getenv("CALCAT_SEED_ARCHIVE") == "1") {
   tryCatch({
     if (!requireNamespace("arrow", quietly = TRUE)) stop("the arrow package is needed")
@@ -581,8 +582,8 @@ if (Sys.getenv("CALCAT_SEED_ARCHIVE") == "1") {
       a2024      = list(id = "dc99c2b1-9e53-4b7a-8933-a8a262553a08", pattern = "archive[-_]2024")
     )
 
-    # Returns the zip and the three files inside it. The 2020-2023 zip is
-    # served with a .parquet extension, so files are matched by name only.
+    # Returns the three files inside a zip. The 2020-2023 zip is served with a
+    # .parquet extension, so files are matched by name only.
     open_archive <- function(a) {
       zip <- if (nzchar(archive_dir)) {
         list.files(archive_dir, a$pattern, full.names = TRUE)
@@ -597,118 +598,175 @@ if (Sys.getenv("CALCAT_SEED_ARCHIVE") == "1") {
         on.exit(options(old), add = TRUE)
         utils::download.file(url, zip, mode = "wb", quiet = TRUE)
       }
-      zip <- zip[1]
-      out <- tempfile("calcat_archive_")
-      files <- utils::unzip(zip, exdir = out)
+      files <- utils::unzip(zip[1], exdir = tempfile("calcat_archive_"))
       part <- function(p) {
         f <- files[grepl(p, basename(files))]
-        if (length(f) != 1) stop("expected one ", p, " file in ", basename(zip))
+        if (length(f) != 1) stop("expected one ", p, " file in ", basename(zip[1]))
         f
       }
       list(
-        zip = zip,
         forecast = part("^forecasts"),
         nowcast = part("^nowcasts"),
         variants = part("^variant")
       )
     }
 
-    # the nine raw columns as text, in the form read_table() gives
-    as_raw <- function(d) {
-      d %>%
-        transmute(
-          disease, location_level, location,
-          target_date = format(as.Date(target_date), "%Y-%m-%d"),
-          target, model,
-          value = as.character(round(value, 6)),
-          quantile,
-          archivedt = format(as.Date(archivedt), "%Y-%m-%d")
+    # read_table() gives text columns. The parquet files hold dates and numbers.
+    typed <- function(d) {
+      transmute(
+        d,
+        disease, location_level, location,
+        target_date = as.Date(target_date),
+        target, model,
+        value = as.numeric(value),
+        quantile,
+        archivedt = as.Date(archivedt)
+      )
+    }
+
+    # Sorted so that repeated values sit together and compress well.
+    save_archive <- function(d, name) {
+      d <- d %>%
+        mutate(value = round(value, 6)) %>%
+        arrange(
+          disease, location_level, location, target, model, quantile,
+          target_date, archivedt
         ) %>%
-        mutate(across(everything(), function(x) if_else(is.na(x), "", x)))
+        arrow::as_arrow_table()
+      # CDPH's parquet files carry the R class of the table they were written
+      # from. It is dropped so the files read back as plain tables.
+      d$metadata <- NULL
+      path <- file.path("raw", "archive", paste0(name, ".parquet"))
+      arrow::write_parquet(d, path, compression = "zstd", compression_level = 19)
+      if (file.size(path) > 50e6) stop(basename(path), " is over 50 MB")
+      message("calcat: wrote ", path, " (", nrow(d), " rows)")
     }
 
-    # Rows from the last archive date of each estimate, picked inside arrow so
-    # the full table is never loaded.
-    latest_rows <- function(path, by) {
-      ds <- arrow::open_dataset(path)
-      last <- ds %>%
-        group_by(across(all_of(by))) %>%
-        summarise(archivedt = max(archivedt))
-      ds %>%
-        inner_join(last, by = c(by, "archivedt")) %>%
-        collect() %>%
-        as_raw()
-    }
-
+    dir.create(file.path("raw", "archive"), showWarnings = FALSE)
     old <- open_archive(archives$a2020_2023)
     y2024 <- open_archive(archives$a2024)
-    place <- c("disease", "location_level", "location", "target_date")
-    tag <- function(d) mutate(d, captured = "archive")
 
-    # R-effective, 2020 to 2024
-    bind_rows(
-      latest_rows(old$nowcast, c(place, "target", "model", "quantile")),
-      read_table(y2024$nowcast)
-    ) %>%
-      tag() %>%
-      build_rt("data_rt_archive.csv.gz", label = "rt archive")
+    save_archive(arrow::read_parquet(old$nowcast, as_data_frame = FALSE), "nowcast_2020_2023")
+    save_archive(arrow::read_parquet(old$variants, as_data_frame = FALSE), "variants_2020_2023")
+    save_archive(typed(read_table(y2024$nowcast)), "nowcast_2024")
+    save_archive(typed(read_table(y2024$variants)), "variants_2024")
+    save_archive(typed(read_table(y2024$forecast)), "forecast_2024")
 
-    # Forecasts 2020-2023: the whole set (point and bounds) from the last
-    # archive date of each date, model and measure. Flu admissions forecast in
-    # September and October 2022 are dated on Fridays and kept that way.
-    latest_rows(old$forecast, c(place, "target", "model")) %>%
-      tag() %>%
-      build_forecast(
-        "data_forecast_archive_2020_2023.csv.gz",
-        "data_forecast_archive_2020_2023_substate.csv.gz",
-        saturday = FALSE,
-        label = "forecast archive 2020-2023"
-      )
-
-    # Forecasts 2024. Two models without a name gave different values for the
-    # same dates and cannot be told apart, so rows without a model are dropped.
-    fc <- read_table(y2024$forecast)
-    unnamed <- fc$model == ""
-    if (any(unnamed)) {
-      message("forecast archive 2024: left out ", sum(unnamed), " rows without a model name")
-    }
-    fc[!unnamed, ] %>%
-      tag() %>%
-      build_forecast(
-        "data_forecast_archive_2024.csv.gz",
-        "data_forecast_archive_2024_substate.csv.gz",
-        label = "forecast archive 2024"
-      )
-
-    # Variants, 2022 to 2024. One model reports growth, not a share of
-    # variants (values above 1), so it is left out.
-    not_share <- "Terra - Variant Simple Growth"
-    va <- bind_rows(
-      as_raw(arrow::read_parquet(old$variants)),
-      read_table(y2024$variants)
-    )
-    if (any(va$model %in% not_share)) {
-      message("variants archive: left out ", sum(va$model %in% not_share), " rows of ", not_share)
-    }
-    va[!va$model %in% not_share, ] %>%
-      tag() %>%
-      build_variants("data_variants_archive.csv.gz", label = "variants archive")
-
-    written <- list.files("standard", "_archive.*\\.csv\\.gz$", full.names = TRUE)
-    too_big <- written[file.size(written) > 20e6]
-    if (length(too_big)) {
-      stop("over 20 MB: ", paste(basename(too_big), collapse = ", "))
-    }
-
-    process$archive_state <- list(
-      source = as.list(setNames(
-        unname(tools::md5sum(c(old$zip, y2024$zip))),
-        c("historical_archive_2020_2023", "historical_archive_2024")
-      )),
-      files = as.list(tools::md5sum(written))
-    )
-    dcf::dcf_process_record(updated = process)
+    # Forecasts 2020-2023, a group of places at a time to bound memory.
+    ds <- arrow::open_dataset(old$forecast)
+    places <- sort(unique(collect(distinct(ds, location))$location))
+    est <- c("disease", "location_level", "location", "target", "model", "target_date")
+    kept <- lapply(split(places, ceiling(seq_along(places) / 10)), function(these) {
+      ds %>%
+        filter(location %in% these) %>%
+        collect() %>%
+        tibble::as_tibble() %>%
+        mutate(time = target_date, archive = archivedt) %>%
+        add_leads(est) %>%
+        select(all_of(raw_cols))
+    })
+    save_archive(bind_rows(kept), "forecast_2020_2023")
   }, error = function(e) fail("archive: ", conditionMessage(e)))
+}
+
+# Every file in raw/ counts, because scripts/build_data_table.R compares the
+# hashes recorded here with all of them.
+raw_state <- as.list(tools::md5sum(sort(list.files(
+  "raw", "\\.(csv\\.xz|parquet)$", recursive = TRUE, full.names = TRUE
+))))
+
+# --- 5. Rebuild the standard files when raw/ has changed -----------------------
+# Archive rows in the form read_table() gives. `captured` is left empty so a
+# weekly capture of the same row always wins in prepare().
+read_archive <- function(prefix, latest_by = NULL) {
+  files <- sort(list.files(
+    file.path("raw", "archive"), paste0("^", prefix, ".*\\.parquet$"),
+    full.names = TRUE
+  ))
+  if (!length(files)) return(NULL)
+  ds <- arrow::open_dataset(files)
+  if (!is.null(latest_by)) {
+    # only the last archive date of each estimate, picked before loading
+    last <- ds %>%
+      group_by(across(all_of(latest_by))) %>%
+      summarise(archivedt = max(archivedt))
+    ds <- inner_join(ds, last, by = c(latest_by, "archivedt"))
+  }
+  ds %>%
+    collect() %>%
+    tibble::as_tibble() %>%
+    transmute(
+      resource = "archive",
+      disease, location_level, location,
+      target_date = format(target_date, "%Y-%m-%d"),
+      target, model,
+      value = as.character(value),
+      quantile,
+      archivedt = format(archivedt, "%Y-%m-%d"),
+      captured = ""
+    )
+}
+
+if (length(raw_state) > 0 && !identical(process$raw_state, raw_state)) {
+  store <- read_store()
+  store$table <- route_rows(store)
+  if (anyNA(store$table)) {
+    lost <- store[is.na(store$table), ]
+    fail(
+      sum(is.na(store$table)), " rows in raw/ are not R-effective, hospital or ",
+      "variant rows (targets: ",
+      paste(utils::head(unique(lost$target), 10), collapse = "; "), "; models: ",
+      paste(utils::head(unique(lost$model), 10), collapse = "; "), ")"
+    )
+  }
+
+  # What each table takes from raw/archive.
+  history <- list(
+    rt = function() {
+      read_archive("nowcast", latest_by = raw_cols[!raw_cols %in% c("value", "archivedt")])
+    },
+    # Forecasts from 2024 on. Two models without a name gave different values
+    # for the same dates in 2024 and cannot be told apart, so they are dropped.
+    forecast = function() {
+      d <- read_archive("forecast_2024")
+      unnamed <- d$model == ""
+      if (any(unnamed)) message("forecast: left out ", sum(unnamed), " archive rows without a model name")
+      d[!unnamed, ]
+    },
+    # One model reports growth, not a share of variants (values above 1).
+    variants = function() {
+      d <- read_archive("variants")
+      not_share <- d$model %in% "Terra - Variant Simple Growth"
+      if (any(not_share)) message("variants: left out ", sum(not_share), " archive rows of Terra - Variant Simple Growth")
+      d[!not_share, ]
+    }
+  )
+
+  # Each table is built on its own so a problem in one does not hold back the
+  # other two.
+  for (tab in c("rt", "forecast", "variants")) {
+    tryCatch({
+      rows <- bind_rows(history[[tab]](), store[store$table %in% tab, names(store) != "table"])
+      if (nrow(rows)) {
+        switch(
+          tab,
+          rt = build_rt(rows, "data_rt.csv.gz"),
+          forecast = build_forecast(
+            rows, "data_forecast.csv.gz", "data_forecast_substate.csv.gz"
+          ),
+          variants = build_variants(rows, "data_variants.csv.gz")
+        )
+      }
+    }, error = function(e) fail(conditionMessage(e)))
+  }
+
+  # Recorded only when everything built, so a failed table is retried on the
+  # next run.
+  if (!length(failures)) {
+    process$raw_state <- raw_state
+    process$archive_state <- NULL
+    dcf::dcf_process_record(updated = process)
+  }
 }
 
 if (length(failures)) {

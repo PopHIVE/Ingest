@@ -15,6 +15,9 @@ as_num <- function(x) {
 # which meant each block clobbered the others: whichever ran last owned the
 # field, so the quarterly block was skipped on every subsequent run while the
 # other two re-ran needlessly. One shared record object, three distinct keys.
+# Monthly dates are stored as the last day of the month (CLAUDE.md Time Standards).
+month_end <- function(d) lubridate::ceiling_date(d, unit = "month") - 1
+
 process <- dcf::dcf_process_record()
 
 #State level, including type of drug
@@ -54,7 +57,7 @@ if (!identical(process$raw_state, raw_state1)) {
     collect() %>%
     as.data.frame() %>%
     mutate( across(any_of(c('Data Value', 'Predicted Value')), as_num),
-            time = as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d'),
+            time = month_end(as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d')),
             State = if_else(State=='YC','NY', State), #combines NYC and NY state
     ) %>%
     group_by(time,State, Indicator) %>%
@@ -78,10 +81,10 @@ if (!identical(process$raw_state, raw_state1)) {
     collect() %>%
     as.data.frame() %>%
     mutate( across(any_of(c('Data Value', 'Predicted Value')), as_num),
-            time = as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d'),
+            time = month_end(as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d')),
             State = if_else(State=='YC','NY', State), #combines NYC and NY state
     ) %>%
-    filter(Indicator== "Percent with drugs specified") %>%
+    filter(Indicator=="Percent with drugs specified") %>%
     group_by(time,State, Indicator) %>%
     #population-weighted average
     mutate(wgt = if_else(`State Name`=='New York', (19.87-8.258)/19.87,
@@ -115,12 +118,12 @@ if (!identical(process$raw_state, raw_state1)) {
                          )),
            wgt_part_pct_complete = wgt*`Percent Complete`,
            wgt_part_pct_pending_invest = wgt*`Percent Pending Investigation`,
-           time = as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d'),
-           
+           time = month_end(as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d')),
+
     ) %>%
   group_by( geography, time, Indicator ) %>%
         summarize( pct_complete = sum(wgt_part_pct_complete),
-                   pct_pending_invest = sum(wgt_part_pct_complete)) %>%
+                   pct_pending_invest = sum(wgt_part_pct_pending_invest)) %>%
     dplyr::select(-Indicator) %>%
     distinct()
   
@@ -170,8 +173,7 @@ if (!identical(process$raw_state_county, raw_state2)) {
     as.data.frame() %>%
     mutate( across(any_of(c('Provisional Drug Overdose Deaths',
                             'Percentage Of Records Pending Investigation')), as_num),
-            time = as.Date(MonthEndingDate, '%m/%d/%Y'),
-            time = floor_date(time, unit='month'),
+            time = month_end(as.Date(MonthEndingDate, '%m/%d/%Y')),
             STATEFIPS = sprintf("%02d", STATEFIPS),
             COUNTYFIPS = sprintf("%03d", COUNTYFIPS),
             geography=paste0(STATEFIPS, COUNTYFIPS)
@@ -181,9 +183,17 @@ if (!identical(process$raw_state_county, raw_state2)) {
            ) %>%
     mutate(suppressed = if_else(is.na(n_deaths_overdose), 1, 0L), 
            n_deaths_overdose = if_else(suppressed == 1, 5, n_deaths_overdose) ) %>%
-    dplyr::select(geography, time, n_deaths_overdose, suppressed, pct_pending_invest)
- 
-  
+    dplyr::select(geography, time, n_deaths_overdose, suppressed, pct_pending_invest) %>%
+    # The source lists some independent cities and their surrounding county under
+    # one FIPS code (e.g. Bedford city and Bedford County, both 51019) and repeats
+    # the same combined row for each. Keep one copy, and stop if the copies differ.
+    distinct()
+
+  dup_keys <- data2 %>% count(geography, time) %>% filter(n > 1)
+  if (nrow(dup_keys) > 0) {
+    stop(nrow(dup_keys), " county/month keys still have conflicting values after removing exact duplicates")
+  }
+
   vroom::vroom_write(
     data2,
     "standard/data_county.csv.gz",

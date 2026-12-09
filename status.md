@@ -225,8 +225,8 @@ flowchart LR
     end
     subgraph epic_birth_vaccines["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_birth_vaccines" target="_blank" rel="noreferrer">epic_birth_vaccines</a></strong>`"]
         direction LR
-        n54["`data_cpt_birth.csv.gz`"]:::pass
-        n55["`data.csv.gz`"]:::pass
+        n54["`data.csv.gz`"]:::pass
+        n55["`data_cpt_birth.csv.gz`"]:::pass
     end
     subgraph epic_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_chronic" target="_blank" rel="noreferrer">epic_chronic</a></strong>`"]
         direction LR
@@ -321,9 +321,9 @@ flowchart LR
     end
     subgraph measles_jhu["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/measles_jhu" target="_blank" rel="noreferrer">measles_jhu</a></strong>`"]
         direction LR
-        n93["`data_county.csv.gz`"]:::pass
+        n93["`data_county.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
         n94["`data_state.csv.gz`"]:::pass
-        n95["`data.csv.gz`"]:::pass
+        n95["`data.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
@@ -418,7 +418,7 @@ flowchart LR
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
         direction LR
-        n145["`data.csv.gz<br/><br/><ul><li><code>missing_info: mmwr_year, mmwr_week, anthrax, plague, rabies_human, rubella_congenital_syndrome, cronobacter_invasive_infection_infants_confirmed</code></li></ul>`"]:::warn
+        n145["`data.csv.gz`"]:::pass
     end
     subgraph noaa_heat_risk["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/noaa_heat_risk" target="_blank" rel="noreferrer">noaa_heat_risk</a></strong>`"]
         direction LR
@@ -483,7 +483,7 @@ flowchart LR
     end
     subgraph wastewater_measles["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wastewater_measles" target="_blank" rel="noreferrer">wastewater_measles</a></strong>`"]
         direction LR
-        n168["`data_county.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n168["`data_county.csv.gz`"]:::pass
         n169["`data.csv.gz`"]:::pass
     end
     subgraph wastewater["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wastewater" target="_blank" rel="noreferrer">wastewater</a></strong>`"]
@@ -496,9 +496,9 @@ flowchart LR
     end
     subgraph yrbss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yrbss" target="_blank" rel="noreferrer">yrbss</a></strong>`"]
         direction LR
-        n172["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
-        n173["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n174["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
+        n172["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
+        n173["`data_age_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n174["`data_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age</code></li></ul>`"]:::warn
     end
     subgraph bundle_adolescent_vaccination["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_adolescent_vaccination" target="_blank" rel="noreferrer">bundle_adolescent_vaccination</a></strong>`"]
         direction LR
@@ -691,25 +691,27 @@ flowchart LR
         n304["`chr_teen_births_food_county.parquet`"]
         n305["`ctl_state_age_quarter.parquet`"]
         n306["`dose_dis_national_age_sex_year.parquet`"]
-        n307["`drowning_county_age.parquet`"]
-        n308["`drowning_state_age.parquet`"]
-        n309["`epic_chronic_county_age.parquet`"]
-        n310["`epic_chronic_state_age.parquet`"]
-        n311["`epic_concussions_state_age_sex.parquet`"]
-        n312["`epic_injury_state_age_month.parquet`"]
-        n313["`epic_injury_state_age_year.parquet`"]
-        n314["`epic_mental_health_state_age_quarter.parquet`"]
-        n315["`immunizations_state_age_vaccine.parquet`"]
-        n316["`medicaid_state_payer.parquet`"]
-        n317["`neiss_diagnosis_age_sex_year.parquet`"]
-        n318["`neiss_product_age_sex_year.parquet`"]
-        n319["`nhtsa_county_age_sex.parquet`"]
-        n320["`nhtsa_state_age_sex.parquet`"]
-        n321["`noaa_heat_risk_county.parquet`"]
-        n322["`noaa_heat_risk_state.parquet`"]
-        n323["`nsch_state_age_demographics.parquet`"]
-        n324["`wisqars_state_age_demographics.parquet`"]
-        n325["`yrbss_state_age_demographics.parquet`"]
+        n307["`dose_dis_state_year.parquet`"]
+        n308["`drowning_county_age.parquet`"]
+        n309["`drowning_state_age.parquet`"]
+        n310["`epic_chronic_county_age.parquet`"]
+        n311["`epic_chronic_state_age.parquet`"]
+        n312["`epic_concussions_state_age_sex.parquet`"]
+        n313["`epic_injury_state_age_month.parquet`"]
+        n314["`epic_injury_state_age_year.parquet`"]
+        n315["`epic_mental_health_state_age_quarter.parquet`"]
+        n316["`immunizations_state_age_vaccine.parquet`"]
+        n317["`medicaid_state_payer.parquet`"]
+        n318["`neiss_diagnosis_age_sex_year.parquet`"]
+        n319["`neiss_product_age_sex_year.parquet`"]
+        n320["`neiss_product_code_age_sex_year.parquet`"]
+        n321["`nhtsa_county_age_sex.parquet`"]
+        n322["`nhtsa_state_age_sex.parquet`"]
+        n323["`noaa_heat_risk_county.parquet`"]
+        n324["`noaa_heat_risk_state.parquet`"]
+        n325["`nsch_state_age_demographics.parquet`"]
+        n326["`wisqars_state_age_demographics.parquet`"]
+        n327["`yrbss_state_age_demographics.parquet`"]
     end
     s0---s1["<strong><a href="https://data.cdc.gov/resource/qvzb-qs6p/" target="_blank" rel="noreferrer">Serotype Data for Invasive Pneumococcal Disease Cases by Age Group from Active Bacterial Core surveillance</a></strong>"]
     s1 --> n1
@@ -1029,8 +1031,8 @@ flowchart LR
     n33 --> bundle_census
     n32 --> bundle_census
     n30 --> bundle_census
-    n55 --> bundle_childhood_immunizations
     n54 --> bundle_childhood_immunizations
+    n55 --> bundle_childhood_immunizations
     n160 --> bundle_childhood_immunizations
     n159 --> bundle_childhood_immunizations
     n144 --> bundle_childhood_immunizations
@@ -1225,4 +1227,6 @@ flowchart LR
     n123 --> bundle_youth_wellbeing
     n115 --> bundle_youth_wellbeing
     n120 --> bundle_youth_wellbeing
+    n116 --> bundle_youth_wellbeing
+    n121 --> bundle_youth_wellbeing
 ```

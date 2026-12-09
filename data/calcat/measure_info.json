@@ -39,7 +39,7 @@
     "long_name": "Date the estimate was archived by CDPH",
     "category": "respiratory",
     "short_description": "Date CDPH captured the model estimate.",
-    "long_description": "Date CDPH captured the model estimate shown in the row. In the R-effective and variant files this is the most recent archive date available for the day.",
+    "long_description": "Date CDPH captured the model estimate shown in the row. It is the most recent archive date available for the day.",
     "measure_type": "identifier",
     "unit": "",
     "time_resolution": "Week",
@@ -55,9 +55,25 @@
     "long_name": "Date the forecast was archived by CDPH",
     "category": "respiratory",
     "short_description": "Date CDPH captured the forecast.",
-    "long_description": "Date CDPH captured the forecast. A date in the time column appears once for every forecast of it that is kept. Rows where time is on or before this date are model values for days that had already passed. data_forecast_archive_2020_2023.csv.gz keeps only the last forecast archived for each date and measure, which is most often archived on the date in the time column itself.",
+    "long_description": "Date CDPH captured the forecast shown in the row. Where the measures on a row were captured a day or two apart, this is the later date. In rows with forecast_lead 0 it is on or after the date in the time column.",
     "measure_type": "identifier",
     "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "forecast_lead": {
+    "id": "forecast_lead",
+    "short_name": "Forecast lead",
+    "long_name": "Weeks before the date that the forecast was made",
+    "category": "respiratory",
+    "short_description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+    "long_description": "How many weeks before the date in the time column the forecast was captured. -1 is 1 to 7 days before, -2 is 8 to 14 days, and so on to -5 at 29 to 35 days. If CDPH captured more than one forecast in that week, the earliest is kept. 0 marks the last value captured on or after the date, which is the model's figure once the date had passed. CDPH does not forecast further ahead than five weeks.",
+    "measure_type": "category",
+    "unit": "Weeks",
     "time_resolution": "Week",
     "sources": [
       {
@@ -71,7 +87,7 @@
     "long_name": "Model or modeling group",
     "category": "respiratory",
     "short_description": "Name of the model or the affiliation of the modeler.",
-    "long_description": "Name of the model or the affiliation of the modeler, as published. Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza. In the variant files, Observed marks proportions estimated from the Integrated Genomic Epidemiology Dataset.",
+    "long_description": "Name of the model or the affiliation of the modeler, as published. Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza. In data_variants.csv.gz, Observed marks proportions estimated from the Integrated Genomic Epidemiology Dataset.",
     "measure_type": "category",
     "unit": "",
     "time_resolution": "Week",
@@ -119,7 +135,7 @@
     "long_name": "CDPH name of the public health region",
     "category": "respiratory",
     "short_description": "CDPH's name for the public health region.",
-    "long_description": "CDPH's name for the public health region in the files with substate in their name. The geography column in those files is not a FIPS code.",
+    "long_description": "CDPH's name for the public health region in data_forecast_substate.csv.gz. The geography column in that file is not a FIPS code.",
     "measure_type": "category",
     "unit": "",
     "time_resolution": "Week",
@@ -151,7 +167,7 @@
     "long_name": "Forecast weekly hospital admissions{variant.label}",
     "category": "respiratory",
     "short_description": "{variant.lead} the forecast number of hospital admissions in the week.",
-    "long_description": "{variant.lead} the forecast number of hospital admissions in the week, from the model named in the model column. Weeks end on the Saturday in the time column. Influenza forecasts made in September and October 2022 are dated on Fridays. The disease is given in the virus column.",
+    "long_description": "{variant.lead} the forecast number of hospital admissions in the week, from the model named in the model column. This is a weekly total of new admissions. Weeks end on the Saturday in the time column. The disease is given in the virus column.",
     "statement": "In {location}, {variant.stmt}the forecast number of hospital admissions in the week was {value}.",
     "measure_type": "Count",
     "unit": "Admissions",
@@ -202,13 +218,13 @@
         "short_name": "hospital census forecast",
         "long_name": "Forecast daily hospital census",
         "what": "the forecast number of patients in hospital on the day",
-        "note": "The value is for the single day in the time column. In the current files, California and region values are given for Wednesdays. The disease is given in the virus column."
+        "note": "The value is a level for the single day in the time column, not a total over a period. Current California and region forecasts are given for Wednesdays. The disease is given in the virus column."
       },
       "icu_census": {
         "short_name": "ICU census forecast",
         "long_name": "Forecast daily ICU census",
         "what": "the forecast number of patients in intensive care on the day",
-        "note": "The value is for the single day in the time column. The disease is given in the virus column."
+        "note": "The value is a level for the single day in the time column, not a total over a period. The disease is given in the virus column."
       }
     },
     "variants": {
@@ -272,7 +288,7 @@
       "organization_url": "https://www.cdph.ca.gov",
       "location": "California Health and Human Services Open Data Portal",
       "location_url": "https://data.chhs.ca.gov/dataset/calcat",
-      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. The files with archive in their name come from CDPH's historical archives for 2020 to 2024 and do not change. The other files begin with the release of November 27, 2026 and add each later release, because the portal's live tables hold only the most recent one. Nothing is available between January 2025 and August 2026. Every weekly forecast is kept, so the same date appears once for each week in which it was forecast. The exception is the 2020 to 2023 archive, which keeps only the last forecast archived for each date.",
+      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.",
       "restrictions": "Use of this data is subject to the CHHS Terms of Use (https://data.chhs.ca.gov/pages/terms) and any copyright and proprietary notices incorporated in or accompanying the individual files.",
       "date_accessed": 2026
     }
@@ -291,15 +307,9 @@
     ],
     "files": {
       "data_rt.csv.gz": "Daily COVID-19 R-effective by model, California and counties",
-      "data_forecast.csv.gz": "Hospital forecasts by virus, model and forecast week, California and Santa Cruz County",
-      "data_forecast_substate.csv.gz": "Hospital forecasts by virus, model and forecast week for California's six public health regions (non-FIPS)",
-      "data_variants.csv.gz": "COVID-19 variant proportions by variant and model, California",
-      "data_rt_archive.csv.gz": "Daily COVID-19 R-effective by model, California and counties, 2020 to 2024 archive",
-      "data_forecast_archive_2020_2023.csv.gz": "Last archived hospital forecast for each date by virus and model, California and counties, 2020 to 2023 archive",
-      "data_forecast_archive_2020_2023_substate.csv.gz": "Last archived flu admissions forecast for each date by model for California's six public health regions, 2023 archive (non-FIPS)",
-      "data_forecast_archive_2024.csv.gz": "Hospital forecasts by virus, model and forecast date, California and counties, 2024 archive",
-      "data_forecast_archive_2024_substate.csv.gz": "Flu admissions forecasts by model and forecast date for California's six public health regions, 2024 archive (non-FIPS)",
-      "data_variants_archive.csv.gz": "COVID-19 variant proportions by variant and model, California, 2022 to 2024 archive"
+      "data_forecast.csv.gz": "Hospital forecasts by virus, model and forecast lead, California and counties",
+      "data_forecast_substate.csv.gz": "Hospital forecasts by virus, model and forecast lead for California's six public health regions (non-FIPS)",
+      "data_variants.csv.gz": "COVID-19 variant proportions by variant and model, California"
     }
   }
 }

@@ -115,6 +115,18 @@ YRBSS estimates that CDC suppressed, or that come from a question a state did no
 
 The same update adds the YRBSS measure `pct_sad_hopeless` (felt sad or hopeless almost every day for two or more weeks), and adds the National Survey of Children's Health (`nsch`, mirrored from [PopHIVE/nsch](https://github.com/PopHIVE/nsch)) to the youth wellbeing bundle as `nsch_state_age_demographics.parquet`.
 
+**December 4, 2026**
+The Epic Cosmos RSV testing data among pneumonia (J12-J18) hospital admissions (`epic_resp_infections/standard/monthly_tests.csv.gz`, shown on the site from `bundle_respiratory/dist/rsv_testing_pct.parquet`) were re-extracted from the Epic Cosmos Admissions data model, and their documentation was corrected. `epic_pct_rsv_pos_tests` is the percent of all J12-J18 admissions with a positive RSV test, not the percent of RSV tests that were positive as previously described, and `epic_n_ed_j12_j18` counts hospital admissions, not ED encounters. The changes:
+- The series now runs monthly from January 2018 to October 2026 (previously January 2023 to November 2025), dated on the last day of each month instead of the first.
+- Age groups are now `<5`, `5-17`, `18-39`, `40-64` and `65+ Years` plus `Total`. The overlapping `<1`, `1-4`, `18-49` and `50-64 Years` groups were dropped. Puerto Rico and an invalid geography code (`52`) were also dropped.
+- Values differ from the old extraction. For the United States, all ages, monthly J12-J18 admissions are now about 105,000 to 205,000 (previously about 270,000 to 920,000), the percent tested for RSV is about 10 percentage points higher, and the percent with a positive RSV test is lower outside the winter peak (October 2025: 0.39%, previously 1.21%).
+- Each measure now has its own suppression flag (`epic_n_ed_j12_j18_suppressed_flag`, `epic_pct_j12_j18_tested_rsv_suppressed_flag`, `epic_pct_rsv_pos_tests_suppressed_flag`). Suppressed counts are imputed as 5, and suppressed percents are left missing. The old `suppressed_rsv_test` column, a duplicate of the admissions flag, was removed.
+
+In `rsv_testing_pct.parquet`, `suppressed_flag` is now read from the source's admissions flag instead of a text comparison that never matched, and a new `epic_pct_rsv_pos_tests_suppressed_flag` column marks the 19,732 of 25,886 rows where the percent positive was suppressed.
+
+**December 8, 2026**
+In `nchs_mortality`, `pct_pending_invest` in `standard/data.csv.gz` was a copy of `pct_complete` and now holds the percent of records pending investigation (7,314 of 7,314 rows changed). The county file no longer has 150 duplicate county and month rows (independent cities that share a FIPS code with their county), 235,800 rows before and 235,650 after. Monthly dates in `data.csv.gz` and `data_county.csv.gz` are now the last day of the month instead of the first, so `bundle_injury_overdose` will show its December rows on `YYYY-12-31` after its next build.
+
 # Guide to adding data and rebuilding the bundle
 
 ## Steps for adding new datasets

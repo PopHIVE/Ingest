@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: December 02, 2026</span>
+          <span class="navbar-text text-light">Last updated: December 09, 2026</span>
         </div>
       </div>
     </nav>
@@ -4616,7 +4616,7 @@
                   <code>data/calcat</code>
                 </a>
               </p>
-              <p class="lead">CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. The files with archive in their name come from CDPH's historical archives for 2020 to 2024 and do not change. The other files begin with the release of November 27, 2026 and add each later release, because the portal's live tables hold only the most recent one. Nothing is available between January 2025 and August 2026. Every weekly forecast is kept, so the same date appears once for each week in which it was forecast. The exception is the 2020 to 2023 archive, which keeps only the last forecast archived for each date.</p>
+              <p class="lead">CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -4632,618 +4632,6 @@
                 Use of this data is subject to the CHHS Terms of Use (https://data.chhs.ca.gov/pages/terms) and any copyright and proprietary notices incorporated in or accompanying the individual files.
               </div>
               <h4 class="mt-4">Variables</h4>
-              <h5 class="mt-3">
-                <code>data_forecast_archive_2020_2023_substate.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>geography_name</code>
-                      </td>
-                      <td>Region name</td>
-                      <td>CDPH's name for the public health region.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>state_fips</code>
-                      </td>
-                      <td>State FIPS</td>
-                      <td>FIPS code of California.</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>virus</code>
-                      </td>
-                      <td>Virus</td>
-                      <td>Either covid or influenza.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>forecast_issued</code>
-                      </td>
-                      <td>Forecast date</td>
-                      <td>Date CDPH captured the forecast.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast</td>
-                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_lcl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_ucl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census</code>
-                      </td>
-                      <td>CalCAT hospital census forecast</td>
-                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_lcl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_ucl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census</code>
-                      </td>
-                      <td>CalCAT ICU census forecast</td>
-                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_lcl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_ucl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <h5 class="mt-3">
-                <code>data_forecast_archive_2020_2023.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>virus</code>
-                      </td>
-                      <td>Virus</td>
-                      <td>Either covid or influenza.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>forecast_issued</code>
-                      </td>
-                      <td>Forecast date</td>
-                      <td>Date CDPH captured the forecast.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast</td>
-                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_lcl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_ucl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census</code>
-                      </td>
-                      <td>CalCAT hospital census forecast</td>
-                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_lcl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_ucl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census</code>
-                      </td>
-                      <td>CalCAT ICU census forecast</td>
-                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_lcl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_ucl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <h5 class="mt-3">
-                <code>data_forecast_archive_2024_substate.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>geography_name</code>
-                      </td>
-                      <td>Region name</td>
-                      <td>CDPH's name for the public health region.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>state_fips</code>
-                      </td>
-                      <td>State FIPS</td>
-                      <td>FIPS code of California.</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>virus</code>
-                      </td>
-                      <td>Virus</td>
-                      <td>Either covid or influenza.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>forecast_issued</code>
-                      </td>
-                      <td>Forecast date</td>
-                      <td>Date CDPH captured the forecast.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast</td>
-                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_lcl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_ucl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census</code>
-                      </td>
-                      <td>CalCAT hospital census forecast</td>
-                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_lcl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_ucl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census</code>
-                      </td>
-                      <td>CalCAT ICU census forecast</td>
-                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_lcl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_ucl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <h5 class="mt-3">
-                <code>data_forecast_archive_2024.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>virus</code>
-                      </td>
-                      <td>Virus</td>
-                      <td>Either covid or influenza.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>forecast_issued</code>
-                      </td>
-                      <td>Forecast date</td>
-                      <td>Date CDPH captured the forecast.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast</td>
-                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_lcl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_admissions_ucl</code>
-                      </td>
-                      <td>CalCAT hospital admissions forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
-                      <td>Count</td>
-                      <td>Admissions</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census</code>
-                      </td>
-                      <td>CalCAT hospital census forecast</td>
-                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_lcl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_hosp_census_ucl</code>
-                      </td>
-                      <td>CalCAT hospital census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census</code>
-                      </td>
-                      <td>CalCAT ICU census forecast</td>
-                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_lcl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (lower bound)</td>
-                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_icu_census_ucl</code>
-                      </td>
-                      <td>CalCAT ICU census forecast (upper bound)</td>
-                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
-                      <td>Count</td>
-                      <td>Patients</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
               <h5 class="mt-3">
                 <code>data_forecast_substate.csv.gz</code>
               </h5>
@@ -5312,6 +4700,15 @@
                       <td>Name of the model or the affiliation of the modeler.</td>
                       <td>category</td>
                       <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
                     </tr>
                     <tr>
                       <td>
@@ -5459,6 +4856,15 @@
                     </tr>
                     <tr>
                       <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
                         <code>forecast_issued</code>
                       </td>
                       <td>Forecast date</td>
@@ -5551,87 +4957,6 @@
                 </table>
               </div>
               <h5 class="mt-3">
-                <code>data_rt_archive.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>virus</code>
-                      </td>
-                      <td>Virus</td>
-                      <td>Either covid or influenza.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_rt</code>
-                      </td>
-                      <td>CalCAT R-effective</td>
-                      <td>Estimated effective reproduction number, by model.</td>
-                      <td>Rate</td>
-                      <td>Reproduction number</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>projection_flag</code>
-                      </td>
-                      <td>Projected value</td>
-                      <td>1 if the day is after the archive date of the estimate, 0 otherwise.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>archive_date</code>
-                      </td>
-                      <td>Archive date</td>
-                      <td>Date CDPH captured the model estimate.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <h5 class="mt-3">
                 <code>data_rt.csv.gz</code>
               </h5>
               <div class="table-responsive">
@@ -5699,96 +5024,6 @@
                       <td>1 if the day is after the archive date of the estimate, 0 otherwise.</td>
                       <td>category</td>
                       <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>archive_date</code>
-                      </td>
-                      <td>Archive date</td>
-                      <td>Date CDPH captured the model estimate.</td>
-                      <td>identifier</td>
-                      <td></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <h5 class="mt-3">
-                <code>data_variants_archive.csv.gz</code>
-              </h5>
-              <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                  <thead>
-                    <tr>
-                      <th>Variable</th>
-                      <th>Short Name</th>
-                      <th>Description</th>
-                      <th>Type</th>
-                      <th>Unit</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>
-                        <code>geography</code>
-                      </td>
-                      <td>Geography</td>
-                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
-                      <td>identifier</td>
-                      <td>FIPS code</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>variant</code>
-                      </td>
-                      <td>Variant</td>
-                      <td>Name of the COVID-19 variant, as published.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>model</code>
-                      </td>
-                      <td>Model</td>
-                      <td>Name of the model or the affiliation of the modeler.</td>
-                      <td>category</td>
-                      <td></td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_variant_proportion</code>
-                      </td>
-                      <td>CalCAT variant proportion</td>
-                      <td>Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.</td>
-                      <td>Prevalence</td>
-                      <td>Proportion</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_variant_proportion_lcl</code>
-                      </td>
-                      <td>CalCAT variant proportion (lower bound)</td>
-                      <td>2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.</td>
-                      <td>Prevalence</td>
-                      <td>Proportion</td>
-                    </tr>
-                    <tr>
-                      <td>
-                        <code>calcat_variant_proportion_ucl</code>
-                      </td>
-                      <td>CalCAT variant proportion (upper bound)</td>
-                      <td>97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.</td>
-                      <td>Prevalence</td>
-                      <td>Proportion</td>
                     </tr>
                     <tr>
                       <td>
@@ -17226,21 +16461,21 @@
                   <tbody>
                     <tr>
                       <td>
-                        <code>time</code>
-                      </td>
-                      <td>Time</td>
-                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
-                      <td>date</td>
-                      <td>date</td>
-                    </tr>
-                    <tr>
-                      <td>
                         <code>geography</code>
                       </td>
                       <td>Geography</td>
                       <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
                       <td>identifier</td>
                       <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
                     </tr>
                     <tr>
                       <td>
@@ -17253,12 +16488,21 @@
                     </tr>
                     <tr>
                       <td>
-                        <code>epic_pct_rsv_pos_tests</code>
+                        <code>epic_n_ed_j12_j18</code>
                       </td>
-                      <td>Percent positive</td>
-                      <td>Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.</td>
-                      <td>percent</td>
-                      <td>%</td>
+                      <td>Pneumonia (J12-J18)</td>
+                      <td>Number of Pneumonia (J12-J18) patients.</td>
+                      <td>integer</td>
+                      <td>encounters</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_ed_j12_j18_suppressed_flag</code>
+                      </td>
+                      <td>Suppressed flag: pneumonia admissions (J12-J18)</td>
+                      <td>Indicates whether the value was suppressed and imputed.</td>
+                      <td>Binary</td>
+                      <td>0/1</td>
                     </tr>
                     <tr>
                       <td>
@@ -17271,21 +16515,30 @@
                     </tr>
                     <tr>
                       <td>
-                        <code>epic_n_ed_j12_j18</code>
+                        <code>epic_pct_j12_j18_tested_rsv_suppressed_flag</code>
                       </td>
-                      <td>Pneumonia (J12-J18)</td>
-                      <td>Number of Pneumonia (J12-J18) patients.</td>
-                      <td>integer</td>
-                      <td>encounters</td>
+                      <td>Suppressed flag: percent tested for RSV</td>
+                      <td>Indicates whether the value was suppressed (and left missing).</td>
+                      <td>Binary</td>
+                      <td>0/1</td>
                     </tr>
                     <tr>
                       <td>
-                        <code>suppressed_rsv_test</code>
+                        <code>epic_pct_rsv_pos_tests</code>
                       </td>
-                      <td>RSV Test Count Suppressed?</td>
-                      <td>Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.</td>
-                      <td>binary</td>
-                      <td></td>
+                      <td>Percent with positive RSV test</td>
+                      <td>Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.</td>
+                      <td>percent</td>
+                      <td>%</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv_pos_tests_suppressed_flag</code>
+                      </td>
+                      <td>Suppressed flag: percent RSV positive</td>
+                      <td>Indicates whether the value was suppressed (and left missing).</td>
+                      <td>Binary</td>
+                      <td>0/1</td>
                     </tr>
                   </tbody>
                 </table>
@@ -32045,19 +31298,19 @@
                       <td>
                         <code>mmwr_year</code>
                       </td>
-                      <td>mmwr_year</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>MMWR year</td>
+                      <td>MMWR (epidemiological) year of the reporting week.</td>
+                      <td>Year</td>
+                      <td>Year</td>
                     </tr>
                     <tr>
                       <td>
                         <code>mmwr_week</code>
                       </td>
-                      <td>mmwr_week</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>MMWR week</td>
+                      <td>MMWR week number within the MMWR year.</td>
+                      <td>Week number</td>
+                      <td>Week</td>
                     </tr>
                     <tr>
                       <td>
@@ -32072,10 +31325,10 @@
                       <td>
                         <code>anthrax</code>
                       </td>
-                      <td>anthrax</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>Anthrax cases</td>
+                      <td>Cumulative year-to-date case count of anthrax.</td>
+                      <td>Cumulative Count</td>
+                      <td>Cumulative cases</td>
                     </tr>
                     <tr>
                       <td>
@@ -32675,10 +31928,10 @@
                       <td>
                         <code>plague</code>
                       </td>
-                      <td>plague</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>Plague cases</td>
+                      <td>Cumulative year-to-date case count of plague.</td>
+                      <td>Cumulative Count</td>
+                      <td>Cumulative cases</td>
                     </tr>
                     <tr>
                       <td>
@@ -32729,10 +31982,10 @@
                       <td>
                         <code>rabies_human</code>
                       </td>
-                      <td>rabies_human</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>Human rabies cases</td>
+                      <td>Cumulative year-to-date case count of human rabies.</td>
+                      <td>Cumulative Count</td>
+                      <td>Cumulative cases</td>
                     </tr>
                     <tr>
                       <td>
@@ -32747,10 +32000,10 @@
                       <td>
                         <code>rubella_congenital_syndrome</code>
                       </td>
-                      <td>rubella_congenital_syndrome</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>Congenital rubella syndrome cases</td>
+                      <td>Cumulative year-to-date case count of congenital rubella syndrome.</td>
+                      <td>Cumulative Count</td>
+                      <td>Cumulative cases</td>
                     </tr>
                     <tr>
                       <td>
@@ -33026,10 +32279,10 @@
                       <td>
                         <code>cronobacter_invasive_infection_infants_confirmed</code>
                       </td>
-                      <td>cronobacter_invasive_infection_infants_confirmed</td>
-                      <td></td>
-                      <td></td>
-                      <td></td>
+                      <td>Cronobacter infant cases (confirmed)</td>
+                      <td>Cumulative year-to-date count of confirmed invasive Cronobacter infections in infants.</td>
+                      <td>Cumulative Count</td>
+                      <td>Cumulative cases</td>
                     </tr>
                     <tr>
                       <td>
@@ -58910,8 +58163,17 @@
                         <code>suppressed_flag</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>Equals 1 when the number of ED encounters coded J12-J18 was '10 or fewer' (suppressed); 0 otherwise.</td>
+                      <td>Equals 1 when Epic Cosmos suppressed the number of J12-J18 pneumonia admissions (10 or fewer) and epic_n_ed_j12_j18 was imputed as 5; 0 otherwise.</td>
                       <td>Flag</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rsv_pos_tests_suppressed_flag</code>
+                      </td>
+                      <td>epic_pct_rsv_pos_tests_suppressed_flag</td>
+                      <td>(source variable: epic_pct_rsv_pos_tests_suppressed_flag)</td>
+                      <td></td>
                       <td></td>
                     </tr>
                   </tbody>
@@ -61742,7 +61004,7 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 24 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 26 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
@@ -62409,6 +61671,162 @@
                 </table>
               </div>
               <h5 class="mt-3">
+                <code>dose_dis_state_year.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/dose_dis/standard/data_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>dose_dis/standard/data_annual.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>State name, or 'DOSE participating jurisdictions' for CDC's combined total of the jurisdictions that reported that year (not the whole country). Only states that shared data that year appear.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>2-digit state FIPS code; '00' for the combined total of participating jurisdictions.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>End of the calendar year the rate covers (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year of `time`.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age group</td>
+                      <td>Always 'All ages' (adults included). CDC does not publish age by state.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>Always 'All'. CDC does not publish sex by state.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>section</code>
+                      </td>
+                      <td>Dashboard section</td>
+                      <td>Dashboard page this row belongs to.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>focus_area</code>
+                      </td>
+                      <td>Focus area</td>
+                      <td>Topic grouping within the section.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Source</td>
+                      <td>
+                        Data source the row came from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDC DOSE-DIS</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Tall-format measure identifier; see levels for each measure's metadata.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_ed_rate_benzodiazepine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_alldrug</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_opioid</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_fentanyl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_heroin</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_stimulant</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_cocaine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_methamphetamine</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">dose_hosp_rate_benzodiazepine</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Nonfatal overdose ED visits or hospitalizations per 100,000 population, all ages. Rows CDC suppressed are left out.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
                 <code>drowning_county_age.parquet</code>
               </h5>
               <div class="mb-2 small">
@@ -62563,6 +61981,15 @@
                       <td>Upper bound of the 95% confidence interval of the rate. Missing for the ten-year age bands, where the county rate is derived from a summed population.</td>
                       <td></td>
                       <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths</code>
+                      </td>
+                      <td>Deaths</td>
+                      <td>Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
                     </tr>
                     <tr>
                       <td>
@@ -62722,6 +62149,15 @@
                       <td>Upper bound of the 95% confidence interval of the rate, as reported by CDC WONDER.</td>
                       <td></td>
                       <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths</code>
+                      </td>
+                      <td>Deaths</td>
+                      <td>Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
                     </tr>
                     <tr>
                       <td>
@@ -64339,6 +63775,188 @@
                       <td>1 where `n_sampled` is below 20 -- the threshold under which CPSC considers a NEISS estimate unstable -- and 0 otherwise. Flagged rows are real estimates, not suppressed cells, and are kept as reported; treat them as indicative only. The flag fires on most single-month-of-age rows and rarely on the wider year bands, so filter on unstable_flag == 0 or mark the flagged points when plotting the month rows.</td>
                       <td>Flag</td>
                       <td>0 or 1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>neiss_product_code_age_sex_year.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/neiss/standard/data_agegroup_product_code.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>neiss/standard/data_agegroup_product_code.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/neiss/standard/data_infant_product_code.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>neiss/standard/data_infant_product_code.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>Always 'United States'. NEISS is a national sample of about 100 emergency departments and has no state breakdown.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>FIPS code</td>
+                      <td>Always '00' (national).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>End of the treatment year (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>year</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Calendar year of `time`.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Age</td>
+                      <td>'All ages' (every age, adults included), then completed months of age ('00 months' to '23 months') under 2, then '2-4 years', '5-9 years', '10-14 years' and '15-19 years'. The levels other than 'All ages' do not overlap. 'All ages' is summed here from NEISS's age bands (under 2 through 80+), ranked by estimated visits and flagged with the same thresholds as the other ages.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sex</code>
+                      </td>
+                      <td>Sex</td>
+                      <td>'Male', 'Female' or 'Unknown' as reported by NEISS, plus 'All' (includes Unknown).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product</code>
+                      </td>
+                      <td>Product</td>
+                      <td>CPSC product title for `product_code`. A visit counts under each of the up to three products on its record.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>section</code>
+                      </td>
+                      <td>Dashboard section</td>
+                      <td>Always 'Injury and violence' in this file.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>focus_area</code>
+                      </td>
+                      <td>Focus area</td>
+                      <td>Always 'Consumer product injuries' in this file.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Source</td>
+                      <td>Always 'CPSC NEISS' in this file.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Tall-format measure identifier; see levels for each measure's metadata.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">neiss_product_injuries_weighted</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">neiss_product_pct_of_all</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>rank</code>
+                      </td>
+                      <td>Rank</td>
+                      <td>Rank of the product within its age x sex x year cell by estimated visits (1 = most). Only the top 10 per cell are kept, so the set of products varies by cell; uncategorized product 9999 is not ranked or included.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>For neiss_product_injuries_weighted, the estimated national number of ED injury visits involving the product. For neiss_product_pct_of_all, those visits as a percent of all estimated ED injury visits in the same age x sex x year cell; shares can sum to more than 100 within a cell, because a visit can involve up to three products.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>sample_size</code>
+                      </td>
+                      <td>Sampled ED visits</td>
+                      <td>Number of NEISS-sampled visits involving the product in the cell, the same for both measures. A sample size, not a national figure.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>unstable_flag</code>
+                      </td>
+                      <td>Unstable estimate flag</td>
+                      <td>1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 estimated visits, else 0. The same for both measures.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>product_code</code>
+                      </td>
+                      <td>CPSC product code</td>
+                      <td>CPSC product code (e.g. 1842 for stairs or steps).</td>
+                      <td></td>
+                      <td></td>
                     </tr>
                   </tbody>
                 </table>

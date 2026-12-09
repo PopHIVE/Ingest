@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T15:03:27Z",
+  "generated": "2026-12-09T13:40:49Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -11118,8 +11118,16 @@
             {
               "name": "suppressed_flag",
               "short_name": "Suppressed flag",
-              "description": "Equals 1 when the number of ED encounters coded J12-J18 was '10 or fewer' (suppressed); 0 otherwise.",
+              "description": "Equals 1 when Epic Cosmos suppressed the number of J12-J18 pneumonia admissions (10 or fewer) and epic_n_ed_j12_j18 was imputed as 5; 0 otherwise.",
               "measure_type": "Flag",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "short_name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "description": "",
+              "measure_type": "",
               "unit": "",
               "levels": {}
             }
@@ -18431,6 +18439,264 @@
           ]
         },
         {
+          "filename": "dose_dis_state_year.parquet",
+          "path": "data/bundle_youth_wellbeing/dist/dose_dis_state_year.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_youth_wellbeing/dist/dose_dis_state_year.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "State name, or 'DOSE participating jurisdictions' for CDC's combined total of the jurisdictions that reported that year (not the whole country). Only states that shared data that year appear.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "2-digit state FIPS code; '00' for the combined total of participating jurisdictions.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "End of the calendar year the rate covers (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year of `time`.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Age group",
+              "description": "Always 'All ages' (adults included). CDC does not publish age by state.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "Always 'All'. CDC does not publish sex by state.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "section",
+              "short_name": "Dashboard section",
+              "description": "Dashboard page this row belongs to.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "focus_area",
+              "short_name": "Focus area",
+              "description": "Topic grouping within the section.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Source",
+              "description": "Data source the row came from.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "CDC DOSE-DIS": {}
+              }
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Tall-format measure identifier; see levels for each measure's metadata.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "dose_ed_rate_alldrug": {
+                  "source_id": "dose_ed_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_opioid": {
+                  "source_id": "dose_ed_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_fentanyl": {
+                  "source_id": "dose_ed_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_heroin": {
+                  "source_id": "dose_ed_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_stimulant": {
+                  "source_id": "dose_ed_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_cocaine": {
+                  "source_id": "dose_ed_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_methamphetamine": {
+                  "source_id": "dose_ed_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_ed_rate_benzodiazepine": {
+                  "source_id": "dose_ed_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_alldrug": {
+                  "source_id": "dose_hosp_rate_alldrug",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_opioid": {
+                  "source_id": "dose_hosp_rate_opioid",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_fentanyl": {
+                  "source_id": "dose_hosp_rate_fentanyl",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_heroin": {
+                  "source_id": "dose_hosp_rate_heroin",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_stimulant": {
+                  "source_id": "dose_hosp_rate_stimulant",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_cocaine": {
+                  "source_id": "dose_hosp_rate_cocaine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_methamphetamine": {
+                  "source_id": "dose_hosp_rate_methamphetamine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                },
+                "dose_hosp_rate_benzodiazepine": {
+                  "source_id": "dose_hosp_rate_benzodiazepine",
+                  "measure_type": "Rate",
+                  "unit": "Per 100,000 population",
+                  "sources": [
+                    {
+                      "id": "cdc_dose_dis"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Value",
+              "description": "Nonfatal overdose ED visits or hospitalizations per 100,000 population, all ages. Rows CDC suppressed are left out.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
+        {
           "filename": "drowning_county_age.parquet",
           "path": "data/bundle_youth_wellbeing/dist/drowning_county_age.parquet",
           "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_youth_wellbeing/dist/drowning_county_age.parquet",
@@ -18550,6 +18816,14 @@
               "description": "Upper bound of the 95% confidence interval of the rate. Missing for the ten-year age bands, where the county rate is derived from a summed population.",
               "measure_type": "",
               "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "deaths",
+              "short_name": "Deaths",
+              "description": "Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.",
+              "measure_type": "Count",
+              "unit": "Deaths",
               "levels": {}
             },
             {
@@ -18674,6 +18948,14 @@
               "description": "Upper bound of the 95% confidence interval of the rate, as reported by CDC WONDER.",
               "measure_type": "",
               "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "deaths",
+              "short_name": "Deaths",
+              "description": "Number of unintentional drowning deaths behind the rate. Rows where CDC WONDER suppressed the count (1-9 deaths) are left out of this file, so it is never missing.",
+              "measure_type": "Count",
+              "unit": "Deaths",
               "levels": {}
             },
             {
@@ -20224,6 +20506,162 @@
               "description": "1 where `n_sampled` is below 20 -- the threshold under which CPSC considers a NEISS estimate unstable -- and 0 otherwise. Flagged rows are real estimates, not suppressed cells, and are kept as reported; treat them as indicative only. The flag fires on most single-month-of-age rows and rarely on the wider year bands, so filter on unstable_flag == 0 or mark the flagged points when plotting the month rows.",
               "measure_type": "Flag",
               "unit": "0 or 1",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "neiss_product_code_age_sex_year.parquet",
+          "path": "data/bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_youth_wellbeing/dist/neiss_product_code_age_sex_year.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "Always 'United States'. NEISS is a national sample of about 100 emergency departments and has no state breakdown.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "FIPS code",
+              "description": "Always '00' (national).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "End of the treatment year (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "year",
+              "short_name": "Year",
+              "description": "Calendar year of `time`.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Age",
+              "description": "'All ages' (every age, adults included), then completed months of age ('00 months' to '23 months') under 2, then '2-4 years', '5-9 years', '10-14 years' and '15-19 years'. The levels other than 'All ages' do not overlap. 'All ages' is summed here from NEISS's age bands (under 2 through 80+), ranked by estimated visits and flagged with the same thresholds as the other ages.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sex",
+              "short_name": "Sex",
+              "description": "'Male', 'Female' or 'Unknown' as reported by NEISS, plus 'All' (includes Unknown).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "product",
+              "short_name": "Product",
+              "description": "CPSC product title for `product_code`. A visit counts under each of the up to three products on its record.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "section",
+              "short_name": "Dashboard section",
+              "description": "Always 'Injury and violence' in this file.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "focus_area",
+              "short_name": "Focus area",
+              "description": "Always 'Consumer product injuries' in this file.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Source",
+              "description": "Always 'CPSC NEISS' in this file.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Tall-format measure identifier; see levels for each measure's metadata.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "neiss_product_injuries_weighted": {
+                  "source_id": "neiss_product_injuries_weighted",
+                  "measure_type": "Count",
+                  "unit": "visits",
+                  "sources": [
+                    {
+                      "id": "neiss"
+                    }
+                  ]
+                },
+                "neiss_product_pct_of_all": {
+                  "source_id": "neiss_product_pct_of_all",
+                  "measure_type": "Percent",
+                  "unit": "Percent",
+                  "sources": [
+                    {
+                      "id": "neiss"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "rank",
+              "short_name": "Rank",
+              "description": "Rank of the product within its age x sex x year cell by estimated visits (1 = most). Only the top 10 per cell are kept, so the set of products varies by cell; uncategorized product 9999 is not ranked or included.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "value",
+              "short_name": "Value",
+              "description": "For neiss_product_injuries_weighted, the estimated national number of ED injury visits involving the product. For neiss_product_pct_of_all, those visits as a percent of all estimated ED injury visits in the same age x sex x year cell; shares can sum to more than 100 within a cell, because a visit can involve up to three products.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "sample_size",
+              "short_name": "Sampled ED visits",
+              "description": "Number of NEISS-sampled visits involving the product in the cell, the same for both measures. A sample size, not a national figure.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "unstable_flag",
+              "short_name": "Unstable estimate flag",
+              "description": "1 if the estimate rests on fewer than 20 sampled visits or is below 1,200 estimated visits, else 0. The same for both measures.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "product_code",
+              "short_name": "CPSC product code",
+              "description": "CPSC product code (e.g. 1842 for stairs or steps).",
+              "measure_type": "",
+              "unit": "",
               "levels": {}
             }
           ]
@@ -24699,448 +25137,8 @@
     "calcat": {
       "name": "calcat",
       "display_name": "Calcat",
-      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. The files with archive in their name come from CDPH's historical archives for 2020 to 2024 and do not change. The other files begin with the release of November 27, 2026 and add each later release, because the portal's live tables hold only the most recent one. Nothing is available between January 2025 and August 2026. Every weekly forecast is kept, so the same date appears once for each week in which it was forecast. The exception is the 2020 to 2023 archive, which keeps only the last forecast archived for each date.",
+      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.",
       "standard_files": [
-        {
-          "filename": "data_forecast_archive_2020_2023_substate.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "geography_name",
-              "short_name": "Region name",
-              "description": "CDPH's name for the public health region.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "state_fips",
-              "short_name": "State FIPS",
-              "description": "FIPS code of California.",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "virus",
-              "short_name": "Virus",
-              "description": "Either covid or influenza.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "forecast_issued",
-              "short_name": "Forecast date",
-              "description": "Date CDPH captured the forecast.",
-              "measure_type": "identifier",
-              "unit": ""
-            },
-            {
-              "name": "calcat_hosp_admissions",
-              "short_name": "CalCAT hospital admissions forecast",
-              "description": "Point estimate of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_lcl",
-              "short_name": "CalCAT hospital admissions forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_ucl",
-              "short_name": "CalCAT hospital admissions forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_census",
-              "short_name": "CalCAT hospital census forecast",
-              "description": "Point estimate of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_lcl",
-              "short_name": "CalCAT hospital census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_ucl",
-              "short_name": "CalCAT hospital census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census",
-              "short_name": "CalCAT ICU census forecast",
-              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_lcl",
-              "short_name": "CalCAT ICU census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_ucl",
-              "short_name": "CalCAT ICU census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            }
-          ]
-        },
-        {
-          "filename": "data_forecast_archive_2020_2023.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "virus",
-              "short_name": "Virus",
-              "description": "Either covid or influenza.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "forecast_issued",
-              "short_name": "Forecast date",
-              "description": "Date CDPH captured the forecast.",
-              "measure_type": "identifier",
-              "unit": ""
-            },
-            {
-              "name": "calcat_hosp_admissions",
-              "short_name": "CalCAT hospital admissions forecast",
-              "description": "Point estimate of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_lcl",
-              "short_name": "CalCAT hospital admissions forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_ucl",
-              "short_name": "CalCAT hospital admissions forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_census",
-              "short_name": "CalCAT hospital census forecast",
-              "description": "Point estimate of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_lcl",
-              "short_name": "CalCAT hospital census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_ucl",
-              "short_name": "CalCAT hospital census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census",
-              "short_name": "CalCAT ICU census forecast",
-              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_lcl",
-              "short_name": "CalCAT ICU census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_ucl",
-              "short_name": "CalCAT ICU census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            }
-          ]
-        },
-        {
-          "filename": "data_forecast_archive_2024_substate.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "geography_name",
-              "short_name": "Region name",
-              "description": "CDPH's name for the public health region.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "state_fips",
-              "short_name": "State FIPS",
-              "description": "FIPS code of California.",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "virus",
-              "short_name": "Virus",
-              "description": "Either covid or influenza.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "forecast_issued",
-              "short_name": "Forecast date",
-              "description": "Date CDPH captured the forecast.",
-              "measure_type": "identifier",
-              "unit": ""
-            },
-            {
-              "name": "calcat_hosp_admissions",
-              "short_name": "CalCAT hospital admissions forecast",
-              "description": "Point estimate of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_lcl",
-              "short_name": "CalCAT hospital admissions forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_ucl",
-              "short_name": "CalCAT hospital admissions forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_census",
-              "short_name": "CalCAT hospital census forecast",
-              "description": "Point estimate of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_lcl",
-              "short_name": "CalCAT hospital census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_ucl",
-              "short_name": "CalCAT hospital census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census",
-              "short_name": "CalCAT ICU census forecast",
-              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_lcl",
-              "short_name": "CalCAT ICU census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_ucl",
-              "short_name": "CalCAT ICU census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            }
-          ]
-        },
-        {
-          "filename": "data_forecast_archive_2024.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "virus",
-              "short_name": "Virus",
-              "description": "Either covid or influenza.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "forecast_issued",
-              "short_name": "Forecast date",
-              "description": "Date CDPH captured the forecast.",
-              "measure_type": "identifier",
-              "unit": ""
-            },
-            {
-              "name": "calcat_hosp_admissions",
-              "short_name": "CalCAT hospital admissions forecast",
-              "description": "Point estimate of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_lcl",
-              "short_name": "CalCAT hospital admissions forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_admissions_ucl",
-              "short_name": "CalCAT hospital admissions forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
-              "measure_type": "Count",
-              "unit": "Admissions"
-            },
-            {
-              "name": "calcat_hosp_census",
-              "short_name": "CalCAT hospital census forecast",
-              "description": "Point estimate of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_lcl",
-              "short_name": "CalCAT hospital census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_hosp_census_ucl",
-              "short_name": "CalCAT hospital census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census",
-              "short_name": "CalCAT ICU census forecast",
-              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_lcl",
-              "short_name": "CalCAT ICU census forecast (lower bound)",
-              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            },
-            {
-              "name": "calcat_icu_census_ucl",
-              "short_name": "CalCAT ICU census forecast (upper bound)",
-              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
-              "measure_type": "Count",
-              "unit": "Patients"
-            }
-          ]
-        },
         {
           "filename": "data_forecast_substate.csv.gz",
           "columns": [
@@ -25185,6 +25183,13 @@
               "description": "Name of the model or the affiliation of the modeler.",
               "measure_type": "category",
               "unit": ""
+            },
+            {
+              "name": "forecast_lead",
+              "short_name": "Forecast lead",
+              "description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+              "measure_type": "category",
+              "unit": "Weeks"
             },
             {
               "name": "forecast_issued",
@@ -25290,6 +25295,13 @@
               "unit": ""
             },
             {
+              "name": "forecast_lead",
+              "short_name": "Forecast lead",
+              "description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+              "measure_type": "category",
+              "unit": "Weeks"
+            },
+            {
               "name": "forecast_issued",
               "short_name": "Forecast date",
               "description": "Date CDPH captured the forecast.",
@@ -25362,60 +25374,6 @@
           ]
         },
         {
-          "filename": "data_rt_archive.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "virus",
-              "short_name": "Virus",
-              "description": "Either covid or influenza.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "calcat_rt",
-              "short_name": "CalCAT R-effective",
-              "description": "Estimated effective reproduction number, by model.",
-              "measure_type": "Rate",
-              "unit": "Reproduction number"
-            },
-            {
-              "name": "projection_flag",
-              "short_name": "Projected value",
-              "description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "archive_date",
-              "short_name": "Archive date",
-              "description": "Date CDPH captured the model estimate.",
-              "measure_type": "identifier",
-              "unit": ""
-            }
-          ]
-        },
-        {
           "filename": "data_rt.csv.gz",
           "columns": [
             {
@@ -25459,67 +25417,6 @@
               "description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
               "measure_type": "category",
               "unit": ""
-            },
-            {
-              "name": "archive_date",
-              "short_name": "Archive date",
-              "description": "Date CDPH captured the model estimate.",
-              "measure_type": "identifier",
-              "unit": ""
-            }
-          ]
-        },
-        {
-          "filename": "data_variants_archive.csv.gz",
-          "columns": [
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
-              "name": "variant",
-              "short_name": "Variant",
-              "description": "Name of the COVID-19 variant, as published.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "model",
-              "short_name": "Model",
-              "description": "Name of the model or the affiliation of the modeler.",
-              "measure_type": "category",
-              "unit": ""
-            },
-            {
-              "name": "calcat_variant_proportion",
-              "short_name": "CalCAT variant proportion",
-              "description": "Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.",
-              "measure_type": "Prevalence",
-              "unit": "Proportion"
-            },
-            {
-              "name": "calcat_variant_proportion_lcl",
-              "short_name": "CalCAT variant proportion (lower bound)",
-              "description": "2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
-              "measure_type": "Prevalence",
-              "unit": "Proportion"
-            },
-            {
-              "name": "calcat_variant_proportion_ucl",
-              "short_name": "CalCAT variant proportion (upper bound)",
-              "description": "97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
-              "measure_type": "Prevalence",
-              "unit": "Proportion"
             },
             {
               "name": "archive_date",
@@ -33672,18 +33569,18 @@
           "filename": "monthly_tests.csv.gz",
           "columns": [
             {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            },
-            {
               "name": "geography",
               "short_name": "Geography",
               "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
               "measure_type": "identifier",
               "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
             },
             {
               "name": "age",
@@ -33693,11 +33590,18 @@
               "unit": "years"
             },
             {
-              "name": "epic_pct_rsv_pos_tests",
-              "short_name": "Percent positive",
-              "description": "Percent of tests among pneumonia admissions (ICD-10: J12-J18) that are positive for RSV.",
-              "measure_type": "percent",
-              "unit": "%"
+              "name": "epic_n_ed_j12_j18",
+              "short_name": "Pneumonia (J12-J18)",
+              "description": "Number of Pneumonia (J12-J18) patients.",
+              "measure_type": "integer",
+              "unit": "encounters"
+            },
+            {
+              "name": "epic_n_ed_j12_j18_suppressed_flag",
+              "short_name": "Suppressed flag: pneumonia admissions (J12-J18)",
+              "description": "Indicates whether the value was suppressed and imputed.",
+              "measure_type": "Binary",
+              "unit": "0/1"
             },
             {
               "name": "epic_pct_j12_j18_tested_rsv",
@@ -33707,18 +33611,25 @@
               "unit": "%"
             },
             {
-              "name": "epic_n_ed_j12_j18",
-              "short_name": "Pneumonia (J12-J18)",
-              "description": "Number of Pneumonia (J12-J18) patients.",
-              "measure_type": "integer",
-              "unit": "encounters"
+              "name": "epic_pct_j12_j18_tested_rsv_suppressed_flag",
+              "short_name": "Suppressed flag: percent tested for RSV",
+              "description": "Indicates whether the value was suppressed (and left missing).",
+              "measure_type": "Binary",
+              "unit": "0/1"
             },
             {
-              "name": "suppressed_rsv_test",
-              "short_name": "RSV Test Count Suppressed?",
-              "description": "Binary indicator: 1 if the RSV test encounter count was suppressed (fewer than 10), 0 otherwise.",
-              "measure_type": "binary",
-              "unit": ""
+              "name": "epic_pct_rsv_pos_tests",
+              "short_name": "Percent with positive RSV test",
+              "description": "Percent of pneumonia admissions (ICD-10: J12-J18) with a positive RSV test.",
+              "measure_type": "percent",
+              "unit": "%"
+            },
+            {
+              "name": "epic_pct_rsv_pos_tests_suppressed_flag",
+              "short_name": "Suppressed flag: percent RSV positive",
+              "description": "Indicates whether the value was suppressed (and left missing).",
+              "measure_type": "Binary",
+              "unit": "0/1"
             }
           ]
         },
@@ -43829,17 +43740,17 @@
             },
             {
               "name": "mmwr_year",
-              "short_name": "mmwr_year",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "MMWR year",
+              "description": "MMWR (epidemiological) year of the reporting week.",
+              "measure_type": "Year",
+              "unit": "Year"
             },
             {
               "name": "mmwr_week",
-              "short_name": "mmwr_week",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "MMWR week",
+              "description": "MMWR week number within the MMWR year.",
+              "measure_type": "Week number",
+              "unit": "Week"
             },
             {
               "name": "geography",
@@ -43850,10 +43761,10 @@
             },
             {
               "name": "anthrax",
-              "short_name": "anthrax",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "Anthrax cases",
+              "description": "Cumulative year-to-date case count of anthrax.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
             },
             {
               "name": "arboviral_diseases_chikungunya_virus_disease",
@@ -44319,10 +44230,10 @@
             },
             {
               "name": "plague",
-              "short_name": "plague",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "Plague cases",
+              "description": "Cumulative year-to-date case count of plague.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
             },
             {
               "name": "psittacosis",
@@ -44361,10 +44272,10 @@
             },
             {
               "name": "rabies_human",
-              "short_name": "rabies_human",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "Human rabies cases",
+              "description": "Cumulative year-to-date case count of human rabies.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
             },
             {
               "name": "rubella",
@@ -44375,10 +44286,10 @@
             },
             {
               "name": "rubella_congenital_syndrome",
-              "short_name": "rubella_congenital_syndrome",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "Congenital rubella syndrome cases",
+              "description": "Cumulative year-to-date case count of congenital rubella syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
             },
             {
               "name": "salmonella_paratyphi_infection",
@@ -44592,10 +44503,10 @@
             },
             {
               "name": "cronobacter_invasive_infection_infants_confirmed",
-              "short_name": "cronobacter_invasive_infection_infants_confirmed",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
+              "short_name": "Cronobacter infant cases (confirmed)",
+              "description": "Cumulative year-to-date count of confirmed invasive Cronobacter infections in infants.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
             },
             {
               "name": "hepatitis_b_acute_confirmed",

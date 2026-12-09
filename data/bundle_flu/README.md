@@ -105,6 +105,17 @@ on carries `"Total"` (`stratum_type = "Overall"`), so nothing needs NA handling.
 a FIPS code. NIS `Substate` and `Local` areas overlap (Bexar County is also inside Texas-Rest of
 State), so do not sum across `geography_level`.
 
+### County boundaries
+
+`us_counties_fips.geojson.gz` (feature `id` = 5-digit county FIPS) is the map file for the county
+tables; `counties_geojson.js` is the same file slimmed for web pages. It started as 2010-vintage
+Census boundaries, so `update_county_geojson.R` adds the shapes the data use that those lack:
+Connecticut's nine planning regions (`09110`-`09190`, 2022 on), Alaska's Chugach, Copper River and
+Kusilvak census areas, Oglala Lakota County (`46102`), and the three retired Alaska codes NSSP still
+reports (`02201`, `02232`, `02280`, drawn from the current areas covering the same ground). The old
+county shapes stay for earlier years, so Connecticut, Valdez-Cordova, Wade Hampton and Shannon
+overlap their replacements; draw only the ids that have data for the period shown.
+
 ### Voter context
 
 `flu_voter_politics` is not flu data; it is political context to set beside it. It is meant for the
