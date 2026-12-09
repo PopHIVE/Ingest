@@ -1,0 +1,174 @@
+{
+  "_sources": {
+    "ncbi_pathogen_detection": {
+      "name": "NCBI Pathogen Detection",
+      "url": "https://www.ncbi.nlm.nih.gov/pathogens/",
+      "organization": "National Center for Biotechnology Information (NCBI)",
+      "organization_url": "https://www.ncbi.nlm.nih.gov/",
+      "description": "Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or unknown-host sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.",
+      "caveats": "Isolates often reach NCBI years after they were collected (median about 1.3 years; about 10% arrive 8 or more years later), often in large batch uploads. For human isolates collected in 2021 or earlier, only about 26% were in NCBI within 2 years of collection and about 70% within 3 years, so roughly the last three collection years are substantially incomplete and will rise as more isolates are submitted; they should not be read as a decline. Older years can also change when archived collections are uploaded. Delays differ by organism (Neisseria gonorrhoeae is usually submitted within months; most Acinetobacter baumannii isolates arrived about 10 years after collection), so comparisons between organisms in recent years are especially affected. Counts reflect what laboratories chose to sequence and submit, not the number of infections. Many state-level cells are small (fewer than 10 isolates).",
+      "restrictions": "Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections."
+    }
+  },
+  "organism": {
+    "id": "organism",
+    "short_name": "Organism",
+    "long_name": "Organism the isolate belongs to",
+    "category": "antimicrobial_resistance",
+    "short_description": "Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter or Neisseria gonorrhoeae.",
+    "long_description": "Species or genus of the isolate, from the NCBI Pathogen Detection organism group. Acinetobacter baumannii and Escherichia coli are restricted to that species by scientific_name (Shigella is left out). Klebsiella and Enterobacter include every species in their NCBI organism groups.",
+    "measure_type": "Category",
+    "unit": "None",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "antibiotic": {
+    "id": "antibiotic",
+    "short_name": "Antibiotic",
+    "long_name": "Antibiotic or antifungal tested",
+    "category": "antimicrobial_resistance",
+    "short_description": "Antimicrobial the isolate was tested against, lowercase.",
+    "long_description": "Antimicrobial named in the isolate's AST_phenotypes field, lowercase, with cefalexin merged into cephalexin. Combinations are written with a hyphen (e.g. piperacillin-tazobactam). Includes antifungals for Candidozyma auris.",
+    "measure_type": "Category",
+    "unit": "None",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "type": {
+    "id": "type",
+    "short_name": "Isolate source",
+    "long_name": "Source of a non-human isolate",
+    "category": "antimicrobial_resistance",
+    "short_description": "animal, food or unknown host.",
+    "long_description": "animal: the host is a non-human animal, or the source type is animal. food: the source type is food, or the isolation source names a retail meat (beef, pork, chicken, turkey, meat, poultry). unknown host: the host is blank and the source type and isolation source do not place the isolate (some are wound, blood or respiratory specimens).",
+    "measure_type": "Category",
+    "unit": "None",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_tested": {
+    "id": "ncbi_ast_tested",
+    "short_name": "Tested",
+    "long_name": "Isolates tested against the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with an AST result for the antibiotic, including not defined (ND).",
+    "long_description": "Isolates with an AST result for the antibiotic. Equal to S + I + R + ND + other. When an isolate lists the antibiotic more than once, the most resistant result is counted.",
+    "statement": "In {location}, {value} {organism} isolates from {time} had a susceptibility result for {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_s": {
+    "id": "ncbi_ast_s",
+    "short_name": "Susceptible",
+    "long_name": "Isolates susceptible (S) to the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with phenotype S (susceptible).",
+    "long_description": "Isolates with phenotype S (susceptible).",
+    "statement": "In {location}, {value} {organism} isolates from {time} were susceptible to {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_i": {
+    "id": "ncbi_ast_i",
+    "short_name": "Intermediate",
+    "long_name": "Isolates intermediate (I) to the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with phenotype I (intermediate).",
+    "long_description": "Isolates with phenotype I (intermediate), as called by the submitting laboratory.",
+    "statement": "In {location}, {value} {organism} isolates from {time} were intermediate to {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_r": {
+    "id": "ncbi_ast_r",
+    "short_name": "Resistant",
+    "long_name": "Isolates resistant (R) to the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with phenotype R (resistant).",
+    "long_description": "Isolates with phenotype R (resistant).",
+    "statement": "In {location}, {value} {organism} isolates from {time} were resistant to {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_nd": {
+    "id": "ncbi_ast_nd",
+    "short_name": "Not defined",
+    "long_name": "Isolates tested with no interpretation (ND) for the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with phenotype ND (not defined).",
+    "long_description": "Isolates with phenotype ND (not defined), as recorded by the submitting laboratory. These results are not classed as S, I or R, so they are left out of the tested count used for percent resistant in the bundle.",
+    "statement": "In {location}, {value} {organism} isolates from {time} had no interpretation for {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+  "ncbi_ast_other": {
+    "id": "ncbi_ast_other",
+    "short_name": "Other phenotype",
+    "long_name": "Isolates with another phenotype for the antibiotic",
+    "category": "antimicrobial_resistance",
+    "short_description": "Isolates with phenotype NS (nonsusceptible) or DD (susceptible-dose dependent).",
+    "long_description": "Isolates with a phenotype other than S, I, R or ND: NS (nonsusceptible) or DD (susceptible-dose dependent, also written SDD or SSD; counted as DD).",
+    "statement": "In {location}, {value} {organism} isolates from {time} had another phenotype for {antibiotic}.",
+    "measure_type": "Count",
+    "unit": "Isolates",
+    "sources": [
+      {
+        "id": "ncbi_pathogen_detection"
+      }
+    ]
+  },
+
+  "_catalog": {
+    "summary": "Counts of US bacterial and fungal isolates by antibiotic and test result, from public genome-sequencing records. Covers germs like E. coli, Klebsiella, C. auris and gonorrhea.",
+    "search_terms": [
+      "Antimicrobial resistance",
+      "antibiotic",
+      "amr",
+      "isolates",
+      "e. coli",
+      "klebsiella",
+      "c. auris"
+    ],
+    "bucket": [
+      "Infectious disease"
+    ],
+    "files": {
+      "data_ast_human_annual.csv.gz": "Antibiotic test results by pathogen, human isolates",
+      "data_ast_other_annual.csv.gz": "Antibiotic test results by pathogen and source type, non-human isolates"
+    }
+  }
+}
