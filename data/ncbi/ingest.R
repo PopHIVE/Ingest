@@ -268,10 +268,13 @@ if (!skip && (!identical(process$raw_state, raw_state) || !all(file.exists(outpu
       arrange(across(all_of(c(setdiff(strata, "time"), "geography", "time"))))
   }
 
-  # Only complete years, by year collected: drop the current year and isolates
-  # with no collection year
+  # Only complete years, by year collected: drop the latest collection year in
+  # the data (still being filled in) and isolates with no collection year.
+  # Taken from the data, not the system date, so the output depends only on the
+  # raw files. Computed over all isolates so both files share one cut-off.
+  latest_year <- max(ast$year, na.rm = TRUE)
   annual <- ast |>
-    filter(!is.na(year), year < format(Sys.Date(), "%Y")) |>
+    filter(!is.na(year), year < latest_year) |>
     mutate(time = paste0(year, "-12-31"))
 
   keys <- c("geography", "time", "organism", "antibiotic")
