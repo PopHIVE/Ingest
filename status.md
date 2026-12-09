@@ -225,8 +225,8 @@ flowchart LR
     end
     subgraph epic_birth_vaccines["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_birth_vaccines" target="_blank" rel="noreferrer">epic_birth_vaccines</a></strong>`"]
         direction LR
-        n54["`data_cpt_birth.csv.gz`"]:::pass
-        n55["`data.csv.gz`"]:::pass
+        n54["`data.csv.gz`"]:::pass
+        n55["`data_cpt_birth.csv.gz`"]:::pass
     end
     subgraph epic_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_chronic" target="_blank" rel="noreferrer">epic_chronic</a></strong>`"]
         direction LR
@@ -418,7 +418,7 @@ flowchart LR
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
         direction LR
-        n145["`data.csv.gz<br/><br/><ul><li><code>missing_info: mmwr_year, mmwr_week, anthrax, plague, rabies_human, rubella_congenital_syndrome, cronobacter_invasive_infection_infants_confirmed</code></li></ul>`"]:::warn
+        n145["`data.csv.gz`"]:::pass
     end
     subgraph noaa_heat_risk["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/noaa_heat_risk" target="_blank" rel="noreferrer">noaa_heat_risk</a></strong>`"]
         direction LR
@@ -1031,8 +1031,8 @@ flowchart LR
     n33 --> bundle_census
     n32 --> bundle_census
     n30 --> bundle_census
-    n55 --> bundle_childhood_immunizations
     n54 --> bundle_childhood_immunizations
+    n55 --> bundle_childhood_immunizations
     n160 --> bundle_childhood_immunizations
     n159 --> bundle_childhood_immunizations
     n144 --> bundle_childhood_immunizations
