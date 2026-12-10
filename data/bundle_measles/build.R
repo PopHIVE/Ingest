@@ -293,7 +293,10 @@ measles_county_long <- bind_rows(
 ) %>%
   arrange(geography, source, date) %>%
   select(geography, is_state_estimate,date, year, week, source, value) %>%
-  mutate(is_state_estimate = if_else(is.na(is_state_estimate), 0, is_state_estimate)
+  mutate(
+    is_state_estimate = if_else(is.na(is_state_estimate), 0, is_state_estimate),
+    year = as.integer(year),
+    week = as.integer(week)
   )
 
 # Write county-level parquet
