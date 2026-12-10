@@ -260,7 +260,7 @@ if (!identical(process$raw_state, raw_state)) {
       .groups = "drop"
     )
 
-  data_county_final <- county_by_report %>%
+  data_county_epiweek <- county_by_report %>%
     mutate(time = format(to_epiweek_saturday(report_dt), "%Y-%m-%d")) %>%
     arrange(geography, time, report_dt) %>%
     group_by(geography, time) %>%
@@ -272,6 +272,50 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_deaths_cum           = last_non_na(vmoc_deaths_cum),
       vmoc_mmr_kindergarten_pct = last_non_na(vmoc_mmr_kindergarten_pct),
       .groups = "drop"
+    ) %>%
+    mutate(
+      date_obj = as.Date(time),
+      state_fips = substr(geography, 1, 2)
+    )
+
+  # Derive weekly newly reported county cases from consecutive cumulative county tables
+  # whenever explicit parenthesized (+N) new counts were not printed on the slide,
+  # avoiding multi-month cumulative backlog spikes on a state table's initial appearance.
+  county_state_table_dates <- data_county_epiweek %>%
+    distinct(state_fips, date_obj) %>%
+    arrange(state_fips, date_obj) %>%
+    group_by(state_fips) %>%
+    mutate(prev_state_dt = lag(date_obj)) %>%
+    ungroup() %>%
+    mutate(state_table_active = !is.na(prev_state_dt) & as.numeric(date_obj - prev_state_dt) <= 21)
+
+  data_county_final <- data_county_epiweek %>%
+    left_join(
+      county_state_table_dates %>% select(state_fips, date_obj, state_table_active),
+      by = c("state_fips", "date_obj")
+    ) %>%
+    arrange(geography, date_obj) %>%
+    group_by(geography) %>%
+    mutate(
+      prev_dt  = lag(date_obj),
+      prev_cum = lag(vmoc_cases_confirmed_cum),
+      derived_new = case_when(
+        !is.na(prev_cum) & as.numeric(date_obj - prev_dt) <= 21 ~ pmax(0, vmoc_cases_confirmed_cum - prev_cum),
+        is.na(prev_cum) & state_table_active ~ pmax(0, vmoc_cases_confirmed_cum),
+        TRUE ~ NA_real_
+      ),
+      vmoc_cases_new = coalesce(vmoc_cases_new, derived_new)
+    ) %>%
+    ungroup() %>%
+    select(
+      geography,
+      time,
+      vmoc_cases_confirmed_cum,
+      vmoc_cases_2025_confirmed,
+      vmoc_cases_2026_confirmed,
+      vmoc_cases_new,
+      vmoc_deaths_cum,
+      vmoc_mmr_kindergarten_pct
     ) %>%
     arrange(geography, time)
 

@@ -1,7 +1,7 @@
 # =============================================================================
 # Bundle: Measles
-# Combines: wastewater_measles, vaccine_exemptions_fattah, measles_jhu, mmr_healthmap,
-#           measles_cdc, schoolvaxview (WaPo), measles_age_cdc2
+# Combines: wastewater_measles, vaccine_exemptions_fattah, measles_jhu, yale_measles_vmoc,
+#           mmr_healthmap, measles_cdc, schoolvaxview (WaPo), measles_age_cdc2
 # Output: Three consolidated files in long format:
 #   1. measles_state.parquet - State-level data with geography = state name
 #   2. measles_county.parquet - County-level data with geography = county FIPS
@@ -35,6 +35,7 @@ vaccine_exemptions <- vroom::vroom('../vaccine_exemptions_fattah/standard/data.c
 vaccine_exemptions_county <- vroom::vroom('../vaccine_exemptions_fattah/standard/data_county.csv.gz', show_col_types = FALSE)
 measles_jhu_state <- vroom::vroom('../measles_jhu/standard/data_state.csv.gz', show_col_types = FALSE)
 measles_jhu_county <- vroom::vroom('../measles_jhu/standard/data_county.csv.gz', show_col_types = FALSE)
+yale_vmoc_county <- vroom::vroom('../yale_measles_vmoc/standard/data_county.csv.gz', show_col_types = FALSE)
 mmr_healthmap_state <- vroom::vroom('../mmr_healthmap/standard/data_state.csv.gz', show_col_types = FALSE)
 mmr_healthmap_county <- vroom::vroom('../mmr_healthmap/standard/data_county.csv.gz', show_col_types = FALSE)
 wapo_counties <- vroom::vroom('../schoolvax_washpost/standard/data_counties.csv.gz', show_col_types = FALSE)
@@ -282,10 +283,24 @@ wastewater_county <- wastewater_measles_county %>%
   mutate(source = "wastewater_detection_rate")
 
 # -----------------------------------------------------------------------------
+# 6f. Yale VMoC newly reported measles cases (county-level, weekly)
+# -----------------------------------------------------------------------------
+vmoc_county <- yale_vmoc_county %>%
+  mutate(
+    date = as.Date(time),
+    year = year(date),
+    week = isoweek(date)
+  ) %>%
+  select(geography, date, year, week, value = vmoc_cases_new) %>%
+  filter(!is.na(value)) %>%
+  mutate(source = "yale_vmoc_measles_cases")
+
+# -----------------------------------------------------------------------------
 # 7. Combine all county-level data into long format
 # -----------------------------------------------------------------------------
 measles_county_long <- bind_rows(
   jhu_county,
+  vmoc_county,
   mmr_county,
   exemptions_county,
   wapo_county,
