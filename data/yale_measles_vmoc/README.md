@@ -1,6 +1,6 @@
 # yale_measles_vmoc
 
-DCF data source ingesting multi-level measles surveillance tables scraped from the **77 Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports** (`2025-03-04` – `2026-12-06`), hosted in [`PopHIVE/VMOC_Measles`](https://github.com/PopHIVE/VMOC_Measles). Weekly `time` values are aligned to Saturday epiweek-end dates (`YYYY-mm-dd`).
+DCF data source ingesting multi-level measles surveillance tables scraped from the **90 Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports** (`2025-03-04` – `2026-12-06`), hosted in [`PopHIVE/VMOC_Measles`](https://github.com/PopHIVE/VMOC_Measles). Weekly `time` values are aligned to Saturday epiweek-end dates (`YYYY-mm-dd`).
 
 ## Standardized Outputs (`standard/`)
 

@@ -96,10 +96,14 @@ fetch_vmoc_table <- function(f) {
     }
   }, error = function(e) NULL)
 
-  # 2. Fallback to local sibling PopHIVE/VMOC_Measles checkout if repo is private & no PAT in R env
-  if (!fetched && dir.exists(local_vmoc_dir) && file.exists(file.path(local_vmoc_dir, f))) {
-    file.copy(file.path(local_vmoc_dir, f), dest, overwrite = TRUE)
-    fetched <- TRUE
+  # 2. Fallback to local sibling PopHIVE/VMOC_Measles checkout if repo is private & no PAT in R env,
+  #    or if GitHub raw CDN is still within its 5-minute TTL right after an upstream push.
+  local_f <- file.path(local_vmoc_dir, f)
+  if (dir.exists(local_vmoc_dir) && file.exists(local_f)) {
+    if (!fetched || file.info(local_f)$size > file.info(dest)$size) {
+      file.copy(local_f, dest, overwrite = TRUE)
+      fetched <- TRUE
+    }
   }
 
   if (fetched) {
