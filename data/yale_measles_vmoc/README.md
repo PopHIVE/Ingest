@@ -4,9 +4,9 @@ DCF data source ingesting multi-level measles surveillance tables scraped from t
 
 ## Standardized Outputs (`standard/`)
 
-- **`data_state.csv.gz`** — US national (`geography = "00"`) and 50 states + DC (`2`-digit FIPS, combining NYS + NYC into `"36"`).
+- **`data_state.csv.gz`** — 50 states + DC (`2`-digit FIPS, combining NYS + NYC into `"36"`). There is no national row: the briefs give no national figures, and not every brief lists every state, so a sum of states would not be a national total.
 - **`data_county.csv.gz`** — US outbreak counties (`5`-digit county FIPS).
-- **`data.csv.gz`** — Combined US national, state, and county panel.
+- **`data.csv.gz`** — Combined US state and county panel.
 - **`data_substate_americas.csv.gz`** — PAHO/Americas country-level (`iso3` slugs, e.g. `usa`, `can`, `mex`) and first-level subnational (`can_*`, `mex_*`, `bol_*`, `gtm_*`, `per_*`) counts, hospitalizations, deaths, and incidence rates.
 
 ## Processing & Validation

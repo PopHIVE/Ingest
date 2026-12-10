@@ -2,9 +2,9 @@
 # Yale School of Public Health VMoC Measles Special Reports Data Ingestion
 # Upstream Repository: https://github.com/PopHIVE/VMOC_Measles
 # Standardized Outputs (weekly Saturday epiweek end YYYY-mm-dd):
-#   - standard/data_state.csv.gz             (US national "00" + 2-digit state FIPS)
+#   - standard/data_state.csv.gz             (2-digit US state FIPS; no national row)
 #   - standard/data_county.csv.gz            (5-digit US county FIPS)
-#   - standard/data.csv.gz                   (Combined US national + state + county)
+#   - standard/data.csv.gz                   (Combined US state + county)
 #   - standard/data_substate_americas.csv.gz (PAHO countries + Canada/Mexico/LatAm admin1)
 # =============================================================================
 
@@ -54,6 +54,7 @@ county_fips <- all_fips %>%
       str_to_upper() %>%
       str_replace_all("DO\u00d1A ANA", "DONA ANA") %>%
       str_replace_all("ST\\.", "ST") %>%
+      str_replace_all("[^A-Z ]", "") %>% # same cleaning as the raw names (e.g. MIAMI-DADE -> MIAMIDADE)
       str_squish()
   ) %>%
   select(county_fips = geography, state_abbr = state, county_clean) %>%
@@ -151,7 +152,7 @@ if (!identical(process$raw_state, raw_state)) {
   }
 
   # ---------------------------------------------------------------------------
-  # 3. US State + National ("00") Standardized Table (`standard/data_state.csv.gz`)
+  # 3. US State Standardized Table (`standard/data_state.csv.gz`)
   # ---------------------------------------------------------------------------
   us_raw <- vroom::vroom(
     "raw/us_state_cases_by_report.csv.xz",
@@ -202,23 +203,9 @@ if (!identical(process$raw_state, raw_state)) {
       .groups = "drop"
     )
 
-  us_national_std <- us_states_std %>%
-    group_by(time) %>%
-    summarize(
-      geography                 = "00",
-      vmoc_cases_confirmed_cum  = sum_or_na(vmoc_cases_confirmed_cum),
-      vmoc_cases_2025_confirmed = sum_or_na(vmoc_cases_2025_confirmed),
-      vmoc_cases_2026_confirmed = sum_or_na(vmoc_cases_2026_confirmed),
-      vmoc_cases_probable_cum   = sum_or_na(vmoc_cases_probable_cum),
-      vmoc_cases_new            = sum_or_na(vmoc_cases_new),
-      vmoc_hospitalizations_cum = sum_or_na(vmoc_hospitalizations_cum),
-      vmoc_deaths_cum           = sum_or_na(vmoc_deaths_cum),
-      vmoc_mmr_kindergarten_pct = NA_real_,
-      .groups = "drop"
-    ) %>%
-    select(geography, time, everything())
-
-  data_state_final <- bind_rows(us_national_std, us_states_std) %>%
+  # No national ("00") row: the raw table has no national figures, and a sum of states
+  # would only cover the states each brief listed, not the whole country.
+  data_state_final <- us_states_std %>%
     arrange(geography, time)
 
   vroom::vroom_write(data_state_final, "standard/data_state.csv.gz", delim = ",")
@@ -244,6 +231,14 @@ if (!identical(process$raw_state, raw_state)) {
         str_squish()
     ) %>%
     left_join(county_fips, by = c("state_abbr", "county_clean")) %>%
+    (function(d) {
+      unmatched <- d %>% filter(is.na(county_fips)) %>% count(admin1, admin2)
+      if (nrow(unmatched) > 0) {
+        message("County names with no FIPS match (dropped): ",
+                paste0(unmatched$admin2, ", ", unmatched$admin1, " (", unmatched$n, ")", collapse = "; "))
+      }
+      d
+    })() %>%
     filter(!is.na(county_fips)) %>%
     mutate(
       geography = county_fips,
@@ -351,7 +346,7 @@ if (!identical(process$raw_state, raw_state)) {
   vroom::vroom_write(data_county_final, "standard/data_county.csv.gz", delim = ",")
 
   # ---------------------------------------------------------------------------
-  # 5. Combined US National + State + County (`standard/data.csv.gz`)
+  # 5. Combined US State + County (`standard/data.csv.gz`)
   # ---------------------------------------------------------------------------
   data_combined_us <- bind_rows(data_state_final, data_county_final) %>%
     arrange(geography, time)
