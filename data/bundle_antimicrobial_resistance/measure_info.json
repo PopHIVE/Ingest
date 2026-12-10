@@ -9,12 +9,15 @@
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|source": {
     "short_name": "Data source / surveillance program",
-    "short_description": "NARMS surveillance program the isolates come from.",
+    "short_description": "Surveillance program or database the isolates come from: the four NARMS programs, NCBI Pathogen Detection (human and non-human isolates) and Pfizer ATLAS.",
     "levels": {
       "NARMS Now (Human Clinical)": {},
       "FDA Retail Meats": {},
       "FDA Animal Pathogen": {},
-      "FDA Food Animals": {}
+      "FDA Food Animals": {},
+      "NCBI Pathogen Detection (Human)": {},
+      "NCBI Pathogen Detection (Non-human)": {},
+      "Pfizer ATLAS": {}
     }
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|genus": {
@@ -23,11 +26,11 @@
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|genus_species_serotype": {
     "short_name": "Organism",
-    "short_description": "Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for human clinical, retail meats and food-producing animal isolates; empty for FDA Animal Pathogen isolates, which use genus."
+    "short_description": "Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for all sources except FDA Animal Pathogen, which uses genus. For NCBI this is the organism group (e.g. Escherichia coli, Klebsiella, Enterobacter) and for ATLAS the species."
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|antimicrobial": {
     "short_name": "Antimicrobial agent",
-    "short_description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline)."
+    "short_description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline). Spelling variants of the same drug across sources are merged to one name (e.g. Amoxicillin-Clavulanic Acid, Trimethoprim-Sulfamethoxazole); combinations use a hyphen."
   },
   "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|test_method": {
     "short_name": "Test method",
@@ -114,6 +117,7 @@
     "measure_column": "{category}source",
     "short_name": "Number of isolates tested",
     "long_name": "Number of isolates tested for antimicrobial susceptibility",
+    "short_description": "Isolates tested. For NCBI Pathogen Detection and Pfizer ATLAS this counts only isolates with an interpretation (susceptible, intermediate, resistant or non-susceptible/dose-dependent); isolates tested without an interpretive breakpoint are excluded so percent resistant is not diluted.",
     "category": "antimicrobial_resistance",
     "measure_type": "Count",
     "unit": "Isolates",
@@ -128,7 +132,7 @@
     "short_name": "Measurement status",
     "long_name": "Why a measurement is present or absent",
     "short_description": "Categorical flag explaining whether the values on this row are real measurements.",
-    "long_description": "Records whether the value columns on this row hold a real measurement, and if not, why not. tested: isolates were tested and results came back; a 0 percent means none were resistant. no_isolates_tested: the antimicrobial was tracked for that organism, geography and year but no isolates were available, so n_tested is 0 and the percentage of 0 is 0 out of 0, not a resistance finding; exclude these rows from averages. not_tested: the antimicrobial was not on the panel for that combination, so all value columns are NA (recent years are preliminary and some will resolve to tested). tested_no_mic: counts and percentage are real but no MIC was published (FDA food-producing animals file, mostly streptomycin). To select all real resistance measurements, match both tested and tested_no_mic.",
+    "long_description": "NARMS and NCBI Pathogen Detection rows (empty for Pfizer ATLAS). Records whether the value columns on this row hold a real measurement, and if not, why not. tested: isolates were tested and results came back; a 0 percent means none were resistant. no_isolates_tested: the antimicrobial was tracked for that organism, geography and year but no isolates with an interpretable result were available, so n_tested is 0 and the percentage is not a resistance finding (NARMS shows 0 out of 0; NCBI leaves pct_resistant missing, for zero-filled years and for rows where every isolate is ND); exclude these rows from averages. not_tested: the antimicrobial was not on the panel for that combination, so all value columns are NA (recent years are preliminary and some will resolve to tested). tested_no_mic: counts and percentage are real but no MIC was published (FDA food-producing animals file, mostly streptomycin). To select all real resistance measurements, match both tested and tested_no_mic.",
     "category": "antimicrobial_resistance",
     "measure_type": "Category",
     "unit": "",
@@ -155,17 +159,103 @@
     "time_resolution": "Year"
   },
 
+  "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|isolate_type": {
+    "short_name": "Isolate type (NCBI non-human)",
+    "short_description": "Kind of non-human source an NCBI isolate came from. Populated for NCBI Pathogen Detection (Non-human) only.",
+    "levels": {
+      "animal": {},
+      "food": {},
+      "unknown host": {}
+    }
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|age": {
+    "short_name": "Patient age group",
+    "short_description": "Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown). Populated for Pfizer ATLAS only."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|family": {
+    "short_name": "Bacterial family group",
+    "short_description": "Taxonomic grouping of the organism (e.g. Enterobacterales, Non-Enterobacterales, Enterococcus spp). Populated for Pfizer ATLAS only."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_agent.parquet|suppressed_flag": {
+    "short_name": "Suppressed flag",
+    "short_description": "1 if the counts were suppressed (fewer than 10 isolates, or a cell that would reveal one) and are missing; 0 otherwise. Populated for Pfizer ATLAS only."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|geography": {
+    "short_name": "Geography",
+    "short_description": "Geographic area as a display name: 'United States' for national, or the full state name."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|fips": {
+    "short_name": "Geography FIPS code",
+    "short_description": "FIPS code of the geography: '00' national, 2-digit state."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|time": {
+    "short_name": "Year",
+    "short_description": "Surveillance year, as an end-of-year date (YYYY-12-31)."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|source": {
+    "short_name": "Data source",
+    "short_description": "Source of the isolates.",
+    "levels": {
+      "Pfizer ATLAS": {}
+    }
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|species": {
+    "short_name": "Species",
+    "short_description": "Bacterial species of the isolates."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|family": {
+    "short_name": "Bacterial family group",
+    "short_description": "Enterobacterales or Non-Enterobacterales."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|age": {
+    "short_name": "Patient age group",
+    "short_description": "Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown)."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|gene": {
+    "short_name": "Resistance gene",
+    "short_description": "Resistance gene or gene family screened for (e.g. KPC, AMPC, GIM)."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|resistance_pattern": {
+    "short_name": "Resistance pattern",
+    "short_description": "Gene-based resistance pattern the isolates were grouped under (e.g. KPC, ACC-Neg)."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|measure": {
+    "short_name": "Measure",
+    "short_description": "Identifies what `value` holds in this file.",
+    "levels": {
+      "atlas_gene_isolates": {
+        "short_name": "Isolates with gene result",
+        "long_name": "Number of isolates with the resistance gene result",
+        "category": "antimicrobial_resistance",
+        "measure_type": "Count",
+        "unit": "Isolates",
+        "time_resolution": "Year"
+      }
+    }
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|value": {
+    "short_name": "Value",
+    "short_description": "Number of isolates in the group with this gene result. Missing when suppressed (fewer than 10 isolates, or a cell that would reveal one)."
+  },
+  "bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet|suppressed_flag": {
+    "short_name": "Suppressed flag",
+    "short_description": "1 if the value was suppressed and is missing; 0 otherwise."
+  },
+
   "_bundle": {
     "name": "bundle_antimicrobial_resistance",
-    "sources": ["narms"],
+    "sources": ["narms", "ncbi", "atlas_amr"],
     "dist_files": {
       "resistance_by_agent.parquet": {
-        "sources": ["narms"],
+        "sources": ["narms", "ncbi", "atlas_amr"],
         "source_files": [
           "narms/standard/data_resistance_agent.csv.gz",
           "narms/standard/data_retail_meats.csv.gz",
           "narms/standard/data_animal_pathogen.csv.gz",
-          "narms/standard/data_food_animals.csv.gz"
+          "narms/standard/data_food_animals.csv.gz",
+          "ncbi/standard/data_ast_human_annual.csv.gz",
+          "ncbi/standard/data_ast_other_annual.csv.gz",
+          "atlas_amr/standard/data_antibiotics.csv.gz"
         ]
       },
       "resistance_by_pattern.parquet": {
@@ -173,6 +263,10 @@
         "source_files": [
           "narms/standard/data_resistance_pattern.csv.gz"
         ]
+      },
+      "resistance_by_gene.parquet": {
+        "sources": ["atlas_amr"],
+        "source_files": ["atlas_amr/standard/data_genes.csv.gz"]
       }
     }
   },
@@ -183,8 +277,8 @@
       "url": "https://www.cdc.gov/narms/data/index.html",
       "organization": "Centers for Disease Control and Prevention",
       "organization_url": "https://www.cdc.gov",
-      "description": "Antimicrobial resistance data from NARMS human clinical isolates, including resistance by individual agent and by multi-drug resistance pattern. Data from the NARMS Now Power BI dashboard.",
-      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
+      "description": "Antimicrobial resistance and related isolate data for the United States, combining six datasets. NARMS (CDC human clinical isolates via NARMS Now; FDA retail meats, animal pathogen and food-producing animal programs) gives resistance by agent and, for human isolates, by multi-drug resistance pattern. NCBI Pathogen Detection gives antibiotic susceptibility test results for human and non-human isolates of priority organisms. Pfizer ATLAS gives resistance by antibiotic and age group, plus resistance gene counts. Coverage, definitions and limitations differ by source; see each source entry.",
+      "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions. Pfizer ATLAS data are not public domain: any publication or presentation using them must include the acknowledgement 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'. NCBI Pathogen Detection data are submitted by contributing laboratories: see the NCBI entry.",
       "date_accessed": 2026
     },
     "narms_retail_meats": {
@@ -213,6 +307,23 @@
       "description": "Isolate-level data from HACCP slaughter surveillance, cecal sampling, and minor species programs. National-level only.",
       "restrictions": "Public domain. FDA data is generally not subject to copyright restrictions.",
       "date_accessed": 2026
+    },
+    "atlas": {
+      "name": "Pfizer ATLAS (Antimicrobial Testing Leadership and Surveillance)",
+      "url": "https://amr.vivli.org",
+      "organization": "Pfizer, obtained through the Vivli AMR Register",
+      "organization_url": "https://amr.vivli.org",
+      "description": "ATLAS is Pfizer's global antimicrobial surveillance program. This aggregated dataset presents information on the resistance status and inhibitory concentration (MIC) for each of 49 antibiotics, plus results for resistance genes (AMPC through GIM). The ingest aggregates isolates into counts by year, state, age group, species, and family, with state/national and age/overall totals computed from the isolate-level records. Counts from fewer than 10 isolates are suppressed, along with any cell that would reveal one.",
+      "restrictions": "Not public domain. Pfizer ATLAS aggregates are shown on pophive.org under the Vivli data use agreement, which permits the aggregates. Any publication or presentation using this data must include the acknowledgement: 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'."
+    },
+    "ncbi_pathogen_detection": {
+      "name": "NCBI Pathogen Detection",
+      "url": "https://www.ncbi.nlm.nih.gov/pathogens/",
+      "organization": "National Center for Biotechnology Information (NCBI)",
+      "organization_url": "https://www.ncbi.nlm.nih.gov/",
+      "description": "Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or other sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.",
+      "caveats": "Isolates often reach NCBI years after they were collected (median about 1.3 years; about 10% arrive 8 or more years later), often in large batch uploads. For human isolates collected in 2021 or earlier, only about 26% were in NCBI within 2 years of collection and about 70% within 3 years, so roughly the last three collection years are substantially incomplete and will rise as more isolates are submitted; they should not be read as a decline. Older years can also change when archived collections are uploaded. Delays differ by organism (Neisseria gonorrhoeae is usually submitted within months; most Acinetobacter baumannii isolates arrived about 10 years after collection), so comparisons between organisms in recent years are especially affected. Counts reflect what laboratories chose to sequence and submit, not the number of infections. Many state-level cells are small (fewer than 10 isolates).",
+      "restrictions": "Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections."
     }
   }
 }

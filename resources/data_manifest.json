@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T13:40:49Z",
+  "generated": "2026-12-10T11:27:20Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -708,20 +708,23 @@
             {
               "name": "source",
               "short_name": "Data source / surveillance program",
-              "description": "NARMS surveillance program the isolates come from.",
+              "description": "Surveillance program or database the isolates come from: the four NARMS programs, NCBI Pathogen Detection (human and non-human isolates) and Pfizer ATLAS.",
               "measure_type": "",
               "unit": "",
               "levels": {
                 "NARMS Now (Human Clinical)": {},
                 "FDA Retail Meats": {},
                 "FDA Animal Pathogen": {},
-                "FDA Food Animals": {}
+                "FDA Food Animals": {},
+                "NCBI Pathogen Detection (Human)": {},
+                "NCBI Pathogen Detection (Non-human)": {},
+                "Pfizer ATLAS": {}
               }
             },
             {
               "name": "genus_species_serotype",
               "short_name": "Organism",
-              "description": "Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for human clinical, retail meats and food-producing animal isolates; empty for FDA Animal Pathogen isolates, which use genus.",
+              "description": "Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for all sources except FDA Animal Pathogen, which uses genus. For NCBI this is the organism group (e.g. Escherichia coli, Klebsiella, Enterobacter) and for ATLAS the species.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -729,7 +732,7 @@
             {
               "name": "antimicrobial",
               "short_name": "Antimicrobial agent",
-              "description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline).",
+              "description": "Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline). Spelling variants of the same drug across sources are merged to one name (e.g. Amoxicillin-Clavulanic Acid, Trimethoprim-Sulfamethoxazole); combinations use a hyphen.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -770,7 +773,7 @@
             {
               "name": "n_tested",
               "short_name": "Number of isolates tested",
-              "description": "",
+              "description": "Isolates tested. For NCBI Pathogen Detection and Pfizer ATLAS this counts only isolates with an interpretation (susceptible, intermediate, resistant or non-susceptible/dose-dependent); isolates tested without an interpretive breakpoint are excluded so percent resistant is not diluted.",
               "measure_type": "Count",
               "unit": "Isolates",
               "levels": {}
@@ -835,6 +838,156 @@
               "name": "source_type",
               "short_name": "Sampling source type",
               "description": "Type of sample within the food-producing animal program (e.g. carcass, cecal). Populated for FDA Food Animals isolates.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "isolate_type",
+              "short_name": "Isolate type (NCBI non-human)",
+              "description": "Kind of non-human source an NCBI isolate came from. Populated for NCBI Pathogen Detection (Non-human) only.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "animal": {},
+                "food": {},
+                "unknown host": {}
+              }
+            },
+            {
+              "name": "age",
+              "short_name": "Patient age group",
+              "description": "Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown). Populated for Pfizer ATLAS only.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "family",
+              "short_name": "Bacterial family group",
+              "description": "Taxonomic grouping of the organism (e.g. Enterobacterales, Non-Enterobacterales, Enterococcus spp). Populated for Pfizer ATLAS only.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed flag",
+              "description": "1 if the counts were suppressed (fewer than 10 isolates, or a cell that would reveal one) and are missing; 0 otherwise. Populated for Pfizer ATLAS only.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            }
+          ]
+        },
+        {
+          "filename": "resistance_by_gene.parquet",
+          "path": "data/bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet",
+          "url": "https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/bundle_antimicrobial_resistance/dist/resistance_by_gene.parquet",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "Geographic area as a display name: 'United States' for national, or the full state name.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "fips",
+              "short_name": "Geography FIPS code",
+              "description": "FIPS code of the geography: '00' national, 2-digit state.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "time",
+              "short_name": "Year",
+              "description": "Surveillance year, as an end-of-year date (YYYY-12-31).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "source",
+              "short_name": "Data source",
+              "description": "Source of the isolates.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "Pfizer ATLAS": {}
+              }
+            },
+            {
+              "name": "species",
+              "short_name": "Species",
+              "description": "Bacterial species of the isolates.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "family",
+              "short_name": "Bacterial family group",
+              "description": "Enterobacterales or Non-Enterobacterales.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "age",
+              "short_name": "Patient age group",
+              "description": "Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "gene",
+              "short_name": "Resistance gene",
+              "description": "Resistance gene or gene family screened for (e.g. KPC, AMPC, GIM).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "resistance_pattern",
+              "short_name": "Resistance pattern",
+              "description": "Gene-based resistance pattern the isolates were grouped under (e.g. KPC, ACC-Neg).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "measure",
+              "short_name": "Measure",
+              "description": "Identifies what `value` holds in this file.",
+              "measure_type": "",
+              "unit": "",
+              "levels": {
+                "atlas_gene_isolates": {
+                  "short_name": "Isolates with gene result",
+                  "long_name": "Number of isolates with the resistance gene result",
+                  "category": "antimicrobial_resistance",
+                  "measure_type": "Count",
+                  "unit": "Isolates",
+                  "time_resolution": "Year"
+                }
+              }
+            },
+            {
+              "name": "value",
+              "short_name": "Value",
+              "description": "Number of isolates in the group with this gene result. Missing when suppressed (fewer than 10 isolates, or a cell that would reveal one).",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed flag",
+              "description": "1 if the value was suppressed and is missing; 0 otherwise.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -924,7 +1077,7 @@
             {
               "name": "n_tested",
               "short_name": "Number of isolates tested",
-              "description": "",
+              "description": "Isolates tested. For NCBI Pathogen Detection and Pfizer ATLAS this counts only isolates with an interpretation (susceptible, intermediate, resistant or non-susceptible/dose-dependent); isolates tested without an interpretive breakpoint are excluded so percent resistant is not diluted.",
               "measure_type": "Count",
               "unit": "Isolates",
               "levels": {}
@@ -37812,6 +37965,170 @@
               "description": "Categorical flag explaining whether the values on this row are real measurements.",
               "measure_type": "Category",
               "unit": ""
+            }
+          ]
+        }
+      ]
+    },
+    "ncbi": {
+      "name": "ncbi",
+      "display_name": "Ncbi",
+      "description": "Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or unknown-host sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.",
+      "standard_files": [
+        {
+          "filename": "data_ast_human_annual.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "organism",
+              "short_name": "Organism",
+              "description": "Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter or Neisseria gonorrhoeae.",
+              "measure_type": "Category",
+              "unit": "None"
+            },
+            {
+              "name": "antibiotic",
+              "short_name": "Antibiotic",
+              "description": "Antimicrobial the isolate was tested against, lowercase.",
+              "measure_type": "Category",
+              "unit": "None"
+            },
+            {
+              "name": "ncbi_ast_tested",
+              "short_name": "Tested",
+              "description": "Isolates with an AST result for the antibiotic, including not defined (ND).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_s",
+              "short_name": "Susceptible",
+              "description": "Isolates with phenotype S (susceptible).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_i",
+              "short_name": "Intermediate",
+              "description": "Isolates with phenotype I (intermediate).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_r",
+              "short_name": "Resistant",
+              "description": "Isolates with phenotype R (resistant).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_nd",
+              "short_name": "Not defined",
+              "description": "Isolates with phenotype ND (not defined).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_other",
+              "short_name": "Other phenotype",
+              "description": "Isolates with phenotype NS (nonsusceptible) or DD (susceptible-dose dependent).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            }
+          ]
+        },
+        {
+          "filename": "data_ast_other_annual.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "organism",
+              "short_name": "Organism",
+              "description": "Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter or Neisseria gonorrhoeae.",
+              "measure_type": "Category",
+              "unit": "None"
+            },
+            {
+              "name": "antibiotic",
+              "short_name": "Antibiotic",
+              "description": "Antimicrobial the isolate was tested against, lowercase.",
+              "measure_type": "Category",
+              "unit": "None"
+            },
+            {
+              "name": "type",
+              "short_name": "Isolate source",
+              "description": "animal, food or unknown host.",
+              "measure_type": "Category",
+              "unit": "None"
+            },
+            {
+              "name": "ncbi_ast_tested",
+              "short_name": "Tested",
+              "description": "Isolates with an AST result for the antibiotic, including not defined (ND).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_s",
+              "short_name": "Susceptible",
+              "description": "Isolates with phenotype S (susceptible).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_i",
+              "short_name": "Intermediate",
+              "description": "Isolates with phenotype I (intermediate).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_r",
+              "short_name": "Resistant",
+              "description": "Isolates with phenotype R (resistant).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_nd",
+              "short_name": "Not defined",
+              "description": "Isolates with phenotype ND (not defined).",
+              "measure_type": "Count",
+              "unit": "Isolates"
+            },
+            {
+              "name": "ncbi_ast_other",
+              "short_name": "Other phenotype",
+              "description": "Isolates with phenotype NS (nonsusceptible) or DD (susceptible-dose dependent).",
+              "measure_type": "Count",
+              "unit": "Isolates"
             }
           ]
         }

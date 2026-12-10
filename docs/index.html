@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: December 09, 2026</span>
+          <span class="navbar-text text-light">Last updated: December 10, 2026</span>
         </div>
       </div>
     </nav>
@@ -191,6 +191,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#narms">Narms</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#ncbi">Ncbi</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#nccr">Nccr</a>
@@ -23046,6 +23049,254 @@
                 </table>
               </div>
             </section>
+            <section id="ncbi" class="mb-5">
+              <h2 class="border-bottom pb-2">Ncbi</h2>
+              <p class="small mb-3">
+                <a href="https://github.com/PopHIVE/Ingest/tree/main/data/ncbi" target="_blank" rel="noopener">
+                  View on GitHub: 
+                  <code>data/ncbi</code>
+                </a>
+              </p>
+              <p class="lead">Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or unknown-host sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.</p>
+              <h5>Sources</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="https://www.ncbi.nlm.nih.gov/pathogens/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.ncbi.nlm.nih.gov/" target="_blank">National Center for Biotechnology Information (NCBI)</a>
+                </li>
+              </ul>
+              <div class="alert alert-warning">
+                <strong>Restrictions: </strong>
+                Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections.
+              </div>
+              <h4 class="mt-4">Variables</h4>
+              <h5 class="mt-3">
+                <code>data_ast_human_annual.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>organism</code>
+                      </td>
+                      <td>Organism</td>
+                      <td>Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter or Neisseria gonorrhoeae.</td>
+                      <td>Category</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>antibiotic</code>
+                      </td>
+                      <td>Antibiotic</td>
+                      <td>Antimicrobial the isolate was tested against, lowercase.</td>
+                      <td>Category</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_tested</code>
+                      </td>
+                      <td>Tested</td>
+                      <td>Isolates with an AST result for the antibiotic, including not defined (ND).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_s</code>
+                      </td>
+                      <td>Susceptible</td>
+                      <td>Isolates with phenotype S (susceptible).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_i</code>
+                      </td>
+                      <td>Intermediate</td>
+                      <td>Isolates with phenotype I (intermediate).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_r</code>
+                      </td>
+                      <td>Resistant</td>
+                      <td>Isolates with phenotype R (resistant).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_nd</code>
+                      </td>
+                      <td>Not defined</td>
+                      <td>Isolates with phenotype ND (not defined).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_other</code>
+                      </td>
+                      <td>Other phenotype</td>
+                      <td>Isolates with phenotype NS (nonsusceptible) or DD (susceptible-dose dependent).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_ast_other_annual.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>organism</code>
+                      </td>
+                      <td>Organism</td>
+                      <td>Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter or Neisseria gonorrhoeae.</td>
+                      <td>Category</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>antibiotic</code>
+                      </td>
+                      <td>Antibiotic</td>
+                      <td>Antimicrobial the isolate was tested against, lowercase.</td>
+                      <td>Category</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>type</code>
+                      </td>
+                      <td>Isolate source</td>
+                      <td>animal, food or unknown host.</td>
+                      <td>Category</td>
+                      <td>None</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_tested</code>
+                      </td>
+                      <td>Tested</td>
+                      <td>Isolates with an AST result for the antibiotic, including not defined (ND).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_s</code>
+                      </td>
+                      <td>Susceptible</td>
+                      <td>Isolates with phenotype S (susceptible).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_i</code>
+                      </td>
+                      <td>Intermediate</td>
+                      <td>Isolates with phenotype I (intermediate).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_r</code>
+                      </td>
+                      <td>Resistant</td>
+                      <td>Isolates with phenotype R (resistant).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_nd</code>
+                      </td>
+                      <td>Not defined</td>
+                      <td>Isolates with phenotype ND (not defined).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>ncbi_ast_other</code>
+                      </td>
+                      <td>Other phenotype</td>
+                      <td>Isolates with phenotype NS (nonsusceptible) or DD (susceptible-dose dependent).</td>
+                      <td>Count</td>
+                      <td>Isolates</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <section id="nccr" class="mb-5">
               <h2 class="border-bottom pb-2">Nccr</h2>
               <p class="small mb-3">
@@ -45842,11 +46093,15 @@
                 </a>
               </p>
               <p class="text-muted">
-                <em>Combined output bundle. Dist files: 2 parquet file(s).</em>
+                <em>Combined output bundle. Dist files: 3 parquet file(s).</em>
               </p>
               <p class="mb-3">
                 <strong>Data sources: </strong>
                 <a href="#narms" class="bundle-source-link">Narms</a>
+                ; 
+                <a href="#ncbi" class="bundle-source-link">Ncbi</a>
+                ; 
+                <a href="#atlas-amr" class="bundle-source-link">Atlas AMR</a>
               </p>
               <h4 class="mt-4">Output Files (dist/)</h4>
               <h5 class="mt-3">
@@ -45867,6 +46122,15 @@
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/narms/standard/data_food_animals.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>narms/standard/data_food_animals.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/ncbi/standard/data_ast_human_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>ncbi/standard/data_ast_human_annual.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/ncbi/standard/data_ast_other_annual.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>ncbi/standard/data_ast_other_annual.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/atlas_amr/standard/data_antibiotics.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>atlas_amr/standard/data_antibiotics.csv.gz</code>
                 </a>
               </div>
               <div class="table-responsive">
@@ -45905,7 +46169,7 @@
                       </td>
                       <td>Data source / surveillance program</td>
                       <td>
-                        NARMS surveillance program the isolates come from.
+                        Surveillance program or database the isolates come from: the four NARMS programs, NCBI Pathogen Detection (human and non-human isolates) and Pfizer ATLAS.
                         <div class="mt-1">
                           <small class="text-muted">
                             <em>Values: </em>
@@ -45914,6 +46178,9 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">FDA Retail Meats</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">FDA Animal Pathogen</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">FDA Food Animals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">NCBI Pathogen Detection (Human)</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">NCBI Pathogen Detection (Non-human)</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Pfizer ATLAS</span>
                         </div>
                       </td>
                       <td></td>
@@ -45924,7 +46191,7 @@
                         <code>genus_species_serotype</code>
                       </td>
                       <td>Organism</td>
-                      <td>Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for human clinical, retail meats and food-producing animal isolates; empty for FDA Animal Pathogen isolates, which use genus.</td>
+                      <td>Bacterial genus, species and serotype combined into one label (e.g. 'Salmonella Typhimurium'). Populated for all sources except FDA Animal Pathogen, which uses genus. For NCBI this is the organism group (e.g. Escherichia coli, Klebsiella, Enterobacter) and for ATLAS the species.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -45933,7 +46200,7 @@
                         <code>antimicrobial</code>
                       </td>
                       <td>Antimicrobial agent</td>
-                      <td>Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline).</td>
+                      <td>Specific antimicrobial drug the isolate was tested against (e.g. Ciprofloxacin, Azithromycin, Tetracycline). Spelling variants of the same drug across sources are merged to one name (e.g. Amoxicillin-Clavulanic Acid, Trimethoprim-Sulfamethoxazole); combinations use a hyphen.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -45978,7 +46245,7 @@
                         <code>n_tested</code>
                       </td>
                       <td>Number of isolates tested</td>
-                      <td></td>
+                      <td>Isolates tested. For NCBI Pathogen Detection and Pfizer ATLAS this counts only isolates with an interpretation (susceptible, intermediate, resistant or non-susceptible/dose-dependent); isolates tested without an interpretive breakpoint are excluded so percent resistant is not diluted.</td>
                       <td>Count</td>
                       <td>Isolates</td>
                     </tr>
@@ -46051,6 +46318,202 @@
                       </td>
                       <td>Sampling source type</td>
                       <td>Type of sample within the food-producing animal program (e.g. carcass, cecal). Populated for FDA Food Animals isolates.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>isolate_type</code>
+                      </td>
+                      <td>Isolate type (NCBI non-human)</td>
+                      <td>
+                        Kind of non-human source an NCBI isolate came from. Populated for NCBI Pathogen Detection (Non-human) only.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">animal</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">food</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">unknown host</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Patient age group</td>
+                      <td>Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown). Populated for Pfizer ATLAS only.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>family</code>
+                      </td>
+                      <td>Bacterial family group</td>
+                      <td>Taxonomic grouping of the organism (e.g. Enterobacterales, Non-Enterobacterales, Enterococcus spp). Populated for Pfizer ATLAS only.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed_flag</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if the counts were suppressed (fewer than 10 isolates, or a cell that would reveal one) and are missing; 0 otherwise. Populated for Pfizer ATLAS only.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>resistance_by_gene.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/atlas_amr/standard/data_genes.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>atlas_amr/standard/data_genes.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>Geographic area as a display name: 'United States' for national, or the full state name.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>fips</code>
+                      </td>
+                      <td>Geography FIPS code</td>
+                      <td>FIPS code of the geography: '00' national, 2-digit state.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Year</td>
+                      <td>Surveillance year, as an end-of-year date (YYYY-12-31).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Source of the isolates.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">Pfizer ATLAS</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>species</code>
+                      </td>
+                      <td>Species</td>
+                      <td>Bacterial species of the isolates.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>family</code>
+                      </td>
+                      <td>Bacterial family group</td>
+                      <td>Enterobacterales or Non-Enterobacterales.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>age</code>
+                      </td>
+                      <td>Patient age group</td>
+                      <td>Age group of the patient (e.g. 0-2, 3-12, 13-18, 19-64, 65-84, 85+, Overall, Unknown).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>gene</code>
+                      </td>
+                      <td>Resistance gene</td>
+                      <td>Resistance gene or gene family screened for (e.g. KPC, AMPC, GIM).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>resistance_pattern</code>
+                      </td>
+                      <td>Resistance pattern</td>
+                      <td>Gene-based resistance pattern the isolates were grouped under (e.g. KPC, ACC-Neg).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Identifies what `value` holds in this file.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">atlas_gene_isolates</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Number of isolates in the group with this gene result. Missing when suppressed (fewer than 10 isolates, or a cell that would reveal one).</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>suppressed_flag</code>
+                      </td>
+                      <td>Suppressed flag</td>
+                      <td>1 if the value was suppressed and is missing; 0 otherwise.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -46174,7 +46637,7 @@
                         <code>n_tested</code>
                       </td>
                       <td>Number of isolates tested</td>
-                      <td></td>
+                      <td>Isolates tested. For NCBI Pathogen Detection and Pfizer ATLAS this counts only isolates with an interpretation (susceptible, intermediate, resistant or non-susceptible/dose-dependent); isolates tested without an interpretive breakpoint are excluded so percent resistant is not diluted.</td>
                       <td>Count</td>
                       <td>Isolates</td>
                     </tr>

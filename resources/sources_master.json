@@ -124,7 +124,7 @@
     "organization_url": "https://amr.vivli.org",
     "description": "ATLAS is Pfizer's global antimicrobial surveillance program. This aggregated dataset presents information on the resistance status and inhibitory concentration (MIC) for each of 49 antibiotics, plus results for resistance genes (AMPC through GIM). The ingest aggregates isolates into counts by year, state, age group, species, and family, with state/national and age/overall totals computed from the isolate-level records. Counts from fewer than 10 isolates are suppressed, along with any cell that would reveal one.",
     "restrictions": "Access granted by Vivli under an approved data request. Any publication or presentation using this data must include the acknowledgement: 'This publication or presentation is based on research using data from Pfizer, obtained through https://amr.vivli.org'.",
-    "data_source": "atlas_amr"
+    "data_source": ["atlas_amr", "bundle_antimicrobial_resistance"]
   },
   "beam": {
     "name": "BEAM Dashboard - Report Data",
@@ -625,6 +625,16 @@
     "restrictions": "Public domain. FDA data is generally not subject to copyright restrictions.",
     "date_accessed": 2026,
     "data_source": ["narms", "bundle_antimicrobial_resistance", "bundle_enteric_diseases"]
+  },
+  "ncbi_pathogen_detection": {
+    "name": "NCBI Pathogen Detection",
+    "url": "https://www.ncbi.nlm.nih.gov/pathogens/",
+    "organization": "National Center for Biotechnology Information (NCBI)",
+    "organization_url": "https://www.ncbi.nlm.nih.gov/",
+    "description": "Antibiotic susceptibility testing (AST) results submitted with US isolates of Candidozyma auris, Acinetobacter baumannii, Escherichia coli, Klebsiella, Enterobacter and Neisseria gonorrhoeae, from the per-group metadata files on ftp.ncbi.nlm.nih.gov/pathogen/Results. These organisms are the urgent threats in CDC's Antibiotic Resistance Threats in the United States, 2019 report (carbapenem-resistant Acinetobacter, Candida auris, carbapenem-resistant Enterobacterales, of which E. coli, Klebsiella and Enterobacter are the main genera, and drug-resistant Neisseria gonorrhoeae); Clostridioides difficile, also an urgent threat, is not included because it is rarely tested for antibiotic susceptibility. Isolates are included whether or not they are resistant. Counts are isolates per state, organism and antibiotic, split by phenotype. Counts are given by the year the isolate was collected (collection_date), separately for human isolates (host Homo sapiens) and non-human isolates (animal, food or unknown-host sources). Isolates with no collection year are left out, as is the current, incomplete year. Years with no isolates are given as 0: each state, organism and antibiotic series runs from its first year to the latest year in the file. The national total also counts isolates whose state could not be identified.",
+    "caveats": "Isolates often reach NCBI years after they were collected (median about 1.3 years; about 10% arrive 8 or more years later), often in large batch uploads. For human isolates collected in 2021 or earlier, only about 26% were in NCBI within 2 years of collection and about 70% within 3 years, so roughly the last three collection years are substantially incomplete and will rise as more isolates are submitted; they should not be read as a decline. Older years can also change when archived collections are uploaded. Delays differ by organism (Neisseria gonorrhoeae is usually submitted within months; most Acinetobacter baumannii isolates arrived about 10 years after collection), so comparisons between organisms in recent years are especially affected. Counts reflect what laboratories chose to sequence and submit, not the number of infections. Many state-level cells are small (fewer than 10 isolates).",
+    "restrictions": "Data are submitted to NCBI by contributing laboratories, who may retain rights to their submissions; NCBI places no restrictions on use of the data in the database, but see https://www.ncbi.nlm.nih.gov/home/about/policies/ and credit NCBI Pathogen Detection and the submitters. Isolates reflect submissions to NCBI and are not a random or complete sample of infections.",
+    "data_source": ["ncbi", "bundle_antimicrobial_resistance"]
   },
   "nccr": {
     "name": "National Childhood Cancer Registry Explorer (NCCR*Explorer)",
