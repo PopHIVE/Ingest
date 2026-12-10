@@ -801,6 +801,22 @@ dcf::dcf_process("bundle_name", clear_state = TRUE)
 seeds it and it is hand-maintained afterwards. An empty map means the bundle
 rebuilds on every run (no change detection).
 
+### Issue: `crlf-hash` error on a bundle process.json (Windows)
+
+dcf before 0.1.1 wrote the files it generates, such as `standard/datapackage.json`,
+with CRLF line endings on Windows. A bundle built after a source records the md5 of
+that file in its `dist_state`, and git then commits the file with LF (see
+`.gitattributes`), so the recorded hash never matches on another machine or in CI.
+The `ingest-code-review` checks report this as `crlf-hash`.
+
+Update dcf, then rebuild the bundle:
+
+```r
+remotes::install_github("dissc-yale/dcf")
+packageVersion("dcf")  # 0.1.1 or later
+dcf::dcf_process("bundle_name", clear_state = TRUE)
+```
+
 ### Issue: `<U+2013>` appearing in docs/data_sources_index.json
 
 `scripts/build_docs.R` was run without a UTF-8 locale, so en-dashes in the
