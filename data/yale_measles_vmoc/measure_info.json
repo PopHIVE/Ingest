@@ -1053,7 +1053,7 @@
     "long_name": "Newly Reported Measles Cases Since Prior Yale VMoC Brief",
     "category": "infectious_disease",
     "short_description": "Change in confirmed measles cases since the previous Yale VMoC Special Report.",
-    "long_description": "Newly reported confirmed measles cases since the preceding Yale VMoC Special Report.",
+    "long_description": "Newly reported confirmed measles cases since the preceding Yale VMoC Special Report. For counties, this is the change in the cumulative count since the county's previous week in the briefs. Some county weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it, and the week a county reappears after a gap of more than 3 weeks holds the whole increase over the gap. These weeks are marked by vmoc_cases_new_backlog = 1 and can show a spike that did not happen that week.",
     "statement": "In {location}, {value} newly reported measles cases were added in the brief dated {time}.",
     "measure_type": "Count",
     "unit": "Cases",
@@ -1305,6 +1305,24 @@
       },
       {
         "id": "ven_national"
+      }
+    ],
+    "citations": []
+  },
+  "vmoc_cases_new_backlog": {
+    "id": "vmoc_cases_new_backlog",
+    "short_name": "VMoC county weekly cases include earlier weeks",
+    "long_name": "Flag: VMoC County Weekly New Cases Include Cases From Earlier Weeks",
+    "category": "infectious_disease",
+    "short_description": "1 if a county's weekly new cases include cases from earlier weeks, 0 otherwise.",
+    "long_description": "County rows only. 1 when vmoc_cases_new holds cases from before that week: the county's first listed week in the briefs (unless its state's county table was in the previous brief), or the week a county reappears after a gap of more than 3 weeks. 0 otherwise. Blank for state and national rows.",
+    "measure_type": "Flag",
+    "unit": "1 = includes earlier cases, 0 = does not",
+    "time_resolution": "Week",
+    "restrictions": "CC BY-NC-SA 4.0",
+    "sources": [
+      {
+        "id": "yale_vmoc"
       }
     ],
     "citations": []

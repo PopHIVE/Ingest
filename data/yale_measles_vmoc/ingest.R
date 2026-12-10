@@ -254,11 +254,28 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_confirmed_cum  = sum_or_na(as.numeric(cases_cumulative)),
       vmoc_cases_2025_confirmed = sum_or_na(as.numeric(cases_2025)),
       vmoc_cases_2026_confirmed = sum_or_na(as.numeric(cases_2026)),
-      vmoc_cases_new            = sum_or_na(as.numeric(new_cases_reported)),
       vmoc_deaths_cum           = sum_or_na(as.numeric(deaths)),
       vmoc_mmr_kindergarten_pct = last_non_na(as.numeric(mmr_kindergarten_coverage_pct)),
       .groups = "drop"
     )
+
+  # The 2026 Texas county tables give 2026-only counts: upstream `cases_cumulative`
+  # equals `cases_2026` with `cases_2025` blank. For counties listed in a 2025 brief,
+  # add the county's last reported 2025 count so the column stays cumulative since 2025.
+  county_by_report <- county_by_report %>%
+    arrange(geography, report_dt) %>%
+    group_by(geography) %>%
+    mutate(last_2025 = vmoc_cases_2025_confirmed) %>%
+    tidyr::fill(last_2025, .direction = "down") %>%
+    ungroup() %>%
+    mutate(
+      vmoc_cases_confirmed_cum = if_else(
+        is.na(vmoc_cases_2025_confirmed) & !is.na(vmoc_cases_2026_confirmed) & !is.na(last_2025),
+        vmoc_cases_2026_confirmed + last_2025,
+        vmoc_cases_confirmed_cum
+      )
+    ) %>%
+    select(-last_2025)
 
   data_county_epiweek <- county_by_report %>%
     mutate(time = format(to_epiweek_saturday(report_dt), "%Y-%m-%d")) %>%
@@ -268,7 +285,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_confirmed_cum  = last_non_na(vmoc_cases_confirmed_cum),
       vmoc_cases_2025_confirmed = last_non_na(vmoc_cases_2025_confirmed),
       vmoc_cases_2026_confirmed = last_non_na(vmoc_cases_2026_confirmed),
-      vmoc_cases_new            = sum_or_na(vmoc_cases_new),
       vmoc_deaths_cum           = last_non_na(vmoc_deaths_cum),
       vmoc_mmr_kindergarten_pct = last_non_na(vmoc_mmr_kindergarten_pct),
       .groups = "drop"
@@ -278,9 +294,16 @@ if (!identical(process$raw_state, raw_state)) {
       state_fips = substr(geography, 1, 2)
     )
 
-  # Derive weekly newly reported county cases from consecutive cumulative county tables
-  # whenever explicit parenthesized (+N) new counts were not printed on the slide,
-  # avoiding multi-month cumulative backlog spikes on a state table's initial appearance.
+  # Weekly new county cases = change in the cumulative count since the county's previous
+  # epiweek. The "(+N)" numbers printed on some slides are not used: they count from the
+  # state's previous update, not the previous brief, so they miss cases when briefs skip
+  # an update.
+  # Backlog: on a county's first listed week, all its cases so far are put in that week,
+  # and after a gap of more than 21 days the whole increase is put in the week the county
+  # reappears, so weekly values add up to the cumulative count. Those weeks are flagged
+  # with vmoc_cases_new_backlog = 1 because they include cases from earlier weeks. A first
+  # week is not flagged when the state's county table was in the previous brief (the county
+  # is new to an ongoing table, so its cases are new that week).
   county_state_table_dates <- data_county_epiweek %>%
     distinct(state_fips, date_obj) %>%
     arrange(state_fips, date_obj) %>%
@@ -299,12 +322,17 @@ if (!identical(process$raw_state, raw_state)) {
     mutate(
       prev_dt  = lag(date_obj),
       prev_cum = lag(vmoc_cases_confirmed_cum),
-      derived_new = case_when(
-        !is.na(prev_cum) & as.numeric(date_obj - prev_dt) <= 21 ~ pmax(0, vmoc_cases_confirmed_cum - prev_cum),
-        is.na(prev_cum) & state_table_active ~ pmax(0, vmoc_cases_confirmed_cum),
-        TRUE ~ NA_real_
+      vmoc_cases_new = if_else(
+        is.na(prev_cum),
+        pmax(0, vmoc_cases_confirmed_cum),
+        pmax(0, vmoc_cases_confirmed_cum - prev_cum)
       ),
-      vmoc_cases_new = coalesce(vmoc_cases_new, derived_new)
+      vmoc_cases_new_backlog = case_when(
+        is.na(vmoc_cases_new) ~ NA_real_,
+        vmoc_cases_new > 0 & is.na(prev_cum) & !state_table_active ~ 1,
+        vmoc_cases_new > 0 & !is.na(prev_cum) & as.numeric(date_obj - prev_dt) > 21 ~ 1,
+        TRUE ~ 0
+      )
     ) %>%
     ungroup() %>%
     select(
@@ -314,6 +342,7 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed,
       vmoc_cases_2026_confirmed,
       vmoc_cases_new,
+      vmoc_cases_new_backlog,
       vmoc_deaths_cum,
       vmoc_mmr_kindergarten_pct
     ) %>%
