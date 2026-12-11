@@ -77,39 +77,41 @@ dir.create("raw", showWarnings = FALSE, recursive = TRUE)
 dir.create("standard", showWarnings = FALSE, recursive = TRUE)
 
 gh_token <- Sys.getenv("GITHUB_PAT", unset = Sys.getenv("GITHUB_TOKEN", unset = ""))
-local_vmoc_dir <- normalizePath("../../../VMOC_measles/data/tables", winslash = "/", mustWork = FALSE)
+# Optional: read the tables from a local PopHIVE/VMOC_Measles checkout instead of
+# GitHub (e.g. to test an upstream fix before it is merged). Set VMOC_LOCAL_DIR to
+# its data/tables folder. Unset (the default, and always in CI), GitHub main is used.
+local_vmoc_dir <- Sys.getenv("VMOC_LOCAL_DIR", unset = "")
+if (nzchar(local_vmoc_dir)) {
+  if (!dir.exists(local_vmoc_dir)) stop("VMOC_LOCAL_DIR does not exist: ", local_vmoc_dir)
+  message("Reading VMoC tables from local folder ", local_vmoc_dir, " instead of GitHub")
+}
 
 fetch_vmoc_table <- function(f) {
   dest <- file.path("raw", f)
-  url <- paste0(base_url, f)
-  fetched <- FALSE
 
-  # 1. Try GitHub raw URL (supports both public repo and private repo via GITHUB_PAT / GITHUB_TOKEN)
-  tryCatch({
+  if (nzchar(local_vmoc_dir)) {
+    local_f <- file.path(local_vmoc_dir, f)
+    if (!file.exists(local_f)) stop("Not found in VMOC_LOCAL_DIR: ", local_f)
+    file.copy(local_f, dest, overwrite = TRUE)
+    return(compress_xz(dest))
+  }
+
+  # GitHub raw URL (GITHUB_PAT / GITHUB_TOKEN is sent if set)
+  url <- paste0(base_url, f)
+  res <- tryCatch({
     h <- curl::new_handle(followlocation = TRUE)
     if (nzchar(gh_token)) {
       curl::handle_setheaders(h, Authorization = paste("Bearer", gh_token))
     }
-    res <- curl::curl_fetch_memory(url, handle = h)
-    if (res$status_code == 200L && length(res$content) > 0L) {
-      writeBin(res$content, dest)
-      fetched <- TRUE
-    }
+    curl::curl_fetch_memory(url, handle = h)
   }, error = function(e) NULL)
 
-  # 2. Fallback to local sibling PopHIVE/VMOC_Measles checkout if repo is private & no PAT in R env,
-  #    or if GitHub raw CDN is still within its 5-minute TTL right after an upstream push.
-  local_f <- file.path(local_vmoc_dir, f)
-  if (dir.exists(local_vmoc_dir) && file.exists(local_f)) {
-    if (!fetched || file.info(local_f)$size > file.info(dest)$size) {
-      file.copy(local_f, dest, overwrite = TRUE)
-      fetched <- TRUE
-    }
-  }
-
-  if (fetched) {
+  if (!is.null(res) && res$status_code == 200L && length(res$content) > 0L) {
+    writeBin(res$content, dest)
     compress_xz(dest)
-  } else if (!file.exists(paste0(dest, ".xz"))) {
+  } else if (file.exists(paste0(dest, ".xz"))) {
+    warning("Could not fetch ", f, " from ", url, "; using the existing raw/", f, ".xz")
+  } else {
     stop("Could not fetch ", f, " from ", url, " (set GITHUB_PAT if PopHIVE/VMOC_Measles is private).")
   }
 }
