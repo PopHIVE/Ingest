@@ -35,6 +35,7 @@ vaccine_exemptions <- vroom::vroom('../vaccine_exemptions_fattah/standard/data.c
 vaccine_exemptions_county <- vroom::vroom('../vaccine_exemptions_fattah/standard/data_county.csv.gz', show_col_types = FALSE)
 measles_jhu_state <- vroom::vroom('../measles_jhu/standard/data_state.csv.gz', show_col_types = FALSE)
 measles_jhu_county <- vroom::vroom('../measles_jhu/standard/data_county.csv.gz', show_col_types = FALSE)
+yale_vmoc_state <- vroom::vroom('../yale_measles_vmoc/standard/data_state.csv.gz', show_col_types = FALSE)
 yale_vmoc_county <- vroom::vroom('../yale_measles_vmoc/standard/data_county.csv.gz', show_col_types = FALSE)
 mmr_healthmap_state <- vroom::vroom('../mmr_healthmap/standard/data_state.csv.gz', show_col_types = FALSE)
 mmr_healthmap_county <- vroom::vroom('../mmr_healthmap/standard/data_county.csv.gz', show_col_types = FALSE)
@@ -191,12 +192,43 @@ cdc_national <- measles_cdc %>%
   mutate(source = "cdc_measles_cases")
 
 # -----------------------------------------------------------------------------
+# 4f. Yale VMoC newly reported measles cases (state-level, weekly)
+# -----------------------------------------------------------------------------
+# Same rule as the county series (6f): weekly new cases = change in a state's
+# cumulative count since its previous listed week (decreases set to 0); a state's
+# first listed week holds all cases reported before VMoC started listing it, and
+# after a gap the whole increase goes into the week the state reappears.
+vmoc_state <- yale_vmoc_state %>%
+  filter(geography %in% valid_state_fips, !is.na(vmoc_cases_confirmed_cum)) %>%
+  mutate(date = as.Date(time)) %>%
+  arrange(geography, date) %>%
+  group_by(geography) %>%
+  mutate(
+    prev_cum = lag(vmoc_cases_confirmed_cum),
+    value = if_else(
+      is.na(prev_cum),
+      pmax(0, vmoc_cases_confirmed_cum),
+      pmax(0, vmoc_cases_confirmed_cum - prev_cum)
+    )
+  ) %>%
+  ungroup() %>%
+  mutate(
+    year = year(date),
+    week = isoweek(date)
+  ) %>%
+  left_join(state_fips_lookup, by = c("geography" = "fips")) %>%
+  mutate(geography = state_name) %>%
+  select(geography, date, year, week, value) %>%
+  mutate(source = "yale_vmoc_measles_cases")
+
+# -----------------------------------------------------------------------------
 # 5. Combine all state-level data into long format
 # -----------------------------------------------------------------------------
 measles_state_long <- bind_rows(
   wastewater_state,
   exemptions_state,
   jhu_state,
+  vmoc_state,
   mmr_state,
   measles_state_nnds,
   cdc_national
