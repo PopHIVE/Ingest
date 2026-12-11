@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T23:48:54Z",
+  "generated": "2026-12-11T12:35:10Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -8998,6 +8998,23 @@
                 "jhu_measles_cases": {
                   "source_id": "measles_cases_county_jhu"
                 },
+                "yale_vmoc_measles_cases": {
+                  "id": "bundle_measles/dist/measles_county.parquet|source=yale_vmoc_measles_cases",
+                  "source_id": "vmoc_cases_confirmed_cum",
+                  "short_name": "Yale VMoC newly reported county measles cases",
+                  "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
+                  "category": "immunization",
+                  "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
+                  "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
+                  "measure_type": "Count",
+                  "unit": "Cases",
+                  "time_resolution": "Week",
+                  "sources": [
+                    {
+                      "id": "yale_vmoc"
+                    }
+                  ]
+                },
                 "mmr_coverage_healthmap": {
                   "source_id": "mmr_coverage_county"
                 },
@@ -9081,6 +9098,23 @@
                 },
                 "jhu_measles_cases": {
                   "source_id": "measles_cases_state_jhu"
+                },
+                "yale_vmoc_measles_cases": {
+                  "id": "bundle_measles/dist/measles_state.parquet|source=yale_vmoc_measles_cases",
+                  "source_id": "vmoc_cases_confirmed_cum",
+                  "short_name": "Yale VMoC newly reported state measles cases",
+                  "long_name": "State-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
+                  "category": "immunization",
+                  "short_description": "Weekly newly reported confirmed measles cases at state level compiled from Yale School of Public Health VMoC Special Reports.",
+                  "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each state's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_state.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
+                  "measure_type": "Count",
+                  "unit": "Cases",
+                  "time_resolution": "Week",
+                  "sources": [
+                    {
+                      "id": "yale_vmoc"
+                    }
+                  ]
                 },
                 "mmr_coverage_healthmap": {
                   "source_id": "mmr_coverage_state"
@@ -25282,6 +25316,362 @@
               "description": "Upper bound of the 95% confidence interval for percent obesity.",
               "measure_type": "percent",
               "unit": "percent"
+            }
+          ]
+        }
+      ]
+    },
+    "calcat": {
+      "name": "calcat",
+      "display_name": "Calcat",
+      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.",
+      "standard_files": [
+        {
+          "filename": "data_forecast_substate.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "geography_name",
+              "short_name": "Region name",
+              "description": "CDPH's name for the public health region.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "state_fips",
+              "short_name": "State FIPS",
+              "description": "FIPS code of California.",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_lead",
+              "short_name": "Forecast lead",
+              "description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+              "measure_type": "category",
+              "unit": "Weeks"
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_forecast.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "forecast_lead",
+              "short_name": "Forecast lead",
+              "description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+              "measure_type": "category",
+              "unit": "Weeks"
+            },
+            {
+              "name": "forecast_issued",
+              "short_name": "Forecast date",
+              "description": "Date CDPH captured the forecast.",
+              "measure_type": "identifier",
+              "unit": ""
+            },
+            {
+              "name": "calcat_hosp_admissions",
+              "short_name": "CalCAT hospital admissions forecast",
+              "description": "Point estimate of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_lcl",
+              "short_name": "CalCAT hospital admissions forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_admissions_ucl",
+              "short_name": "CalCAT hospital admissions forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of hospital admissions in the week.",
+              "measure_type": "Count",
+              "unit": "Admissions"
+            },
+            {
+              "name": "calcat_hosp_census",
+              "short_name": "CalCAT hospital census forecast",
+              "description": "Point estimate of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_lcl",
+              "short_name": "CalCAT hospital census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_hosp_census_ucl",
+              "short_name": "CalCAT hospital census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in hospital on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census",
+              "short_name": "CalCAT ICU census forecast",
+              "description": "Point estimate of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_lcl",
+              "short_name": "CalCAT ICU census forecast (lower bound)",
+              "description": "2.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            },
+            {
+              "name": "calcat_icu_census_ucl",
+              "short_name": "CalCAT ICU census forecast (upper bound)",
+              "description": "97.5th percentile of the forecast number of patients in intensive care on the day.",
+              "measure_type": "Count",
+              "unit": "Patients"
+            }
+          ]
+        },
+        {
+          "filename": "data_rt.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "virus",
+              "short_name": "Virus",
+              "description": "Either covid or influenza.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_rt",
+              "short_name": "CalCAT R-effective",
+              "description": "Estimated effective reproduction number, by model.",
+              "measure_type": "Rate",
+              "unit": "Reproduction number"
+            },
+            {
+              "name": "projection_flag",
+              "short_name": "Projected value",
+              "description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
+            }
+          ]
+        },
+        {
+          "filename": "data_variants.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "variant",
+              "short_name": "Variant",
+              "description": "Name of the COVID-19 variant, as published.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "model",
+              "short_name": "Model",
+              "description": "Name of the model or the affiliation of the modeler.",
+              "measure_type": "category",
+              "unit": ""
+            },
+            {
+              "name": "calcat_variant_proportion",
+              "short_name": "CalCAT variant proportion",
+              "description": "Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_lcl",
+              "short_name": "CalCAT variant proportion (lower bound)",
+              "description": "2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "calcat_variant_proportion_ucl",
+              "short_name": "CalCAT variant proportion (upper bound)",
+              "description": "97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.",
+              "measure_type": "Prevalence",
+              "unit": "Proportion"
+            },
+            {
+              "name": "archive_date",
+              "short_name": "Archive date",
+              "description": "Date CDPH captured the model estimate.",
+              "measure_type": "identifier",
+              "unit": ""
             }
           ]
         }
@@ -46973,6 +47363,278 @@
               "description": "Number of deaths (firearm_intentional).",
               "measure_type": "Count",
               "unit": "Integer"
+            }
+          ]
+        }
+      ]
+    },
+    "yale_measles_vmoc": {
+      "name": "yale_measles_vmoc",
+      "display_name": "Yale Measles Vmoc",
+      "description": "The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).",
+      "standard_files": [
+        {
+          "filename": "data_county.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "vmoc_cases_confirmed_cum",
+              "short_name": "VMoC Cumulative Confirmed Measles Cases",
+              "description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2025_confirmed",
+              "short_name": "VMoC 2025 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2026_confirmed",
+              "short_name": "VMoC 2026 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_deaths_cum",
+              "short_name": "VMoC Cumulative Measles Deaths",
+              "description": "Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "vmoc_mmr_kindergarten_pct",
+              "short_name": "VMoC Kindergarten MMR Coverage (%)",
+              "description": "Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            }
+          ]
+        },
+        {
+          "filename": "data_state.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "vmoc_cases_confirmed_cum",
+              "short_name": "VMoC Cumulative Confirmed Measles Cases",
+              "description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2025_confirmed",
+              "short_name": "VMoC 2025 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2026_confirmed",
+              "short_name": "VMoC 2026 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_probable_cum",
+              "short_name": "VMoC Probable Measles Cases",
+              "description": "Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_hospitalizations_cum",
+              "short_name": "VMoC Cumulative Measles Hospitalizations",
+              "description": "Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Hospitalizations"
+            },
+            {
+              "name": "vmoc_deaths_cum",
+              "short_name": "VMoC Cumulative Measles Deaths",
+              "description": "Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "vmoc_mmr_kindergarten_pct",
+              "short_name": "VMoC Kindergarten MMR Coverage (%)",
+              "description": "Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            }
+          ]
+        },
+        {
+          "filename": "data_substate_americas.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "admin_level",
+              "short_name": "Administrative Geographic Level",
+              "description": "Geographic level of the row in the Americas file ('country' or 'admin1').",
+              "measure_type": "Category",
+              "unit": "Category"
+            },
+            {
+              "name": "vmoc_cases_confirmed_cum",
+              "short_name": "VMoC Cumulative Confirmed Measles Cases",
+              "description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2025_confirmed",
+              "short_name": "VMoC 2025 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2026_confirmed",
+              "short_name": "VMoC 2026 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_probable_cum",
+              "short_name": "VMoC Probable Measles Cases",
+              "description": "Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_hospitalizations_cum",
+              "short_name": "VMoC Cumulative Measles Hospitalizations",
+              "description": "Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Hospitalizations"
+            },
+            {
+              "name": "vmoc_deaths_cum",
+              "short_name": "VMoC Cumulative Measles Deaths",
+              "description": "Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "vmoc_incidence_per_100k",
+              "short_name": "VMoC Measles Incidence per 100,000",
+              "description": "Population-adjusted measles incidence per 100,000 cited for subnational departments.",
+              "measure_type": "Rate",
+              "unit": "Cases per 100,000"
+            }
+          ]
+        },
+        {
+          "filename": "data.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "vmoc_cases_confirmed_cum",
+              "short_name": "VMoC Cumulative Confirmed Measles Cases",
+              "description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2025_confirmed",
+              "short_name": "VMoC 2025 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_2026_confirmed",
+              "short_name": "VMoC 2026 Confirmed Measles Cases",
+              "description": "Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_cases_probable_cum",
+              "short_name": "VMoC Probable Measles Cases",
+              "description": "Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "vmoc_hospitalizations_cum",
+              "short_name": "VMoC Cumulative Measles Hospitalizations",
+              "description": "Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Hospitalizations"
+            },
+            {
+              "name": "vmoc_deaths_cum",
+              "short_name": "VMoC Cumulative Measles Deaths",
+              "description": "Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "vmoc_mmr_kindergarten_pct",
+              "short_name": "VMoC Kindergarten MMR Coverage (%)",
+              "description": "Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.",
+              "measure_type": "Percent",
+              "unit": "Percent"
             }
           ]
         }

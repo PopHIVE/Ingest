@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: December 10, 2026</span>
+          <span class="navbar-text text-light">Last updated: December 11, 2026</span>
         </div>
       </div>
     </nav>
@@ -65,6 +65,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#brfss">BRFSS</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#calcat">Calcat</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#cdc-cfa-rt">CDC Cfa Rt</a>
@@ -269,6 +272,9 @@
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#wisqars">Wisqars</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#yale-measles-vmoc">Yale Measles Vmoc</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="#yrbss">Yrbss</a>
@@ -4603,6 +4609,526 @@
                       <td>Upper bound of the 95% confidence interval for percent obesity.</td>
                       <td>percent</td>
                       <td>percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section id="calcat" class="mb-5">
+              <h2 class="border-bottom pb-2">Calcat</h2>
+              <p class="small mb-3">
+                <a href="https://github.com/PopHIVE/Ingest/tree/main/data/calcat" target="_blank" rel="noopener">
+                  View on GitHub: 
+                  <code>data/calcat</code>
+                </a>
+              </p>
+              <p class="lead">CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.</p>
+              <h5>Sources</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="https://calcat.cdph.ca.gov" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.cdph.ca.gov" target="_blank">California Department of Public Health</a>
+                   | 
+                  <a href="https://data.chhs.ca.gov/dataset/calcat" target="_blank">API/Data Location</a>
+                </li>
+              </ul>
+              <div class="alert alert-warning">
+                <strong>Restrictions: </strong>
+                Use of this data is subject to the CHHS Terms of Use (https://data.chhs.ca.gov/pages/terms) and any copyright and proprietary notices incorporated in or accompanying the individual files.
+              </div>
+              <h4 class="mt-4">Variables</h4>
+              <h5 class="mt-3">
+                <code>data_forecast_substate.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>geography_name</code>
+                      </td>
+                      <td>Region name</td>
+                      <td>CDPH's name for the public health region.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state_fips</code>
+                      </td>
+                      <td>State FIPS</td>
+                      <td>FIPS code of California.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Either covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast</td>
+                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions_lcl</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions_ucl</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census</code>
+                      </td>
+                      <td>CalCAT hospital census forecast</td>
+                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census_lcl</code>
+                      </td>
+                      <td>CalCAT hospital census forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census_ucl</code>
+                      </td>
+                      <td>CalCAT hospital census forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census</code>
+                      </td>
+                      <td>CalCAT ICU census forecast</td>
+                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census_lcl</code>
+                      </td>
+                      <td>CalCAT ICU census forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census_ucl</code>
+                      </td>
+                      <td>CalCAT ICU census forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_forecast.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Either covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast</td>
+                      <td>Point estimate of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions_lcl</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_admissions_ucl</code>
+                      </td>
+                      <td>CalCAT hospital admissions forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of hospital admissions in the week.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census</code>
+                      </td>
+                      <td>CalCAT hospital census forecast</td>
+                      <td>Point estimate of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census_lcl</code>
+                      </td>
+                      <td>CalCAT hospital census forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_hosp_census_ucl</code>
+                      </td>
+                      <td>CalCAT hospital census forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of patients in hospital on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census</code>
+                      </td>
+                      <td>CalCAT ICU census forecast</td>
+                      <td>Point estimate of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census_lcl</code>
+                      </td>
+                      <td>CalCAT ICU census forecast (lower bound)</td>
+                      <td>2.5th percentile of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_icu_census_ucl</code>
+                      </td>
+                      <td>CalCAT ICU census forecast (upper bound)</td>
+                      <td>97.5th percentile of the forecast number of patients in intensive care on the day.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_rt.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Either covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_rt</code>
+                      </td>
+                      <td>CalCAT R-effective</td>
+                      <td>Estimated effective reproduction number, by model.</td>
+                      <td>Rate</td>
+                      <td>Reproduction number</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>projection_flag</code>
+                      </td>
+                      <td>Projected value</td>
+                      <td>1 if the day is after the archive date of the estimate, 0 otherwise.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>archive_date</code>
+                      </td>
+                      <td>Archive date</td>
+                      <td>Date CDPH captured the model estimate.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_variants.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>variant</code>
+                      </td>
+                      <td>Variant</td>
+                      <td>Name of the COVID-19 variant, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_variant_proportion</code>
+                      </td>
+                      <td>CalCAT variant proportion</td>
+                      <td>Point estimate of the proportion of the variant among circulating COVID-19 variants on the day.</td>
+                      <td>Prevalence</td>
+                      <td>Proportion</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_variant_proportion_lcl</code>
+                      </td>
+                      <td>CalCAT variant proportion (lower bound)</td>
+                      <td>2.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.</td>
+                      <td>Prevalence</td>
+                      <td>Proportion</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>calcat_variant_proportion_ucl</code>
+                      </td>
+                      <td>CalCAT variant proportion (upper bound)</td>
+                      <td>97.5th percentile of the proportion of the variant among circulating COVID-19 variants on the day.</td>
+                      <td>Prevalence</td>
+                      <td>Proportion</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>archive_date</code>
+                      </td>
+                      <td>Archive date</td>
+                      <td>Date CDPH captured the model estimate.</td>
+                      <td>identifier</td>
+                      <td></td>
                     </tr>
                   </tbody>
                 </table>
@@ -36108,6 +36634,1396 @@
                 </table>
               </div>
             </section>
+            <section id="yale-measles-vmoc" class="mb-5">
+              <h2 class="border-bottom pb-2">Yale Measles Vmoc</h2>
+              <p class="small mb-3">
+                <a href="https://github.com/PopHIVE/Ingest/tree/main/data/yale_measles_vmoc" target="_blank" rel="noopener">
+                  View on GitHub: 
+                  <code>data/yale_measles_vmoc</code>
+                </a>
+              </p>
+              <p class="lead">The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).</p>
+              <h5>Sources</h5>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://ysph.yale.edu/" target="_blank">Yale School of Public Health</a>
+                </li>
+                <li>
+                  <a href="https://www.argentina.gob.ar/salud/sarampion" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.argentina.gob.ar/" target="_blank">Ministerio de Salud de la Nación Argentina / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">RIVM / Caribbean Netherlands Public Health / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.pressoffice.gov.bz/wp-content/uploads/2025/08/July-21-PR130-25-MoHW-Announces-Containment-of-Recent-Measles-Outbreak.pdf" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.pressoffice.gov.bz/" target="_blank">Ministry of Health and Wellness of Belize / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.minsalud.gob.bo/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.minsalud.gob.bo/" target="_blank">Ministerio de Salud y Deportes de Bolivia / PAHO Measles Dashboard</a>
+                </li>
+                <li>
+                  <a href="https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/brasil-registra-34-casos-de-sarampo-ministerio-da-saude-emite-alerta" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://agenciabrasil.ebc.com.br/" target="_blank">Ministério da Saúde do Brasil / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://health-infobase.canada.ca/measles-rubella/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health-infobase.canada.ca/" target="_blank">Public Health Agency of Canada (PHAC) — Measles and Rubella Weekly Monitoring Report</a>
+                </li>
+                <li>
+                  <a href="https://www.alberta.ca/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.alberta.ca/" target="_blank">Alberta Health / Government of Alberta Measles Dashboard</a>
+                </li>
+                <li>
+                  <a href="https://www.bccdc.ca/health-info/diseases-conditions/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.bccdc.ca/" target="_blank">BC Centre for Disease Control (BCCDC)</a>
+                </li>
+                <li>
+                  <a href="https://www.gov.mb.ca/health/publichealth/diseases/measles.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.gov.mb.ca/" target="_blank">Manitoba Health, Seniors and Long-Term Care</a>
+                </li>
+                <li>
+                  <a href="https://www.gnb.ca/en/topic/laws-safety/health-environment-advisories/current-outbreaks.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.gnb.ca/" target="_blank">Government of New Brunswick Public Health</a>
+                </li>
+                <li>
+                  <a href="https://www.hss.gov.nt.ca/en/services/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.hss.gov.nt.ca/" target="_blank">Northwest Territories Health and Social Services</a>
+                </li>
+                <li>
+                  <a href="https://www.nshealth.ca/public-health/infectious-diseases/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.nshealth.ca/" target="_blank">Nova Scotia Health Public Health</a>
+                </li>
+                <li>
+                  <a href="https://www.publichealthontario.ca/-/media/Documents/M/24/measles-ontario-epi-summary.pdf?rev=4a12b7e5656f446183ebc28c6a1c54c8&amp;sc_lang=en&amp;hash=F6B7451D53B1027FE47A0A142E4EEBA2" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.publichealthontario.ca/" target="_blank">Public Health Ontario (PHO)</a>
+                </li>
+                <li>
+                  <a href="https://www.princeedwardisland.ca/en/news/measles-cases-on-pei" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.princeedwardisland.ca/" target="_blank">Government of Prince Edward Island Health and Wellness</a>
+                </li>
+                <li>
+                  <a href="https://www.quebec.ca/en/health/health-issues/a-z/measles/measles-outbreak" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.quebec.ca/" target="_blank">Ministère de la Santé et des Services sociaux du Québec (MSSS)</a>
+                </li>
+                <li>
+                  <a href="https://www.saskatchewan.ca/residents/health/diseases-and-conditions/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.saskatchewan.ca/" target="_blank">Government of Saskatchewan Ministry of Health</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Pan American Health Organization (PAHO) / CARPHA Measles Surveillance</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud de Chile (MINSAL) / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Instituto Nacional de Salud de Colombia (INS) / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud de Costa Rica / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud Pública del Ecuador / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://saludjuntos.gt/situacion-actual/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://saludjuntos.gt/" target="_blank">Ministerio de Salud Pública y Asistencia Social de Guatemala (MSPAS) / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Secretaría de Salud de Honduras / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.gob.mx/salud/documentos/informe-diario-del-brote-de-sarampion-en-mexico-2026" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.gob.mx/" target="_blank">Secretaría de Salud / Dirección General de Epidemiología (SSA/DGE México — Informe Diario del Brote de Sarampión)</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud de Nicaragua / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud de Panamá / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://app7.dge.gob.pe/maps3/shiny_SYR_web/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://app7.dge.gob.pe/" target="_blank">Ministerio de Salud del Perú / Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (MINSA / CDC Perú)</a>
+                </li>
+                <li>
+                  <a href="https://www.mspbs.gov.py/portal/34088/sarampion-riesgo-de-dispersion-sigue-latente-debido-a-poblaciones-no-vacunadas.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.mspbs.gov.py/" target="_blank">Ministerio de Salud Pública y Bienestar Social del Paraguay / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio de Salud de El Salvador / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/reporte-nacional-sarampion-diciembre-2025-enero-febrero-marzo-2026" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.gub.uy/" target="_blank">Ministerio de Salud Pública del Uruguay / PAHO</a>
+                </li>
+                <li>
+                  <a href="https://www.cdc.gov/measles/data-research/index.html#cdc_data_surveillance_section_10-measles-cases-in-2025" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.cdc.gov/" target="_blank">US Centers for Disease Control and Prevention (CDC) / State Health Departments / JHU IVAC US Measles Tracker</a>
+                </li>
+                <li>
+                  <a href="https://www.alabamapublichealth.gov/blog/2025/08/nr-25.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.alabamapublichealth.gov/" target="_blank">Alabama Department of Public Health (ADPH)</a>
+                </li>
+                <li>
+                  <a href="https://bbahc.org/index.asp?SEC=8A76256B-9F25-49CE-9907-4F2256459D71&amp;DE=D5F67A87-7811-4E5A-AFB6-B842E843FD6B" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://bbahc.org/" target="_blank">Alaska Department of Health</a>
+                </li>
+                <li>
+                  <a href="https://www.azdhs.gov/preparedness/epidemiology-disease-control/measles/index.php" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.azdhs.gov/" target="_blank">Arizona Department of Health Services (AZDHS)</a>
+                </li>
+                <li>
+                  <a href="https://healthy.arkansas.gov/programs-services/diseases-conditions/communicable-diseases/measles-rubeola/arkansas-measles-exposure-locations/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://healthy.arkansas.gov/" target="_blank">Arkansas Department of Health (ADH)</a>
+                </li>
+                <li>
+                  <a href="https://www.cdph.ca.gov/Programs/CID/DCDC/Pages/Immunization/measles.aspx" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.cdph.ca.gov/" target="_blank">California Department of Public Health (CDPH)</a>
+                </li>
+                <li>
+                  <a href="https://cdphe.colorado.gov/diseases-a-to-z/measles/2026-case-information" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://cdphe.colorado.gov/" target="_blank">Colorado Department of Public Health and Environment (CDPHE)</a>
+                </li>
+                <li>
+                  <a href="https://portal.ct.gov/dph/individuals-and-families/immunizations/measles?language=en_US" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://portal.ct.gov/" target="_blank">Connecticut Department of Public Health (CT DPH)</a>
+                </li>
+                <li>
+                  <a href="https://publichealthalerts.delaware.gov/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://publichealthalerts.delaware.gov/" target="_blank">Delaware Division of Public Health</a>
+                </li>
+                <li>
+                  <a href="https://www.flhealthcharts.gov/ChartsReports/rdPage.aspx?rdReport=FrequencyMerlin.Frequency&amp;FirstTime=True" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.flhealthcharts.gov/" target="_blank">Florida Department of Health (FLHealthCHARTS / Merlin)</a>
+                </li>
+                <li>
+                  <a href="https://dph.georgia.gov/epidemiology/acute-disease-epidemiology/vaccine-preventable-diseases/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dph.georgia.gov/" target="_blank">Georgia Department of Public Health (GDPH)</a>
+                </li>
+                <li>
+                  <a href="https://health.hawaii.gov/docd/disease_listing/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health.hawaii.gov/" target="_blank">Hawaii State Department of Health</a>
+                </li>
+                <li>
+                  <a href="https://public.tableau.com/app/profile/idaho.division.of.public.health/viz/TrackingIdahoMeasles/StatewideSummary?publish=yes" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://public.tableau.com/" target="_blank">Idaho Department of Health and Welfare</a>
+                </li>
+                <li>
+                  <a href="https://dph.illinois.gov/topics-services/diseases-and-conditions/measles.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dph.illinois.gov/" target="_blank">Illinois Department of Public Health (IDPH)</a>
+                </li>
+                <li>
+                  <a href="https://www.in.gov/health/idepd/diseases-and-conditions-resource-page/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.in.gov/" target="_blank">Indiana Department of Health (IDOH)</a>
+                </li>
+                <li>
+                  <a href="https://hhs.iowa.gov/center-acute-disease-epidemiology/disease-information" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://hhs.iowa.gov/" target="_blank">Iowa Department of Health and Human Services (Iowa HHS)</a>
+                </li>
+                <li>
+                  <a href="https://www.kdhe.ks.gov/2314/Measles-Data" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.kdhe.ks.gov/" target="_blank">Kansas Department of Health and Environment (KDHE)</a>
+                </li>
+                <li>
+                  <a href="https://dashboard.chfs.ky.gov/views/MeaslesDashboard/MeaslesDashboard?%3Aembed=y&amp;%3AisGuestRedirectFromVizportal=y" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dashboard.chfs.ky.gov/" target="_blank">Kentucky Department for Public Health (KDPH)</a>
+                </li>
+                <li>
+                  <a href="https://ldh.la.gov/page/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://ldh.la.gov/" target="_blank">Louisiana Department of Health (LDH)</a>
+                </li>
+                <li>
+                  <a href="https://www.maine.gov/dhhs/mecdc/diseases-conditions/infectious-diseases/rash-illness/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.maine.gov/" target="_blank">Maine Center for Disease Control and Prevention</a>
+                </li>
+                <li>
+                  <a href="https://health.maryland.gov/phpa/OIDEOR/IMMUN/Pages/Measles.aspx" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health.maryland.gov/" target="_blank">Maryland Department of Health (MDH)</a>
+                </li>
+                <li>
+                  <a href="https://www.mass.gov/news/state-public-health-officials-announce-first-two-confirmed-measles-cases-in-massachusetts-this-year" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.mass.gov/" target="_blank">Massachusetts Department of Public Health (MDPH)</a>
+                </li>
+                <li>
+                  <a href="https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.michigan.gov/" target="_blank">Michigan Department of Health and Human Services (MDHHS)</a>
+                </li>
+                <li>
+                  <a href="https://www.health.state.mn.us/diseases/measles/stats.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.health.state.mn.us/" target="_blank">Minnesota Department of Health (MDH)</a>
+                </li>
+                <li>
+                  <a href="https://health.mo.gov/living/healthcondiseases/communicable/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health.mo.gov/" target="_blank">Missouri Department of Health and Senior Services (DHSS)</a>
+                </li>
+                <li>
+                  <a href="https://dphhs.mt.gov/InteractiveDashboards/Health/MeaslesCases" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dphhs.mt.gov/" target="_blank">Montana Department of Public Health and Human Services (DPHHS)</a>
+                </li>
+                <li>
+                  <a href="https://dhhs.ne.gov/Pages/Measles.aspx" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dhhs.ne.gov/" target="_blank">Nebraska Department of Health and Human Services (DHHS)</a>
+                </li>
+                <li>
+                  <a href="https://nvose.org/data-statistics/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://nvose.org/" target="_blank">Nevada Department of Health and Human Services</a>
+                </li>
+                <li>
+                  <a href="https://www.nj.gov/health/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.nj.gov/" target="_blank">New Jersey Department of Health (NJDOH)</a>
+                </li>
+                <li>
+                  <a href="https://www.nmhealth.org/about/erd/ideb/mog/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.nmhealth.org/" target="_blank">New Mexico Department of Health (NMDOH)</a>
+                </li>
+                <li>
+                  <a href="https://www.health.ny.gov/diseases/communicable/measles/data.htm" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.health.ny.gov/" target="_blank">New York State Department of Health (NYSDOH)</a>
+                </li>
+                <li>
+                  <a href="https://www.nyc.gov/site/doh/health/health-topics/measles.page" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.nyc.gov/" target="_blank">New York City Department of Health and Mental Hygiene (NYC DOHMH)</a>
+                </li>
+                <li>
+                  <a href="https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/infectious-respiratory-diseases/measles-rubeola/measles-cases-and-outbreaks-north-carolina" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.dph.ncdhhs.gov/" target="_blank">North Carolina Department of Health and Human Services (NCDHHS)</a>
+                </li>
+                <li>
+                  <a href="https://www.hhs.nd.gov/immunizations/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.hhs.nd.gov/" target="_blank">North Dakota Health and Human Services (NDHHS)</a>
+                </li>
+                <li>
+                  <a href="https://data.ohio.gov/wps/portal/gov/data/view/summary-of-infectious-diseases-in-ohio?visualize=true" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://data.ohio.gov/" target="_blank">Ohio Department of Health (ODH)</a>
+                </li>
+                <li>
+                  <a href="https://www.oregon.gov/oha/PH/DISEASESCONDITIONS/DISEASESAZ/Pages/measles.aspx?utm_medium=email&amp;utm_source=govdelivery" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.oregon.gov/" target="_blank">Oregon Health Authority (OHA)</a>
+                </li>
+                <li>
+                  <a href="https://www.pa.gov/agencies/health/diseases-conditions/infectious-disease/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.pa.gov/" target="_blank">Pennsylvania Department of Health (PA DOH)</a>
+                </li>
+                <li>
+                  <a href="https://www.ri.gov/press/view/48669" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.ri.gov/" target="_blank">Rhode Island Department of Health (RIDOH)</a>
+                </li>
+                <li>
+                  <a href="https://dph.sc.gov/diseases-conditions/infectious-diseases/measles-rubeola/2025-measles-outbreak" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://dph.sc.gov/" target="_blank">South Carolina Department of Public Health (SCDPH)</a>
+                </li>
+                <li>
+                  <a href="https://doh.sd.gov/diseases/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://doh.sd.gov/" target="_blank">South Dakota Department of Health (SD DOH)</a>
+                </li>
+                <li>
+                  <a href="https://www.tn.gov/health/rpd/measles.html" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.tn.gov/" target="_blank">Tennessee Department of Health (TDH)</a>
+                </li>
+                <li>
+                  <a href="https://www.dshs.texas.gov/vaccine-preventable-diseases/vaccine-preventable-disease-conditions/measles-rubeola/measles-rubeola/measles-rubeola-data" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.dshs.texas.gov/" target="_blank">Texas Department of State Health Services (TX DSHS)</a>
+                </li>
+                <li>
+                  <a href="https://epi.utah.gov/measles-response/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://epi.utah.gov/" target="_blank">Utah Department of Health and Human Services (Utah DHHS)</a>
+                </li>
+                <li>
+                  <a href="https://avrpublic.dhhs.utah.gov/uwss/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://avrpublic.dhhs.utah.gov/" target="_blank">Utah Wastewater Surveillance System (UWSS / Utah DHHS)</a>
+                </li>
+                <li>
+                  <a href="https://www.healthvermont.gov/media/current-news-releases/vermont-department-health-confirms-measles-cases-orleans-county" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.healthvermont.gov/" target="_blank">Vermont Department of Health</a>
+                </li>
+                <li>
+                  <a href="https://www.vdh.virginia.gov/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.vdh.virginia.gov/" target="_blank">Virginia Department of Health (VDH)</a>
+                </li>
+                <li>
+                  <a href="https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state-2025" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://doh.wa.gov/" target="_blank">Washington State Department of Health (WA DOH)</a>
+                </li>
+                <li>
+                  <a href="https://health.wv.gov/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health.wv.gov/" target="_blank">West Virginia Department of Health</a>
+                </li>
+                <li>
+                  <a href="https://www.dhs.wisconsin.gov/immunization/measles.htm" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.dhs.wisconsin.gov/" target="_blank">Wisconsin Department of Health Services (WI DHS)</a>
+                </li>
+                <li>
+                  <a href="https://health.wyo.gov/publichealth/infectious-disease-epidemiology-unit/disease/measles/" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://health.wyo.gov/" target="_blank">Wyoming Department of Health (WDH)</a>
+                </li>
+                <li>
+                  <a href="https://www.paho.org/en/topics/measles" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://www.paho.org/" target="_blank">Ministerio del Poder Popular para la Salud / PAHO</a>
+                </li>
+              </ul>
+              <div class="alert alert-warning">
+                <strong>Restrictions:</strong>
+                <ul class="mb-0 mt-2">
+                  <li>
+                    <strong>
+                      Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de la Nación Argentina / PAHO — Measles Surveillance (Argentina)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de la Nación Argentina / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      RIVM / Caribbean Netherlands Public Health / PAHO — Measles Surveillance (Bonaire)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from RIVM / Caribbean Netherlands Public Health / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministry of Health and Wellness of Belize / PAHO — Measles Surveillance (Belize)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministry of Health and Wellness of Belize / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud y Deportes de Bolivia / PAHO Measles Dashboard — Measles Surveillance (Bolivia)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud y Deportes de Bolivia / PAHO Measles Dashboard, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministério da Saúde do Brasil / PAHO — Measles Surveillance (Brazil)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministério da Saúde do Brasil / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Public Health Agency of Canada (PHAC) — Measles and Rubella Weekly Monitoring Report — Measles Surveillance (Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Public Health Agency of Canada (PHAC) — Measles and Rubella Weekly Monitoring Report, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Alberta Health / Government of Alberta Measles Dashboard — Measles Surveillance (Alberta, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Alberta Health / Government of Alberta Measles Dashboard, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      BC Centre for Disease Control (BCCDC) — Measles Surveillance (British Columbia, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from BC Centre for Disease Control (BCCDC), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Manitoba Health, Seniors and Long-Term Care — Measles Surveillance (Manitoba, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Manitoba Health, Seniors and Long-Term Care, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Government of New Brunswick Public Health — Measles Surveillance (New Brunswick, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Government of New Brunswick Public Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Northwest Territories Health and Social Services — Measles Surveillance (Northwest Territories, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Northwest Territories Health and Social Services, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Nova Scotia Health Public Health — Measles Surveillance (Nova Scotia, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Nova Scotia Health Public Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Public Health Ontario (PHO) — Measles Surveillance (Ontario, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Public Health Ontario (PHO), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Government of Prince Edward Island Health and Wellness — Measles Surveillance (Prince Edward Island, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Government of Prince Edward Island Health and Wellness, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministère de la Santé et des Services sociaux du Québec (MSSS) — Measles Surveillance (Quebec, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministère de la Santé et des Services sociaux du Québec (MSSS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Government of Saskatchewan Ministry of Health — Measles Surveillance (Saskatchewan, Canada)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Government of Saskatchewan Ministry of Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Pan American Health Organization (PAHO) / CARPHA Measles Surveillance — Measles Surveillance (Caribbean (unspecified PAHO))
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Pan American Health Organization (PAHO) / CARPHA Measles Surveillance, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de Chile (MINSAL) / PAHO — Measles Surveillance (Chile)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de Chile (MINSAL) / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Instituto Nacional de Salud de Colombia (INS) / PAHO — Measles Surveillance (Colombia)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Instituto Nacional de Salud de Colombia (INS) / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de Costa Rica / PAHO — Measles Surveillance (Costa Rica)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de Costa Rica / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud Pública del Ecuador / PAHO — Measles Surveillance (Ecuador)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud Pública del Ecuador / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud Pública y Asistencia Social de Guatemala (MSPAS) / PAHO — Measles Surveillance (Guatemala)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud Pública y Asistencia Social de Guatemala (MSPAS) / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Secretaría de Salud de Honduras / PAHO — Measles Surveillance (Honduras)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Secretaría de Salud de Honduras / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Secretaría de Salud / Dirección General de Epidemiología (SSA/DGE México — Informe Diario del Brote de Sarampión) — Measles Surveillance (Mexico)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Secretaría de Salud / Dirección General de Epidemiología (SSA/DGE México — Informe Diario del Brote de Sarampión), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de Nicaragua / PAHO — Measles Surveillance (Nicaragua)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de Nicaragua / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de Panamá / PAHO — Measles Surveillance (Panama)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de Panamá / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud del Perú / Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (MINSA / CDC Perú) — Measles Surveillance (Peru)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud del Perú / Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (MINSA / CDC Perú), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud Pública y Bienestar Social del Paraguay / PAHO — Measles Surveillance (Paraguay)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud Pública y Bienestar Social del Paraguay / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud de El Salvador / PAHO — Measles Surveillance (El Salvador)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud de El Salvador / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio de Salud Pública del Uruguay / PAHO — Measles Surveillance (Uruguay)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio de Salud Pública del Uruguay / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      US Centers for Disease Control and Prevention (CDC) / State Health Departments / JHU IVAC US Measles Tracker — Measles Surveillance (United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from US Centers for Disease Control and Prevention (CDC) / State Health Departments / JHU IVAC US Measles Tracker, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Alabama Department of Public Health (ADPH) — Measles Surveillance (Alabama, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Alabama Department of Public Health (ADPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Alaska Department of Health — Measles Surveillance (Alaska, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Alaska Department of Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Arizona Department of Health Services (AZDHS) — Measles Surveillance (Arizona, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Arizona Department of Health Services (AZDHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Arkansas Department of Health (ADH) — Measles Surveillance (Arkansas, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Arkansas Department of Health (ADH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      California Department of Public Health (CDPH) — Measles Surveillance (California, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from California Department of Public Health (CDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Colorado Department of Public Health and Environment (CDPHE) — Measles Surveillance (Colorado, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Colorado Department of Public Health and Environment (CDPHE), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Connecticut Department of Public Health (CT DPH) — Measles Surveillance (Connecticut, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Connecticut Department of Public Health (CT DPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Delaware Division of Public Health — Measles Surveillance (Delaware, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Delaware Division of Public Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Florida Department of Health (FLHealthCHARTS / Merlin) — Measles Surveillance (Florida, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Florida Department of Health (FLHealthCHARTS / Merlin), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Georgia Department of Public Health (GDPH) — Measles Surveillance (Georgia, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Georgia Department of Public Health (GDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Hawaii State Department of Health — Measles Surveillance (Hawaii, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Hawaii State Department of Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Idaho Department of Health and Welfare — Measles Surveillance (Idaho, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Idaho Department of Health and Welfare, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Illinois Department of Public Health (IDPH) — Measles Surveillance (Illinois, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Illinois Department of Public Health (IDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Indiana Department of Health (IDOH) — Measles Surveillance (Indiana, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Indiana Department of Health (IDOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Iowa Department of Health and Human Services (Iowa HHS) — Measles Surveillance (Iowa, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Iowa Department of Health and Human Services (Iowa HHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Kansas Department of Health and Environment (KDHE) — Measles Surveillance (Kansas, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Kansas Department of Health and Environment (KDHE), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Kentucky Department for Public Health (KDPH) — Measles Surveillance (Kentucky, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Kentucky Department for Public Health (KDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Louisiana Department of Health (LDH) — Measles Surveillance (Louisiana, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Louisiana Department of Health (LDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Maine Center for Disease Control and Prevention — Measles Surveillance (Maine, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Maine Center for Disease Control and Prevention, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Maryland Department of Health (MDH) — Measles Surveillance (Maryland, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Maryland Department of Health (MDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Massachusetts Department of Public Health (MDPH) — Measles Surveillance (Massachusetts, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Massachusetts Department of Public Health (MDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Michigan Department of Health and Human Services (MDHHS) — Measles Surveillance (Michigan, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Michigan Department of Health and Human Services (MDHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Minnesota Department of Health (MDH) — Measles Surveillance (Minnesota, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Minnesota Department of Health (MDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Missouri Department of Health and Senior Services (DHSS) — Measles Surveillance (Missouri, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Missouri Department of Health and Senior Services (DHSS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Montana Department of Public Health and Human Services (DPHHS) — Measles Surveillance (Montana, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Montana Department of Public Health and Human Services (DPHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Nebraska Department of Health and Human Services (DHHS) — Measles Surveillance (Nebraska, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Nebraska Department of Health and Human Services (DHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Nevada Department of Health and Human Services — Measles Surveillance (Nevada, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Nevada Department of Health and Human Services, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      New Jersey Department of Health (NJDOH) — Measles Surveillance (New Jersey, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from New Jersey Department of Health (NJDOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      New Mexico Department of Health (NMDOH) — Measles Surveillance (New Mexico, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from New Mexico Department of Health (NMDOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      New York State Department of Health (NYSDOH) — Measles Surveillance (New York, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from New York State Department of Health (NYSDOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      New York City Department of Health and Mental Hygiene (NYC DOHMH) — Measles Surveillance (New York City, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from New York City Department of Health and Mental Hygiene (NYC DOHMH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      North Carolina Department of Health and Human Services (NCDHHS) — Measles Surveillance (North Carolina, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from North Carolina Department of Health and Human Services (NCDHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      North Dakota Health and Human Services (NDHHS) — Measles Surveillance (North Dakota, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from North Dakota Health and Human Services (NDHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ohio Department of Health (ODH) — Measles Surveillance (Ohio, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ohio Department of Health (ODH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Oregon Health Authority (OHA) — Measles Surveillance (Oregon, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Oregon Health Authority (OHA), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Pennsylvania Department of Health (PA DOH) — Measles Surveillance (Pennsylvania, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Pennsylvania Department of Health (PA DOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Rhode Island Department of Health (RIDOH) — Measles Surveillance (Rhode Island, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Rhode Island Department of Health (RIDOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      South Carolina Department of Public Health (SCDPH) — Measles Surveillance (South Carolina, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from South Carolina Department of Public Health (SCDPH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      South Dakota Department of Health (SD DOH) — Measles Surveillance (South Dakota, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from South Dakota Department of Health (SD DOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Tennessee Department of Health (TDH) — Measles Surveillance (Tennessee, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Tennessee Department of Health (TDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Texas Department of State Health Services (TX DSHS) — Measles Surveillance (Texas, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Texas Department of State Health Services (TX DSHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Utah Department of Health and Human Services (Utah DHHS) — Measles Surveillance (Utah, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Utah Department of Health and Human Services (Utah DHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Utah Wastewater Surveillance System (UWSS / Utah DHHS) — Measles Surveillance (Utah Local Health Departments (Wastewater Surveillance))
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Utah Wastewater Surveillance System (UWSS / Utah DHHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Vermont Department of Health — Measles Surveillance (Vermont, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Vermont Department of Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Virginia Department of Health (VDH) — Measles Surveillance (Virginia, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Virginia Department of Health (VDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Washington State Department of Health (WA DOH) — Measles Surveillance (Washington, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Washington State Department of Health (WA DOH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      West Virginia Department of Health — Measles Surveillance (West Virginia, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from West Virginia Department of Health, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Wisconsin Department of Health Services (WI DHS) — Measles Surveillance (Wisconsin, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Wisconsin Department of Health Services (WI DHS), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Wyoming Department of Health (WDH) — Measles Surveillance (Wyoming, United States)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Wyoming Department of Health (WDH), compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      Ministerio del Poder Popular para la Salud / PAHO — Measles Surveillance (Venezuela)
+                      : 
+                    </strong>
+                    Data can be reused with attribution of data from Ministerio del Poder Popular para la Salud / PAHO, compiled in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                </ul>
+              </div>
+              <h4 class="mt-4">Variables</h4>
+              <h5 class="mt-3">
+                <code>data_county.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_confirmed_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Confirmed Measles Cases</td>
+                      <td>Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2025_confirmed</code>
+                      </td>
+                      <td>VMoC 2025 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2026_confirmed</code>
+                      </td>
+                      <td>VMoC 2026 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_deaths_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Deaths</td>
+                      <td>Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_mmr_kindergarten_pct</code>
+                      </td>
+                      <td>VMoC Kindergarten MMR Coverage (%)</td>
+                      <td>Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_state.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_confirmed_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Confirmed Measles Cases</td>
+                      <td>Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2025_confirmed</code>
+                      </td>
+                      <td>VMoC 2025 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2026_confirmed</code>
+                      </td>
+                      <td>VMoC 2026 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_probable_cum</code>
+                      </td>
+                      <td>VMoC Probable Measles Cases</td>
+                      <td>Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_hospitalizations_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Hospitalizations</td>
+                      <td>Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Hospitalizations</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_deaths_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Deaths</td>
+                      <td>Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_mmr_kindergarten_pct</code>
+                      </td>
+                      <td>VMoC Kindergarten MMR Coverage (%)</td>
+                      <td>Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_substate_americas.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin_level</code>
+                      </td>
+                      <td>Administrative Geographic Level</td>
+                      <td>Geographic level of the row in the Americas file ('country' or 'admin1').</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_confirmed_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Confirmed Measles Cases</td>
+                      <td>Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2025_confirmed</code>
+                      </td>
+                      <td>VMoC 2025 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2026_confirmed</code>
+                      </td>
+                      <td>VMoC 2026 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_probable_cum</code>
+                      </td>
+                      <td>VMoC Probable Measles Cases</td>
+                      <td>Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_hospitalizations_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Hospitalizations</td>
+                      <td>Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Hospitalizations</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_deaths_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Deaths</td>
+                      <td>Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_incidence_per_100k</code>
+                      </td>
+                      <td>VMoC Measles Incidence per 100,000</td>
+                      <td>Population-adjusted measles incidence per 100,000 cited for subnational departments.</td>
+                      <td>Rate</td>
+                      <td>Cases per 100,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_confirmed_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Confirmed Measles Cases</td>
+                      <td>Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2025_confirmed</code>
+                      </td>
+                      <td>VMoC 2025 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2025 in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_2026_confirmed</code>
+                      </td>
+                      <td>VMoC 2026 Confirmed Measles Cases</td>
+                      <td>Confirmed measles cases attributed to 2026 year-to-date in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_cases_probable_cum</code>
+                      </td>
+                      <td>VMoC Probable Measles Cases</td>
+                      <td>Probable measles cases reported separately from confirmed counts in Yale VMoC Special Reports.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_hospitalizations_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Hospitalizations</td>
+                      <td>Cumulative measles hospitalizations reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Hospitalizations</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_deaths_cum</code>
+                      </td>
+                      <td>VMoC Cumulative Measles Deaths</td>
+                      <td>Cumulative measles-associated deaths reported for the jurisdiction as of the VMoC brief date.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>vmoc_mmr_kindergarten_pct</code>
+                      </td>
+                      <td>VMoC Kindergarten MMR Coverage (%)</td>
+                      <td>Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <section id="yrbss" class="mb-5">
               <h2 class="border-bottom pb-2">Yrbss</h2>
               <p class="small mb-3">
@@ -54821,6 +56737,8 @@
                 <a href="#vaccine-exemptions-fattah" class="bundle-source-link">Vaccine Exemptions Fattah</a>
                 ; 
                 <a href="#wastewater-measles" class="bundle-source-link">Wastewater Measles</a>
+                ; 
+                <a href="#yale-measles-vmoc" class="bundle-source-link">Yale Measles Vmoc</a>
               </p>
               <h4 class="mt-4">Output Files (dist/)</h4>
               <h5 class="mt-3">
@@ -54960,6 +56878,9 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_county.csv.gz</code>
                 </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_county.csv.gz</code>
+                </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_county.csv.gz</code>
                 </a>
@@ -55053,6 +56974,7 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">wastewater_detection_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">jhu_measles_cases</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">yale_vmoc_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">mmr_coverage_healthmap</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">wapo_county_vax_rate</span>
                         </div>
@@ -55087,6 +57009,9 @@
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_state.csv.gz</code>
+                </a>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_state.csv.gz</code>
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_state.csv.gz</code>
@@ -55160,6 +57085,7 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">wastewater_detection_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">jhu_measles_cases</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">yale_vmoc_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">mmr_coverage_healthmap</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">cdc_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">cdc_measles_cases_nnds_cum</span>
