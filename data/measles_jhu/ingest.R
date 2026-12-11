@@ -8,10 +8,38 @@ library(lubridate)
 
 process <- dcf::dcf_process_record()
 
-# Load FIPS lookup for state abbreviation to FIPS code conversion
-fips_lookup <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types = FALSE) %>%
-  filter(nchar(geography) == 2) %>%  # State-level only
+# Cross-platform xz helper (uses system `xz` when available, falls back to base R xzfile)
+compress_xz <- function(path) {
+  xz_path <- paste0(path, ".xz")
+  unlink(xz_path)
+  if (nzchar(Sys.which("xz"))) {
+    system2("xz", c("-f", path))
+  } else {
+    raw_bytes <- readBin(path, what = "raw", n = file.info(path)$size)
+    con <- xzfile(xz_path, open = "wb")
+    writeBin(raw_bytes, con)
+    close(con)
+    unlink(path)
+  }
+}
+
+# Load FIPS lookups for state abbreviation, state name, and valid 5-digit county validation
+all_fips <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types = FALSE)
+
+fips_lookup_states <- all_fips %>%
+  filter(nchar(geography) == 2, geography != "00", geography_name != "NA")
+
+fips_lookup <- fips_lookup_states %>%
   select(geography, state)
+
+state_name_to_fips <- setNames(
+  fips_lookup_states$geography,
+  fips_lookup_states$geography_name
+)
+
+valid_county_fips <- all_fips %>%
+  filter(nchar(geography) == 5) %>%
+  pull(geography)
 
 # -----------------------------------------------------------------------------
 # 1. Download raw data from GitHub
@@ -24,25 +52,20 @@ files <- c(
   "data_sources_by_state.csv"
 )
 
-# Download all files
+dir.create("raw", showWarnings = FALSE, recursive = TRUE)
+dir.create("standard", showWarnings = FALSE, recursive = TRUE)
+
 for (file in files) {
   url <- paste0(base_url, file)
   dest <- file.path("raw", file)
-
-  # Download file
   download.file(url, dest, mode = "wb", quiet = TRUE)
-
-  # Remove existing .xz if it exists
-  unlink(paste0(dest, ".xz"))
-
-  # Compress with xz
-  system2("xz", c("-f", dest))
+  compress_xz(dest)
 }
 
 # Calculate hash for change detection
 raw_state <- as.list(tools::md5sum(list.files(
   "raw",
-  "\\.csv",
+  "\\.csv\\.xz$",
   recursive = TRUE,
   full.names = TRUE
 )))
@@ -55,51 +78,48 @@ if (!identical(process$raw_state, raw_state)) {
   # ---------------------------------------------------------------------------
   top_states <- vroom::vroom("raw/Top_states_time_series.csv.xz", show_col_types = FALSE)
 
-  # Transform to standard format for state-level weekly data
   top_states_standard <- top_states %>%
-    # Convert to long format
     tidyr::pivot_longer(
       cols = ends_with("_cases"),
       names_to = "state",
       values_to = "value"
     ) %>%
-    # Extract state abbreviation and convert to FIPS via lookup
     mutate(
       state_abbr = stringr::str_extract(state, "^[A-Z]+")
     ) %>%
     left_join(fips_lookup, by = c("state_abbr" = "state")) %>%
-    # Use week_end date and convert to MM-DD-YYYY format
     mutate(
-      # Week ends on Saturday (adjust if needed)
       week_end_date = as.Date(week_end, "%m/%d/%y"),
       time = format(week_end_date)
     ) %>%
-    # Drop implausible future-dated records (see county_standard below)
     filter(week_end_date <= Sys.Date()) %>%
-    # Ensure value is numeric and select standard columns
     mutate(value = as.numeric(value)) %>%
     select(geography, time, value) %>%
-    # Remove any NA values
     filter(!is.na(value), !is.na(geography))
 
   # ---------------------------------------------------------------------------
   # 3. Read and transform County-level data
   # ---------------------------------------------------------------------------
   county_data <- vroom::vroom("raw/measles_county_all_updates_detailed.csv.xz", show_col_types = FALSE) %>%
-    filter(outcome_type == 'case_lab-confirmed')
-    
+    filter(outcome_type == "case_lab-confirmed") %>%
+    # Exclude superseded Sept-Nov 2026 "Unknown County, Maryland" placeholder rows
+    # that upstream JHU replaced on 2026-11-30 with county-allocated counts without removing
+    filter(!(location_name == "Unknown County, Maryland" &
+             as.Date(date) >= as.Date("2026-09-01") &
+             as.Date(date) <= as.Date("2026-11-30")))
 
-
-  # Transform to standard format for county-level daily data
-  # Manual FIPS mapping for non-standard geographic regions (location_id = 0).
-  # These regions span multiple counties; each is mapped to the primary/largest
-  # county in the region.
+  # Manual FIPS mapping for multi-county health districts / sub-state regions
+  # where upstream JHU supplies location_id = 0, NA, or a 1-2 digit state FIPS.
+  # Each multi-county region is mapped to its primary/largest county FIPS.
   manual_fips_map <- c(
     "Upstate, South Carolina"                     = "45045",  # Greenville County, SC
     "Southwest Health District, Utah"             = "49053",  # Washington County, UT
+    "Tricounty, Utah"                             = "49047",  # Uintah County, UT
     "Bear River, Utah"                            = "49005",  # Cache County, UT
     "Central, Utah"                               = "49041",  # Sevier County, UT
     "Southeast Health District, Utah"             = "49007",  # Carbon County, UT
+    "East Tennessee Region, Tennessee"            = "47009",  # Blount County, TN
+    "Memphis-Shelby County Region, Tennessee"     = "47157",  # Shelby County, TN
     "Mid-Cumberland Region, Tennessee"            = "47037",  # Davidson County, TN
     "Nashville-Davidson County Region, Tennessee" = "47037",  # Davidson County, TN
     "Upper Cumberland Region, Tennessee"          = "47141",  # Putnam County, TN
@@ -107,73 +127,71 @@ if (!identical(process$raw_state, raw_state)) {
     "Eastern Region, Virginia"                    = "51810",  # Virginia Beach city, VA
     "Northern Region, Virginia"                   = "51059",  # Fairfax County, VA
     "Northwest Region, Virginia"                  = "51171",  # Shenandoah County, VA
+    "Southwest Region, Virginia"                  = "51770",  # Roanoke city, VA
     "Region 9, Louisiana"                         = "22071"   # Orleans Parish, LA
   )
 
-  # Manual FIPS mapping for non-standard regions that use state FIPS codes as
-  # location_id (values 1-999). Regional entries are mapped to the primary county;
-  # unknown-county entries use the 2-digit state FIPS to indicate state-level.
   regional_fips_map <- c(
     "Central, Iowa"                     = "19153",  # Polk County, IA
     "Eastern, Iowa"                     = "19113",  # Linn County, IA
     "Western, Iowa"                     = "19193",  # Woodbury County, IA
+    "HHS District 3, Iowa"              = "19033",  # Cerro Gordo County, IA
+    "HHS District 4, Iowa"              = "19155",  # Pottawattamie County, IA
+    "HHS District 5, Iowa"              = "19153",  # Polk County, IA
+    "HHS District 6, Iowa"              = "19179",  # Wapello County, IA
+    "HHS District 7, Iowa"              = "19113",  # Linn County, IA
+    "Kansas City, Missouri"             = "29095",  # Jackson County, MO
     "North, Alabama"                    = "01089",  # Madison County, AL
     "Twin Cities Metro Area, Minnesota" = "27053",  # Hennepin County, MN
     "Coastal Health District, Georgia"  = "13051",  # Chatham County, GA
     "Metro East , Illinois"             = "17163",  # St. Clair County, IL
-    "Unknown County, California"        = "06",     # State-level, county unknown
-    "Unknown County, Idaho"             = "16",     # State-level, county unknown
-    "Unknown County, Illinois"          = "17",     # State-level, county unknown
-    "Unknown County, Kansas"            = "20",     # State-level, county unknown
     "Unknown County, Kentucky"          = "21067",  # Fayette County, KY
-    "Unknown County, Minnesota"         = "27",     # State-level, county unknown
-    "Unknown County, Nebraska"          = "31141",  # Platte County, NE
-    "Unknown County, Oregon"            = "41",     # State-level, county unknown
-    "Unknown County, Pennsylvania"      = "42",     # State-level, county unknown
-    "Unknown County, Texas"             = "48"      # State-level, county unknown
+    "Unknown County, Nebraska"          = "31141"   # Platte County, NE
   )
 
   county_standard <- county_data %>%
     mutate(
+      loc_id_num = suppressWarnings(as.integer(location_id)),
+      unknown_state_name = if_else(
+        grepl("^Unknown County,\\s*", location_name),
+        trimws(sub("^Unknown County,\\s*", "", location_name)),
+        NA_character_
+      ),
       geography = case_when(
-        location_id == 0 ~
-          manual_fips_map[location_name],
         # Date-specific mapping for New Jersey unknown county
-        location_name == "Unknown County, New Jersey" & date == "2025-08-29" ~
+        location_name == "Unknown County, New Jersey" & as.character(date) == "2025-08-29" ~
           "34003",  # Bergen County, NJ
-        # All other dates (no end date): state-level, county unknown
-        location_name == "Unknown County, New Jersey" ~
-          "34",
-        # Regional/unknown entries using state FIPS as location_id
+        # Explicit multi-county health districts and regional names
+        location_name %in% names(manual_fips_map) ~
+          manual_fips_map[location_name],
         location_name %in% names(regional_fips_map) ~
           regional_fips_map[location_name],
-        # Standard county FIPS: pad location_id to 5 digits
-        TRUE ~
-          stringr::str_pad(as.character(location_id), width = 5, pad = "0")
+        # Generic fallback for all "Unknown County, <State>" -> 2-digit state FIPS
+        # (prevents str_pad(..., 5, "0") from producing "000XX" and dropping state cases)
+        !is.na(unknown_state_name) & unknown_state_name %in% names(state_name_to_fips) ~
+          state_name_to_fips[unknown_state_name],
+        # Generic fallback for any 1-2 digit state FIPS location_id (< 100)
+        !is.na(loc_id_num) & loc_id_num > 0L & loc_id_num < 100L ~
+          stringr::str_pad(as.character(loc_id_num), width = 2, pad = "0"),
+        # Standard 5-digit county FIPS
+        !is.na(loc_id_num) & loc_id_num >= 1000L ~
+          stringr::str_pad(as.character(loc_id_num), width = 5, pad = "0"),
+        TRUE ~ NA_character_
       )
     ) %>%
-    # Convert date to MM-DD-YYYY format
     mutate(
       date_obj = as.Date(date),
       time = format(date_obj, "%Y-%m-%d")
     ) %>%
-    # Drop implausible future-dated records (e.g. upstream data-entry errors).
-    # tidyr::complete() below cross-joins every geography with every time
-    # value seen here, so a single bad future date would otherwise get
-    # fanned out as a zero-filled row across all counties/states.
     filter(date_obj <= Sys.Date()) %>%
-    # Ensure value is numeric
     mutate(value = as.numeric(value)) %>%
-    # Select standard columns
     select(geography, time, value) %>%
-    # Remove any NA values
     filter(!is.na(value), !is.na(geography))
 
-  # Aggregate county data to weekly level (matching epiweek convention - Saturday)
-  county_weekly <- county_standard %>%
+  # Aggregate county + unknown-county state rows to weekly level (Saturday epiweek end)
+  county_and_unknown_weekly <- county_standard %>%
     mutate(
       date_obj = as.Date(time, format = "%Y-%m-%d"),
-      # Get the Saturday at the end of the epiweek
       week_end = ceiling_date(date_obj, "week", week_start = 7) - days(1)
     ) %>%
     group_by(geography, week_end) %>%
@@ -184,39 +202,38 @@ if (!identical(process$raw_state, raw_state)) {
     mutate(
       time = format(week_end, "%Y-%m-%d")
     ) %>%
-    select(geography, time, value) %>%
-     tidyr::complete(geography, time, fill = list(value = 0)) %>%
+    select(geography, time, value)
+
+  # Pure 5-digit county panel (excludes 2-digit state-level unknown-county rows)
+  county_weekly <- county_and_unknown_weekly %>%
+    filter(nchar(geography) == 5, geography %in% valid_county_fips) %>%
+    tidyr::complete(geography, time, fill = list(value = 0)) %>%
     arrange(geography, time)
 
-  # Aggregate county data to state level for comparison
-  state_from_county <- county_weekly %>%
+  # Aggregate ALL county + 2-digit unknown-county entries to 2-digit state level
+  state_from_county <- county_and_unknown_weekly %>%
     mutate(
       state_fips = substr(geography, 1, 2)
     ) %>%
-    filter(state_fips != "00") %>%  # Exclude any non-county entries
+    filter(state_fips != "00", state_fips %in% fips_lookup$geography) %>%
     group_by(state_fips, time) %>%
     summarize(
       value = as.numeric(sum(value, na.rm = TRUE)),
       .groups = "drop"
-    )%>%
+    ) %>%
     rename(geography = state_fips)
 
   # ---------------------------------------------------------------------------
   # 4. Combine all data sources
   # ---------------------------------------------------------------------------
-
-  # Combine top states data with aggregated county data
-  # Priority: use top_states data where available, supplement with county data
   all_states_weekly <- bind_rows(
     top_states_standard %>% mutate(source = "top_states"),
     state_from_county %>% mutate(source = "county_agg")
   ) %>%
     arrange(geography, time, desc(source)) %>%
-    # Keep top_states data when both exist for same geography/time
     distinct(geography, time, .keep_all = TRUE) %>%
     select(geography, time, value)
 
-  # Calculate national totals
   national_weekly <- all_states_weekly %>%
     group_by(time) %>%
     summarize(
@@ -225,35 +242,29 @@ if (!identical(process$raw_state, raw_state)) {
     ) %>%
     mutate(geography = "00")
 
-  # Combine state and national data
   state_final <- bind_rows(all_states_weekly, national_weekly) %>%
-      tidyr::complete(geography, time, fill = list(value = 0)) %>%
+    tidyr::complete(geography, time, fill = list(value = 0)) %>%
     arrange(geography, time)
 
   # ---------------------------------------------------------------------------
   # 5. Write standardized outputs
   # ---------------------------------------------------------------------------
-
-  # State-level weekly data (primary output)
   vroom::vroom_write(
     state_final,
     "standard/data_state.csv.gz",
     delim = ","
   )
 
-  # County-level weekly data
   vroom::vroom_write(
     county_weekly,
     "standard/data_county.csv.gz",
     delim = ","
   )
 
-  # Combined (state + county) for comprehensive view, filling missing geography/time combos with 0
   combined_final <- bind_rows(
-    state_final %>% mutate(geographic_level = "state"),
-    county_weekly %>% mutate(geographic_level = "county")
+    state_final,
+    county_weekly
   ) %>%
-    select(-geographic_level) %>%
     tidyr::complete(geography, time, fill = list(value = 0)) %>%
     arrange(geography, time)
 

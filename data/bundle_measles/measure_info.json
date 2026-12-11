@@ -21,6 +21,19 @@
         "sources": [{ "id": "fattah_exemptions" }]
       },
       "jhu_measles_cases": { "source_id": "measles_cases_state_jhu" },
+      "yale_vmoc_measles_cases": {
+        "id": "bundle_measles/dist/measles_state.parquet|source=yale_vmoc_measles_cases",
+        "source_id": "vmoc_cases_confirmed_cum",
+        "short_name": "Yale VMoC newly reported state measles cases",
+        "long_name": "State-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
+        "category": "immunization",
+        "short_description": "Weekly newly reported confirmed measles cases at state level compiled from Yale School of Public Health VMoC Special Reports.",
+        "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each state's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_state.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
+        "measure_type": "Count",
+        "unit": "Cases",
+        "time_resolution": "Week",
+        "sources": [{ "id": "yale_vmoc" }]
+      },
       "mmr_coverage_healthmap": { "source_id": "mmr_coverage_state" },
       "cdc_measles_cases": { "source_id": "cdc_measles_cases" },
       "cdc_measles_cases_nnds_cum": {
@@ -67,6 +80,19 @@
         "sources": [{ "id": "fattah_exemptions"}]
       },
       "jhu_measles_cases": { "source_id": "measles_cases_county_jhu" },
+      "yale_vmoc_measles_cases": {
+        "id": "bundle_measles/dist/measles_county.parquet|source=yale_vmoc_measles_cases",
+        "source_id": "vmoc_cases_confirmed_cum",
+        "short_name": "Yale VMoC newly reported county measles cases",
+        "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
+        "category": "immunization",
+        "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
+        "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
+        "measure_type": "Count",
+        "unit": "Cases",
+        "time_resolution": "Week",
+        "sources": [{ "id": "yale_vmoc" }]
+      },
       "mmr_coverage_healthmap": { "source_id": "mmr_coverage_county" },
       "wapo_county_vax_rate": { "source_id": "wapo_county_vax_rate" }
     }
@@ -127,7 +153,7 @@
     "long_name": "State-Level Measles-Related Indicator Value",
     "category": "immunization",
     "short_description": "Value for the measles-related measure identified by the source column. Units vary by source.",
-    "long_description": "Combined state-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive for measles RNA; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts from JHU), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), cdc_measles_cases (national weekly CDC case counts), cdc_measles_cases_nnds_cum (state cumulative case counts from CDC NNDSS). Units and time resolutions differ by source.",
+    "long_description": "Combined state-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive for measles RNA; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts from JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), cdc_measles_cases (national weekly CDC case counts), cdc_measles_cases_nnds_cum (state cumulative case counts from CDC NNDSS). Units and time resolutions differ by source.",
     "measure_type": "Varies by source",
     "unit": "Varies by source",
     "time_resolution": "Week or Year",
@@ -135,6 +161,7 @@
       { "id": "nwss_measles" },
       { "id": "fattah_exemptions" },
       { "id": "jhu_measles" },
+      { "id": "yale_vmoc" },
       { "id": "healthmap_mmr" },
       { "id": "cdc_measles" },
       { "id": "nnds" }
@@ -146,7 +173,7 @@
     "long_name": "County-Level Measles-Related Indicator Value",
     "category": "immunization",
     "short_description": "Value for the measles-related measure identified by the source column. Units vary by source.",
-    "long_description": "Combined county-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts; JHU), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), wapo_county_vax_rate (county MMR vaccination rate; Washington Post). Units and time resolutions differ by source.",
+    "long_description": "Combined county-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts; JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), wapo_county_vax_rate (county MMR vaccination rate; Washington Post). Units and time resolutions differ by source.",
     "measure_type": "Varies by source",
     "unit": "Varies by source",
     "time_resolution": "Week or Year",
@@ -154,6 +181,7 @@
       { "id": "nwss_measles" },
       { "id": "fattah_exemptions" },
       { "id": "jhu_measles" },
+      { "id": "yale_vmoc" },
       { "id": "healthmap_mmr" },
       { "id": "wapo_school_vax" }
     ]
@@ -181,7 +209,8 @@
       "nnds",
       "schoolvax_washpost",
       "vaccine_exemptions_fattah",
-      "wastewater_measles"
+      "wastewater_measles",
+      "yale_measles_vmoc"
     ],
     "dist_files": {
       "measles_state.parquet": {
@@ -191,12 +220,14 @@
           "mmr_healthmap",
           "nnds",
           "vaccine_exemptions_fattah",
-          "wastewater_measles"
+          "wastewater_measles",
+          "yale_measles_vmoc"
         ],
         "source_files": [
           "wastewater_measles/standard/data.csv.gz",
           "vaccine_exemptions_fattah/standard/data.csv.gz",
           "measles_jhu/standard/data_state.csv.gz",
+          "yale_measles_vmoc/standard/data_state.csv.gz",
           "mmr_healthmap/standard/data_state.csv.gz",
           "nnds/standard/data.csv.gz",
           "measles_cdc/standard/data.csv.gz"
@@ -208,10 +239,12 @@
           "mmr_healthmap",
           "schoolvax_washpost",
           "vaccine_exemptions_fattah",
-          "wastewater_measles"
+          "wastewater_measles",
+          "yale_measles_vmoc"
         ],
         "source_files": [
           "measles_jhu/standard/data_county.csv.gz",
+          "yale_measles_vmoc/standard/data_county.csv.gz",
           "mmr_healthmap/standard/data_county.csv.gz",
           "vaccine_exemptions_fattah/standard/data_county.csv.gz",
           "schoolvax_washpost/standard/data_counties.csv.gz",
@@ -232,6 +265,15 @@
       "organization_url": "https://www.cdc.gov/measles/",
       "description": "Weekly new and cumulative case counts for measles in the United States, stratified by age group (<5, 5-19, 20+, and Total) and vaccination status (Total, Unvaccinated/Unknown, One dose MMR, Two doses MMR). Data are updated weekly on the CDC Measles Cases and Outbreaks surveillance page. Negative values in case counts reflect retroactive corrections by the CDC. Cases are classified as confirmed or probable following CSTE case definitions. New weekly counts are derived from successive differences in cumulative counts. Vaccination status case counts are approximated by multiplying cumulative totals by the reported percentage in each status category.",
       "restrictions": "Public domain. CDC data is generally not subject to copyright restrictions.",
+      "date_accessed": 2026
+    },
+    "yale_vmoc": {
+      "name": "Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports",
+      "url": "https://github.com/PopHIVE/VMOC_Measles",
+      "organization": "Yale School of Public Health",
+      "organization_url": "https://ysph.yale.edu/",
+      "description": "Weekly county-level newly reported confirmed measles case counts scraped from 90 Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports (March 2025 - December 2026), synthesizing state and local health department releases across US outbreak counties.",
+      "restrictions": "Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).",
       "date_accessed": 2026
     }
   }

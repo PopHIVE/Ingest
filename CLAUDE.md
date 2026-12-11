@@ -373,7 +373,7 @@ Each `measure_info.json` file should include variable definitions and a centrali
     "name": "Display name (optional — omit unless it must differ from _sources[].name)",
     "summary": "One to two plain-English sentences describing the dataset.",
     "search_terms": ["Respiratory", "flu", "rsv"],
-    "bucket": [],
+    "bucket": ["Infectious disease"],
     "files": {
       "data.csv.gz": "How this file is stratified beyond time and geography"
     }
@@ -801,6 +801,22 @@ dcf::dcf_process("bundle_name", clear_state = TRUE)
 seeds it and it is hand-maintained afterwards. An empty map means the bundle
 rebuilds on every run (no change detection).
 
+### Issue: `crlf-hash` error on a bundle process.json (Windows)
+
+dcf before 0.1.1 wrote the files it generates, such as `standard/datapackage.json`,
+with CRLF line endings on Windows. A bundle built after a source records the md5 of
+that file in its `dist_state`, and git then commits the file with LF (see
+`.gitattributes`), so the recorded hash never matches on another machine or in CI.
+The `ingest-code-review` checks report this as `crlf-hash`.
+
+Update dcf, then rebuild the bundle:
+
+```r
+remotes::install_github("dissc-yale/dcf")
+packageVersion("dcf")  # 0.1.1 or later
+dcf::dcf_process("bundle_name", clear_state = TRUE)
+```
+
 ### Issue: `<U+2013>` appearing in docs/data_sources_index.json
 
 `scripts/build_docs.R` was run without a UTF-8 locale, so en-dashes in the
@@ -1024,7 +1040,7 @@ top-level `_catalog` block:
   "name": "Display name (optional override of _sources[].name)",
   "summary": "One to two plain-English sentences describing the dataset.",
   "search_terms": ["Respiratory", "flu", "rsv"],
-  "bucket": [],
+  "bucket": ["Infectious disease"],
   "files": { "data.csv.gz": "Vaccination uptake by vaccine and age" }
 }
 ```
@@ -1036,7 +1052,7 @@ top-level `_catalog` block:
 | `name` | `_catalog.name`, else `_sources[].name` | omit unless a more specific label is needed (e.g. the `epic_*` dirs, which otherwise all read "Epic Cosmos") |
 | `summary` | `_catalog.summary` | 1–2 sentences, ~25 words, 15-year-old reading level |
 | `search_terms` | `_catalog.search_terms` | website search box; ~3–4 terms, capitalized topic label(s) first, then lowercase specifics |
-| `bucket` | `_catalog.bucket` | site-navigation grouping; currently `[]` for every dataset |
+| `bucket` | `_catalog.bucket` | site-navigation grouping; one or more labels, reusing an existing label where one fits: `"Infectious disease"`, `"Immunization"`, `"Chronic disease"`, `"Maternal health"`, `"Youth well-being"`, `"Injury/Overdose"`, `"Social determinants of health"`, `"Rural health"`, `"Prevention"`. `[]` only if none fits |
 | `files[].dataset_stratification` | `_catalog.files["<file name>"]` | keyed by bare file name; ~5-word noun phrase |
 
 ### Defaults when a `_catalog` field is absent

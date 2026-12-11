@@ -6,7 +6,11 @@ on:
 
 jobs:
   update-daily-data:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) image 20261207.23.1 comes up with an empty
+    # apt source list on some runners, so no system library can be installed
+    # (https://github.com/actions/runner-images/issues/15501). This job ran on
+    # 24.04 until late October 2026. Go back to ubuntu-latest once that is fixed.
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     env:
@@ -19,7 +23,8 @@ jobs:
       run:
         shell: bash
     steps:
-      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev libudunits2-dev libproj-dev libgdal-dev libgeos-dev
+      # apt-get update is not silenced: its output shows which repositories were read
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev libudunits2-dev libproj-dev libgdal-dev libgeos-dev
       - uses: actions/checkout@v4
         with:
           ssh-key: ${{ secrets.DEPLOY_KEY }}

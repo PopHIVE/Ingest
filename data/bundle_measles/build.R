@@ -1,7 +1,7 @@
 # =============================================================================
 # Bundle: Measles
-# Combines: wastewater_measles, vaccine_exemptions_fattah, measles_jhu, mmr_healthmap,
-#           measles_cdc, schoolvaxview (WaPo), measles_age_cdc2
+# Combines: wastewater_measles, vaccine_exemptions_fattah, measles_jhu, yale_measles_vmoc,
+#           mmr_healthmap, measles_cdc, schoolvaxview (WaPo), measles_age_cdc2
 # Output: Three consolidated files in long format:
 #   1. measles_state.parquet - State-level data with geography = state name
 #   2. measles_county.parquet - County-level data with geography = county FIPS
@@ -35,6 +35,8 @@ vaccine_exemptions <- vroom::vroom('../vaccine_exemptions_fattah/standard/data.c
 vaccine_exemptions_county <- vroom::vroom('../vaccine_exemptions_fattah/standard/data_county.csv.gz', show_col_types = FALSE)
 measles_jhu_state <- vroom::vroom('../measles_jhu/standard/data_state.csv.gz', show_col_types = FALSE)
 measles_jhu_county <- vroom::vroom('../measles_jhu/standard/data_county.csv.gz', show_col_types = FALSE)
+yale_vmoc_state <- vroom::vroom('../yale_measles_vmoc/standard/data_state.csv.gz', show_col_types = FALSE)
+yale_vmoc_county <- vroom::vroom('../yale_measles_vmoc/standard/data_county.csv.gz', show_col_types = FALSE)
 mmr_healthmap_state <- vroom::vroom('../mmr_healthmap/standard/data_state.csv.gz', show_col_types = FALSE)
 mmr_healthmap_county <- vroom::vroom('../mmr_healthmap/standard/data_county.csv.gz', show_col_types = FALSE)
 wapo_counties <- vroom::vroom('../schoolvax_washpost/standard/data_counties.csv.gz', show_col_types = FALSE)
@@ -190,12 +192,43 @@ cdc_national <- measles_cdc %>%
   mutate(source = "cdc_measles_cases")
 
 # -----------------------------------------------------------------------------
+# 4f. Yale VMoC newly reported measles cases (state-level, weekly)
+# -----------------------------------------------------------------------------
+# Same rule as the county series (6f): weekly new cases = change in a state's
+# cumulative count since its previous listed week (decreases set to 0); a state's
+# first listed week holds all cases reported before VMoC started listing it, and
+# after a gap the whole increase goes into the week the state reappears.
+vmoc_state <- yale_vmoc_state %>%
+  filter(geography %in% valid_state_fips, !is.na(vmoc_cases_confirmed_cum)) %>%
+  mutate(date = as.Date(time)) %>%
+  arrange(geography, date) %>%
+  group_by(geography) %>%
+  mutate(
+    prev_cum = lag(vmoc_cases_confirmed_cum),
+    value = if_else(
+      is.na(prev_cum),
+      pmax(0, vmoc_cases_confirmed_cum),
+      pmax(0, vmoc_cases_confirmed_cum - prev_cum)
+    )
+  ) %>%
+  ungroup() %>%
+  mutate(
+    year = year(date),
+    week = isoweek(date)
+  ) %>%
+  left_join(state_fips_lookup, by = c("geography" = "fips")) %>%
+  mutate(geography = state_name) %>%
+  select(geography, date, year, week, value) %>%
+  mutate(source = "yale_vmoc_measles_cases")
+
+# -----------------------------------------------------------------------------
 # 5. Combine all state-level data into long format
 # -----------------------------------------------------------------------------
 measles_state_long <- bind_rows(
   wastewater_state,
   exemptions_state,
   jhu_state,
+  vmoc_state,
   mmr_state,
   measles_state_nnds,
   cdc_national
@@ -282,10 +315,40 @@ wastewater_county <- wastewater_measles_county %>%
   mutate(source = "wastewater_detection_rate")
 
 # -----------------------------------------------------------------------------
+# 6f. Yale VMoC newly reported measles cases (county-level, weekly)
+# -----------------------------------------------------------------------------
+# The source file has cumulative counts only. Weekly new cases = change in a county's
+# cumulative count since its previous listed week (decreases from reclassification are
+# set to 0). Backlog: a county's first listed week holds all cases reported before VMoC
+# started listing it, and after a gap between listings the whole increase goes into the
+# week the county reappears, so those weeks can show spikes that did not happen that week.
+vmoc_county <- yale_vmoc_county %>%
+  filter(!is.na(vmoc_cases_confirmed_cum)) %>%
+  mutate(date = as.Date(time)) %>%
+  arrange(geography, date) %>%
+  group_by(geography) %>%
+  mutate(
+    prev_cum = lag(vmoc_cases_confirmed_cum),
+    value = if_else(
+      is.na(prev_cum),
+      pmax(0, vmoc_cases_confirmed_cum),
+      pmax(0, vmoc_cases_confirmed_cum - prev_cum)
+    )
+  ) %>%
+  ungroup() %>%
+  mutate(
+    year = year(date),
+    week = isoweek(date)
+  ) %>%
+  select(geography, date, year, week, value) %>%
+  mutate(source = "yale_vmoc_measles_cases")
+
+# -----------------------------------------------------------------------------
 # 7. Combine all county-level data into long format
 # -----------------------------------------------------------------------------
 measles_county_long <- bind_rows(
   jhu_county,
+  vmoc_county,
   mmr_county,
   exemptions_county,
   wapo_county,
@@ -293,7 +356,10 @@ measles_county_long <- bind_rows(
 ) %>%
   arrange(geography, source, date) %>%
   select(geography, is_state_estimate,date, year, week, source, value) %>%
-  mutate(is_state_estimate = if_else(is.na(is_state_estimate), 0, is_state_estimate)
+  mutate(
+    is_state_estimate = if_else(is.na(is_state_estimate), 0, is_state_estimate),
+    year = as.integer(year),
+    week = as.integer(week)
   )
 
 # Write county-level parquet
