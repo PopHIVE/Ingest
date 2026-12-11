@@ -91,7 +91,9 @@ percent_measures <- local({
 
 to_percent_scale_file <- function(path) {
   if (!file.exists(path) || !length(percent_measures)) return(invisible(NULL))
-  df <- vroom::vroom(path, show_col_types = FALSE)
+  # Read as text: a guessed type turns a column that starts with a long run
+  # of empty cells into an all-NA logical when the file is written back.
+  df <- vroom::vroom(path, col_types = vroom::cols(.default = "c"), show_col_types = FALSE)
   cols <- intersect(names(df), percent_measures)
   if (!length(cols)) return(invisible(NULL))
 

@@ -46,7 +46,11 @@ if (!file.exists(chr_path)) {
   )
 }
 
-chr_raw <- vroom(chr_path, show_col_types = FALSE)
+# Every column is read as text and converted below. Measures that start in
+# later years are empty for the first rows of the file, and a guessed type
+# reads those columns as all NA.
+chr_raw <- vroom(chr_path, show_col_types = FALSE,
+                 col_types = cols(.default = col_character()))
 
 # -----------------------------------------------------------------------------
 # 2. Filter to access measure columns, clean, and pivot to long format
@@ -66,11 +70,13 @@ if (length(missing_measures) > 0) {
 county_access <- chr_raw %>%
   filter(nchar(geography) == 5) %>%
   select(geography, time, all_of(available_measures)) %>%
-  mutate(geography = formatC(as.integer(geography), width = 5, flag = "0")) %>%
+  mutate(geography = formatC(as.integer(geography), width = 5, flag = "0"),
+         time = as.Date(time)) %>%
   pivot_longer(
     cols = all_of(available_measures),
     names_to = "outcome_name",
-    values_to = "value"
+    values_to = "value",
+    values_transform = as.numeric
   ) %>%
   filter(!is.na(value)) %>%
   arrange(outcome_name, geography, time)
@@ -162,7 +168,7 @@ if (length(det_missing) > 0) {
 
 read_det_source <- function(path, source_label) {
   vroom(path, show_col_types = FALSE,
-        col_types = cols(geography = col_character(), .default = col_guess())) %>%
+        col_types = cols(.default = col_character())) %>%
     filter(!is.na(geography)) %>%
     mutate(
       time = as.Date(time),
@@ -189,7 +195,7 @@ read_det_source <- function(path, source_label) {
 # single file. Census geography codes are already zero-padded, so no reformat.
 read_det_census <- function(path, measures, source_label, geo_nchar) {
   raw <- vroom(path, show_col_types = FALSE,
-               col_types = cols(geography = col_character(), .default = col_guess()))
+               col_types = cols(.default = col_character()))
 
   present <- intersect(measures, colnames(raw))
   absent <- setdiff(measures, colnames(raw))
