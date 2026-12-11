@@ -178,7 +178,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = sum_or_na(as.numeric(cases_2025_confirmed)),
       vmoc_cases_2026_confirmed = sum_or_na(as.numeric(cases_2026_confirmed)),
       vmoc_cases_probable_cum   = sum_or_na(prob_total),
-      vmoc_cases_new            = sum_or_na(as.numeric(new_cases_since_prior)),
       vmoc_hospitalizations_cum = sum_or_na(as.numeric(hospitalizations)),
       vmoc_deaths_cum           = sum_or_na(as.numeric(deaths_cumulative)),
       vmoc_mmr_kindergarten_pct = last_non_na(as.numeric(mmr_kindergarten_coverage_pct)),
@@ -186,7 +185,7 @@ if (!identical(process$raw_state, raw_state)) {
     )
 
   # Step 3b: Align to Saturday epiweek end; for twice-weekly spring-2025 weeks,
-  # take the latest report's cumulative/stock metrics and sum newly reported cases.
+  # take the latest report's cumulative/stock metrics.
   us_states_std <- us_states_by_report %>%
     mutate(time = format(to_epiweek_saturday(report_dt), "%Y-%m-%d")) %>%
     arrange(geography, time, report_dt) %>%
@@ -196,7 +195,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = last_non_na(vmoc_cases_2025_confirmed),
       vmoc_cases_2026_confirmed = last_non_na(vmoc_cases_2026_confirmed),
       vmoc_cases_probable_cum   = last_non_na(vmoc_cases_probable_cum),
-      vmoc_cases_new            = sum_or_na(vmoc_cases_new),
       vmoc_hospitalizations_cum = last_non_na(vmoc_hospitalizations_cum),
       vmoc_deaths_cum           = last_non_na(vmoc_deaths_cum),
       vmoc_mmr_kindergarten_pct = last_non_na(vmoc_mmr_kindergarten_pct),
@@ -283,61 +281,17 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_deaths_cum           = last_non_na(vmoc_deaths_cum),
       vmoc_mmr_kindergarten_pct = last_non_na(vmoc_mmr_kindergarten_pct),
       .groups = "drop"
-    ) %>%
-    mutate(
-      date_obj = as.Date(time),
-      state_fips = substr(geography, 1, 2)
     )
 
-  # Weekly new county cases = change in the cumulative count since the county's previous
-  # epiweek. The "(+N)" numbers printed on some slides are not used: they count from the
-  # state's previous update, not the previous brief, so they miss cases when briefs skip
-  # an update.
-  # Backlog: on a county's first listed week, all its cases so far are put in that week,
-  # and after a gap of more than 21 days the whole increase is put in the week the county
-  # reappears, so weekly values add up to the cumulative count. Those weeks are flagged
-  # with vmoc_cases_new_backlog = 1 because they include cases from earlier weeks. A first
-  # week is not flagged when the state's county table was in the previous brief (the county
-  # is new to an ongoing table, so its cases are new that week).
-  county_state_table_dates <- data_county_epiweek %>%
-    distinct(state_fips, date_obj) %>%
-    arrange(state_fips, date_obj) %>%
-    group_by(state_fips) %>%
-    mutate(prev_state_dt = lag(date_obj)) %>%
-    ungroup() %>%
-    mutate(state_table_active = !is.na(prev_state_dt) & as.numeric(date_obj - prev_state_dt) <= 21)
-
+  # Case counts are cumulative only. Weekly new cases are derived from the cumulative
+  # count in bundle_measles/build.R.
   data_county_final <- data_county_epiweek %>%
-    left_join(
-      county_state_table_dates %>% select(state_fips, date_obj, state_table_active),
-      by = c("state_fips", "date_obj")
-    ) %>%
-    arrange(geography, date_obj) %>%
-    group_by(geography) %>%
-    mutate(
-      prev_dt  = lag(date_obj),
-      prev_cum = lag(vmoc_cases_confirmed_cum),
-      vmoc_cases_new = if_else(
-        is.na(prev_cum),
-        pmax(0, vmoc_cases_confirmed_cum),
-        pmax(0, vmoc_cases_confirmed_cum - prev_cum)
-      ),
-      vmoc_cases_new_backlog = case_when(
-        is.na(vmoc_cases_new) ~ NA_real_,
-        vmoc_cases_new > 0 & is.na(prev_cum) & !state_table_active ~ 1,
-        vmoc_cases_new > 0 & !is.na(prev_cum) & as.numeric(date_obj - prev_dt) > 21 ~ 1,
-        TRUE ~ 0
-      )
-    ) %>%
-    ungroup() %>%
     select(
       geography,
       time,
       vmoc_cases_confirmed_cum,
       vmoc_cases_2025_confirmed,
       vmoc_cases_2026_confirmed,
-      vmoc_cases_new,
-      vmoc_cases_new_backlog,
       vmoc_deaths_cum,
       vmoc_mmr_kindergarten_pct
     ) %>%
@@ -378,7 +332,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = as.numeric(cases_2025),
       vmoc_cases_2026_confirmed = as.numeric(cases_2026),
       vmoc_cases_probable_cum   = NA_real_,
-      vmoc_cases_new            = as.numeric(new_cases_reported),
       vmoc_hospitalizations_cum = as.numeric(hospitalizations_cumulative),
       vmoc_deaths_cum           = as.numeric(deaths_cumulative),
       vmoc_incidence_per_100k   = NA_real_
@@ -393,7 +346,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = as.numeric(cases_2025_total),
       vmoc_cases_2026_confirmed = as.numeric(cases_2026_total),
       vmoc_cases_probable_cum   = as.numeric(cases_2025_probable),
-      vmoc_cases_new            = as.numeric(new_cases_reported),
       vmoc_hospitalizations_cum = NA_real_,
       vmoc_deaths_cum           = NA_real_,
       vmoc_incidence_per_100k   = NA_real_
@@ -412,7 +364,6 @@ if (!identical(process$raw_state, raw_state)) {
         NA_real_,
         coalesce(as.numeric(cases_2025_probable), 0) + coalesce(as.numeric(cases_2026_probable), 0)
       ),
-      vmoc_cases_new            = as.numeric(new_cases_reported),
       vmoc_hospitalizations_cum = NA_real_,
       vmoc_deaths_cum           = as.numeric(deaths_cumulative),
       vmoc_incidence_per_100k   = NA_real_
@@ -428,7 +379,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = as.numeric(cases_2025),
       vmoc_cases_2026_confirmed = as.numeric(cases_2026),
       vmoc_cases_probable_cum   = NA_real_,
-      vmoc_cases_new            = as.numeric(new_cases_reported),
       vmoc_hospitalizations_cum = NA_real_,
       vmoc_deaths_cum           = as.numeric(deaths),
       vmoc_incidence_per_100k   = as.numeric(incidence_per_100k)
@@ -449,7 +399,6 @@ if (!identical(process$raw_state, raw_state)) {
       vmoc_cases_2025_confirmed = last_non_na(vmoc_cases_2025_confirmed),
       vmoc_cases_2026_confirmed = last_non_na(vmoc_cases_2026_confirmed),
       vmoc_cases_probable_cum   = last_non_na(vmoc_cases_probable_cum),
-      vmoc_cases_new            = sum_or_na(vmoc_cases_new),
       vmoc_hospitalizations_cum = last_non_na(vmoc_hospitalizations_cum),
       vmoc_deaths_cum           = last_non_na(vmoc_deaths_cum),
       vmoc_incidence_per_100k   = last_non_na(vmoc_incidence_per_100k),

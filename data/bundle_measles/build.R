@@ -285,14 +285,30 @@ wastewater_county <- wastewater_measles_county %>%
 # -----------------------------------------------------------------------------
 # 6f. Yale VMoC newly reported measles cases (county-level, weekly)
 # -----------------------------------------------------------------------------
+# The source file has cumulative counts only. Weekly new cases = change in a county's
+# cumulative count since its previous listed week (decreases from reclassification are
+# set to 0). Backlog: a county's first listed week holds all cases reported before VMoC
+# started listing it, and after a gap between listings the whole increase goes into the
+# week the county reappears, so those weeks can show spikes that did not happen that week.
 vmoc_county <- yale_vmoc_county %>%
+  filter(!is.na(vmoc_cases_confirmed_cum)) %>%
+  mutate(date = as.Date(time)) %>%
+  arrange(geography, date) %>%
+  group_by(geography) %>%
   mutate(
-    date = as.Date(time),
+    prev_cum = lag(vmoc_cases_confirmed_cum),
+    value = if_else(
+      is.na(prev_cum),
+      pmax(0, vmoc_cases_confirmed_cum),
+      pmax(0, vmoc_cases_confirmed_cum - prev_cum)
+    )
+  ) %>%
+  ungroup() %>%
+  mutate(
     year = year(date),
     week = isoweek(date)
   ) %>%
-  select(geography, date, year, week, value = vmoc_cases_new) %>%
-  filter(!is.na(value)) %>%
+  select(geography, date, year, week, value) %>%
   mutate(source = "yale_vmoc_measles_cases")
 
 # -----------------------------------------------------------------------------

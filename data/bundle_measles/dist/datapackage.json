@@ -514,7 +514,7 @@
       "time": "time",
       "profile": "data-resource",
       "created": "2026-08-14 11:08:32.768915",
-      "last_modified": "2026-12-10 13:55:14.37314",
+      "last_modified": "2026-12-10 15:32:35.427551",
       "vintage": {},
       "row_count": 1954,
       "entity_count": 1,
@@ -1000,6 +1000,7 @@
       "filename": "measles_county.parquet",
       "versions": {
         "hash": [
+          "b090743cc3d96e3d899bc11561c628cfb64784fe",
           "b8635d8f63a1cb59043fd0e758818f7b48fefaa9",
           "37547ac6bdb8df77aad2ef4d38fa053e040b2230",
           "be3e442894ed0fcce44b549a218fb2dc1ecc7c31",
@@ -1168,6 +1169,7 @@
         ],
         "author": [
           "scratch <scratch@local>",
+          "scratch <scratch@local>",
           "weinbergerlab <dweinber@gmail.com>",
           "weinbergerlab <dweinber@gmail.com>",
           "GitHub Actions <actions@github.com>",
@@ -1334,6 +1336,7 @@
           "danweinberger <daniel.weinberger@yale.edu>"
         ],
         "date": [
+          "Thu Dec 10 13:58:19 2026 -0500",
           "Thu Dec 10 13:18:07 2026 -0500",
           "Thu Dec 10 10:32:24 2026 -0500",
           "Wed Dec 9 21:21:04 2026 -0500",
@@ -1501,6 +1504,7 @@
           "Wed Jan 21 23:04:52 2026 -0500"
         ],
         "message": [
+          "code review fixes",
           "fix ingestion bugs",
           "feat: add jurisdiction sources to yale_measles_vmoc and add yale_vmoc_measles_cases to bundle_measles",
           "feat: add yale_measles_vmoc and fix measles_jhu regional FIPS mapping",
@@ -1679,7 +1683,7 @@
       "time": "time",
       "profile": "data-resource",
       "created": "2026-08-14 11:08:32.768915",
-      "last_modified": "2026-12-10 13:55:14.291059",
+      "last_modified": "2026-12-10 15:32:35.301565",
       "vintage": {},
       "row_count": 150874,
       "entity_count": 3159,
@@ -5105,12 +5109,12 @@
                 },
                 "yale_vmoc_measles_cases": {
                   "id": "yale_vmoc_measles_cases",
-                  "source_id": "vmoc_cases_new",
+                  "source_id": "vmoc_cases_confirmed_cum",
                   "short_name": "Yale VMoC newly reported county measles cases",
                   "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
                   "category": "immunization",
                   "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
-                  "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are the change in each county's cumulative count since its previous week in the briefs. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap of more than 3 weeks holds the whole increase over the gap. Those weeks can show spikes that did not happen that week; they are flagged in yale_measles_vmoc/standard/data_county.csv.gz (vmoc_cases_new_backlog = 1).",
+                  "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
                   "measure_type": "Count",
                   "unit": "Cases",
                   "time_resolution": "Week",
@@ -5119,16 +5123,16 @@
                       "id": "yale_vmoc"
                     }
                   ],
-                  "name": "vmoc_cases_new",
-                  "duplicates": 3509,
+                  "name": "vmoc_cases_confirmed_cum",
+                  "duplicates": 2798,
                   "info": {
-                    "id": "vmoc_cases_new",
-                    "short_name": "VMoC Newly Reported Measles Cases",
-                    "long_name": "Newly Reported Measles Cases Since Prior Yale VMoC Brief",
+                    "id": "vmoc_cases_confirmed_cum",
+                    "short_name": "VMoC Cumulative Confirmed Measles Cases",
+                    "long_name": "Cumulative Confirmed Measles Cases (2025-2026) Compiled by Yale VMoC",
                     "category": "infectious_disease",
-                    "short_description": "Change in confirmed measles cases since the previous Yale VMoC Special Report.",
-                    "long_description": "Newly reported confirmed measles cases since the preceding Yale VMoC Special Report. For counties, this is the change in the cumulative count since the county's previous week in the briefs. It is blank in a county's first week (unless its state's table was in the previous brief) and after gaps of more than 3 weeks between briefs, so cases reported before VMoC started listing a county appear only in the cumulative count, and county weekly values do not add up to it.",
-                    "statement": "In {location}, {value} newly reported measles cases were added in the brief dated {time}.",
+                    "short_description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+                    "long_description": "Cumulative confirmed measles cases reported from the start of the 2025 outbreak through the VMoC report date, compiled by the Yale School of Public Health Virtual Medical Operations Center (VMoC) from state/national health departments, CDC, PAHO, and local public health releases.",
+                    "statement": "In {location}, {value} cumulative confirmed measles cases were reported as of {time}.",
                     "measure_type": "Count",
                     "unit": "Cases",
                     "time_resolution": "Week",
@@ -5389,15 +5393,15 @@
                     }
                   },
                   "time_range": [
-                    11,
-                    66
+                    7,
+                    8
                   ],
                   "type": "integer",
-                  "missing": 3171,
-                  "mean": 65.645492,
-                  "sd": 157.96441,
-                  "min": -9,
-                  "max": 1313
+                  "missing": 153,
+                  "mean": 988.766971,
+                  "sd": 3364.183147,
+                  "min": 0,
+                  "max": 35034
                 },
                 "mmr_coverage_healthmap": {
                   "source_id": "mmr_coverage_county",
@@ -6272,7 +6276,7 @@
       "time": "time",
       "profile": "data-resource",
       "created": "2026-08-14 11:08:32.777422",
-      "last_modified": "2026-12-10 13:55:13.888184",
+      "last_modified": "2026-12-10 15:32:34.580709",
       "vintage": {},
       "row_count": 22516,
       "entity_count": 53,
@@ -6978,12 +6982,12 @@
         },
         "yale_vmoc_measles_cases": {
           "id": "yale_vmoc_measles_cases",
-          "source_id": "vmoc_cases_new",
+          "source_id": "vmoc_cases_confirmed_cum",
           "short_name": "Yale VMoC newly reported county measles cases",
           "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
           "category": "immunization",
           "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
-          "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are the change in each county's cumulative count since its previous week in the briefs. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap of more than 3 weeks holds the whole increase over the gap. Those weeks can show spikes that did not happen that week; they are flagged in yale_measles_vmoc/standard/data_county.csv.gz (vmoc_cases_new_backlog = 1).",
+          "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
           "measure_type": "Count",
           "unit": "Cases",
           "time_resolution": "Week",
@@ -6992,16 +6996,16 @@
               "id": "yale_vmoc"
             }
           ],
-          "name": "vmoc_cases_new",
-          "duplicates": 3509,
+          "name": "vmoc_cases_confirmed_cum",
+          "duplicates": 2798,
           "info": {
-            "id": "vmoc_cases_new",
-            "short_name": "VMoC Newly Reported Measles Cases",
-            "long_name": "Newly Reported Measles Cases Since Prior Yale VMoC Brief",
+            "id": "vmoc_cases_confirmed_cum",
+            "short_name": "VMoC Cumulative Confirmed Measles Cases",
+            "long_name": "Cumulative Confirmed Measles Cases (2025-2026) Compiled by Yale VMoC",
             "category": "infectious_disease",
-            "short_description": "Change in confirmed measles cases since the previous Yale VMoC Special Report.",
-            "long_description": "Newly reported confirmed measles cases since the preceding Yale VMoC Special Report. For counties, this is the change in the cumulative count since the county's previous week in the briefs. It is blank in a county's first week (unless its state's table was in the previous brief) and after gaps of more than 3 weeks between briefs, so cases reported before VMoC started listing a county appear only in the cumulative count, and county weekly values do not add up to it.",
-            "statement": "In {location}, {value} newly reported measles cases were added in the brief dated {time}.",
+            "short_description": "Cumulative confirmed measles cases compiled across 2025-2026 in Yale VMoC Special Reports.",
+            "long_description": "Cumulative confirmed measles cases reported from the start of the 2025 outbreak through the VMoC report date, compiled by the Yale School of Public Health Virtual Medical Operations Center (VMoC) from state/national health departments, CDC, PAHO, and local public health releases.",
+            "statement": "In {location}, {value} cumulative confirmed measles cases were reported as of {time}.",
             "measure_type": "Count",
             "unit": "Cases",
             "time_resolution": "Week",
@@ -7262,15 +7266,15 @@
             }
           },
           "time_range": [
-            11,
-            66
+            7,
+            8
           ],
           "type": "integer",
-          "missing": 3171,
-          "mean": 65.645492,
-          "sd": 157.96441,
-          "min": -9,
-          "max": 1313
+          "missing": 153,
+          "mean": 988.766971,
+          "sd": 3364.183147,
+          "min": 0,
+          "max": 35034
         },
         "mmr_coverage_healthmap": {
           "source_id": "mmr_coverage_county",
@@ -7740,43 +7744,7 @@
       "state": "unchanged"
     },
     "measles_county.parquet": {
-      "state": "changed",
-      "variables": {
-        "geography": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "is_state_estimate": {
-          "status": "present",
-          "same_type": true
-        },
-        "date": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "year": {
-          "status": "present",
-          "same_type": true
-        },
-        "week": {
-          "status": "present",
-          "same_type": true
-        },
-        "source": {
-          "status": "present",
-          "same_type": true,
-          "added_levels": [],
-          "dropped_levels": []
-        },
-        "value": {
-          "status": "present",
-          "same_type": true
-        }
-      }
+      "state": "unchanged"
     },
     "measles_state.parquet": {
       "state": "unchanged"
