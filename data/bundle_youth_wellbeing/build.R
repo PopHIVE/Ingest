@@ -97,12 +97,12 @@ YRBSS_RACE <- c('AI/AN'    = 'American Indian/Alaska Native',
                 'White'    = 'White',
                 'Multiple' = 'More than one race')
 
-# Epic Cosmos rows are dropped when their denominator -- the number of Epic
-# patients in that stratum -- is below this, or missing. Only epic_chronic
-# carries an Epic patient count (n_patients_*). Epic Concussions and Epic
-# Mental Health have ED visit counts rather than patient counts, and Epic
-# Injury's rates are per 100,000 Epic ED patients (not population) and are
-# already suppressed at source, so none of those are filtered.
+# Epic Cosmos strata are dropped, every measure in them, when their denominator
+# is below this or missing: the Epic patient count (n_patients_*) for Epic
+# Chronic, and the all-diagnosis ED count for Epic Injury, Concussions and
+# Mental Health. Below it a rate rests on too few patients to be stable; an
+# imputed numerator of 5 over a few hundred ED visits reads as thousands per
+# 100,000.
 EPIC_MIN_DENOM <- 100
 
 # Canonical column order; each file carries the subset that applies to it.
@@ -577,18 +577,20 @@ bind_rows(
 #   dist/epic_injury_state_age_year.parquet
 #   dist/epic_injury_state_age_month.parquet
 #
-# All states are retained, including Alaska. (bundle_injury_overdose nulls out
-# Alaska for these measures; this bundle deliberately does not, so the data is
-# left as the source reports it.)
+# Alaska is not excluded as a state (bundle_injury_overdose nulls it out for
+# these measures); its strata go only where they fall under EPIC_MIN_DENOM.
+#
+# The source has no denominator column. Each rate is n per 100,000 all-cause
+# ED encounters in the stratum, the same denominator for every topic, so it is
+# recovered as n / rate * 100,000 from any topic with a nonzero rate. Strata
+# where it is under EPIC_MIN_DENOM or cannot be recovered (rates missing at
+# source, a few Alaska months) are dropped.
 #
 # Suppression is keyed on topic (firearm / opioid / heat) and shared by that
-# topic's n and rate columns. CAVEAT: when a cell is suppressed the source
-# imputes n = 5, so the derived rate is meaningless -- with a small denominator
-# it can reach tens of thousands per 100,000. Alaska, DC and Utah are the worst
-# affected. Filter on suppressed == 0 before using `value` for any rate
-# measure: doing so drops the monthly maximum from ~41,700 to ~1,300 per
-# 100,000. Suppression is heavy at monthly resolution for the youngest band, so
-# prefer the annual file there.
+# topic's n and rate columns. When a cell is suppressed the source imputes
+# n = 5, and the rate is 5 / denominator * 100,000: an upper-bound figure, not
+# an observed one. Suppression is heavy at monthly resolution for the youngest
+# band, so prefer the annual file there.
 # =============================================================================
 
 epic_injury_measures <- SPEC %>% filter(dataset == 'epic_injury') %>% pull(measure) %>% unique()
@@ -597,6 +599,14 @@ epic_injury_tall <- function(file) {
   raw <- vroom::vroom(file.path('../epic_injury/standard', file), show_col_types = FALSE) %>%
     filter(age %in% names(AGE_EPIC_I), !is.na(time)) %>%
     mutate(age = unname(AGE_EPIC_I[age]))
+  denoms <- lapply(grep('^epic_rate_ed_', names(raw), value = TRUE), function(rate_col) {
+    r <- raw[[rate_col]]
+    if_else(!is.na(r) & r > 0, raw[[sub('^epic_rate_', 'epic_n_', rate_col)]] / r * 1e5, NA_real_)
+  })
+  raw <- raw %>%
+    # Rounded: the rates are published rounded, so n / rate is not an exact integer.
+    mutate(ed_denom = round(do.call(pmax, c(denoms, na.rm = TRUE)))) %>%
+    filter(!is.na(ed_denom), ed_denom >= EPIC_MIN_DENOM)
   keys <- c('geography', 'time', 'age')
   suppressed <- raw %>%
     select(all_of(keys), starts_with('suppressed_')) %>%
@@ -722,16 +732,20 @@ epic_chronic_tall('county_year.csv.gz') %>%
 # treatment epic_chronic gives n_patients_chronic above.
 #
 # epic_pct_concussion has no suppression flag of its own at source: it is
-# already left NA there when the denominator is suppressed (and so dropped
-# below by the !is.na(value) filter), so the numerator's flag is what's left
-# to carry -- see the "OR of the two flags" note in measure_info.json.
+# already left NA there when the denominator is suppressed, so the numerator's
+# flag is what's left to carry -- see the "OR of the two flags" note in
+# measure_info.json.
+#
+# Strata whose epic_n_ed_encounters is under EPIC_MIN_DENOM or missing are
+# dropped (a suppressed denominator is imputed as 5, so this covers it too).
 # =============================================================================
 
 epic_concussions_measures <- SPEC %>% filter(dataset == 'epic_concussions') %>%
   pull(measure) %>% unique()
 
 vroom::vroom('../epic_concussions/standard/data.csv.gz', show_col_types = FALSE) %>%
-  filter(age %in% names(AGE_EPIC_CC)) %>%
+  filter(age %in% names(AGE_EPIC_CC),
+         !is.na(epic_n_ed_encounters), epic_n_ed_encounters >= EPIC_MIN_DENOM) %>%
   mutate(age = unname(AGE_EPIC_CC[age]),
          epic_pct_concussion_suppressed_flag = epic_n_concussion_suppressed_flag) %>%
   rename_with(~ sub('_suppressed_flag$', '_suppressed', .x), ends_with('_suppressed_flag')) %>%
@@ -764,10 +778,10 @@ vroom::vroom('../epic_concussions/standard/data.csv.gz', show_col_types = FALSE)
 #                            source's Q1 / Q3 carried as pct_25 / pct_75
 # plus the all-diagnosis baselines epic_ed_n_visits and epic_ed_los_median_all.
 #
-# Visit counts of 10 or fewer are imputed as 5 at source and flagged. A
-# percent whose denominator (epic_ed_n_visits) is missing or suppressed is
-# dropped rather than computed from an imputed count; otherwise it carries its
-# numerator's flag. Length-of-stay cells are suppressed to NA at source (no
+# Visit counts of 10 or fewer are imputed as 5 at source and flagged. Strata
+# whose all-diagnosis count (epic_ed_n_visits) is under EPIC_MIN_DENOM or
+# missing are dropped, which also removes every suppressed denominator; a
+# percent carries its numerator's flag. Length-of-stay cells are suppressed to NA at source (no
 # imputation), so those rows drop out with the !is.na(value) filter; a Q1 or
 # Q3 flagged suppressed in its own right is blanked even when the median
 # survives.
@@ -779,15 +793,13 @@ epic_mh_measures <- SPEC %>% filter(dataset == 'epic_mental_health') %>%
 epic_mh <- vroom::vroom('../epic_mental_health/standard/data.csv.gz', show_col_types = FALSE,
                         col_types = vroom::cols(geography = 'c', time = 'D', age = 'c',
                                                 .default = 'd')) %>%
-  filter(age %in% names(AGE_EPIC_MH)) %>%
+  filter(age %in% names(AGE_EPIC_MH),
+         !is.na(epic_ed_n_visits), epic_ed_n_visits >= EPIC_MIN_DENOM) %>%
   mutate(age = unname(AGE_EPIC_MH[age]))
 
-denom_ok <- with(epic_mh, !is.na(epic_ed_n_visits) & epic_ed_n_visits > 0 &
-                   coalesce(epic_ed_n_visits_suppressed_flag, 0) != 1)
 for (dx in c('suicidal_behavior', 'other')) {
   n <- paste0('epic_ed_n_visits_', dx)
-  epic_mh[[paste0('epic_pct_ed_', dx)]] <-
-    if_else(denom_ok, round(100 * epic_mh[[n]] / epic_mh$epic_ed_n_visits, 3), NA_real_)
+  epic_mh[[paste0('epic_pct_ed_', dx)]] <- round(100 * epic_mh[[n]] / epic_mh$epic_ed_n_visits, 3)
   epic_mh[[paste0('epic_pct_ed_', dx, '_suppressed_flag')]] <- epic_mh[[paste0(n, '_suppressed_flag')]]
 }
 for (dx in c('all', 'suicidal_behavior', 'other')) {

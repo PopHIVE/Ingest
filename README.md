@@ -287,3 +287,9 @@ Fixes that change published output data.
   - Description fixes (no data change): `bundle_sti` chlamydia screening names give the age groups (16-20, 21-24); `bundle_maternal_health` low-risk cesarean is for mothers under age 20, and postpartum care notes the visit window change in FFY 2020.
 - **2026-11-17 — `bundle_youth_wellbeing`**
   - `medicaid_state_payer.parquet`: Medicaid measures in the "Preventative health and wellness" section (Pregnancy, Contraception, Preventative health and Nutrition: PPC, CCP, IMA, WCV, W15, W30, OEV, DEV and WCC nutrition) now start in FFY 2021. Earlier years are dropped. Previously only the WCV measures had this cutoff.
+- **2026-12-13 — `bundle_youth_wellbeing`**
+  - Every Epic Cosmos file now drops a stratum (all its measures) when its denominator is under 100 or missing. This rule previously applied only to Epic Chronic. The denominator is the stratum's all-cause ED count: `epic_n_ed_encounters` for Concussions, `epic_ed_n_visits` for Mental Health, and for Injury, which has no denominator column, `n / rate × 100,000`. With a denominator that small, a suppressed count imputed as 5 gave rates in the thousands per 100,000.
+  - `epic_concussions_state_age_sex.parquet`: 4,248 rows removed (159,729 → 155,481), mostly in the under-1 and 10-13 age bands, and mostly in Utah, Wyoming, Vermont, Alaska and New Hampshire.
+  - `epic_injury_state_age_month.parquet`: 1,353 rows removed (58,005 → 56,652): Alaska, DC and Utah months. This includes 9 Alaska months whose rates were missing at the source but which still showed counts of 5.
+  - `epic_mental_health_state_age_quarter.parquet`: 8 rows removed (DC, 10-14 years, 2 quarters).
+  - `epic_injury_state_age_year.parquet` and the Epic Chronic files are unchanged. Alaska's yearly Epic Injury denominators (about 140–380 ED encounters) are above the floor, so its yearly heat and opioid rates, which reach 1,300–3,600 per 100,000, are still there.
