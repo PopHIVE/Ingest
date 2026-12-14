@@ -74,6 +74,51 @@
       }
     ]
   },
+  "epic_n_ed_rotavirus": {
+    "id": "epic_n_ed_rotavirus",
+    "short_name": "Rotavirus ED Encounters (Weekly)",
+    "long_name": "Rotaviral Enteritis Emergency Room (ER) Encounters (Weekly)",
+    "short_description": "Number of ED encounters with a rotaviral enteritis diagnosis, weekly.",
+    "long_description": "Number of emergency department encounters with a rotaviral enteritis ICD-10-CM diagnosis (A08.0), weekly. Comes from the same Epic Cosmos ED crosstab as epic_n_ed_diarrhea and shares its denominator, epic_n_ed_encounters_weekly. A08.0 falls within the all-cause diarrhea range (A00-A09), so rotavirus encounters are a subset of epic_n_ed_diarrhea and must not be added to it. Rotavirus is a rare coded diagnosis, so most state/age/week cells are suppressed. Data from Epic Cosmos, which contains de-identified data from 300M+ patients across 1,600+ hospitals. Counts of 10 or fewer are suppressed and imputed as 5.",
+    "measure_type": "Count",
+    "unit": "encounters",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ]
+  },
+  "epic_pct_ed_rotavirus": {
+    "id": "epic_pct_ed_rotavirus",
+    "short_name": "Rotavirus ED Encounters (%, Weekly)",
+    "long_name": "Rotaviral Enteritis Emergency Room (ER) Encounters (%, Weekly)",
+    "short_description": "Percentage of ED encounters with a rotaviral enteritis diagnosis, weekly.",
+    "long_description": "Percentage of emergency department encounters with a rotaviral enteritis ICD-10-CM diagnosis (A08.0), calculated as epic_n_ed_rotavirus divided by epic_n_ed_encounters_weekly for the same geography, age, and week. Where the rotavirus count was suppressed (epic_suppressed_flag_ed_rotavirus == 1) the numerator is the imputed value 5, so the percentage is an upper-range placeholder rather than an observation; this applies to most state-level cells. Where the denominator was itself suppressed it was imputed as 5, so the ratio is 100% by construction. A subset of epic_pct_ed_diarrhea; the two must not be added.",
+    "measure_type": "Percent",
+    "unit": "%",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ]
+  },
+  "epic_suppressed_flag_ed_rotavirus": {
+    "id": "epic_suppressed_flag_ed_rotavirus",
+    "short_name": "Rotavirus Count Suppressed? (Weekly)",
+    "long_name": "Suppression flag: 10 or fewer rotaviral enteritis ED encounters in the strata (weekly)",
+    "short_description": "Binary indicator: 1 if the weekly rotavirus ED encounter count was suppressed, 0 otherwise.",
+    "long_description": "Binary indicator: 1 if 10 or fewer rotaviral enteritis (A08.0) emergency department encounters in the strata, 0 otherwise. When suppressed, the corresponding count (epic_n_ed_rotavirus) is imputed as 5 and epic_pct_ed_rotavirus is computed from that imputed numerator.",
+    "measure_type": "binary",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ]
+  },
   "epic_n_ed_encounters_weekly": {
     "id": "epic_n_ed_encounters_weekly",
     "short_name": "All-Cause ED Encounters (Weekly)",
