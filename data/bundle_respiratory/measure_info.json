@@ -7,7 +7,8 @@
       "CDC NSSP": { "source_id": "percent_visits_rsv", "measure_type": "Percent", "unit": "Percent" },
       "CDC RespNET": { "source_id": "rate_rsv", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
       "CDC NWSS": { "source_id": "wastewater_rsv", "measure_type": "scaled_log_standard_deviation", "unit": "linear scaling of log standard deviations above a baseline" },
-      "CDC NHSN": { "source_id": "nhsn_adm_rsv", "measure_type": "count", "unit": "hospitalizations" }
+      "CDC NHSN": { "source_id": "nhsn_adm_rsv", "measure_type": "count", "unit": "hospitalizations" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_rsv", "measure_type": "Rate", "unit": "Admissions per 100,000 people" }
     }
   },
   "bundle_respiratory/dist/flu_overall_trends.parquet|source": {
@@ -18,6 +19,7 @@
       "CDC RespNET": { "source_id": "rate_flu", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
       "CDC NWSS": { "source_id": "wastewater_flua", "measure_type": "scaled_log_standard_deviation", "unit": "linear scaling of log standard deviations above a baseline" },
       "CDC NHSN": { "source_id": "nhsn_adm_flu", "measure_type": "count", "unit": "hospitalizations" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_flu", "measure_type": "Rate", "unit": "Admissions per 100,000 people" },
       "Delphi Hospital Claims": { "source_id": "delphi_hospital_flu_smooth", "measure_type": "percent", "unit": "Percent of new hospital admissions, 7-day average ending Saturday" },
       "CDC ILINet": { "source_id": "delphi_fluview_wili", "measure_type": "Percent", "unit": "Percent of visits" },
       "Kinsa": { "source_id": "kinsa_cough_cold_flu", "measure_type": "Prevalence", "unit": "Percent" }
@@ -31,6 +33,7 @@
       "CDC RespNET": { "source_id": "rate_covid", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
       "CDC NWSS": { "source_id": "wastewater_covid", "measure_type": "scaled_log_standard_deviation", "unit": "linear scaling of log standard deviations above a baseline" },
       "CDC NHSN": { "source_id": "nhsn_adm_covid", "measure_type": "count", "unit": "hospitalizations" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_covid", "measure_type": "Rate", "unit": "Admissions per 100,000 people" },
       "Delphi Hospital Claims": { "source_id": "delphi_hospital_covid_smooth", "measure_type": "percent", "unit": "Percent of new hospital admissions, 7-day average ending Saturday" },
       "Delphi Doctor Claims": { "source_id": "delphi_doc_covid_smooth", "measure_type": "percent", "unit": "Percent of outpatient visits, 7-day average ending Saturday" }
     }
@@ -39,21 +42,24 @@
     "short_name": "Data source",
     "levels": {
       "Epic Cosmos (ED)": { "source_id": "epic_pct_rsv", "measure_type": "percent", "unit": "%" },
-      "CDC RSV-NET (Hospitalization)": { "source_id": "rate_rsv", "measure_type": "Incidence", "unit": "Cases per 100,000 people" }
+      "CDC RSV-NET (Hospitalization)": { "source_id": "rate_rsv", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_rsv", "measure_type": "Rate", "unit": "Admissions per 100,000 people", "short_description": "New hospital admissions with confirmed RSV per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages." }
     }
   },
   "bundle_respiratory/dist/flu_trends_by_age.parquet|source": {
     "short_name": "Data source",
     "levels": {
       "Epic Cosmos (ED)": { "source_id": "epic_pct_flu", "measure_type": "percent", "unit": "%" },
-      "CDC RSV-NET (Hospitalization)": { "source_id": "rate_flu", "measure_type": "Incidence", "unit": "Cases per 100,000 people" }
+      "CDC FluSurv-NET (Hospitalization)": { "source_id": "rate_flu", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_flu", "measure_type": "Rate", "unit": "Admissions per 100,000 people", "short_description": "New hospital admissions with confirmed influenza per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages." }
     }
   },
   "bundle_respiratory/dist/covid_trends_by_age.parquet|source": {
     "short_name": "Data source",
     "levels": {
       "Epic Cosmos (ED)": { "source_id": "epic_pct_covid", "measure_type": "percent", "unit": "%" },
-      "CDC RSV-NET (Hospitalization)": { "source_id": "rate_covid", "measure_type": "Incidence", "unit": "Cases per 100,000 people" }
+      "CDC COVID-NET (Hospitalization)": { "source_id": "rate_covid", "measure_type": "Incidence", "unit": "Cases per 100,000 people" },
+      "CDC NHSN (per 100,000)": { "source_id": "nhsn_adm_rate_covid", "measure_type": "Rate", "unit": "Admissions per 100,000 people", "short_description": "New hospital admissions with confirmed COVID-19 per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages." }
     }
   },
   "bundle_respiratory/dist/rsv_ed_visits_by_county.parquet|source": {
@@ -836,24 +842,30 @@
         ]
       },
       "rsv_trends_by_age.parquet": {
-        "sources": ["epic_resp_infections", "respnet"],
+        "sources": ["epic_resp_infections", "nhsn_hospital_capacity", "respnet"],
         "source_files": [
           "epic_resp_infections/standard/weekly.csv.gz",
-          "respnet/standard/data.csv.gz"
+          "respnet/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data_age.csv.gz"
         ]
       },
       "flu_trends_by_age.parquet": {
-        "sources": ["epic_resp_infections", "respnet"],
+        "sources": ["epic_resp_infections", "nhsn_hospital_capacity", "respnet"],
         "source_files": [
           "epic_resp_infections/standard/weekly.csv.gz",
-          "respnet/standard/data.csv.gz"
+          "respnet/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data_age.csv.gz"
         ]
       },
       "covid_trends_by_age.parquet": {
-        "sources": ["epic_resp_infections", "respnet"],
+        "sources": ["epic_resp_infections", "nhsn_hospital_capacity", "respnet"],
         "source_files": [
           "epic_resp_infections/standard/weekly.csv.gz",
-          "respnet/standard/data.csv.gz"
+          "respnet/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data.csv.gz",
+          "nhsn_hospital_capacity/standard/data_age.csv.gz"
         ]
       },
       "rsv_ed_visits_by_county.parquet": {

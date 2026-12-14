@@ -1,0 +1,315 @@
+{
+  "calcat_rt": {
+    "id": "calcat_rt",
+    "short_name": "CalCAT R-effective",
+    "long_name": "Effective reproduction number (R-effective) from CalCAT",
+    "category": "respiratory",
+    "short_description": "Estimated effective reproduction number, by model.",
+    "long_description": "Estimated effective reproduction number (R-effective) for the day, from the model named in the model column. Values above 1 mean spread is increasing and values below 1 mean it is decreasing. Each weekly release re-estimates about the last 80 days, and the most recent estimate is kept for each day.",
+    "statement": "In {location}, the estimated R-effective was {value}.",
+    "measure_type": "Rate",
+    "unit": "Reproduction number",
+    "time_resolution": "Day",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ],
+    "citations": []
+  },
+  "projection_flag": {
+    "id": "projection_flag",
+    "short_name": "Projected value",
+    "long_name": "R-effective value dated after its archive date",
+    "category": "respiratory",
+    "short_description": "1 if the day is after the archive date of the estimate, 0 otherwise.",
+    "long_description": "Some models publish R-effective for days after the date the estimate was archived. Those rows are marked 1. All other rows are 0.",
+    "measure_type": "category",
+    "unit": "",
+    "time_resolution": "Day",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "archive_date": {
+    "id": "archive_date",
+    "short_name": "Archive date",
+    "long_name": "Date the estimate was archived by CDPH",
+    "category": "respiratory",
+    "short_description": "Date CDPH captured the model estimate.",
+    "long_description": "Date CDPH captured the model estimate shown in the row. It is the most recent archive date available for the day.",
+    "measure_type": "identifier",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "forecast_issued": {
+    "id": "forecast_issued",
+    "short_name": "Forecast date",
+    "long_name": "Date the forecast was archived by CDPH",
+    "category": "respiratory",
+    "short_description": "Date CDPH captured the forecast.",
+    "long_description": "Date CDPH captured the forecast shown in the row. Where the measures on a row were captured a day or two apart, this is the later date. In rows with forecast_lead 0 it is on or after the date in the time column.",
+    "measure_type": "identifier",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "forecast_lead": {
+    "id": "forecast_lead",
+    "short_name": "Forecast lead",
+    "long_name": "Weeks before the date that the forecast was made",
+    "category": "respiratory",
+    "short_description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
+    "long_description": "How many weeks before the date in the time column the forecast was captured. -1 is 1 to 7 days before, -2 is 8 to 14 days, and so on to -5 at 29 to 35 days. If CDPH captured more than one forecast in that week, the earliest is kept. 0 marks the last value captured on or after the date, which is the model's figure once the date had passed. CDPH does not forecast further ahead than five weeks.",
+    "measure_type": "category",
+    "unit": "Weeks",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "model": {
+    "id": "model",
+    "short_name": "Model",
+    "long_name": "Model or modeling group",
+    "category": "respiratory",
+    "short_description": "Name of the model or the affiliation of the modeler.",
+    "long_description": "Name of the model or the affiliation of the modeler, as published. Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza. In data_variants.csv.gz, Observed marks proportions estimated from the Integrated Genomic Epidemiology Dataset.",
+    "measure_type": "category",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "virus": {
+    "id": "virus",
+    "short_name": "Virus",
+    "long_name": "Disease the estimate is for",
+    "category": "respiratory",
+    "short_description": "Either covid or influenza.",
+    "long_description": "Disease the estimate is for. R-effective is published for COVID-19 only. Hospital forecasts are published for COVID-19 and influenza.",
+    "measure_type": "category",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "variant": {
+    "id": "variant",
+    "short_name": "Variant",
+    "long_name": "COVID-19 variant",
+    "category": "respiratory",
+    "short_description": "Name of the COVID-19 variant, as published.",
+    "long_description": "Name of the COVID-19 variant, as published by CDPH. The variants listed change from week to week.",
+    "measure_type": "category",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "geography_name": {
+    "id": "geography_name",
+    "short_name": "Region name",
+    "long_name": "CDPH name of the public health region",
+    "category": "respiratory",
+    "short_description": "CDPH's name for the public health region.",
+    "long_description": "CDPH's name for the public health region in data_forecast_substate.csv.gz. The geography column in that file is not a FIPS code.",
+    "measure_type": "category",
+    "unit": "",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "state_fips": {
+    "id": "state_fips",
+    "short_name": "State FIPS",
+    "long_name": "FIPS code of the state containing the region",
+    "category": "respiratory",
+    "short_description": "FIPS code of California.",
+    "long_description": "Two-digit FIPS code of the state that contains the public health region. Always 06.",
+    "measure_type": "identifier",
+    "unit": "FIPS code",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ]
+  },
+  "calcat_hosp_admissions{variant}": {
+    "id": "calcat_hosp_admissions{variant}",
+    "short_name": "CalCAT hospital admissions forecast{variant.label}",
+    "long_name": "Forecast weekly hospital admissions{variant.label}",
+    "category": "respiratory",
+    "short_description": "{variant.lead} the forecast number of hospital admissions in the week.",
+    "long_description": "{variant.lead} the forecast number of hospital admissions in the week, from the model named in the model column. This is a weekly total of new admissions. Weeks end on the Saturday in the time column. The disease is given in the virus column.",
+    "statement": "In {location}, {variant.stmt}the forecast number of hospital admissions in the week was {value}.",
+    "measure_type": "Count",
+    "unit": "Admissions",
+    "time_resolution": "Week",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ],
+    "citations": [],
+    "variants": {
+      "blank": {
+        "label": "",
+        "lead": "Point estimate of",
+        "stmt": ""
+      },
+      "_lcl": {
+        "label": " (lower bound)",
+        "lead": "2.5th percentile of",
+        "stmt": "the 2.5th percentile of "
+      },
+      "_ucl": {
+        "label": " (upper bound)",
+        "lead": "97.5th percentile of",
+        "stmt": "the 97.5th percentile of "
+      }
+    }
+  },
+  "calcat_{category}{variant}": {
+    "id": "calcat_{category}{variant}",
+    "short_name": "CalCAT {category.short_name}{variant.label}",
+    "long_name": "{category.long_name}{variant.label}",
+    "category": "respiratory",
+    "short_description": "{variant.lead} {category.what}.",
+    "long_description": "{variant.lead} {category.what}, from the model named in the model column. {category.note}",
+    "statement": "In {location}, {variant.stmt}{category.what} was {value}.",
+    "measure_type": "Count",
+    "unit": "Patients",
+    "time_resolution": "Day",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ],
+    "citations": [],
+    "categories": {
+      "hosp_census": {
+        "short_name": "hospital census forecast",
+        "long_name": "Forecast daily hospital census",
+        "what": "the forecast number of patients in hospital on the day",
+        "note": "The value is a level for the single day in the time column, not a total over a period. Current California and region forecasts are given for Wednesdays. The disease is given in the virus column."
+      },
+      "icu_census": {
+        "short_name": "ICU census forecast",
+        "long_name": "Forecast daily ICU census",
+        "what": "the forecast number of patients in intensive care on the day",
+        "note": "The value is a level for the single day in the time column, not a total over a period. The disease is given in the virus column."
+      }
+    },
+    "variants": {
+      "blank": {
+        "label": "",
+        "lead": "Point estimate of",
+        "stmt": ""
+      },
+      "_lcl": {
+        "label": " (lower bound)",
+        "lead": "2.5th percentile of",
+        "stmt": "the 2.5th percentile of "
+      },
+      "_ucl": {
+        "label": " (upper bound)",
+        "lead": "97.5th percentile of",
+        "stmt": "the 97.5th percentile of "
+      }
+    }
+  },
+  "calcat_variant_proportion{variant}": {
+    "id": "calcat_variant_proportion{variant}",
+    "short_name": "CalCAT variant proportion{variant.label}",
+    "long_name": "Proportion of the COVID-19 variant{variant.label}",
+    "category": "respiratory",
+    "short_description": "{variant.lead} the proportion of the variant among circulating COVID-19 variants on the day.",
+    "long_description": "{variant.lead} the proportion of the variant among circulating COVID-19 variants on the day, from the model named in the model column. Proportions run from 0 to 1. Observed proportions are weekly and model proportions are daily. The most recent estimate is kept for each day.",
+    "statement": "In {location}, {variant.stmt}the proportion of the variant among circulating COVID-19 variants on the day was {value}.",
+    "measure_type": "Prevalence",
+    "unit": "Proportion",
+    "time_resolution": "Day",
+    "sources": [
+      {
+        "id": "calcat"
+      }
+    ],
+    "citations": [],
+    "variants": {
+      "blank": {
+        "label": "",
+        "lead": "Point estimate of",
+        "stmt": ""
+      },
+      "_lcl": {
+        "label": " (lower bound)",
+        "lead": "2.5th percentile of",
+        "stmt": "the 2.5th percentile of "
+      },
+      "_ucl": {
+        "label": " (upper bound)",
+        "lead": "97.5th percentile of",
+        "stmt": "the 97.5th percentile of "
+      }
+    }
+  },
+  "_sources": {
+    "calcat": {
+      "name": "CDPH CalCAT Modeling Nowcasts and Forecasts",
+      "url": "https://calcat.cdph.ca.gov",
+      "organization": "California Department of Public Health",
+      "organization_url": "https://www.cdph.ca.gov",
+      "location": "California Health and Human Services Open Data Portal",
+      "location_url": "https://data.chhs.ca.gov/dataset/calcat",
+      "description": "CalCAT is the California Department of Public Health's modeling site. This dataset holds the model results shown there, updated weekly, in three parts. The first is the effective reproduction number (R-effective) for COVID-19 from several models and their ensemble, by day, for California and its counties, from 2020. The second is forecasts of hospital admissions, hospital census and ICU census for COVID-19 and influenza, for California, its six public health regions and its counties, from 2024. Each date has the forecasts made one to five weeks before it and the last value published once the date had passed. Current forecasts reach about three weeks ahead, and Santa Cruz is the only county in them. The third is the proportions of COVID-19 variants in California, both observed in the Integrated Genomic Epidemiology Dataset and estimated by models, from 2022. Hospital admissions are weekly totals for weeks ending on Saturday. All other values are for a single day. These are model estimates, and they are revised from week to week. Data through 2024 come from CDPH's historical archives. Later data begin with the release of November 27, 2026, because the portal's live tables hold only the most recent release. Nothing is available between January 2025 and August 2026. Hospital forecasts from 2020 to 2023 are not in the standard files.",
+      "restrictions": "Use of this data is subject to the CHHS Terms of Use (https://data.chhs.ca.gov/pages/terms) and any copyright and proprietary notices incorporated in or accompanying the individual files.",
+      "date_accessed": 2026
+    }
+  },
+  "_catalog": {
+    "summary": "CalCAT publishes California's weekly model estimates of how fast COVID-19 is spreading, forecasts of COVID-19 and flu hospitalizations, and the mix of COVID-19 variants.",
+    "search_terms": [
+      "Respiratory",
+      "covid",
+      "flu",
+      "forecast",
+      "variants"
+    ],
+    "bucket": [
+      "Infectious disease"
+    ],
+    "files": {
+      "data_rt.csv.gz": "Daily COVID-19 R-effective by model, California and counties",
+      "data_forecast.csv.gz": "Hospital forecasts by virus, model and forecast lead, California and counties",
+      "data_forecast_substate.csv.gz": "Hospital forecasts by virus, model and forecast lead for California's six public health regions (non-FIPS)",
+      "data_variants.csv.gz": "COVID-19 variant proportions by variant and model, California"
+    }
+  }
+}

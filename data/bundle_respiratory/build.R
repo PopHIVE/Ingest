@@ -73,14 +73,21 @@ lab_pos <- vroom::vroom('../nssp/standard/data_lab.csv.gz', show_col_types = FAL
 # CDC NHSN weekly hospital admissions, read from CDC's own file. COVID-19 runs
 # from 2020. Flu and RSV start with the week ending 2024-11-09, the first full
 # week after reporting became mandatory again (it was voluntary from May to
-# October 2024), which is also where this series has always started here
+# October 2024), which is also where this series has always started here.
+# nhsn_adm_rate_* is CDC's own rate per 100,000 population, not computed here.
+NHSN_MANDATORY_START <- as.Date('2024-11-09')
+nhsn_cutoff <- function(d) {
+  mutate(d, across(c(starts_with('nhsn_adm_flu'), starts_with('nhsn_adm_rsv'),
+                     starts_with('nhsn_adm_rate_flu'), starts_with('nhsn_adm_rate_rsv')),
+                   ~ if_else(time < NHSN_MANDATORY_START, NA_real_, as.numeric(.x))))
+}
 nhsn_adm <- vroom::vroom('../nhsn_hospital_capacity/standard/data.csv.gz', show_col_types = FALSE,
                          col_types = vroom::cols(geography = "c", time = "D"),
-                         col_select = c(geography, time, nhsn_adm_covid, nhsn_adm_flu, nhsn_adm_rsv)) %>%
+                         col_select = c(geography, time, nhsn_adm_covid, nhsn_adm_flu, nhsn_adm_rsv,
+                                        nhsn_adm_rate_covid, nhsn_adm_rate_flu, nhsn_adm_rate_rsv)) %>%
   filter(as.character(time) > start_time) %>%
-  mutate(across(c(nhsn_adm_covid, nhsn_adm_flu, nhsn_adm_rsv), as.numeric),
-         across(c(nhsn_adm_flu, nhsn_adm_rsv),
-                ~ if_else(time < as.Date('2024-11-09'), NA_real_, .x)))
+  mutate(across(starts_with('nhsn_adm_'), as.numeric)) %>%
+  nhsn_cutoff()
 
 data <- c(data, list(kinsa_daily,
                      lab_pos %>% dplyr::select(geography, time, starts_with('lab_percent_pos_')),
@@ -152,6 +159,7 @@ suppressed_covid <- combined %>%
   rename(date = time) 
 
 LAB_SOURCE <- 'CDC NSSP Commercial Laboratory'
+NHSN_RATE_SOURCE <- 'CDC NHSN (per 100,000)'
 
 # Lab suppression flags (1 where percent positive was suppressed, <10 tests/positives)
 lab_suppressed <- function(v) {
@@ -167,16 +175,17 @@ suppressed_covid <- bind_rows(suppressed_covid, lab_suppressed('covid'))
 
 overall_trends %>%
   filter(grepl('rsv',variable) & !is.na(value)) %>%
-  filter(variable %in% c('epic_pct_rsv', 'gtrends_rsv_adjusted','percent_visits_rsv', 'rate_rsv','wastewater_rsv','nhsn_adm_rsv','lab_percent_pos_rsv' )) %>%
+  filter(variable %in% c('epic_pct_rsv', 'gtrends_rsv_adjusted','percent_visits_rsv', 'rate_rsv','wastewater_rsv','nhsn_adm_rsv','nhsn_adm_rate_rsv','lab_percent_pos_rsv' )) %>%
   mutate( source = if_else(variable=='epic_pct_rsv', 'Epic Cosmos, ED',
                     if_else(variable=='gtrends_rsv_adjusted', 'Google Health Trends',
                             if_else(variable=='percent_visits_rsv', 'CDC NSSP',
                                     if_else(variable=='rate_rsv', 'CDC RespNET',
                                             if_else(variable=='wastewater_rsv', 'CDC NWSS',
                                                     if_else(variable=='nhsn_adm_rsv', 'CDC NHSN',
+                                                            if_else(variable=='nhsn_adm_rate_rsv', NHSN_RATE_SOURCE,
                                                             if_else(variable=='lab_percent_pos_rsv', LAB_SOURCE,
                                                                                                                                                                   NA_character_
-                    )))))))
+                    ))))))))
           ) %>%
   left_join(suppressed_rsv, by=c('fips','date','source')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag), 0, suppressed_flag)) %>%
@@ -189,19 +198,20 @@ overall_trends %>%
 
 overall_trends %>% 
   filter(grepl('flu',variable) & !is.na(value)) %>%
-  filter(variable %in% c('epic_pct_flu', 'percent_visits_flu', 'rate_flu','wastewater_flua','nhsn_adm_flu' ,'delphi_hospital_flu_smooth','delphi_fluview_wili','kinsa_cough_cold_flu','lab_percent_pos_flu')) %>%
+  filter(variable %in% c('epic_pct_flu', 'percent_visits_flu', 'rate_flu','wastewater_flua','nhsn_adm_flu','nhsn_adm_rate_flu','delphi_hospital_flu_smooth','delphi_fluview_wili','kinsa_cough_cold_flu','lab_percent_pos_flu')) %>%
   mutate( source = if_else(variable=='epic_pct_flu', 'Epic Cosmos, ED',
                                    if_else(variable=='percent_visits_flu', 'CDC NSSP',
                                            if_else(variable=='rate_flu', 'CDC RespNET',
                                                    if_else(variable=='delphi_hospital_flu_smooth', 'Delphi Hospital Claims',
                                                        if_else(variable=='wastewater_flua', 'CDC NWSS',
                                                              if_else(variable=='nhsn_adm_flu', 'CDC NHSN',
+                                                             if_else(variable=='nhsn_adm_rate_flu', NHSN_RATE_SOURCE,
                                                                    if_else(variable=='delphi_fluview_wili', 'CDC ILINet',
                                                                          if_else(variable=='kinsa_cough_cold_flu', 'Kinsa',
                                                                            if_else(variable=='lab_percent_pos_flu', LAB_SOURCE,
                                                            NA_character_
 
-                                                   )))))))))
+                                                   ))))))))))
   ) %>%
   left_join(suppressed_flu, by=c('fips','date','source')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag), 0, suppressed_flag)) %>%
@@ -214,19 +224,20 @@ overall_trends %>%
 
 overall_trends %>% 
   filter(grepl('covid',variable) & !is.na(value)) %>%
-  filter(variable %in% c('epic_pct_covid', 'percent_visits_covid', 'rate_covid','wastewater_covid','nhsn_adm_covid','delphi_hospital_covid_smooth','delphi_doc_covid_smooth','lab_percent_pos_covid' )) %>%
+  filter(variable %in% c('epic_pct_covid', 'percent_visits_covid', 'rate_covid','wastewater_covid','nhsn_adm_covid','nhsn_adm_rate_covid','delphi_hospital_covid_smooth','delphi_doc_covid_smooth','lab_percent_pos_covid' )) %>%
   mutate( source = if_else(variable=='epic_pct_covid', 'Epic Cosmos, ED',
                                    if_else(variable=='percent_visits_covid', 'CDC NSSP',
                                            if_else(variable=='rate_covid', 'CDC RespNET',
                                                    if_else(variable=='wastewater_covid', 'CDC NWSS',
-                                                           if_else(variable=='nhsn_adm_covid', 'CDC NHSN', 
-                                                                   if_else(variable=='delphi_hospital_covid_smooth', 'Delphi Hospital Claims', 
+                                                           if_else(variable=='nhsn_adm_covid', 'CDC NHSN',
+                                                           if_else(variable=='nhsn_adm_rate_covid', NHSN_RATE_SOURCE,
+                                                                   if_else(variable=='delphi_hospital_covid_smooth', 'Delphi Hospital Claims',
                                                                            if_else(variable=='delphi_doc_covid_smooth', 'Delphi Doctor Claims' ,
                                                                              if_else(variable=='lab_percent_pos_covid', LAB_SOURCE,
 
                                                            NA_character_
 
-                                                   ))))))))
+                                                   )))))))))
   ) %>%
   left_join(suppressed_covid, by=c('fips','date','source')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag), 0, suppressed_flag)) %>%
@@ -419,9 +430,23 @@ data_age <- lapply(bundle_files_age, function(file) {
   d[!is.na(d$time) & as.character(d$time) > start_time, ]
 })
 
+# NHSN admissions per 100,000 by age, with the all-ages rate as "Total". NHSN's
+# age bands are its own (0-4, 65-74, 75+ rather than RESP-NET's <1, 1-4, 65+);
+# "Unknown" age has no rate and is dropped.
+nhsn_age <- vroom::vroom('../nhsn_hospital_capacity/standard/data_age.csv.gz', show_col_types = FALSE,
+                         col_types = vroom::cols(geography = "c", time = "D", age = "c"),
+                         col_select = c(geography, time, age, starts_with('nhsn_adm_rate_'))) %>%
+  filter(age != 'Unknown') %>%
+  mutate(age = paste(age, 'Years')) %>%
+  bind_rows(nhsn_adm %>%
+              dplyr::select(geography, time, starts_with('nhsn_adm_rate_')) %>%
+              mutate(age = 'Total')) %>%
+  filter(as.character(time) > start_time) %>%
+  nhsn_cutoff()
+
 combined_age <- Reduce(
   function(a, b) merge(a, b, by = c("geography", "time", "age"), all = TRUE),
-  data_age
+  c(data_age, list(nhsn_age))
 )
 
 #colnames(combined_age) <- sub("n_", "epic_", colnames(combined_age), fixed = TRUE)
@@ -432,13 +457,19 @@ trends_age <- combined_age %>%
   rename(fips= geography) %>%
   left_join(state_name_lookup, by = c("fips" = "geography")) %>%
   mutate(geography = if_else(fips == '00', 'United States', geography_name)) %>%
+  # NHSN reports territories (e.g. 60, 66) that have no name in all_fips
+  filter(!is.na(geography)) %>%
   dplyr::select(-geography_name) %>%
   dplyr::select(geography, time, age, fips, starts_with('epic_pct'),
-                starts_with('rate')) %>%
+                starts_with('rate'), starts_with('nhsn_adm_rate_')) %>%
   reshape2::melt(., id.vars = c('geography', 'time','fips', 'age'))  %>%
   rename(date = time) %>%
-  mutate( source = if_else(grepl('epic', variable), 'Epic Cosmos (ED)', 'CDC RSV-NET (Hospitalization)'
-                      )
+  # each rate_* column comes from its own RESP-NET network
+  mutate( source = case_when(grepl('epic', variable) ~ 'Epic Cosmos (ED)',
+                             variable == 'rate_rsv' ~ 'CDC RSV-NET (Hospitalization)',
+                             variable == 'rate_flu' ~ 'CDC FluSurv-NET (Hospitalization)',
+                             variable == 'rate_covid' ~ 'CDC COVID-NET (Hospitalization)',
+                             grepl('^nhsn_adm_rate_', variable) ~ NHSN_RATE_SOURCE)
           ) %>%
   filter(!is.na(value) & !is.na(age)) %>%
   mutate( value = as.numeric(value),
@@ -492,7 +523,7 @@ suppressed_covid_age <- combined_age %>%
 
 trends_age %>% 
   ungroup() %>%
-  filter(variable %in% c('epic_pct_rsv','rate_rsv') & !is.na(value)) %>%
+  filter(variable %in% c('epic_pct_rsv','rate_rsv','nhsn_adm_rate_rsv') & !is.na(value)) %>%
   left_join(suppressed_rsv_age, by=c('fips','date','age','variable')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag),0,suppressed_flag)) %>%
   dplyr::select(-variable, -fips) %>%
@@ -500,7 +531,7 @@ trends_age %>%
 
 trends_age %>% 
   ungroup() %>%
-  filter(variable %in% c('epic_pct_flu', 'rate_flu') & !is.na(value)) %>%
+  filter(variable %in% c('epic_pct_flu', 'rate_flu', 'nhsn_adm_rate_flu') & !is.na(value)) %>%
   left_join(suppressed_flu_age, by=c('fips','date','age','variable')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag),0,suppressed_flag)) %>%
   dplyr::select(-variable, -fips) %>%
@@ -508,7 +539,7 @@ trends_age %>%
 
 trends_age %>% 
   ungroup() %>%
-  filter(variable %in% c('epic_pct_covid','rate_covid') & !is.na(value)) %>%
+  filter(variable %in% c('epic_pct_covid','rate_covid','nhsn_adm_rate_covid') & !is.na(value)) %>%
   left_join(suppressed_covid_age, by=c('fips','date','age','variable')) %>%
   mutate(suppressed_flag = if_else(is.na(suppressed_flag),0,suppressed_flag)) %>%
   dplyr::select(-variable, -fips) %>%
