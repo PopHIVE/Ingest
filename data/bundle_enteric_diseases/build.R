@@ -13,7 +13,8 @@
 #   3. resistance_by_pattern.parquet - NARMS multi-drug resistance patterns,
 #                                       human clinical isolates only
 #   4. epic_diarrhea.parquet         - Epic Cosmos weekly all-cause diarrhea
-#                                       encounters, long format, by age
+#                                       and rotavirus encounters, long format,
+#                                       by age
 #   5. epic_health_alerts.parquet     - Epic Research weekly health-alert case
 #                                       rates by state/county and condition
 # =============================================================================
@@ -199,7 +200,8 @@ arrow::write_parquet(
 message(sprintf("Wrote %d rows to dist/resistance_by_pattern.parquet", nrow(resistance_by_pattern)))
 
 # -----------------------------------------------------------------------------
-# 3. Epic Cosmos: weekly all-cause diarrhea encounters, by state and age
+# 3. Epic Cosmos: weekly all-cause diarrhea and rotavirus (A08.0) ED
+#    encounters, by state and age. Rotavirus is a subset of ED diarrhea.
 #    Kept in a separate dist file from enteric_diseases.parquet because it is
 #    age-stratified. Only data_weekly.csv.gz is bundled; the cyclospora lab
 #    testing file (weekly_tests.csv.gz) is not included.
@@ -211,7 +213,9 @@ epic_flag_map <- c(
   epic_n_ed_diarrhea             = "epic_suppressed_flag_ed_diarrhea",
   epic_n_ed_encounters_weekly    = "epic_suppressed_flag_ed_encounters_weekly",
   epic_pct_ed_diarrhea           = "epic_suppressed_flag_pct_ed_diarrhea",
-  epic_n_all_diarrhea            = "epic_suppressed_flag_all_diarrhea",
+  epic_n_ed_rotavirus            = "epic_suppressed_flag_ed_rotavirus",
+  epic_pct_ed_rotavirus          = "epic_suppressed_flag_pct_ed_rotavirus",
+  epic_n_all_diarrhea           = "epic_suppressed_flag_all_diarrhea",
   epic_n_encounters_total_weekly = "epic_suppressed_flag_encounters_total_weekly",
   epic_pct_all_diarrhea          = "epic_suppressed_flag_pct_all_diarrhea"
 )
@@ -228,6 +232,10 @@ epic_wide <- vroom::vroom(
   mutate(
     epic_suppressed_flag_pct_ed_diarrhea = pmax(
       epic_suppressed_flag_ed_diarrhea,
+      epic_suppressed_flag_ed_encounters_weekly
+    ),
+    epic_suppressed_flag_pct_ed_rotavirus = pmax(
+      epic_suppressed_flag_ed_rotavirus,
       epic_suppressed_flag_ed_encounters_weekly
     ),
     epic_suppressed_flag_pct_all_diarrhea = pmax(
