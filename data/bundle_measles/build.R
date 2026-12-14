@@ -124,6 +124,26 @@ wastewater_state <- wastewater_measles %>%
 # -----------------------------------------------------------------------------
 # 4b. Vaccine exemptions (state-level, annual)
 # -----------------------------------------------------------------------------
+# vaccine_exemption_rate is the total (medical plus non-medical) and is only given
+# where the source reports both parts. The two parts are also kept as their own
+# sources, so places that report only one of them keep that series.
+exemption_sources <- function(df) {
+  df %>%
+    mutate(
+      vaccine_exemption_rate = exemption_rate_mmr_med + exemption_rate_mmr_nonmed
+    ) %>%
+    rename(
+      vaccine_exemption_rate_medical = exemption_rate_mmr_med,
+      vaccine_exemption_rate_nonmedical = exemption_rate_mmr_nonmed
+    ) %>%
+    pivot_longer(
+      c(vaccine_exemption_rate, vaccine_exemption_rate_medical, vaccine_exemption_rate_nonmedical),
+      names_to = "source",
+      values_to = "value"
+    ) %>%
+    filter(!is.na(value))
+}
+
 exemptions_state <- vaccine_exemptions %>%
   filter(geography %in% valid_state_fips) %>%
   mutate(
@@ -133,12 +153,10 @@ exemptions_state <- vaccine_exemptions %>%
   ) %>%
   left_join(state_fips_lookup, by = c("geography" = "fips")) %>%
   mutate(
-    exemption_rate_mmr = exemption_rate_mmr_med + exemption_rate_mmr_nonmed,
     geography = if_else(geography == "00", "United States", state_name)
   ) %>%
-  select(geography, date, year, week, value = exemption_rate_mmr) %>%
-  filter(!is.na(value)) %>%
-  mutate(source = "vaccine_exemption_rate")
+  exemption_sources() %>%
+  select(geography, date, year, week, source, value)
 
 # -----------------------------------------------------------------------------
 # 4c. JHU measles cases (state-level, weekly)
@@ -280,13 +298,10 @@ exemptions_county <- vaccine_exemptions_county %>%
   mutate(
     date = as.Date(time, format = "%m-%d-%Y"),
     year = year(date),
-    week = NA_integer_,
-    #exemption_rate_mmr_med = if_else(is.na(exemption_rate_mmr_med), 0, exemption_rate_mmr_med),
-    #exemption_rate_mmr_nonmed =  exemption_rate_mmr_nonmed
+    week = NA_integer_
   ) %>%
-  select(geography, is_state_estimate, date, year,  value = exemption_rate_mmr_nonmed) %>%
-  filter(!is.na(value)) %>%
-  mutate(source = "vaccine_exemption_rate")
+  exemption_sources() %>%
+  select(geography, is_state_estimate, date, year, week, source, value)
 
 # -----------------------------------------------------------------------------
 # 6d. Washington Post county vaccination rates (annual)
