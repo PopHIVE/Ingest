@@ -103,7 +103,7 @@ for (term in terms) {
             season = if_else(month>=7 & month <=10,1,0),
             gtrends_rsv_adjusted = gtrends_rsv - season*(4.41-1.69)*gtrends_rsv_vaccine - (1-season)*3.41*gtrends_rsv_vaccine,  #2.655 based on the regression below
             gtrends_rsv_adjusted = if_else(gtrends_rsv_adjusted<0,0,gtrends_rsv_adjusted),
-            gtrends_rsv_adjusted = gtrends_rsv_adjusted / max(gtrends_rsv_adjusted, na.rm=T)
+            gtrends_rsv_adjusted = gtrends_rsv_adjusted / max(gtrends_rsv_adjusted, na.rm=T) * 100
     ) %>%
     mutate(across(
       c(gtrends_rsv_vaccine,
