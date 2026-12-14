@@ -64,7 +64,7 @@ arrow::write_parquet(vax_compare, "dist/state_compare.parquet")
 
 #compare nis and vaxview by year
 vaxview2 <- vroom::vroom('../schoolvaxview/standard/data.csv.gz') %>%
-  filter(value!='NReq') %>%
+  filter(!is.na(value)) %>%
   mutate(age = '5 years',
          vaccine = if_else(vax== 'polio', 'Polio',
                            if_else(vax== 'dtap', 'DTaP',
