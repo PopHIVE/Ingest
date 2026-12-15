@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T22:36:08Z",
+  "generated": "2026-12-15T16:16:32Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -4472,6 +4472,8 @@
               "levels": {
                 "epic_n_ed_diarrhea": {},
                 "epic_pct_ed_diarrhea": {},
+                "epic_n_ed_rotavirus": {},
+                "epic_pct_ed_rotavirus": {},
                 "epic_n_ed_encounters_weekly": {},
                 "epic_n_all_diarrhea": {},
                 "epic_pct_all_diarrhea": {},
@@ -4481,7 +4483,7 @@
             {
               "name": "value",
               "short_name": "Value",
-              "description": "Value for the Epic Cosmos measure identified by the measure column: weekly encounter counts, or the percentage of encounters attributable to all-cause diarrhea.",
+              "description": "Value for the Epic Cosmos measure identified by the measure column: weekly encounter counts, or the percentage of encounters attributable to all-cause diarrhea or rotavirus.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -9999,6 +10001,11 @@
                   "measure_type": "count",
                   "unit": "hospitalizations"
                 },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_covid",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people"
+                },
                 "Delphi Hospital Claims": {
                   "source_id": "delphi_hospital_covid_smooth",
                   "measure_type": "percent",
@@ -10062,10 +10069,16 @@
                   "measure_type": "percent",
                   "unit": "%"
                 },
-                "CDC RSV-NET (Hospitalization)": {
+                "CDC COVID-NET (Hospitalization)": {
                   "source_id": "rate_covid",
                   "measure_type": "Incidence",
                   "unit": "Cases per 100,000 people"
+                },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_covid",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people",
+                  "short_description": "New hospital admissions with confirmed COVID-19 per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages."
                 }
               }
             },
@@ -10320,6 +10333,11 @@
                   "measure_type": "count",
                   "unit": "hospitalizations"
                 },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_flu",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people"
+                },
                 "Delphi Hospital Claims": {
                   "source_id": "delphi_hospital_flu_smooth",
                   "measure_type": "percent",
@@ -10388,10 +10406,16 @@
                   "measure_type": "percent",
                   "unit": "%"
                 },
-                "CDC RSV-NET (Hospitalization)": {
+                "CDC FluSurv-NET (Hospitalization)": {
                   "source_id": "rate_flu",
                   "measure_type": "Incidence",
                   "unit": "Cases per 100,000 people"
+                },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_flu",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people",
+                  "short_description": "New hospital admissions with confirmed influenza per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages."
                 }
               }
             },
@@ -11135,6 +11159,11 @@
                   "source_id": "nhsn_adm_rsv",
                   "measure_type": "count",
                   "unit": "hospitalizations"
+                },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_rsv",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people"
                 }
               }
             },
@@ -11365,6 +11394,12 @@
                   "source_id": "rate_rsv",
                   "measure_type": "Incidence",
                   "unit": "Cases per 100,000 people"
+                },
+                "CDC NHSN (per 100,000)": {
+                  "source_id": "nhsn_adm_rate_rsv",
+                  "measure_type": "Rate",
+                  "unit": "Admissions per 100,000 people",
+                  "short_description": "New hospital admissions with confirmed RSV per 100,000 people in the age group, from CDC NHSN. Age bands are NHSN's own; Total is all ages."
                 }
               }
             },
@@ -33063,6 +33098,13 @@
               "unit": "encounters"
             },
             {
+              "name": "epic_n_ed_rotavirus",
+              "short_name": "Rotavirus ED Encounters (Weekly)",
+              "description": "Number of ED encounters with a rotaviral enteritis diagnosis, weekly.",
+              "measure_type": "Count",
+              "unit": "encounters"
+            },
+            {
               "name": "epic_n_ed_encounters_weekly",
               "short_name": "All-Cause ED Encounters (Weekly)",
               "description": "Total number of weekly emergency department encounters for any cause.",
@@ -33084,6 +33126,13 @@
               "unit": "%"
             },
             {
+              "name": "epic_pct_ed_rotavirus",
+              "short_name": "Rotavirus ED Encounters (%, Weekly)",
+              "description": "Percentage of ED encounters with a rotaviral enteritis diagnosis, weekly.",
+              "measure_type": "Percent",
+              "unit": "%"
+            },
+            {
               "name": "epic_suppressed_flag_ed_diarrhea",
               "short_name": "Diarrhea Count Suppressed? (Weekly)",
               "description": "Binary indicator: 1 if the weekly diarrhea ED encounter count was suppressed, 0 otherwise.",
@@ -33094,6 +33143,13 @@
               "name": "epic_suppressed_flag_ed_vomiting",
               "short_name": "Nausea and Vomiting Count Suppressed? (Weekly)",
               "description": "Binary indicator: 1 if the weekly nausea and vomiting ED encounter count was suppressed, 0 otherwise.",
+              "measure_type": "binary",
+              "unit": ""
+            },
+            {
+              "name": "epic_suppressed_flag_ed_rotavirus",
+              "short_name": "Rotavirus Count Suppressed? (Weekly)",
+              "description": "Binary indicator: 1 if the weekly rotavirus ED encounter count was suppressed, 0 otherwise.",
               "measure_type": "binary",
               "unit": ""
             },
@@ -46236,6 +46292,13 @@
               "description": "Whether the county met herd immunity thresholds after the pandemic.",
               "measure_type": "categorical",
               "unit": "binary"
+            },
+            {
+              "name": "wapo_county_vax_rate_label",
+              "short_name": "County vaccination rate label",
+              "description": "The rate as reported (for example '>95%') when the source gives only a bound.",
+              "measure_type": "categorical",
+              "unit": "text"
             }
           ]
         },
