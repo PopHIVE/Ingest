@@ -1703,6 +1703,19 @@ resolve_sheet <- function(path, pattern) {
   matched[1]
 }
 
+#' Read a NARMS workbook sheet with every column as text
+#' readxl guesses a column's type from its first 1,000 rows, so a column that
+#' starts blank is read as logical and its later values are lost. Antimicrobial
+#' code columns are upper-cased because three workbooks spell the streptomycin
+#' concentration column "Str".
+read_narms_sheet <- function(path, pattern, codes = character()) {
+  d <- readxl::read_excel(path, sheet = resolve_sheet(path, pattern), col_types = "text")
+  is_code <- toupper(names(d)) %in% codes
+  names(d)[is_code] <- toupper(names(d)[is_code])
+  if (anyDuplicated(names(d))) stop("Duplicate column names in ", basename(path))
+  d
+}
+
 # =============================================================================
 # Source 3: NARMS Retail Meats Data (FDA/CVM)
 # Source: FDA NARMS Integrated Reports/Summaries
@@ -1807,10 +1820,7 @@ state_fips_lookup <- all_fips %>%
   filter(nchar(geography) == 2) %>%
   select(geography, state)
 
-retail_raw <- readxl::read_excel(
-  retail_raw_path,
-  sheet = resolve_sheet(retail_raw_path, "^Retail")
-)
+retail_raw <- read_narms_sheet(retail_raw_path, "^Retail", sir_codes)
 
 # MIC concentration columns (bare antibiotic codes, no suffix)
 mic_col_names <- sir_codes
@@ -1930,10 +1940,7 @@ state_fips_lookup <- all_fips %>%
   filter(nchar(geography) == 2) %>%
   select(geography, geography_name)
 
-animal_raw <- readxl::read_excel(
-  animal_path_raw_path,
-  sheet = resolve_sheet(animal_path_raw_path, "_data$")
-)
+animal_raw <- read_narms_sheet(animal_path_raw_path, "_data$")
 
 # Data is already in long format with one row per isolate/drug
 # Filter to interpretable results, exclude non-US (Canada)
@@ -2118,10 +2125,7 @@ antimicrobial_names <- c(
 #' Process a single food-animal Excel file into long format
 #' @param file_info list with raw, sheet, source_label, year_col
 process_food_animal_file <- function(file_info) {
-  raw <- readxl::read_excel(
-    file_info$raw,
-    sheet = resolve_sheet(file_info$raw, file_info$sheet_pattern)
-  )
+  raw <- read_narms_sheet(file_info$raw, file_info$sheet_pattern, sir_codes)
 
   # Standardise year column name
   if (file_info$year_col != "YEAR") {
