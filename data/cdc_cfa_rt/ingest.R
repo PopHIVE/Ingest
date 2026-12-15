@@ -24,17 +24,39 @@ process <- dcf::dcf_process_record()
 
 # --- 1. Download raw data ---
 # Query only the national and state rows; exporting the whole dataset would
-# download every HSA estimate ever published (>2 million rows). The $order
-# keeps the file byte-stable so the md5 used for change detection is too.
+# download every HSA estimate ever published (>2 million rows).
+#
+# The rows are sorted here, not with a Socrata $order: a server-side sort made
+# the query take ~40s, close to R's 60s download timeout, and the daily build
+# failed with "cannot open URL" when it ran over (December 2026). Sorting the
+# lines locally keeps the file byte-stable so the md5 used for change
+# detection is too.
 raw_file <- "raw/ahfs-x44r_state_national.csv.xz"
 tmp_file <- tempfile(fileext = ".csv")
 query_url <- paste0(
   "https://data.cdc.gov/resource/ahfs-x44r.csv",
   "?$where=estimate_level%20in(%27national%27,%27state%27)",
-  "&$order=origin_date,estimate_level,state_code,disease,target_date",
   "&$limit=1000000"
 )
-utils::download.file(query_url, tmp_file, mode = "wb", quiet = TRUE)
+old_timeout <- options(timeout = max(300, getOption("timeout")))
+for (attempt in 1:3) {
+  ok <- tryCatch({
+    utils::download.file(query_url, tmp_file, mode = "wb", quiet = TRUE)
+    TRUE
+  }, error = function(e) {
+    message("cdc_cfa_rt: download attempt ", attempt, " failed: ",
+            conditionMessage(e))
+    FALSE
+  })
+  if (ok) break
+  if (attempt == 3) stop("cdc_cfa_rt: could not download ", query_url)
+  Sys.sleep(30)
+}
+options(old_timeout)
+
+raw_lines <- readLines(tmp_file, encoding = "UTF-8", warn = FALSE)
+raw_lines <- c(raw_lines[1], sort(raw_lines[-1], method = "radix"))
+writeLines(raw_lines, tmp_file, useBytes = TRUE)
 raw_state <- list(hash = unname(tools::md5sum(tmp_file)))
 
 # Only process if data has changed

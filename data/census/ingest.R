@@ -134,6 +134,7 @@ if (!is.na(latest_pep_vintage) &&
   message("PEP latest vintage year: ", latest_pep_vintage)
   pep_dataset <- paste0(latest_pep_vintage, "/", PEP_ENDPOINT)
   safe_div <- function(num, denom) if_else(denom <= 0, NA_real_, num / denom)
+  PEP_ALL_AGES <- "0000"
 
   # Each vintage bundles several reference dates (April 2020 Census Day,
   # then a July estimate per year); keep only the most recent one.
@@ -144,8 +145,12 @@ if (!is.na(latest_pep_vintage) &&
       filter(MONTH == max(MONTH))
   }
 
-  # AGE "0" = all ages, matched on the returned string rather than passed
-  # as a query predicate (AGE="0" 404s as a predicate; AGE="0000" doesn't).
+  # AGE "0" = all ages. As a query predicate it must be spelled "0000"
+  # (AGE="0" 404s); the API still returns it as "0", so results are also
+  # filtered on AGE == "0". The all-ages fetches pass AGE = PEP_ALL_AGES:
+  # without it, the 2025 vintage's county-level SEX=2 query (every age and
+  # year, ~2.6M rows) fails server-side with "There was an error while
+  # running your query", which left `female` missing and broke the build.
   #
   # PEP's "charv" endpoint supports county, state, and national ("us:*")
   # geography natively -- the whole fetch is parameterized by region_str/
@@ -158,7 +163,8 @@ if (!is.na(latest_pep_vintage) &&
       tryCatch({
         censusapi::getCensus(
           name = pep_dataset, vars = c("POP", "AGE", "YEAR", "MONTH"),
-          region = region_str, POPGROUP = popgroup_code, key = api_key
+          region = region_str, POPGROUP = popgroup_code, AGE = PEP_ALL_AGES,
+          key = api_key
         ) %>%
           latest_period() %>%
           filter(AGE == "0") %>%
@@ -173,7 +179,8 @@ if (!is.na(latest_pep_vintage) &&
       tryCatch({
         censusapi::getCensus(
           name = pep_dataset, vars = c("POP", "AGE", "YEAR", "MONTH"),
-          region = region_str, POPGROUP = popgroup_code, HISP = "1", key = api_key
+          region = region_str, POPGROUP = popgroup_code, HISP = "1",
+          AGE = PEP_ALL_AGES, key = api_key
         ) %>%
           latest_period() %>%
           filter(AGE == "0") %>%
@@ -200,7 +207,8 @@ if (!is.na(latest_pep_vintage) &&
     pep_hispanic <- tryCatch({
       censusapi::getCensus(
         name = pep_dataset, vars = c("POP", "AGE", "YEAR", "MONTH"),
-        region = region_str, POPGROUP = "001", HISP = "2", key = api_key
+        region = region_str, POPGROUP = "001", HISP = "2",
+        AGE = PEP_ALL_AGES, key = api_key
       ) %>%
         latest_period() %>%
         filter(AGE == "0") %>%
@@ -232,7 +240,8 @@ if (!is.na(latest_pep_vintage) &&
     pep_female <- tryCatch({
       censusapi::getCensus(
         name = pep_dataset, vars = c("POP", "AGE", "YEAR", "MONTH"),
-        region = region_str, POPGROUP = "001", SEX = "2", key = api_key
+        region = region_str, POPGROUP = "001", SEX = "2",
+        AGE = PEP_ALL_AGES, key = api_key
       ) %>%
         latest_period() %>%
         filter(AGE == "0") %>%
@@ -242,8 +251,20 @@ if (!is.na(latest_pep_vintage) &&
       NULL
     })
 
-    pep_blocks <- Filter(Negate(is.null), c(pep_race, list(pep_hispanic, pep_age, pep_female)))
-    if (length(pep_blocks) == 0) return(NULL)
+    # Every block feeds a published measure. If one fetch failed, stop with a
+    # named error instead of writing a partial file (and recording the
+    # vintage, which would stop it from ever being retried).
+    pep_blocks <- c(pep_race, list(pep_hispanic, pep_age, pep_female))
+    pep_blocks <- Filter(function(b) !is.null(b) && nrow(b) > 0, pep_blocks)
+    have_cols <- unique(unlist(lapply(pep_blocks, names)))
+    need_cols <- c(names(PEP_RACE_ALONE), names(PEP_RACE_NOT_HISPANIC),
+                   "hispanic", "total", "age_65_plus", "age_18_plus", "female")
+    missing_cols <- setdiff(need_cols, have_cols)
+    if (length(missing_cols) > 0) {
+      stop("census PEP (", pep_dataset, ", region=", region_str,
+           "): no data returned for ", paste(missing_cols, collapse = ", "),
+           ". See the [WARN] messages above for the failed API call(s).")
+    }
 
     Reduce(function(a, b) left_join(a, b, by = join_cols), pep_blocks) %>%
       mutate(
