@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T16:16:32Z",
+  "generated": "2026-12-15T12:22:25Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -3040,6 +3040,14 @@
               "levels": {}
             },
             {
+              "name": "not_required_flag",
+              "short_name": "not_required_flag",
+              "description": "",
+              "measure_type": "",
+              "unit": "",
+              "levels": {}
+            },
+            {
               "name": "percent_surveyed",
               "short_name": "percent_surveyed",
               "description": "",
@@ -4019,7 +4027,7 @@
             {
               "name": "value",
               "short_name": "Value",
-              "description": "Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are proportions (0-1); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.",
+              "description": "Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are percentages (0-100); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.",
               "measure_type": "Mixed",
               "unit": "Varies by measure",
               "levels": {}
@@ -4257,7 +4265,7 @@
             {
               "name": "value",
               "short_name": "Value",
-              "description": "Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are proportions (0-1); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.",
+              "description": "Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are percentages (0-100); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.",
               "measure_type": "Mixed",
               "unit": "Varies by measure",
               "levels": {}
@@ -8983,8 +8991,40 @@
                 },
                 "vaccine_exemption_rate": {
                   "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate",
-                  "short_name": "MMR vaccine exemption rate",
-                  "long_name": "Kindergarten non-medical MMR Vaccine Exemption Rate (County)",
+                  "short_name": "MMR vaccine exemption rate, total",
+                  "long_name": "Kindergarten MMR Vaccine Exemption Rate, Medical and Non-medical (County)",
+                  "category": "immunization",
+                  "short_description": "Percentage of kindergartners with a medical or non-medical exemption from MMR vaccination requirements at county level.",
+                  "long_description": "County-level percentage of kindergartners with any exemption from MMR vaccination requirements, calculated as the sum of the medical and non-medical exemption rates. A total is given only where the source reports both parts. The source has no medical exemption rate for Mississippi (2010–2024), Louisiana (2021–2024), Wyoming (2017–2021), most Vermont counties (2017–2024) and a few counties in other states, so these have no total and appear only under vaccine_exemption_rate_nonmedical. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
+                  "measure_type": "Percent",
+                  "unit": "%",
+                  "time_resolution": "Year",
+                  "sources": [
+                    {
+                      "id": "fattah_exemptions"
+                    }
+                  ]
+                },
+                "vaccine_exemption_rate_medical": {
+                  "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate_medical",
+                  "short_name": "MMR medical exemption rate",
+                  "long_name": "Kindergarten Medical MMR Vaccine Exemption Rate (County)",
+                  "category": "immunization",
+                  "short_description": "Percentage of kindergartners with medical exemptions from MMR vaccination requirements at county level.",
+                  "long_description": "County-level percentage of kindergartners with medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
+                  "measure_type": "Percent",
+                  "unit": "%",
+                  "time_resolution": "Year",
+                  "sources": [
+                    {
+                      "id": "fattah_exemptions"
+                    }
+                  ]
+                },
+                "vaccine_exemption_rate_nonmedical": {
+                  "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate_nonmedical",
+                  "short_name": "MMR non-medical exemption rate",
+                  "long_name": "Kindergarten Non-medical MMR Vaccine Exemption Rate (County)",
                   "category": "immunization",
                   "short_description": "Percentage of kindergartners with non-medical exemptions from MMR vaccination requirements at county level.",
                   "long_description": "County-level percentage of kindergartners with non-medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
@@ -9084,8 +9124,40 @@
                 },
                 "vaccine_exemption_rate": {
                   "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate",
-                  "short_name": "MMR vaccine exemption rate",
-                  "long_name": "Kindergarten MMR Vaccine Exemption Rate (State)",
+                  "short_name": "MMR vaccine exemption rate, total",
+                  "long_name": "Kindergarten MMR Vaccine Exemption Rate, Medical and Non-medical (State)",
+                  "category": "immunization",
+                  "short_description": "Percentage of kindergartners with a medical or non-medical exemption from MMR vaccination requirements at state level.",
+                  "long_description": "State-level percentage of kindergartners with any exemption from MMR vaccination requirements, calculated as the sum of the medical and non-medical exemption rates. A total is given only where the source reports both parts. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
+                  "measure_type": "Percent",
+                  "unit": "%",
+                  "time_resolution": "Year",
+                  "sources": [
+                    {
+                      "id": "fattah_exemptions"
+                    }
+                  ]
+                },
+                "vaccine_exemption_rate_medical": {
+                  "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate_medical",
+                  "short_name": "MMR medical exemption rate",
+                  "long_name": "Kindergarten Medical MMR Vaccine Exemption Rate (State)",
+                  "category": "immunization",
+                  "short_description": "Percentage of kindergartners with medical exemptions from MMR vaccination requirements at state level.",
+                  "long_description": "State-level percentage of kindergartners with medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
+                  "measure_type": "Percent",
+                  "unit": "%",
+                  "time_resolution": "Year",
+                  "sources": [
+                    {
+                      "id": "fattah_exemptions"
+                    }
+                  ]
+                },
+                "vaccine_exemption_rate_nonmedical": {
+                  "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate_nonmedical",
+                  "short_name": "MMR non-medical exemption rate",
+                  "long_name": "Kindergarten Non-medical MMR Vaccine Exemption Rate (State)",
                   "category": "immunization",
                   "short_description": "Percentage of kindergartners with non-medical exemptions from MMR vaccination requirements at state level.",
                   "long_description": "State-level percentage of kindergartners with non-medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
@@ -34818,7 +34890,7 @@
     "gtrends": {
       "name": "gtrends",
       "display_name": "Gtrends",
-      "description": "Google Health Trends data accessed via the Google Health Trends API, processed and collected using Yale DISSC's gtrends_collection framework. The data represents the probability of a short search session including a specific health-related term within a geography and timeframe, multiplied by 10 million for readability. Search volumes are provided at the DMA (Designated Market Area) and state level on a weekly basis. This data source enables tracking of public interest in health topics such as RSV, overdose, and naloxone as potential early indicators of disease activity or public health concerns.",
+      "description": "Google Health Trends data accessed via the Google Health Trends API, processed and collected using Yale DISSC's gtrends_collection framework. The API returns the probability of a short search session including a specific health-related term within a geography and timeframe. Values are given as an index from 0 to 100 for each term, where 100 is the highest value of the term. Search volumes are provided weekly and annually, for states and for media markets (DMAs) mapped to counties. Annual values are on the same scale as the weekly values. This data source enables tracking of public interest in health topics such as RSV, overdose, and naloxone as potential early indicators of disease activity or public health concerns.",
       "standard_files": [
         {
           "filename": "data_dma_year.csv.gz",
@@ -34841,71 +34913,71 @@
               "name": "gtrends_drug+overdose",
               "short_name": "Google Search Volume: Drug Overdose",
               "description": "Google search volume for the term drug overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_naloxone",
               "short_name": "Google Search Volume: naloxone",
               "description": "Google search volume of the term naloxone.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_narcan",
               "short_name": "Google Search Volume: narcan",
               "description": "Google search volume of the term narcan.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_overdose",
               "short_name": "Google Search Volume: overdose",
               "description": "Google search volume of the term overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv_vaccine",
               "short_name": "Google Search Volume: rsv_vaccine",
               "description": "Google search volume of the term rsv_vaccine.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv",
               "short_name": "Google Search Volume: rsv",
               "description": "Google search volume of the term rsv.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+exhaustion",
               "short_name": "Google Search Volume: Heat Exhaustion",
               "description": "Google search volume for the term heat exhaustion.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+stroke",
               "short_name": "Google Search Volume: Heat Stroke",
               "description": "Google search volume for the term heat stroke.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_9mm",
               "short_name": "Google Search Volume: 9mm",
               "description": "Google search volume for the term 9mm.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_shotgun",
               "short_name": "Google Search Volume: Shotgun",
               "description": "Google search volume for the term shotgun.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             }
           ]
         },
@@ -34930,71 +35002,71 @@
               "name": "gtrends_drug+overdose",
               "short_name": "Google Search Volume: Drug Overdose",
               "description": "Google search volume for the term drug overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_naloxone",
               "short_name": "Google Search Volume: naloxone",
               "description": "Google search volume of the term naloxone.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_narcan",
               "short_name": "Google Search Volume: narcan",
               "description": "Google search volume of the term narcan.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_overdose",
               "short_name": "Google Search Volume: overdose",
               "description": "Google search volume of the term overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv_vaccine",
               "short_name": "Google Search Volume: rsv_vaccine",
               "description": "Google search volume of the term rsv_vaccine.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv",
               "short_name": "Google Search Volume: rsv",
               "description": "Google search volume of the term rsv.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+exhaustion",
               "short_name": "Google Search Volume: Heat Exhaustion",
               "description": "Google search volume for the term heat exhaustion.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+stroke",
               "short_name": "Google Search Volume: Heat Stroke",
               "description": "Google search volume for the term heat stroke.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_9mm",
               "short_name": "Google Search Volume: 9mm",
               "description": "Google search volume for the term 9mm.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_shotgun",
               "short_name": "Google Search Volume: Shotgun",
               "description": "Google search volume for the term shotgun.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             }
           ]
         },
@@ -35019,78 +35091,78 @@
               "name": "gtrends_rsv_vaccine",
               "short_name": "Google Search Volume: rsv_vaccine",
               "description": "Google search volume of the term rsv_vaccine.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_9mm",
               "short_name": "Google Search Volume: 9mm",
               "description": "Google search volume for the term 9mm.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_naloxone",
               "short_name": "Google Search Volume: naloxone",
               "description": "Google search volume of the term naloxone.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_drug+overdose",
               "short_name": "Google Search Volume: Drug Overdose",
               "description": "Google search volume for the term drug overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+exhaustion",
               "short_name": "Google Search Volume: Heat Exhaustion",
               "description": "Google search volume for the term heat exhaustion.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+stroke",
               "short_name": "Google Search Volume: Heat Stroke",
               "description": "Google search volume for the term heat stroke.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_narcan",
               "short_name": "Google Search Volume: narcan",
               "description": "Google search volume of the term narcan.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_overdose",
               "short_name": "Google Search Volume: overdose",
               "description": "Google search volume of the term overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv",
               "short_name": "Google Search Volume: rsv",
               "description": "Google search volume of the term rsv.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_shotgun",
               "short_name": "Google Search Volume: Shotgun",
               "description": "Google search volume for the term shotgun.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv_adjusted",
-              "short_name": "Google Search Volume: rsv_adjusted",
-              "description": "Google search volume of the term rsv_adjusted.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "short_name": "Google Search Volume: RSV, adjusted",
+              "description": "Google search volume for the term rsv with vaccine-related searches removed.",
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             }
           ]
         },
@@ -35115,78 +35187,78 @@
               "name": "gtrends_rsv_vaccine",
               "short_name": "Google Search Volume: rsv_vaccine",
               "description": "Google search volume of the term rsv_vaccine.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_9mm",
               "short_name": "Google Search Volume: 9mm",
               "description": "Google search volume for the term 9mm.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_naloxone",
               "short_name": "Google Search Volume: naloxone",
               "description": "Google search volume of the term naloxone.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_drug+overdose",
               "short_name": "Google Search Volume: Drug Overdose",
               "description": "Google search volume for the term drug overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+exhaustion",
               "short_name": "Google Search Volume: Heat Exhaustion",
               "description": "Google search volume for the term heat exhaustion.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_heat+stroke",
               "short_name": "Google Search Volume: Heat Stroke",
               "description": "Google search volume for the term heat stroke.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_narcan",
               "short_name": "Google Search Volume: narcan",
               "description": "Google search volume of the term narcan.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_overdose",
               "short_name": "Google Search Volume: overdose",
               "description": "Google search volume of the term overdose.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv",
               "short_name": "Google Search Volume: rsv",
               "description": "Google search volume of the term rsv.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_shotgun",
               "short_name": "Google Search Volume: Shotgun",
               "description": "Google search volume for the term shotgun.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             },
             {
               "name": "gtrends_rsv_adjusted",
-              "short_name": "Google Search Volume: rsv_adjusted",
-              "description": "Google search volume of the term rsv_adjusted.",
-              "measure_type": "probability",
-              "unit": "probability * 10M"
+              "short_name": "Google Search Volume: RSV, adjusted",
+              "description": "Google search volume for the term rsv with vaccine-related searches removed.",
+              "measure_type": "Index",
+              "unit": "Index (0-100)"
             }
           ]
         }
@@ -37660,7 +37732,7 @@
     "narms": {
       "name": "narms",
       "display_name": "Narms",
-      "description": "Antimicrobial resistance surveillance data from the NARMS (National Antimicrobial Resistance Monitoring System) program across four sources: CDC human clinical isolates (1999 to present; 30 species/serotypes across 5 genera, 22 agents, 29 multidrug resistance patterns; AST and WGS results, with WGS beginning in 2016), FDA retail meats (2002-2021; 221 genus/species/serotype combinations across Campylobacter, Enterococcus, E. coli, and Salmonella, 31 agents; chicken, ground beef, ground turkey, pork chops, veal), FDA animal diagnostic pathogens (2017-2024; E. coli, Klebsiella, S. pseudintermedius, Salmonella; 74 agents; state level), and FDA food-producing animals (1997-2023; HACCP slaughter, cecal, and minor species programs; 638 combinations, 628 of them Salmonella serotypes; 35 agents; national level only). FDA calls are SIR (Susceptible/Intermediate/Resistant) based on CLSI breakpoints. Recent CDC years are preliminary, with a higher share of 'not_tested' cells, and CDC revises earlier years, so all years are re-scraped when national totals change. Animal diagnostic testing is ordered per clinical case, so about half of its 'not_tested' cells fall in years where the same organism and antimicrobial pair was tested in another host species or source. The 'tested_no_mic' flag occurs only in the food-producing animal file, mostly for streptomycin, where resistance counts exist without MIC values. The 'no_isolates_tested' flag does not occur in the FDA files, which are built by aggregating isolate-level records. CDC data were extracted from the NARMS Now Power BI dashboard.",
+      "description": "Antimicrobial resistance surveillance data from the NARMS (National Antimicrobial Resistance Monitoring System) program across four sources: CDC human clinical isolates (1999 to present; 30 species/serotypes across 5 genera, 22 agents, 29 multidrug resistance patterns; AST and WGS results, with WGS beginning in 2016), FDA retail meats (2002-2021; 221 genus/species/serotype combinations across Campylobacter, Enterococcus, E. coli, and Salmonella, 46 agents; chicken, ground beef, ground turkey, pork chops, veal), FDA animal diagnostic pathogens (2017-2024; E. coli, Klebsiella, S. pseudintermedius, Salmonella; 74 agents; state level), and FDA food-producing animals (1997-2023; HACCP slaughter, cecal, and minor species programs; 638 combinations, 628 of them Salmonella serotypes; 44 agents; national level only). FDA calls are SIR (Susceptible/Intermediate/Resistant) based on CLSI breakpoints. In the CDC human data, New York, California and Texas include the isolates that New York City, Los Angeles County and Houston report separately. Recent CDC years are preliminary, with a higher share of 'not_tested' cells, and CDC revises earlier years, so all years are re-scraped when national totals change. Animal diagnostic testing is ordered per clinical case, so about half of its 'not_tested' cells fall in years where the same organism and antimicrobial pair was tested in another host species or source. The 'tested_no_mic' flag occurs only in the food-producing animal file, in a small number of rows where resistance counts exist without MIC values. The 'no_isolates_tested' flag does not occur in the FDA files, which are built by aggregating isolate-level records. CDC data were extracted from the NARMS Now Power BI dashboard.",
       "standard_files": [
         {
           "filename": "data_animal_pathogen.csv.gz",
@@ -46540,6 +46612,13 @@
               "unit": ""
             },
             {
+              "name": "not_required_flag",
+              "short_name": "Vaccine not required",
+              "description": "1 if the source marks the vaccine as not required for school entry in that state and year, 0 otherwise",
+              "measure_type": "Flag",
+              "unit": ""
+            },
+            {
               "name": "percent_surveyed",
               "short_name": "Percent surveyed",
               "description": "The percentage of students surveyed",
@@ -46694,7 +46773,7 @@
     "vaccine_exemptions_fattah": {
       "name": "vaccine_exemptions_fattah",
       "display_name": "Vaccine Exemptions Fattah",
-      "description": "A comprehensive study of medical vaccine exemption rates among U.S. kindergartners from 2009-2024, published in JAMA by Kiang et al. The study compiled exemption data from all 50 U.S. states and Washington, DC, providing state- and county-level medical exemption rates for MMR vaccination. The dataset spans prepandemic (2009-2019) and postpandemic (2020-2024) periods, enabling analysis of how exemption patterns changed over time and following the COVID-19 pandemic. Medical exemptions are granted when a physician determines that vaccination poses a health risk to a specific child, distinct from religious or philosophical exemptions. Values are rounded for privacy protection. The research was conducted in collaboration with NBC News and methodology is documented in an accompanying article. Full data and code are available on GitHub.",
+      "description": "A comprehensive study of medical vaccine exemption rates among U.S. kindergartners from 2009-2024, published in JAMA by Kiang et al. The study compiled exemption data from all 50 U.S. states and Washington, DC, providing state- and county-level medical exemption rates for MMR vaccination. The dataset spans prepandemic (2009-2019) and postpandemic (2020-2024) periods, enabling analysis of how exemption patterns changed over time and following the COVID-19 pandemic. Medical exemptions are granted when a physician determines that vaccination poses a health risk to a specific child, distinct from religious or philosophical exemptions. Values are rounded for privacy protection. Kansas reports by school district and Nebraska by health district, so neither state is in the county file. The research was conducted in collaboration with NBC News and methodology is documented in an accompanying article. Full data and code are available on GitHub.",
       "standard_files": [
         {
           "filename": "data_county.csv.gz",
