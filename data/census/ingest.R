@@ -116,6 +116,10 @@ PEP_RACE_ALONE <- c(aian = "006", asian = "012", nhpi = "050")
 # HISP=1 instead.
 PEP_RACE_NOT_HISPANIC <- c(nh_white = "002", nh_black = "004")
 
+# Set if the PEP fetch fails. The error is raised at the end of the script, so
+# SAIPE, OQM and SAHIE still update while the run is recorded as failed.
+pep_error <- NULL
+
 latest_pep_vintage <- tryCatch({
   censusapi::listCensusApis() %>%
     filter(name == PEP_ENDPOINT) %>%
@@ -253,10 +257,14 @@ if (!is.na(latest_pep_vintage) &&
 
     # Every block feeds a published measure. If one fetch failed, stop with a
     # named error instead of writing a partial file (and recording the
-    # vintage, which would stop it from ever being retried).
+    # vintage, which would stop it from ever being retried). A column counts as
+    # returned only if it has a value: the joins in pep_age create age_65_plus
+    # and age_18_plus even when the API returns no rows for those age codes.
     pep_blocks <- c(pep_race, list(pep_hispanic, pep_age, pep_female))
     pep_blocks <- Filter(function(b) !is.null(b) && nrow(b) > 0, pep_blocks)
-    have_cols <- unique(unlist(lapply(pep_blocks, names)))
+    have_cols <- unique(unlist(lapply(pep_blocks, function(b) {
+      names(b)[colSums(!is.na(b)) > 0]
+    })))
     need_cols <- c(names(PEP_RACE_ALONE), names(PEP_RACE_NOT_HISPANIC),
                    "hispanic", "total", "age_65_plus", "age_18_plus", "female")
     missing_cols <- setdiff(need_cols, have_cols)
@@ -284,13 +292,20 @@ if (!is.na(latest_pep_vintage) &&
       select(geography, time, starts_with("pep_"))
   }
 
-  pep_result <- bind_rows(
-    fetch_pep_level(
-      "county:*", c("state", "county"),
-      function(df) paste0(sprintf("%02d", as.integer(df$state)), sprintf("%03d", as.integer(df$county)))
+  pep_result <- tryCatch(
+    bind_rows(
+      fetch_pep_level(
+        "county:*", c("state", "county"),
+        function(df) paste0(sprintf("%02d", as.integer(df$state)), sprintf("%03d", as.integer(df$county)))
+      ),
+      fetch_pep_level("state:*", c("state"), function(df) sprintf("%02d", as.integer(df$state))),
+      fetch_pep_level("us:*", c("us"), function(df) "00")
     ),
-    fetch_pep_level("state:*", c("state"), function(df) sprintf("%02d", as.integer(df$state))),
-    fetch_pep_level("us:*", c("us"), function(df) "00")
+    error = function(e) {
+      pep_error <<- conditionMessage(e)
+      message("[WARN] PEP not updated: ", pep_error)
+      NULL
+    }
   )
 
   pep_result <- to_percent_scale(pep_result)
@@ -540,3 +555,4 @@ if (!is.na(latest_sahie_year) &&
   message("SAHIE data is up to date (last year: ", process$sahie_year, ")")
 }
 
+if (!is.null(pep_error)) stop(pep_error)
