@@ -139,6 +139,9 @@ percent_measures <- local({
   # columns are percentages on the same 0-1 scale and must convert with their
   # siblings, or the file ends up half on each convention. Verified against the
   # data: all 26 max out between 0.105 and 1.0.
+  #
+  # The second group is published for Wisconsin only. CHR&R's t_measure_years.csv
+  # (in the upstream repo) gives each of them the percent format, format_type 1.
   retired <- c(
     "chr_access_to_healthy_foods", "chr_adequate_social_emotional_support_fl",
     "chr_adult_smoking_fl", "chr_adult_smoking_ny",
@@ -153,7 +156,17 @@ percent_measures <- local({
     "chr_hospice_use", "chr_illiteracy", "chr_inadequate_social_support",
     "chr_insured_adults_fl", "chr_no_leisure_time_physical_activity_ny",
     "chr_obese_adults_ny", "chr_overweight_or_obese_adults_fl",
-    "chr_single_parent_households"
+    "chr_single_parent_households",
+
+    "chr_breastfeeding", "chr_cervical_cancer_screening",
+    "chr_childhood_immunizations", "chr_cholesterol_screening",
+    "chr_colon_cancer_screening", "chr_contaminants_in_municipal_water_wi",
+    "chr_dental_utilization", "chr_did_not_get_needed_health_care",
+    "chr_influenza_immunizations_65", "chr_lead_poisoned_children",
+    "chr_municipal_water_wi", "chr_no_recent_dental_visit",
+    "chr_older_adults_living_alone", "chr_population_growth", "chr_poverty",
+    "chr_reading_proficiency", "chr_smoking_during_pregnancy",
+    "chr_year_structure_built"
   )
   union(names(mi)[is_pct], retired)
 })
