@@ -102,14 +102,26 @@ for (term in terms_year) {
 
   data$time <- as.character(as.Date(data$time)+ 6) # week end date
   
+  # Yearly data: keep the current year only once it has accumulated through Aug.
+  # Dropped before scaling so the highest published yearly value is always 100.
+  current_month <- lubridate::month(Sys.Date())
+  current_year <- lubridate::year(Sys.Date())
+  keep_year <- if_else(current_month >= 8, current_year, current_year - 1)
+
+  # Scales each value to 100. A term with no data at a resolution stays missing.
+  scale_100 <- function(x) if (all(is.na(x))) x else x / max(x, na.rm = TRUE) * 100
+
   data <- data %>%
     ungroup() %>%
+    filter(resolution == 'week' | lubridate::year(time) <= keep_year) %>%
     mutate( month = lubridate::month(as.Date(time)),
             season = if_else(month>=7 & month <=10,1,0),
             gtrends_rsv_adjusted = gtrends_rsv - season*(4.41-1.69)*gtrends_rsv_vaccine - (1-season)*3.41*gtrends_rsv_vaccine,  #2.655 based on the regression below
             gtrends_rsv_adjusted = if_else(gtrends_rsv_adjusted<0,0,gtrends_rsv_adjusted),
             gtrends_rsv_adjusted = gtrends_rsv_adjusted / max(gtrends_rsv_adjusted, na.rm=T) * 100
     ) %>%
+    # weekly and yearly values are scaled separately
+    group_by(resolution) %>%
     mutate(across(
       c(gtrends_rsv_vaccine,
         gtrends_naloxone,
@@ -121,8 +133,9 @@ for (term in terms_year) {
         `gtrends_heat+stroke`, 
         gtrends_9mm,
         gtrends_shotgun),
-      \(x) x / max(x, na.rm = TRUE) * 100  #scales each value to 100
+      scale_100
     )) %>%
+    ungroup() %>%
     dplyr::select(-month, -season)
   
   data  %>% 
@@ -130,17 +143,9 @@ for (term in terms_year) {
     dplyr::select(-resolution) %>%
   vroom::vroom_write(., "standard/data.csv.gz", ",")
   
-  
-  current_month <- lubridate::month(Sys.Date())
-  current_year <- lubridate::year(Sys.Date())
-  
-  #yearly data. for partial years, only keep if have accumulated through Aug
   data  %>% 
-    mutate(keep_year = if_else(current_month>=8,current_year, current_year-1),
-           data_year = lubridate::year(time)
-           ) %>%
-    filter(resolution=='year' & data_year<=keep_year) %>%
-    dplyr::select(-resolution, -keep_year, -data_year) %>%
+    filter(resolution=='year') %>%
+    dplyr::select(-resolution) %>%
     vroom::vroom_write(., "standard/data_year.csv.gz", ",")
 
   ############
@@ -179,10 +184,12 @@ for (term in terms_year) {
     ungroup() %>%
     as.data.frame() %>%
     filter(!grepl('US', geography)) %>%
+    group_by(resolution) %>%
     mutate(across(starts_with("gtrends_"), ~{
       threshold <- quantile(.x, 0.999, na.rm = TRUE)
       ifelse(.x > threshold, NA, .x)
-    }))
+    })) %>%
+    ungroup()
 
    #
   # ##Metro; Crosswalk the DMA to counties FIPS codes
@@ -242,6 +249,7 @@ for (term in terms_year) {
       geography = paste0(STATEFP, sprintf("%03d", CNTYFP)),
       geography = if_else(geography == "46113", "46102", geography),
     ) %>%
+    group_by(resolution) %>%
     mutate(across(
       c(`gtrends_drug+overdose`, gtrends_narcan,gtrends_naloxone, gtrends_overdose,gtrends_rsv_vaccine, gtrends_rsv, `gtrends_heat+exhaustion`,`gtrends_heat+stroke`, gtrends_9mm, gtrends_shotgun),
       \(x) {
@@ -260,8 +268,9 @@ for (term in terms_year) {
         `gtrends_heat+stroke`, 
         gtrends_9mm,
         gtrends_shotgun),
-      \(x) x / max(x, na.rm = TRUE) * 100  #scales each value to 100
+      scale_100
     )) %>%
+    ungroup() %>%
     dplyr::select(geography, time, resolution, starts_with("gtrends"))
 
   g1_metro %>%
