@@ -9,6 +9,8 @@
 # Save the table before a change and compare it afterwards. The counts are
 # screening numbers: geo_other includes legitimate non-FIPS geographies (HHS
 # regions, DMAs, ZIP3), and dup_rows uses a generic key (see key_cols below).
+# ct_mixed is the number of years with rows on both Connecticut code sets, the
+# old counties (09001-09015) and the planning regions (09110-09190).
 # =============================================================================
 
 suppressMessages({
@@ -45,6 +47,14 @@ geo_counts <- function(g) {
     geo_other = sum(!is.na(g) & !g %in% c("", "NA") & !grepl("^([0-9]{2}|[0-9]{5})$", g)))
 }
 
+ct_mixed_years <- function(d, geo) {
+  time <- intersect(time_names, names(d))
+  if (!length(geo) || !length(time)) return(NA)
+  g <- as.character(d[[geo[1]]])
+  year <- substr(as.character(d[[time[1]]]), 1, 4)
+  length(intersect(year[grepl("^090[01][0-9]$", g)], year[grepl("^091[1-9]0$", g)]))
+}
+
 scan_standard <- function(f) {
   txt <- vroom(f, col_types = cols(.default = "c"), show_col_types = FALSE,
                altrep = FALSE, progress = FALSE)
@@ -78,7 +88,8 @@ scan_standard <- function(f) {
     pct_over_100 = sum(vapply(vals[pct], function(x) sum(is.finite(x) & x > 100.5), 0)),
     dup_rows = count_dups(txt, key_cols(txt, is_num)),
     guess_cells_lost = sum(lost[lost > 0]),
-    guess_cols_logical = sum(to_logical)
+    guess_cols_logical = sum(to_logical),
+    ct_mixed = ct_mixed_years(txt, geo)
   )
 }
 
@@ -103,7 +114,8 @@ scan_dist <- function(f) {
     negative = sum(vapply(d[measures], function(x) sum(x < 0, na.rm = TRUE), 0)),
     pct_over_100 = sum(vapply(d[pct], function(x) sum(is.finite(x) & x > 100.5), 0)),
     dup_rows = count_dups(d, key_cols(d, is_num)),
-    guess_cells_lost = NA, guess_cols_logical = NA
+    guess_cells_lost = NA, guess_cols_logical = NA,
+    ct_mixed = ct_mixed_years(d, geo)
   )
 }
 
