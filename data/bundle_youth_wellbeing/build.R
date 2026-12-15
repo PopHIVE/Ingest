@@ -588,9 +588,11 @@ bind_rows(
 #
 # Suppression is keyed on topic (firearm / opioid / heat) and shared by that
 # topic's n and rate columns. When a cell is suppressed the source imputes
-# n = 5, and the rate is 5 / denominator * 100,000: an upper-bound figure, not
-# an observed one. Suppression is heavy at monthly resolution for the youngest
-# band, so prefer the annual file there.
+# n = 5, and the rate is 5 / denominator * 100,000. That rate is DROPPED: over
+# a small denominator it is meaningless (Alaska 0-14 read 1,500-3,600 per
+# 100,000 against a highest observed state rate of ~130). The imputed count is
+# kept with suppressed = 1. Suppression is heavy at monthly resolution for the
+# youngest band, so prefer the annual file there.
 # =============================================================================
 
 epic_injury_measures <- SPEC %>% filter(dataset == 'epic_injury') %>% pull(measure) %>% unique()
@@ -616,6 +618,8 @@ epic_injury_tall <- function(file) {
     tall_simple(epic_injury_measures, keys) %>%
     mutate(topic = sub('^epic_(n|rate)_ed_', '', measure)) %>%
     left_join(suppressed, by = c(keys, 'topic')) %>%
+    # Rates built on an imputed count are dropped (see header); counts stay.
+    filter(!(grepl('^epic_rate_', measure) & coalesce(suppressed, 0) == 1)) %>%
     select(-topic) %>%
     rename(fips = geography) %>%
     filter(!is.na(value)) %>%
