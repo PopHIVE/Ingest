@@ -115,8 +115,7 @@ write_parquet(combo_school_NIS, "./dist/overall_rates_by_source.parquet")
 
 ############################################################
 # Washington Post school vaccination data - county level
-wapo_counties <- vroom::vroom('../schoolvax_washpost/standard/data_counties.csv.gz',
-                              col_types = vroom::cols(wapo_county_vax_rate_label = "c"))
+wapo_counties <- vroom::vroom('../schoolvax_washpost/standard/data_counties.csv.gz')
 arrow::write_parquet(wapo_counties, "dist/wapo_vax_counties.parquet")
 
 # Washington Post school vaccination data - school level
