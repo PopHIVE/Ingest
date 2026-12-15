@@ -23,6 +23,20 @@ county_fips_tn <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types
   mutate(county_name_clean = tolower(sub(" County$", "", geography_name))) %>%
   select(geography, county_name_clean)
 
+# WI county FIPS lookup (state FIPS "55" = Wisconsin), keyed on a normalized name
+# ("St. Croix" -> "stcroix", "Fond du Lac" -> "fonddulac")
+wi_name_key <- function(x) {
+  x <- tolower(trimws(x))
+  x <- sub(" county$", "", x)
+  x <- sub("^saint ", "st ", x)
+  gsub("[^a-z]", "", x)
+}
+county_fips_wi <- vroom::vroom("../../resources/all_fips.csv.gz", show_col_types = FALSE, altrep = FALSE) %>%
+  as.data.frame() %>%
+  filter(nchar(geography) == 5, substr(geography, 1, 2) == "55") %>%
+  mutate(county_key = wi_name_key(geography_name)) %>%
+  select(geography, county_key)
+
 process <- dcf::dcf_process_record()
 
 
@@ -62,8 +76,38 @@ current_wapo_state <- list(
 tn_excel_path <- "raw/KMMRCoverage_County.xlsx"
 current_tn_state <- list(hash = tools::md5sum(tn_excel_path)[[1]])
 
-# Only process if WaPo data or TN state data has changed
-if (!identical(process$wapo_state, current_wapo_state) || !identical(process$tn_state, current_tn_state)) {
+# -----------------------------------------------------------------------------
+# 3. Download WI DHS School Immunization Assessment Data (P-01892)
+# Same file and measure as PopHIVE/measles_resources scripts/build_wisconsin.R.
+# The "By County" sheet is saved to raw/ so the last good copy is used if the
+# DHS server can't be reached.
+# -----------------------------------------------------------------------------
+wi_url <- "https://www.dhs.wisconsin.gov/publications/p01892.xlsx"
+wi_raw_path <- "raw/wi_p01892_by_county.csv.xz"
+wi_xlsx <- tempfile(fileext = ".xlsx")
+wi_downloaded <- tryCatch({
+  download.file(wi_url, wi_xlsx, mode = "wb", quiet = TRUE, method = "libcurl",
+                headers = c("User-Agent" = "Mozilla/5.0 (PopHIVE Ingest)"))
+  TRUE
+}, error = function(e) {
+  warning("WI DHS download failed, using ", wi_raw_path, ": ", conditionMessage(e))
+  FALSE
+})
+if (wi_downloaded) {
+  wi_by_county <- readxl::read_excel(wi_xlsx, sheet = "By County", col_types = "text") %>%
+    as.data.frame()
+  vroom::vroom_write(wi_by_county, wi_raw_path, delim = ",")
+}
+unlink(wi_xlsx)
+wi_by_county <- vroom::vroom(wi_raw_path, show_col_types = FALSE, altrep = FALSE,
+                             col_types = vroom::cols(.default = "c")) %>%
+  as.data.frame()
+current_wi_state <- list(hash = digest::digest(wi_by_county))
+
+# Only process if WaPo, TN or WI data has changed
+if (!identical(process$wapo_state, current_wapo_state) ||
+    !identical(process$tn_state, current_tn_state) ||
+    !identical(process$wi_state, current_wi_state)) {
 
   # ---------------------------------------------------------------------------
   # 2a. Process WaPo county-level data
@@ -150,6 +194,62 @@ if (!identical(process$wapo_state, current_wapo_state) || !identical(process$tn_
     bind_rows(tn_standard)
 
   # ---------------------------------------------------------------------------
+  # 2b-ii. Process WI DHS kindergarten data (all school years in the file)
+  # Wisconsin DHS data replaces WaPo county data for WI.
+  # Measure: "Kindergarten: % Met Minimum MMR Requirements" (2 doses).
+  # Censored values such as ">95" are stored as the number (95), with the
+  # original text kept in wapo_county_vax_rate_label, as build_wisconsin.R does.
+  # ---------------------------------------------------------------------------
+
+  wi_col <- "Kindergarten: % Met Minimum MMR Requirements"
+  wi_missing <- setdiff(c("County", "School Year", wi_col), names(wi_by_county))
+  if (length(wi_missing)) stop("WI DHS file is missing columns: ", paste(wi_missing, collapse = ", "))
+
+  wi_standard <- wi_by_county %>%
+    transmute(
+      county = trimws(County),
+      start_year = as.integer(substr(gsub("[^0-9]", "", `School Year`), 1, 4)),
+      raw_value = trimws(.data[[wi_col]])
+    ) %>%
+    filter(!is.na(county), county != "",
+           !tolower(county) %in% c("statewide", "wisconsin", "total", "unknown")) %>%
+    mutate(
+      wapo_county_vax_rate = suppressWarnings(as.numeric(gsub("[^0-9.]", "", raw_value))),
+      wapo_county_vax_rate = if_else(grepl("[0-9]", raw_value), wapo_county_vax_rate, NA_real_),
+      wapo_county_vax_rate_label = if_else(
+        !is.na(wapo_county_vax_rate) & grepl("^[<>]", raw_value),
+        paste0(substr(raw_value, 1, 1), wapo_county_vax_rate, "%"),
+        NA_character_
+      ),
+      county_key = wi_name_key(county)
+    ) %>%
+    left_join(county_fips_wi, by = "county_key")
+
+  wi_unmatched <- unique(wi_standard$county[is.na(wi_standard$geography)])
+  if (length(wi_unmatched)) stop("WI DHS file: no FIPS match for ", paste(wi_unmatched, collapse = ", "))
+
+  wi_standard <- wi_standard %>%
+    filter(!is.na(wapo_county_vax_rate), !is.na(start_year)) %>%
+    mutate(
+      time = sprintf("%d-09-01", start_year),
+      wapo_prepand_herd = NA_character_,
+      wapo_postpand_herd = NA_character_
+    ) %>%
+    select(geography, time, wapo_county_vax_rate, wapo_county_vax_rate_label,
+           wapo_prepand_herd, wapo_postpand_herd)
+
+  # Remove WaPo WI county rows and replace with WI DHS data
+  counties_standard <- counties_standard %>%
+    mutate(
+      wapo_prepand_herd = as.character(wapo_prepand_herd),
+      wapo_postpand_herd = as.character(wapo_postpand_herd)
+    ) %>%
+    filter(substr(geography, 1, 2) != "55") %>%
+    bind_rows(wi_standard) %>%
+    select(geography, time, wapo_county_vax_rate, wapo_county_vax_rate_label,
+           wapo_prepand_herd, wapo_postpand_herd)
+
+  # ---------------------------------------------------------------------------
   # 2c. Process school-level data (unchanged from WaPo)
   # ---------------------------------------------------------------------------
 
@@ -219,6 +319,7 @@ if (!identical(process$wapo_state, current_wapo_state) || !identical(process$tn_
 
   process$wapo_state <- current_wapo_state
   process$tn_state <- current_tn_state
+  process$wi_state <- current_wi_state
   dcf::dcf_process_record(updated = process)
 
 }
