@@ -194,7 +194,7 @@ if (!identical(process$wapo_state, current_wapo_state) ||
     bind_rows(tn_standard)
 
   # ---------------------------------------------------------------------------
-  # 2b-ii. Process WI DHS kindergarten data (all school years in the file)
+  # 2b-ii. Process WI DHS kindergarten data (school years the other states also have)
   # Wisconsin DHS data replaces WaPo county data for WI.
   # Measure: "Kindergarten: % Met Minimum MMR Requirements" (2 doses).
   # Censored values such as ">95" are stored as the number (95), with the
@@ -228,6 +228,11 @@ if (!identical(process$wapo_state, current_wapo_state) ||
   wi_unmatched <- unique(wi_standard$county[is.na(wi_standard$geography)])
   if (length(wi_unmatched)) stop("WI DHS file: no FIPS match for ", paste(wi_unmatched, collapse = ", "))
 
+  # Keep only the school years the other states have, so WI does not add a
+  # newest year that holds Wisconsin alone (pages that show the latest year
+  # would draw a WI-only map).
+  other_years <- unique(counties_standard$time)
+
   wi_standard <- wi_standard %>%
     filter(!is.na(wapo_county_vax_rate), !is.na(start_year)) %>%
     mutate(
@@ -235,6 +240,7 @@ if (!identical(process$wapo_state, current_wapo_state) ||
       wapo_prepand_herd = NA_character_,
       wapo_postpand_herd = NA_character_
     ) %>%
+    filter(time %in% other_years) %>%
     select(geography, time, wapo_county_vax_rate, wapo_county_vax_rate_label,
            wapo_prepand_herd, wapo_postpand_herd)
 
@@ -246,8 +252,8 @@ if (!identical(process$wapo_state, current_wapo_state) ||
     ) %>%
     filter(substr(geography, 1, 2) != "55") %>%
     bind_rows(wi_standard) %>%
-    select(geography, time, wapo_county_vax_rate, wapo_county_vax_rate_label,
-           wapo_prepand_herd, wapo_postpand_herd)
+    select(geography, time, wapo_county_vax_rate,
+           wapo_prepand_herd, wapo_postpand_herd, wapo_county_vax_rate_label)
 
   # ---------------------------------------------------------------------------
   # 2c. Process school-level data (unchanged from WaPo)
