@@ -242,6 +242,7 @@ flowchart LR
     s4(("<strong><a href="https://www.cdc.gov/nis/about/index.html" target="_blank" rel="noreferrer">National Immunization Survey</a></strong>"))
     s6(("<strong><a href="https://github.com/washingtonpost/data-school-vaccination-rates" target="_blank" rel="noreferrer">Washington Post School Vaccination Rates</a></strong>"))
     s7(("<strong><a href="https://www.tn.gov/health/cedep/immunization/school-immunization-requirements.html" target="_blank" rel="noreferrer">Tennessee Kindergarten Immunization Compliance Assessment</a></strong>"))
+    s8(("<strong><a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noreferrer">Wisconsin School Immunization Assessment Data (P-01892)</a></strong>"))
     subgraph epic_birth_vaccines["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_birth_vaccines" target="_blank" rel="noreferrer">epic_birth_vaccines</a></strong>`"]
         direction LR
         n1["`data.csv.gz`"]:::pass
@@ -292,6 +293,7 @@ flowchart LR
     s5 --> n7
     s6 --> n8
     s7 --> n8
+    s8 --> n8
     s6 --> n9
     n1 --> bundle_childhood_immunizations
     n2 --> bundle_childhood_immunizations
@@ -626,7 +628,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n15["`data.csv.gz`"]:::pass
+        n15["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
@@ -1169,7 +1171,8 @@ flowchart LR
     s87(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
     s88(("<strong><a href="https://github.com/washingtonpost/data-school-vaccination-rates" target="_blank" rel="noreferrer">Washington Post School Vaccination Rates</a></strong>"))
     s89(("<strong><a href="https://www.tn.gov/health/cedep/immunization/school-immunization-requirements.html" target="_blank" rel="noreferrer">Tennessee Kindergarten Immunization Compliance Assessment</a></strong>"))
-    s90(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks - Age and Vaccination Status</a></strong>"))
+    s90(("<strong><a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noreferrer">Wisconsin School Immunization Assessment Data (P-01892)</a></strong>"))
+    s91(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks - Age and Vaccination Status</a></strong>"))
     subgraph wastewater_measles["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wastewater_measles" target="_blank" rel="noreferrer">wastewater_measles</a></strong>`"]
         direction LR
         n1["`data_county.csv.gz`"]:::pass
@@ -1566,8 +1569,9 @@ flowchart LR
     s87 --> n17
     s88 --> n18
     s89 --> n18
+    s90 --> n18
     s88 --> n19
-    s90 --> n20
+    s91 --> n20
     n2 --> bundle_measles
     n5 --> bundle_measles
     n7 --> bundle_measles
@@ -1733,7 +1737,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n34["`data.csv.gz`"]:::pass
+        n34["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
@@ -1851,6 +1855,7 @@ flowchart LR
     n12 --> bundle_respiratory
     n13 --> bundle_respiratory
     n17 --> bundle_respiratory
+    n14 --> bundle_respiratory
     n18 --> bundle_respiratory
     n20 --> bundle_respiratory
     n19 --> bundle_respiratory
