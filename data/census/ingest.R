@@ -70,6 +70,14 @@ to_percent_scale <- function(df) {
 
 api_key <- Sys.getenv("CENSUS_API_KEY")
 
+# censusapi errors include the request URL, key and all. dcf copies messages
+# into process.json, which is committed, so strip the key before printing.
+error_text <- function(e) {
+  msg <- gsub("key=[^&[:space:]]+", "key=REDACTED", conditionMessage(e))
+  if (nzchar(api_key)) msg <- gsub(api_key, "REDACTED", msg, fixed = TRUE)
+  msg
+}
+
 # -----------------------------------------------------------------------------
 # Initialize process record
 # -----------------------------------------------------------------------------
@@ -127,7 +135,7 @@ latest_pep_vintage <- tryCatch({
     as.integer() %>%
     max(na.rm = TRUE)
 }, error = function(e) {
-  message("[WARN] Could not fetch PEP API metadata: ", conditionMessage(e))
+  message("[WARN] Could not fetch PEP API metadata: ", error_text(e))
   if (!is.null(process$pep_vintage_year)) as.integer(process$pep_vintage_year) else NA_integer_
 })
 
@@ -139,6 +147,8 @@ if (!is.na(latest_pep_vintage) &&
   pep_dataset <- paste0(latest_pep_vintage, "/", PEP_ENDPOINT)
   safe_div <- function(num, denom) if_else(denom <= 0, NA_real_, num / denom)
   PEP_ALL_AGES <- "0000"
+  PEP_AGE_65_PLUS <- "6599"
+  PEP_AGE_18_PLUS <- "1899"
 
   # Each vintage bundles several reference dates (April 2020 Census Day,
   # then a July estimate per year); keep only the most recent one.
@@ -174,7 +184,7 @@ if (!is.na(latest_pep_vintage) &&
           filter(AGE == "0") %>%
           transmute(across(all_of(join_cols)), pop = as.numeric(POP))
       }, error = function(e) {
-        message("  [WARN] PEP fetch failed (POPGROUP=", popgroup_code, ", region=", region_str, "): ", conditionMessage(e))
+        message("  [WARN] PEP fetch failed (POPGROUP=", popgroup_code, ", region=", region_str, "): ", error_text(e))
         NULL
       })
     }
@@ -190,7 +200,7 @@ if (!is.na(latest_pep_vintage) &&
           filter(AGE == "0") %>%
           transmute(across(all_of(join_cols)), pop = as.numeric(POP))
       }, error = function(e) {
-        message("  [WARN] PEP fetch failed (POPGROUP=", popgroup_code, ", HISP=1, region=", region_str, "): ", conditionMessage(e))
+        message("  [WARN] PEP fetch failed (POPGROUP=", popgroup_code, ", HISP=1, region=", region_str, "): ", error_text(e))
         NULL
       })
     }
@@ -218,25 +228,30 @@ if (!is.na(latest_pep_vintage) &&
         filter(AGE == "0") %>%
         transmute(across(all_of(join_cols)), hispanic = as.numeric(POP))
     }, error = function(e) {
-      message("  [WARN] PEP Hispanic-origin fetch failed (region=", region_str, "): ", conditionMessage(e))
+      message("  [WARN] PEP Hispanic-origin fetch failed (region=", region_str, "): ", error_text(e))
       NULL
     })
 
     # Total population and the 65+/18+ pre-aggregated age codes, all races
-    # and Hispanic origins combined. Under-18 = total - 18+.
+    # and Hispanic origins combined. Under-18 = total - 18+. Only these three
+    # ages are requested (a repeated AGE predicate is OR'd by the API): the
+    # unfiltered county query returns every age and year (~2.6M rows) and
+    # fails intermittently server-side; this one returns ~68k.
     pep_age <- tryCatch({
       df <- censusapi::getCensus(
         name = pep_dataset, vars = c("POP", "AGE", "YEAR", "MONTH"),
-        region = region_str, POPGROUP = "001", key = api_key
+        region = region_str, POPGROUP = "001",
+        AGE = PEP_ALL_AGES, AGE = PEP_AGE_65_PLUS, AGE = PEP_AGE_18_PLUS,
+        key = api_key
       ) %>% latest_period() %>% mutate(POP = as.numeric(POP))
 
       df %>% filter(AGE == "0") %>% transmute(across(all_of(join_cols)), total = POP) %>%
-        left_join(df %>% filter(AGE == "6599") %>% transmute(across(all_of(join_cols)), age_65_plus = POP),
+        left_join(df %>% filter(AGE == PEP_AGE_65_PLUS) %>% transmute(across(all_of(join_cols)), age_65_plus = POP),
                   by = join_cols) %>%
-        left_join(df %>% filter(AGE == "1899") %>% transmute(across(all_of(join_cols)), age_18_plus = POP),
+        left_join(df %>% filter(AGE == PEP_AGE_18_PLUS) %>% transmute(across(all_of(join_cols)), age_18_plus = POP),
                   by = join_cols)
     }, error = function(e) {
-      message("  [WARN] PEP age fetch failed (region=", region_str, "): ", conditionMessage(e))
+      message("  [WARN] PEP age fetch failed (region=", region_str, "): ", error_text(e))
       NULL
     })
 
@@ -251,7 +266,7 @@ if (!is.na(latest_pep_vintage) &&
         filter(AGE == "0") %>%
         transmute(across(all_of(join_cols)), female = as.numeric(POP))
     }, error = function(e) {
-      message("  [WARN] PEP female fetch failed (region=", region_str, "): ", conditionMessage(e))
+      message("  [WARN] PEP female fetch failed (region=", region_str, "): ", error_text(e))
       NULL
     })
 
@@ -302,7 +317,7 @@ if (!is.na(latest_pep_vintage) &&
       fetch_pep_level("us:*", c("us"), function(df) "00")
     ),
     error = function(e) {
-      pep_error <<- conditionMessage(e)
+      pep_error <<- error_text(e)
       message("[WARN] PEP not updated: ", pep_error)
       NULL
     }
@@ -348,7 +363,7 @@ latest_saipe_year <- tryCatch({
   }
   found
 }, error = function(e) {
-  message("[WARN] Could not probe SAIPE API: ", conditionMessage(e))
+  message("[WARN] Could not probe SAIPE API: ", error_text(e))
   NA_integer_
 })
 
@@ -384,7 +399,7 @@ if (!is.na(latest_saipe_year) &&
         ) %>%
         select(geography, time, saipe_pct_children_poverty, saipe_median_household_income)
     }, error = function(e) {
-      message("  [WARN] SAIPE fetch failed (region=", region_str, "): ", conditionMessage(e))
+      message("  [WARN] SAIPE fetch failed (region=", region_str, "): ", error_text(e))
       NULL
     })
   }
@@ -488,7 +503,7 @@ latest_sahie_year <- tryCatch({
   }
   found
 }, error = function(e) {
-  message("[WARN] Could not probe SAHIE API: ", conditionMessage(e))
+  message("[WARN] Could not probe SAHIE API: ", error_text(e))
   NA_integer_
 })
 
@@ -516,7 +531,7 @@ if (!is.na(latest_sahie_year) &&
           # to_percent_scale(). Net effect: stored on 0-100.
           transmute(across(all_of(join_cols)), value = as.numeric(PCTUI_PT) / 100)
       }, error = function(e) {
-        message("  [WARN] SAHIE fetch failed (AGECAT=", agecat_code, ", region=", region_str, "): ", conditionMessage(e))
+        message("  [WARN] SAHIE fetch failed (AGECAT=", agecat_code, ", region=", region_str, "): ", error_text(e))
         NULL
       })
     }
