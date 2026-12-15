@@ -79,10 +79,11 @@ jobs:
 
       - name: Install dcf
         # Same retry as build.yaml: api.github.com calls can hit GitHub's
-        # secondary rate limit on shared Actions runners.
+        # secondary rate limit on shared Actions runners. dcf is pinned to the
+        # same commit as in build.yaml.
         run: |
           for attempt in 1 2 3; do
-            Rscript -e "renv::install('dissc-yale/dcf')" && exit 0
+            Rscript -e "renv::install('dissc-yale/dcf@83cb3f44936dfc0baabcd885f6c491e4e9186c97')" && exit 0
             echo "install failed (attempt $attempt); retrying after backoff"
             sleep $((attempt * 15))
           done
