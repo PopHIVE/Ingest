@@ -50,7 +50,8 @@ if (length(log_files) == 0) {
 # 3. Bundles with a build.R committed after the commit that last changed
 #    last_run in process.json. Needs the full git history.
 git_log <- function(...) {
-  suppressWarnings(system2("git", c("log", "--format=%h", ...), stdout = TRUE, stderr = FALSE))
+  suppressWarnings(system2("git", c("log", "--no-merges", "--format=%h", ...),
+                           stdout = TRUE, stderr = FALSE))
 }
 for (script in Sys.glob("data/bundle_*/build.R")) {
   bundle   <- basename(dirname(script))
