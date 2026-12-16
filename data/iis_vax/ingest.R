@@ -4,8 +4,10 @@
 #   ivdz-qhnr  flu vaccination, children and adults by age group, 2022-23 to present
 #   n2zz-25mk  RSV vaccination, adults 75+, 2024-25
 #   2yum-eg9f  RSV vaccination, adults 75+, 2025-26
+#   xhni-29wk  RSV vaccination, adults 75+, 2026-27
 #   4bdk-kyzv  RSV monoclonal antibody (nirsevimab), infants <8 months, 2024-25
 #   vhcj-3k53  RSV monoclonal antibody (nirsevimab or clesrovimab), infants <8 months, 2025-26
+#   845s-vhfa  RSV monoclonal antibody, infants <8 months, 2026-27
 #
 # Jurisdictions submit aggregate counts to CDC monthly. Estimates are cumulative
 # from the start of the season (July 1 for flu, April 1 for infant RSV
@@ -28,8 +30,8 @@ process <- dcf::dcf_process_record()
 
 DATASETS <- list(
   flu     = c("ivdz-qhnr"),
-  rsv     = c("n2zz-25mk", "2yum-eg9f"),
-  rsv_mab = c("4bdk-kyzv", "vhcj-3k53")
+  rsv     = c("n2zz-25mk", "2yum-eg9f", "xhni-29wk"),
+  rsv_mab = c("4bdk-kyzv", "vhcj-3k53", "845s-vhfa")
 )
 all_ids <- unlist(DATASETS, use.names = FALSE)
 new_state <- lapply(all_ids, function(id) dcf::dcf_download_cdc(id, "raw", process$raw_state[[id]]))
@@ -162,6 +164,8 @@ if (!identical(process$raw_state, new_state)) {
   dcf::dcf_process_record(updated = process)
 }
 
-rsv_id <- tail(DATASETS$rsv, 1)
-rsv_raw <- read_raw(rsv_id)
-check_rsv_current(month_end(rsv_raw$season, rsv_raw$month), rsv_id)
+for (vaccine in c("rsv", "rsv_mab")) {
+  rsv_id <- tail(DATASETS[[vaccine]], 1)
+  rsv_raw <- read_raw(rsv_id)
+  check_rsv_current(month_end(rsv_raw$season, rsv_raw$month), rsv_id)
+}

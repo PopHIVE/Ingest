@@ -1,3 +1,5 @@
+library(dplyr)
+
 
 #
 # Download
@@ -18,8 +20,14 @@ if (!identical(process$raw_state, raw_state)) {
     filter(nchar(geography) == 2) %>%
     select(geography, geography_name)
 
-  data <- vroom::vroom("./raw/ijqb-a7ye.csv.xz", show_col_types = FALSE) %>%
-    #filter(!grepl('Exemption',dose)) %>%
+  # Counts can arrive with thousands separators
+  to_number <- function(x) suppressWarnings(as.numeric(gsub(",", "", x)))
+
+  data <- vroom::vroom(
+    "./raw/ijqb-a7ye.csv.xz",
+    col_types = vroom::cols(.default = "c"),
+    show_col_types = FALSE
+  ) %>%
     rename(vaccine = "Vaccine/Exemption") %>%
     mutate(
       vaccine = tolower(vaccine),
@@ -58,18 +66,41 @@ if (!identical(process$raw_state, raw_state)) {
     left_join(state_fips_lookup, by = c("statename" = "geography_name")) %>%
     mutate(geography = if_else(statename == 'United States', "00", geography),
            time = paste(substr(year,1,4),'09','01', sep='-'), #set date to start of academic year (Sept 1,YYYY)
-           vax = if_else(
-             grepl('1 dose', Dose), NA_character_, vax  #removes the 1 dose varicella category
-           )
+           # "NReq" marks a vaccine the state does not require for school entry
+           not_required_flag = as.integer(!is.na(value) & toupper(value) == "NREQ"),
+           value = to_number(value),
+           N = to_number(N),
+           percent_surveyed = to_number(percent_surveyed),
+           survey_type = na_if(survey_type, "NaN")
            ) %>%
     filter(vax != '') %>%
-    dplyr::select(time, geography, grade, N, vax, value, percent_surveyed, survey_type) %>%
-    distinct() 
+    # Varicella is reported for 1 dose, 2 doses and, from 2020-21, up to date (UTD) with
+    # the state's requirement. One row is kept per place and year: UTD where it has an
+    # estimate, otherwise the dose that has one (2 doses when both do).
+    mutate(
+      dose_rank = case_when(
+        vax != "varicella" ~ 1L,
+        grepl("^UTD", Dose) ~ 1L,
+        grepl("^2", Dose) ~ 2L,
+        TRUE ~ 3L
+      )
+    ) %>%
+    group_by(time, geography, vax) %>%
+    arrange(is.na(value), dose_rank, .by_group = TRUE) %>%
+    filter(vax != "varicella" | row_number() == 1) %>%
+    ungroup() %>%
+    dplyr::select(time, geography, grade, N, vax, value, not_required_flag, percent_surveyed, survey_type) %>%
+    distinct()
+
+  if (anyDuplicated(data[, c("time", "geography", "vax")])) {
+    stop("More than one row per time, geography and vaccine")
+  }
     
   
   
   exemptions <- data %>%
-    filter(grepl('exempt', tolower(vax)))
+    filter(grepl('exempt', tolower(vax))) %>%
+    dplyr::select(-not_required_flag)
   
   vroom::vroom_write(
     exemptions,

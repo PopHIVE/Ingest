@@ -283,6 +283,17 @@ if (!identical(process$wapo_state, current_wapo_state) ||
       wapo_school_state = state,
       wapo_school_grade = grade
     ) %>%
+    mutate(
+      # The source gives school rates as proportions. Percent matches the county file.
+      across(
+        c(wapo_school_mmr_rate, wapo_school_overall_rate, ends_with("_exemption_rate")),
+        \(x) x * 100
+      ),
+      # A few schools are geocoded to 0,0 or to the eastern hemisphere
+      bad_location = coalesce(wapo_school_lon >= 0 | wapo_school_lat == 0, FALSE),
+      wapo_school_lat = if_else(bad_location, NA_real_, wapo_school_lat),
+      wapo_school_lon = if_else(bad_location, NA_real_, wapo_school_lon)
+    ) %>%
     # Convert state to FIPS (state-level only, no county FIPS in school data)
     left_join(fips_lookup, by = c("wapo_school_state" = "state")) %>%
     # Select final columns

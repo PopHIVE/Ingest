@@ -7,12 +7,18 @@ library(dplyr)
 base_url <- "https://github.com/DISSC-yale/gtrends_collection/raw/refs/heads/main/data/term="
 
 terms <- c("Naloxone", "overdose","narcan","drug+overdose", "rsv", "%252Fg%252F11j30ybfx6", "9mm","heat+exhaustion","heat+stroke","shotgun")
+terms_year <- c("Naloxone", "overdose","narcan","drug+overdose", "9mm","heat+exhaustion","heat+stroke","shotgun")
 
 raw_state <- jsonlite::read_json(
   "https://github.com/DISSC-yale/gtrends_collection/raw/refs/heads/main/data_state.json"
 )
+# "+" is escaped so that terms such as drug+overdose match their file names
+term_pattern <- function(x) paste(gsub("+", "\\+", URLdecode(x), fixed = TRUE), collapse = "|")
 raw_state <- raw_state[grep(
-  paste0("data/term=(?:", paste(URLdecode(terms), collapse = "|"), ")"),
+  paste0(
+    "^data/term=(?:", term_pattern(terms), ")/|",
+    "^data_yearly/term=(?:", term_pattern(terms_year), ")/"
+  ),
   names(raw_state)
 )]
 process <- dcf::dcf_process_record()
@@ -33,8 +39,7 @@ for (term in terms) {
 #repeat for yearly data
 base_url_year <- "https://github.com/DISSC-yale/gtrends_collection/raw/refs/heads/main/data_yearly/term="
 
-terms <- c("Naloxone", "overdose","narcan","drug+overdose", "9mm","heat+exhaustion","heat+stroke","shotgun")
-for (term in terms) {
+for (term in terms_year) {
   term_dir <- paste0("raw_year/term=", term)
   dir.create(term_dir, showWarnings = FALSE)
   download.file(
@@ -103,7 +108,7 @@ for (term in terms) {
             season = if_else(month>=7 & month <=10,1,0),
             gtrends_rsv_adjusted = gtrends_rsv - season*(4.41-1.69)*gtrends_rsv_vaccine - (1-season)*3.41*gtrends_rsv_vaccine,  #2.655 based on the regression below
             gtrends_rsv_adjusted = if_else(gtrends_rsv_adjusted<0,0,gtrends_rsv_adjusted),
-            gtrends_rsv_adjusted = gtrends_rsv_adjusted / max(gtrends_rsv_adjusted, na.rm=T)
+            gtrends_rsv_adjusted = gtrends_rsv_adjusted / max(gtrends_rsv_adjusted, na.rm=T) * 100
     ) %>%
     mutate(across(
       c(gtrends_rsv_vaccine,
@@ -138,10 +143,6 @@ for (term in terms) {
     dplyr::select(-resolution, -keep_year, -data_year) %>%
     vroom::vroom_write(., "standard/data_year.csv.gz", ",")
 
-  # record processed raw state
-  process$raw_state <- raw_state
-  dcf::dcf_process_record(updated = process)
-  
   ############
   #####DMA
   ###################
@@ -272,6 +273,9 @@ for (term in terms) {
     filter(resolution == 'year') %>%
     dplyr::select(-resolution) %>%
     vroom::vroom_write(., "standard/data_dma_year.csv.gz", ",")
-  
+
+  # record processed raw state once every file is written
+  process$raw_state <- raw_state
+  dcf::dcf_process_record(updated = process)
 }
 

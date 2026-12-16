@@ -298,3 +298,25 @@ Fixes that change published output data.
   - `epic_injury_state_age_month.parquet`: 1,353 rows removed (58,005 → 56,652): Alaska, DC and Utah months. This includes 9 Alaska months whose rates were missing at the source but which still showed counts of 5.
   - `epic_mental_health_state_age_quarter.parquet`: 8 rows removed (DC, 10-14 years, 2 quarters).
   - `epic_injury_state_age_year.parquet` and the Epic Chronic files are unchanged. Alaska's yearly Epic Injury denominators (about 140–380 ED encounters) are above the floor, so its yearly heat and opioid rates, which reach 1,300–3,600 per 100,000, are still there.
+- **2026-12-15 — data integrity fixes**
+  - **`narms`, `bundle_antimicrobial_resistance`, `bundle_enteric_diseases`**
+    - Resistance by pattern showed zero resistant isolates for New York in every year, and too few for California and Texas. CDC lists New York City, Los Angeles County and Houston apart from their states in these tables, and they are now included. In 2023, the share of nontyphoidal *Salmonella* (AST) resistant to three or more drug classes goes from 0% to 14.6% in New York, 5.4% to 7.9% in California and 7.5% to 8.4% in Texas. National values are unaffected by this fix.
+    - The FDA files regain antimicrobials that were read as empty: 13,741 rows in retail meats and 6,212 in food-producing animals. 5,162 streptomycin rows now have an MIC. 210 animal pathogen rows with no state, which had been copied to six territories, are removed.
+    - CDC's revisions since December 2 are included.
+  - **`vaccine_exemptions_fattah`, `bundle_measles`**
+    - In `measles_county.parquet`, `vaccine_exemption_rate` is now the total of medical and non-medical exemptions, as it already was in `measles_state.parquet`. It was the non-medical rate before. 4,222 county values rise.
+    - The two parts are new sources, `vaccine_exemption_rate_medical` and `vaccine_exemption_rate_nonmedical`. The earlier county series continues unchanged as `vaccine_exemption_rate_nonmedical`.
+    - There is no total where the source has no medical rate (1,661 county rows: Mississippi, Louisiana, Wyoming, most of Vermont and a few other counties).
+    - The United States exemption row, an average of five states, is removed. District of Columbia rows are added.
+    - `measles_state.parquet` now names the territories. 55 Guam wastewater rows had no geography, and 1,285 NNDSS rows for five territories (all zero) were missing.
+  - **`schoolvaxview`, `schoolvax_washpost`, `bundle_childhood_immunizations`**
+    - Varicella had up to three rows per state and year. One is kept: the value for being up to date with the state's requirement where CDC reports it, otherwise the dose with an estimate, and 2 doses where both have one. `schoolvaxview_overall.parquet` goes from 5,015 to 4,357 rows.
+    - In `schoolvaxview_overall.parquet`, `value` is now a number instead of text, and a new `not_required_flag` marks vaccines a state does not require.
+    - School-level rates in `wapo_vax_schools.parquet` are now 0–100 instead of 0–1.
+  - **`county_health_rankings`, `bundle_county_access`**: measures that start with missing years were read as empty or as TRUE/FALSE and now hold their values. `bundle_county_access` gains 703 rows and no existing value changes.
+  - **`gtrends`**
+    - `gtrends_rsv_adjusted` is on 0–100 like the other terms (was 0–1).
+    - 155 counties were assigned to the wrong media market, for example Portland, Maine and Portland, Oregon, and 53 had none. Because values are scaled across all counties, every county value for a term shifts by a constant factor (8% for narcan, 2% or less for the others).
+  - **`yrbss`**: New York is included again. CDC changed its location code.
+  - **`iis_vax`, `nis_flu_rsv`, `vsd_pregnancy_vax`**: RSV data for the 2026–27 season are added.
+  - **`mmr_healthmap`**: dates are `2024-12-31` instead of `12-31-2024`.

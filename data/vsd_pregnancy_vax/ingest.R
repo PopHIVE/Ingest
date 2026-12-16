@@ -3,6 +3,7 @@
 # Sources (CDC FluVaxView / RSVVaxView, Vaccine Safety Datalink):
 #   8fbp-accd  influenza, by race and ethnicity, 2019-20 to present
 #   uqxy-gepz  RSV, by race and ethnicity, 2025-26
+#   48ux-cd5q  RSV, by race and ethnicity, 2026-27
 #
 # Electronic health record data from the integrated health systems that
 # participate in the Vaccine Safety Datalink (10 sites). National only.
@@ -12,16 +13,17 @@
 # coverage can fall from one week to the next as newly identified pregnancies
 # enter the denominator.
 #
-# CDC has issued a new dataset ID for each RSV season; check for one each fall.
+# CDC issues a new dataset ID for each RSV season; add the new ID each fall.
 # =============================================================================
 
 library(dplyr)
 
 process <- dcf::dcf_process_record()
 
-DATASETS <- c(flu = "8fbp-accd", rsv = "uqxy-gepz")
-new_state <- lapply(DATASETS, function(id) dcf::dcf_download_cdc(id, "raw", process$raw_state[[id]]))
-names(new_state) <- DATASETS
+DATASETS <- list(flu = "8fbp-accd", rsv = c("uqxy-gepz", "48ux-cd5q"))
+all_ids <- unlist(DATASETS, use.names = FALSE)
+new_state <- lapply(all_ids, function(id) dcf::dcf_download_cdc(id, "raw", process$raw_state[[id]]))
+names(new_state) <- all_ids
 
 read_raw <- function(id, needed) {
   d <- vroom::vroom(
@@ -74,13 +76,16 @@ if (!identical(process$raw_state, new_state)) {
     d
   }
 
-  flu <- read_raw("8fbp-accd", c("Week_Ending_Date", "Race and Ethnicity", "Percent", "Flu Season", "Denominator")) %>%
+  flu <- read_raw(DATASETS$flu, c("Week_Ending_Date", "Race and Ethnicity", "Percent", "Flu Season", "Denominator")) %>%
     transmute(
       vaccine = "flu", time = parse_cdc_date(Week_Ending_Date),
       season = norm_season(`Flu Season`), race_ethnicity = `Race and Ethnicity`,
       vsd_coverage = as.numeric(Percent), vsd_denominator = as.numeric(gsub(",", "", Denominator))
     )
-  rsv <- read_raw("uqxy-gepz", c("Week_Ending_Date", "Race and Ethnicity", "Percent", "Denominator")) %>%
+  rsv <- bind_rows(lapply(
+    DATASETS$rsv, read_raw,
+    needed = c("Week_Ending_Date", "Race and Ethnicity", "Percent", "Denominator")
+  )) %>%
     transmute(
       vaccine = "rsv", time = parse_cdc_date(Week_Ending_Date),
       season = season_from_date(time), race_ethnicity = `Race and Ethnicity`,
@@ -101,5 +106,6 @@ if (!identical(process$raw_state, new_state)) {
   dcf::dcf_process_record(updated = process)
 }
 
-rsv_raw <- read_raw(DATASETS[["rsv"]], "Week_Ending_Date")
-check_rsv_current(parse_cdc_date(rsv_raw$Week_Ending_Date), DATASETS[["rsv"]])
+rsv_id <- tail(DATASETS$rsv, 1)
+rsv_raw <- read_raw(rsv_id, "Week_Ending_Date")
+check_rsv_current(parse_cdc_date(rsv_raw$Week_Ending_Date), rsv_id)
