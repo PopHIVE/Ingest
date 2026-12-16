@@ -320,3 +320,8 @@ Fixes that change published output data.
   - **`yrbss`**: New York is included again. CDC changed its location code.
   - **`iis_vax`, `nis_flu_rsv`, `vsd_pregnancy_vax`**: RSV data for the 2026–27 season are added.
   - **`mmr_healthmap`**: dates are `2024-12-31` instead of `12-31-2024`.
+- **2026-12-16 — Google Trends yearly values**
+  - **`gtrends`, `bundle_injury_overdose`**
+    - Yearly values are now scaled separately from weekly values, so 100 is the highest yearly value of each term. They were scaled against the weekly maximum before, which kept most terms low. The highest state value was 14 for narcan, 9 for heat exhaustion, 10 for heat stroke, 49 for 9mm and 62 for shotgun. State and county yearly files both change. The pattern across places and years stays the same.
+    - Weekly values for overdose rise by 2% in the state file, and weekly county values fall by 3% for narcan and by less than 1% for the other terms. RSV and RSV vaccine do not change.
+    - `google_dma.parquet` gains the counties added by the media market fix of 2026-12-15, and the territories in the overdose files now have names.
