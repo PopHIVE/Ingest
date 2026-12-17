@@ -83,6 +83,9 @@ The NARMS Now human clinical files (resistance by agent and by pattern) were reb
 **November 13, 2026**
 Several respiratory sources changed how they are read in, mostly because Delphi is retiring its older API endpoints. No existing column in any bundle file was renamed; `rsv_positive_tests.parquet` gained a `suppressed_flag` column (see below).
 
+**December 15, 2026**
+We were alerted the the Wisconsin Kindergarten MMR data that were sourced from the Washington Post were pulled from the wrong source (IIS data instead of Kindergarten data). We now pull the data directly from the Wisconsin Department of Health for Kindergarten rates
+
 *NHSN hospital admissions now come directly from CDC.* The CDC NHSN hospital admissions series (COVID-19, influenza and RSV) in the respiratory and flu bundles had not updated since the week ending September 12, 2026, because Delphi stopped updating the legacy COVIDcast endpoint they were read from. They are now taken from CDC's own NHSN file (the `nhsn_hospital_capacity` source), and the `delphi_nhsn` source has been retired. In the flu bundle the series is now `nhsn_adm_flu` (previously `delphi_nhsn_flu`); its `source` label is still "CDC NHSN". The series start in the same week and cover the same geographies as before, and run through the latest week again. Earlier weeks pick up NHSN's routine revisions (for example, national COVID-19 admissions for the week ending September 12 changed from 4,095 to 4,368).
 
 *FluView (ILINet) is read from Delphi's Epidata v5 API.* It moved ahead of the retirement of the endpoint it was read from, which Delphi deprecated in October 2026. Values are unchanged apart from CDC's routine revisions, with these changes:
