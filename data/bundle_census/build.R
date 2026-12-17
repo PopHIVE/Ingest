@@ -104,7 +104,7 @@ read_all_measures <- function(path, geo_nchar) {
   raw <- vroom(
     path,
     show_col_types = FALSE,
-    col_types = cols(geography = col_character(), .default = col_guess())
+    col_types = cols(.default = col_character())
   )
 
   measures <- setdiff(colnames(raw), c("geography", "time"))

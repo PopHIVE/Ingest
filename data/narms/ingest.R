@@ -174,6 +174,17 @@ sites <- c(
   "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"
 )
 
+# CDC's pattern tables list some city and county health departments apart from
+# their state, while the site filter only knows the state. A filtered pattern
+# query therefore returns the right number tested but counts no resistant
+# isolates for New York and too few for California and Texas. These are the
+# names to add up for each state (see correct_split_sites).
+SPLIT_SITES <- list(
+  "California" = c("California", "Los Angeles County"),
+  "New York"   = c("New York State", "New York City"),
+  "Texas"      = c("Texas", "Houston, TX")
+)
+
 if (limit_organisms > 0) organisms <- head(organisms, limit_organisms)
 if (limit_sites > 0) sites <- head(sites, limit_sites)
 
@@ -1032,6 +1043,142 @@ powerbi_error_message <- function(response) {
   shapes[[1]]$odata.error$message$value
 }
 
+#' Read columns of one table of the model, optionally for a single site
+#' @param cols columns to group by; `sum_col` is summed within the groups
+#' @return a data frame of character columns, with the sum in column "n"
+query_model_table <- function(entity, cols, sum_col = NULL, site = NULL) {
+  max_rows <- 30000L
+  column <- function(name) {
+    list(Column = list(Expression = list(SourceRef = list(Source = "t")), Property = name))
+  }
+  select <- lapply(cols, function(name) c(column(name), list(Name = paste0("t.", name))))
+  if (!is.null(sum_col)) {
+    select <- c(select, list(list(
+      Aggregation = list(Expression = column(sum_col), Function = 0L), Name = "n"
+    )))
+  }
+  query <- list(
+    Version = 2L,
+    From = list(list(Name = "t", Entity = entity, Type = 0L)),
+    Select = select
+  )
+  if (!is.null(site)) {
+    query$Where <- list(list(Condition = list(In = list(
+      Expressions = list(column("SiteName")),
+      Values = list(list(list(Literal = list(Value = paste0("'", site, "'")))))
+    ))))
+  }
+  response <- execute_powerbi_query(list(
+    version = "1.0.0",
+    queries = list(list(
+      Query = list(Commands = list(list(SemanticQueryDataShapeCommand = list(
+        Query = query,
+        Binding = list(
+          Primary = list(Groupings = list(list(Projections = as.list(seq_along(select) - 1L)))),
+          DataReduction = list(DataVolume = 4L, Primary = list(Window = list(Count = max_rows))),
+          Version = 1L
+        ),
+        ExecutionMetricsKind = 1L
+      )))),
+      QueryId = "",
+      ApplicationContext = list(
+        DatasetId = POWERBI_DATASET_ID,
+        Sources = list(list(ReportId = POWERBI_REPORT_ID, VisualId = PATTERN_VISUAL_ID))
+      )
+    )),
+    cancelQueries = list(),
+    modelId = POWERBI_MODEL_ID
+  ))
+  err <- powerbi_error_message(response)
+  if (!is.null(err)) stop(entity, ": ", err)
+
+  ds <- response$results[[1]]$result$data$dsr$DS[[1]]
+  records <- ds$PH[[1]]$DM0
+  if (length(records) == 0) stop(entity, ": no rows returned for ", site)
+  if (length(records) >= max_rows) stop(entity, ": more than ", max_rows, " rows for ", site)
+
+  # In each record C holds only the cells that changed: bits set in R mark
+  # columns repeated from the previous record, bits set in \u00d8 mark blanks.
+  # Text cells are positions in the dictionary named in the first record.
+  schema <- records[[1]]$S
+  is_set <- function(mask, k) !is.null(mask) && bitwAnd(mask, bitwShiftL(1L, k - 1L)) > 0
+  previous <- character(length(schema))
+  rows <- lapply(records, function(record) {
+    used <- 0L
+    for (k in seq_along(schema)) {
+      if (is_set(record$R, k)) next
+      if (is_set(record[["\u00d8"]], k)) {
+        previous[k] <<- NA_character_
+        next
+      }
+      used <- used + 1L
+      cell <- record$C[[used]]
+      dictionary <- schema[[k]]$DN
+      if (!is.null(dictionary) && is.numeric(cell)) cell <- ds$ValueDicts[[dictionary]][[cell + 1]]
+      previous[k] <<- as.character(cell)
+    }
+    previous
+  })
+  out <- as.data.frame(do.call(rbind, rows))
+  names(out) <- c(cols, if (!is.null(sum_col)) "n")
+  out
+}
+
+#' Replace the resistant counts of the states in SPLIT_SITES with the sum over
+#' the health departments CDC lists separately
+#' @param pattern_df pattern rows with the raw-file column names
+correct_split_sites <- function(pattern_df) {
+  states <- intersect(names(SPLIT_SITES), pattern_df$site_name)
+  if (length(states) == 0) return(pattern_df)
+
+  # An isolate group can belong to several entries, e.g. Dublin and All nontyphoidal
+  species <- query_model_table(
+    "NARMSLookupSpecies", c("filterLookUp", "SpeciesSerotype", "Genus")
+  ) %>%
+    transmute(
+      filterLookUp,
+      genus = if_else(Genus == "Vibrio", "Non-cholera Vibrio", Genus),
+      species_serotype = SpeciesSerotype
+    ) %>%
+    distinct()
+
+  parts <- tidyr::expand_grid(state = states, test_method = test_methods)
+  counts <- bind_rows(lapply(seq_len(nrow(parts)), function(i) {
+    bind_rows(lapply(SPLIT_SITES[[parts$state[i]]], function(site) {
+      query_model_table(
+        paste0("NARMSResByPattern", parts$test_method[i]),
+        c("Display", "DataYear", "filterLookUp"), "Count", site
+      )
+    })) %>%
+      mutate(site_name = parts$state[i], test_method = parts$test_method[i])
+  })) %>%
+    inner_join(species, by = "filterLookUp", relationship = "many-to-many") %>%
+    group_by(site_name, genus, species_serotype, test_method,
+             year = as.integer(DataYear), pattern = Display) %>%
+    summarize(count = sum(as.numeric(n)), .groups = "drop")
+
+  corrected <- pattern_df %>%
+    left_join(counts, by = c("site_name", "genus", "species_serotype", "test_method",
+                             "year", "pattern")) %>%
+    mutate(
+      replace = site_name %in% states & !is.na(n_tested) & n_tested > 0,
+      n_resistant = if_else(replace, coalesce(count, 0), as.numeric(n_resistant)),
+      pct_resistant = if_else(replace, round(100 * n_resistant / n_tested, 1), pct_resistant)
+    )
+
+  # Every tested isolate is either resistant to no class or to at least one
+  unbalanced <- corrected %>%
+    filter(replace, pattern == "No resistance detected" | grepl("1 CLSI classes$", pattern)) %>%
+    group_by(site_name, genus, species_serotype, test_method, year) %>%
+    summarize(balanced = sum(n_resistant) == first(n_tested), .groups = "drop") %>%
+    filter(!balanced)
+  message(sprintf(
+    "Corrected pattern counts for %s: %d cells, %d organism-years do not add up to the number tested",
+    paste(states, collapse = ", "), sum(corrected$replace), nrow(unbalanced)
+  ))
+  select(corrected, all_of(names(pattern_df)))
+}
+
 #' One row per query: site_name (NA = national), genus, species, test_method,
 #' tab ("agent" or "pattern"), year_from, year_to.
 make_query_specs <- function(site_list, organisms, test_methods, year_to) {
@@ -1542,6 +1689,8 @@ if (NARMS_NOW_MODE != "standardize") {
     pattern_df <- pattern_df %>% filter(year <= year_to_data) %>% distinct() %>%
       arrange(site_name, genus, species_serotype, test_method, pattern, year)
 
+    pattern_df <- correct_split_sites(pattern_df)
+
     vroom::vroom_write(agent_df, out_agent_path, delim = ",")
     vroom::vroom_write(pattern_df, out_pattern_path, delim = ",")
     message(sprintf("Wrote %d rows to %s", nrow(agent_df), out_agent_path))
@@ -1703,6 +1852,19 @@ resolve_sheet <- function(path, pattern) {
   matched[1]
 }
 
+#' Read a NARMS workbook sheet with every column as text
+#' readxl guesses a column's type from its first 1,000 rows, so a column that
+#' starts blank is read as logical and its later values are lost. Antimicrobial
+#' code columns are upper-cased because three workbooks spell the streptomycin
+#' concentration column "Str".
+read_narms_sheet <- function(path, pattern, codes = character()) {
+  d <- readxl::read_excel(path, sheet = resolve_sheet(path, pattern), col_types = "text")
+  is_code <- toupper(names(d)) %in% codes
+  names(d)[is_code] <- toupper(names(d)[is_code])
+  if (anyDuplicated(names(d))) stop("Duplicate column names in ", basename(path))
+  d
+}
+
 # =============================================================================
 # Source 3: NARMS Retail Meats Data (FDA/CVM)
 # Source: FDA NARMS Integrated Reports/Summaries
@@ -1807,10 +1969,7 @@ state_fips_lookup <- all_fips %>%
   filter(nchar(geography) == 2) %>%
   select(geography, state)
 
-retail_raw <- readxl::read_excel(
-  retail_raw_path,
-  sheet = resolve_sheet(retail_raw_path, "^Retail")
-)
+retail_raw <- read_narms_sheet(retail_raw_path, "^Retail", sir_codes)
 
 # MIC concentration columns (bare antibiotic codes, no suffix)
 mic_col_names <- sir_codes
@@ -1930,10 +2089,7 @@ state_fips_lookup <- all_fips %>%
   filter(nchar(geography) == 2) %>%
   select(geography, geography_name)
 
-animal_raw <- readxl::read_excel(
-  animal_path_raw_path,
-  sheet = resolve_sheet(animal_path_raw_path, "_data$")
-)
+animal_raw <- read_narms_sheet(animal_path_raw_path, "_data$")
 
 # Data is already in long format with one row per isolate/drug
 # Filter to interpretable results, exclude non-US (Canada)
@@ -2118,10 +2274,7 @@ antimicrobial_names <- c(
 #' Process a single food-animal Excel file into long format
 #' @param file_info list with raw, sheet, source_label, year_col
 process_food_animal_file <- function(file_info) {
-  raw <- readxl::read_excel(
-    file_info$raw,
-    sheet = resolve_sheet(file_info$raw, file_info$sheet_pattern)
-  )
+  raw <- read_narms_sheet(file_info$raw, file_info$sheet_pattern, sir_codes)
 
   # Standardise year column name
   if (file_info$year_col != "YEAR") {

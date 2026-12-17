@@ -36,7 +36,7 @@
     "short_name": "Vaccine name",
     "category": "Childhood Immunizations",
     "short_description": "Vaccine for which coverage is presented",
-    "long_description": "",
+    "long_description": "For varicella, the source reports coverage for 1 dose, for 2 doses and, from the 2020-21 school year, for being up to date with the state's requirement. One value is given per place and year: the up-to-date value where it is reported, otherwise the dose that has an estimate, and 2 doses where both have one.",
     "sources": [
           {
             "id": "SchoolVaxView"
@@ -45,13 +45,29 @@
       "citations": [],
     "layer": []
   },
+    "not_required_flag": {
+    "id": "not_required_flag",
+    "measure": "Vaccine not required",
+    "short_name": "Vaccine not required",
+    "category": "Childhood Immunizations",
+    "short_description": "1 if the source marks the vaccine as not required for school entry in that state and year, 0 otherwise",
+    "long_description": "The source reports no coverage estimate where a state does not require the vaccine for school entry. These rows have a missing value and a flag of 1.",
+    "measure_type": "Flag",
+    "sources": [
+          {
+            "id": "SchoolVaxView"
+          }
+        ],
+    "citations": [],
+    "layer": []
+  },
     "value": {
     "id": "value",
     "measure": "Percent Vaccinated",
     "short_name": "Percent Vaccinated",
     "category": "Childhood Immunizations",
     "short_description": "The percentage of students vaccinated",
-    "long_description": "The percentage of students who are up to date on the indicated vaccine",
+    "long_description": "The percentage of students who are up to date on the indicated vaccine. The value is missing where the source gives no estimate, including where the vaccine is not required for school entry (see not_required_flag).",
     "sources": [
           {
             "id": "SchoolVaxView"

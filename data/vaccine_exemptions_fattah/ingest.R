@@ -39,7 +39,7 @@ if (!identical(process$raw_state, raw_state)) {
 
   state_fips_lookup <- all_fips %>%
     filter(nchar(geography) == 2) %>%
-    select(geography, state)
+    select(geography, geography_name)
 
   # ---------------------------------------------------------------------------
   # 3a. Create state-level data
@@ -47,7 +47,8 @@ if (!identical(process$raw_state, raw_state)) {
   data_state <- data_raw %>%
     filter(geography == "state") %>%
     select(-geography) %>%
-    left_join(state_fips_lookup, by = c("state_abb" = "state")) %>%
+    # Matched on the state name because the District of Columbia rows have no abbreviation
+    left_join(state_fips_lookup, by = c("state" = "geography_name")) %>%
     # Format time - use September 1 of each year for school-entry data
     mutate(
       time = paste0("09-01-", year),
@@ -59,37 +60,11 @@ if (!identical(process$raw_state, raw_state)) {
       names_from = exemption_type,
       values_from = pct,
       names_prefix = "exemption_rate_mmr_"
-    ) %>%
-    # Remove rows with missing geography
-    filter(!is.na(geography))
+    )
 
-  # Load state populations for weighted averaging
-  state_pop <- vroom::vroom("../../resources/pop_state.csv.gz", show_col_types = FALSE) %>%
-    filter(age_level == "Total") %>%
-    select(state_name = geography, population = popsize) %>%
-    # Convert state names to FIPS codes
-    mutate(
-      geography = stringr::str_pad(
-        as.character(cdlTools::fips(state_name, to = "FIPS")),
-        width = 2, pad = "0"
-      )
-    ) %>%
-    filter(!is.na(geography)) %>%
-    select(geography, population)
-
-  # Calculate national average (population-weighted mean of states)
-  nat_ave <- data_state %>%
-    left_join(state_pop, by = "geography") %>%
-    group_by(time) %>%
-    summarize(
-      exemption_rate_mmr_med = weighted.mean(exemption_rate_mmr_med, population, na.rm = TRUE),
-      exemption_rate_mmr_nonmed = weighted.mean(exemption_rate_mmr_nonmed, population, na.rm = TRUE),
-      .groups = "drop"
-    ) %>%
-    mutate(geography = '00')
-
-  # Combine state and national data
-  data_state_combined <- bind_rows(data_state, nat_ave)
+  if (anyNA(data_state$geography)) {
+    stop("State-level rows without a FIPS match in resources/all_fips.csv.gz")
+  }
 
   # ---------------------------------------------------------------------------
   # 3b. Create county-level data
@@ -103,6 +78,8 @@ if (!identical(process$raw_state, raw_state)) {
     filter(nchar(GEOID) == 5) %>%
     select(fips_orig = GEOID, population = Total)
 
+  # Only rows with a county code are kept. Kansas reports by school district and
+  # Nebraska by health district, so neither state is in the county file.
   data_county <- data_raw %>%
     filter(nchar(fips_orig) == 5) %>%
     # Use the IHME FIPS codes (more complete)
@@ -148,7 +125,7 @@ if (!identical(process$raw_state, raw_state)) {
     select(geography, state_fips)
 
   county_from_state <- state_only_counties %>%
-    left_join(
+    inner_join(
       data_state %>% rename(state_fips = geography),
       by = "state_fips",relationship = "many-to-many"
     ) %>%
@@ -164,7 +141,7 @@ if (!identical(process$raw_state, raw_state)) {
   # ---------------------------------------------------------------------------
   # State-level data
   vroom::vroom_write(
-    data_state_combined,
+    data_state,
     "standard/data_state.csv.gz",
     delim = ","
   )
@@ -178,7 +155,7 @@ if (!identical(process$raw_state, raw_state)) {
 
   # Also write state as main data file (for backwards compatibility)
   vroom::vroom_write(
-    data_state_combined,
+    data_state,
     "standard/data.csv.gz",
     delim = ","
   )

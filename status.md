@@ -198,10 +198,10 @@ flowchart LR
     end
     subgraph census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/census" target="_blank" rel="noreferrer">census</a></strong>`"]
         direction LR
-        n3["`data_oqm.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n4["`data_pep.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n5["`data_sahie.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n6["`data_saipe.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
+        n3["`data_oqm.csv.gz`"]:::pass
+        n4["`data_pep.csv.gz`"]:::pass
+        n5["`data_sahie.csv.gz`"]:::pass
+        n6["`data_saipe.csv.gz`"]:::pass
     end
     subgraph bundle_census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_census" target="_blank" rel="noreferrer">bundle_census</a></strong>`"]
         direction LR
@@ -215,7 +215,7 @@ flowchart LR
     s1 --> n2
     s4---s5["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
     s5 --> n3
-    s6---s7["<strong><a href="https://api.census.gov/data/2023/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
+    s6---s7["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
     s7 --> n4
     s8---s9["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
     s9 --> n5
@@ -406,10 +406,10 @@ flowchart LR
     end
     subgraph census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/census" target="_blank" rel="noreferrer">census</a></strong>`"]
         direction LR
-        n9["`data_oqm.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n10["`data_pep.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n11["`data_sahie.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n12["`data_saipe.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
+        n9["`data_oqm.csv.gz`"]:::pass
+        n10["`data_pep.csv.gz`"]:::pass
+        n11["`data_sahie.csv.gz`"]:::pass
+        n12["`data_saipe.csv.gz`"]:::pass
     end
     subgraph bundle_county_access["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_county_access" target="_blank" rel="noreferrer">bundle_county_access</a></strong>`"]
         direction LR
@@ -434,7 +434,7 @@ flowchart LR
     s9 --> n8
     s12---s13["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
     s13 --> n9
-    s14---s15["<strong><a href="https://api.census.gov/data/2023/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
+    s14---s15["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
     s15 --> n10
     s16---s17["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
     s17 --> n11
@@ -628,7 +628,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n15["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
+        n15["`data.csv.gz`"]:::pass
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
@@ -1737,7 +1737,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n34["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
+        n34["`data.csv.gz`"]:::pass
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR

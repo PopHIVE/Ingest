@@ -261,10 +261,16 @@ locations <- loc_raw %>%
     # Map each location to the name used in resources/all_fips.csv.gz
     fips_name = case_when(
       LocationCode == "XX"  ~ "United States",
-      LocationCode == "NYA" ~ "New York",   # YRBSS NY excludes NYC (see caveat)
+      LocationCode == "NY"  ~ "New York",   # YRBSS NY excludes NYC (see caveat)
       TRUE                  ~ LocationDescription
     )
   )
+
+# CDC renamed New York (excluding NYC) from NYA to NY in the Explorer. The
+# estimates are the same series, so rows cached under the old code are read
+# as the new one. Without this they match no current location and are dropped.
+RENAMED_LOCATIONS <- c(NYA = "NY")
+current_location <- function(x) coalesce(unname(RENAMED_LOCATIONS[x]), x)
 
 # -----------------------------------------------------------------------------
 # 3. Download ChartData for every question x location (all years at once)
@@ -305,6 +311,7 @@ if (!sig_same || !file.exists(RAW_FILE) || length(failed_pairs) > 0) {
       identical(as.integer(unlist(disk_sig$years)), sig$years)) {
     raw_cached <- vroom::vroom(RAW_FILE, show_col_types = FALSE,
                                col_types = vroom::cols(.default = "c")) %>%
+      mutate(LocationCode = current_location(LocationCode)) %>%
       filter(question_code %in% selected$question_code)
     grid <- anti_join(grid, distinct(raw_cached, question_code, LocationCode),
                       by = c("question_code", "LocationCode"))
@@ -390,7 +397,8 @@ if (!sig_same || !file.exists(RAW_FILE) || length(failed_pairs) > 0) {
 } else {
   message("Raw signature unchanged; reusing cached ", RAW_FILE)
   raw_all <- vroom::vroom(RAW_FILE, show_col_types = FALSE,
-                          col_types = vroom::cols(.default = "c"))
+                          col_types = vroom::cols(.default = "c")) %>%
+    mutate(LocationCode = current_location(LocationCode))
 }
 
 # -----------------------------------------------------------------------------
@@ -406,6 +414,16 @@ all_fips_state <- all_fips %>%
 loc_fips <- locations %>%
   left_join(all_fips_state, by = c("fips_name" = "geography_name")) %>%
   select(LocationCode, geography)
+
+# Every cached row was requested for a location in the list above, so a code
+# that no longer matches means CDC renamed or removed it. Stop rather than
+# drop the location from the output.
+unmapped <- setdiff(raw_all$LocationCode, loc_fips$LocationCode[!is.na(loc_fips$geography)])
+if (length(unmapped) > 0) {
+  stop("YRBSS rows cached for locations missing from the Explorer list: ",
+       paste(unmapped, collapse = ", "),
+       ". Add a rename to RENAMED_LOCATIONS or drop the rows from ", RAW_FILE, ".")
+}
 
 recode_race <- function(x) {
   dplyr::recode(x,

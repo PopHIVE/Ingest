@@ -41,7 +41,11 @@ if (!file.exists(chr_path)) {
   )
 }
 
-chr_raw <- vroom(chr_path, show_col_types = FALSE)
+# Every column is read as text and converted below. Measures that start in
+# later years are empty for the first rows of the file, and a guessed type
+# reads those columns as all NA.
+chr_raw <- vroom(chr_path, show_col_types = FALSE,
+                 col_types = cols(.default = col_character()))
 
 # -----------------------------------------------------------------------------
 # 2. Filter to chronic condition columns, clean, and pivot to long format
@@ -61,11 +65,13 @@ if (length(missing_measures) > 0) {
 county_chronic <- chr_raw %>%
   filter(nchar(geography) == 5) %>%
   select(geography, time, all_of(available_measures)) %>%
-  mutate(geography = formatC(as.integer(geography), width = 5, flag = "0")) %>%
+  mutate(geography = formatC(as.integer(geography), width = 5, flag = "0"),
+         time = as.Date(time)) %>%
   pivot_longer(
     cols = all_of(available_measures),
     names_to = "outcome_name",
-    values_to = "value"
+    values_to = "value",
+    values_transform = as.numeric
   ) %>%
   filter(!is.na(value)) %>%
   arrange(outcome_name, geography, time)

@@ -3,7 +3,8 @@
 # Sources:
 #   judz-8etw  NIS-Flu, children 6 months-17 years (flu), 2019-20 to present
 #   sw5n-wg2p  NIS-FRVM (formerly NIS-ACM), adults 18+ (flu), 2021-22 to present
-#   qeq7-f3ir  NIS-FRVM, adults 75+ and 50-74 with high-risk conditions (RSV)
+#   qeq7-f3ir  NIS-FRVM, adults 75+ and 50-74 with high-risk conditions (RSV), 2025-26
+#   unnf-zmmi  NIS-FRVM, adults 75+ and 50-74 with high-risk conditions (RSV), 2026-27
 #
 # Weekly cumulative coverage (percent vaccinated this season; RSV = ever
 # vaccinated) plus intent to vaccinate, from CDC's random-digit-dial cellular
@@ -21,8 +22,8 @@
 #   - Seasons before 2023-24 only carry the "Up-to-date" indicator (coverage);
 #     the 4-level coverage/intent breakdown starts in 2023-24.
 #   - 2025-26 adult data collection ended 2026-02-21 (earlier than prior seasons).
-#   - RSV (qeq7-f3ir) is a single-season dataset; CDC has issued a new dataset
-#     ID for each RSV season, so check for a new ID each fall.
+#   - Each RSV dataset holds a single season. CDC issues a new dataset ID for
+#     each RSV season; add the new ID each fall.
 # =============================================================================
 
 library(dplyr)
@@ -30,9 +31,10 @@ library(tidyr)
 
 process <- dcf::dcf_process_record()
 
-DATASETS <- c(judz = "judz-8etw", sw5n = "sw5n-wg2p", qeq7 = "qeq7-f3ir")
-new_state <- lapply(DATASETS, function(id) dcf::dcf_download_cdc(id, "raw", process$raw_state[[id]]))
-names(new_state) <- DATASETS
+DATASETS <- list(judz = "judz-8etw", sw5n = "sw5n-wg2p", rsv = c("qeq7-f3ir", "unnf-zmmi"))
+all_ids <- unlist(DATASETS, use.names = FALSE)
+new_state <- lapply(all_ids, function(id) dcf::dcf_download_cdc(id, "raw", process$raw_state[[id]]))
+names(new_state) <- all_ids
 
 read_raw <- function(id, needed) {
   d <- vroom::vroom(
@@ -137,30 +139,42 @@ if (!identical(process$raw_state, new_state)) {
       season = norm_season(Influenza_Season)
     )
 
-  qeq7 <- read_raw("qeq7-f3ir", c(
-    "Vaccine", "Age Group", "Geography_level", "Geography_name", "Demographic Level",
-    "Demographic Name", "Indicator_label", "Indicator_category_label", "Week_ending",
-    "Estimate", "CI_Half_width_95pct", "Unweighted Sample Size", "Suppresion_flag"
-  )) %>%
-    filter(Vaccine == "RSV") %>%
-    transmute(
-      vaccine = "rsv", population = sub(" years", "", `Age Group`),
-      geo_level = Geography_level, geo_name = Geography_name,
-      demo_level = `Demographic Level`, demo_name = `Demographic Name`,
-      indicator = Indicator_label, category = Indicator_category_label,
-      week_ending = Week_ending, estimate = Estimate, ci_half = CI_Half_width_95pct,
-      n_unweighted = `Unweighted Sample Size`, suppression_flag = Suppresion_flag,
-      season = NA_character_
+  # CDC changed the capitalisation and wording of several column names between
+  # the 2025-26 and 2026-27 RSV files, so columns are matched on a normalised
+  # name. The 2026-27 file writes missing values as "NULL".
+  read_rsv <- function(id) {
+    d <- read_raw(id, character())
+    names(d) <- gsub("^_|_$", "", gsub("[^a-z0-9]+", "_", tolower(names(d))))
+    d[] <- lapply(d, function(x) na_if(x, "NULL"))
+    pick <- function(...) {
+      found <- intersect(c(...), names(d))
+      if (length(found) != 1) stop(id, " column not found: ", paste(c(...), collapse = " or "))
+      d[[found]]
+    }
+    tibble(
+      Vaccine = pick("vaccine"), population = sub(" years", "", pick("age_group")),
+      geo_level = pick("geography_level", "geographic_level"),
+      geo_name = pick("geography_name", "geographic_name"),
+      demo_level = pick("demographic_level"), demo_name = pick("demographic_name"),
+      indicator = pick("indicator_label"), category = pick("indicator_category_label"),
+      week_ending = pick("week_ending"), estimate = pick("estimate"),
+      ci_half = pick("ci_half_width_95pct"), n_unweighted = pick("unweighted_sample_size"),
+      suppression_flag = pick("suppresion_flag", "suppression_flag")
     )
+  }
+  rsv <- bind_rows(lapply(DATASETS$rsv, read_rsv)) %>%
+    filter(Vaccine == "RSV") %>%
+    select(-Vaccine) %>%
+    mutate(vaccine = "rsv", season = NA_character_)
 
-  # The RSV file reports estimates as proportions (0-1) while the flu files
+  # The RSV files report estimates as proportions (0-1) while the flu files
   # report percents; the CI half-widths are percents in all three.
-  qeq7 <- qeq7 %>% mutate(estimate = as.character(suppressWarnings(as.numeric(estimate)) * 100))
-  if (any(suppressWarnings(as.numeric(qeq7$estimate)) > 150, na.rm = TRUE)) {
-    stop("qeq7-f3ir estimates no longer look like proportions; remove the x100")
+  rsv <- rsv %>% mutate(estimate = as.character(suppressWarnings(as.numeric(estimate)) * 100))
+  if (any(suppressWarnings(as.numeric(rsv$estimate)) > 150, na.rm = TRUE)) {
+    stop("RSV estimates no longer look like proportions; remove the x100")
   }
 
-  base <- bind_rows(judz, sw5n, qeq7) %>%
+  base <- bind_rows(judz, sw5n, rsv) %>%
     mutate(
       time = to_saturday(parse_cdc_date(week_ending)),
       season = coalesce(season, season_from_date(time)),
@@ -294,5 +308,6 @@ if (!identical(process$raw_state, new_state)) {
   dcf::dcf_process_record(updated = process)
 }
 
-rsv_raw <- read_raw(DATASETS[["qeq7"]], "Week_ending")
-check_rsv_current(parse_cdc_date(rsv_raw$Week_ending), DATASETS[["qeq7"]])
+rsv_id <- tail(DATASETS$rsv, 1)
+rsv_raw <- read_raw(rsv_id, "Week_ending")
+check_rsv_current(parse_cdc_date(rsv_raw$Week_ending), rsv_id)
