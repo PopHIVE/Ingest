@@ -1,0 +1,140 @@
+name: Update measles (VMoC + bundle)
+
+# Updates yale_measles_vmoc and bundle_measles when PopHIVE/VMOC_Measles pushes
+# a change to its data/tables: its daily direct state scrapers
+# (update_direct_scrapers.yml) and Monday SpeakerDeck brief sync send a
+# repository_dispatch event "vmoc-tables-updated" here after they push. Those
+# workflows need the INGEST_DISPATCH_TOKEN secret (a token with Contents: write
+# on PopHIVE/Ingest); without it no event is sent and this does not run.
+on:
+  repository_dispatch:
+    types: [vmoc-tables-updated]
+  workflow_dispatch:
+
+jobs:
+  update-measles:
+    # One data push at a time: build, NARMS, NCBI and this job all rebase and push to main
+    concurrency:
+      group: data-push
+      cancel-in-progress: false
+    # Same R setup as build.yaml (renv.lock, R 4.4), so the bundle parquets are
+    # written by the same arrow version as the scheduled build. Parquets written
+    # by a newer arrow have blanked maps on pophive.org.
+    runs-on: ubuntu-22.04
+    env:
+      RENV_PATHS_CACHE: /home/runner/.local/share/renv/cache
+    permissions:
+      contents: write
+    # bash with pipefail, so a step piped through tee still fails when R does
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          fetch-depth: 0
+
+      - name: Install System Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            gfortran \
+            libcurl4-openssl-dev \
+            libharfbuzz-dev \
+            libfribidi-dev \
+            libfreetype6-dev \
+            libpng-dev \
+            libtiff5-dev \
+            libjpeg-dev \
+            libudunits2-dev \
+            libproj-dev \
+            libgdal-dev \
+            libgeos-dev \
+            cmake \
+            libnode-dev \
+            libfontconfig1-dev
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4'
+          use-public-rspm: false
+
+      - name: Cache renv packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.RENV_PATHS_CACHE }}
+          key: ${{ runner.os }}-renv-3-${{ hashFiles('renv.lock') }}
+          restore-keys: ${{ runner.os }}-renv-3-
+
+      - name: Restore Renv
+        run: |
+          options(repos = c(CRAN = "https://cloud.r-project.org"))
+          if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
+          renv::restore()
+        shell: Rscript {0}
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dcf
+        # Same pin as build.yaml; update all workflows together.
+        run: |
+          for attempt in 1 2 3; do
+            Rscript -e "renv::install('dissc-yale/dcf@83cb3f44936dfc0baabcd885f6c491e4e9186c97')" && exit 0
+            echo "install failed (attempt $attempt); retrying after backoff"
+            sleep $((attempt * 15))
+          done
+          echo "::error::failed to install dcf after 3 attempts"
+          exit 1
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+
+      # Output is also kept in a log so the last step can tell whether anything
+      # failed: dcf_process() exits 0 even when the script it runs errors.
+      - run: Rscript -e "dcf::dcf_process('yale_measles_vmoc')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+      - run: Rscript -e "dcf::dcf_process('bundle_measles', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+
+      - id: diff
+        run: |
+          if git diff --exit-code; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+          fi
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Rebuild documentation and manifest
+        run: Rscript scripts/build_docs.R
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Rebuild data table
+        run: Rscript scripts/build_data_table.R
+
+      - if: ${{ steps.diff.outputs.changed == 'true' }}
+        name: Commit and push
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+          git add -A
+          git commit -m "scheduled measles update"
+          # main can move while this runs; rebase onto whatever landed and retry
+          # (same as build.yaml and update_daily_data.yaml).
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); rebasing onto origin/main"
+            git fetch origin
+            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+          done
+          echo "::error::could not push measles update after 3 attempts"
+          exit 1
+
+      # Runs after the commit so data that did build is still published, then
+      # turns the run red if the source or bundle failed.
+      - if: ${{ always() }}
+        name: Check for failed sources
+        run: Rscript scripts/check_build_status.R "$RUNNER_TEMP/process.log"
