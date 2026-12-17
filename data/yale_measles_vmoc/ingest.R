@@ -72,7 +72,13 @@ county_fips <- all_fips %>%
 # -----------------------------------------------------------------------------
 # 2. Download upstream CSV tables from PopHIVE/VMOC_Measles
 # -----------------------------------------------------------------------------
-base_url <- "https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/data/tables/"
+# VMOC_REF: an upstream commit SHA to read the tables at. Set by
+# .github/workflows/update_measles.yaml from the commit VMOC_Measles just pushed,
+# since raw.githubusercontent.com can serve main's previous copy for a few minutes.
+# Unset (local runs, the scheduled build), main is used.
+vmoc_ref <- Sys.getenv("VMOC_REF", unset = "")
+if (!grepl("^[0-9a-f]{40}$", vmoc_ref)) vmoc_ref <- "main"
+base_url <- paste0("https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/", vmoc_ref, "/data/tables/")
 
 raw_files <- c(
   "us_state_cases_by_report.csv",

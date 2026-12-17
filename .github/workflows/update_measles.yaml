@@ -13,9 +13,12 @@ on:
 
 jobs:
   update-measles:
-    # One data push at a time: build, NARMS, NCBI and this job all rebase and push to main
+    # Not in build.yaml's data-push group: GitHub keeps one pending run per group,
+    # so a dispatch here would cancel a queued scheduled build. Runs of this
+    # workflow queue behind each other (a newer pending run replaces an older one,
+    # which is fine: it reads the same upstream tables).
     concurrency:
-      group: data-push
+      group: measles-push
       cancel-in-progress: false
     # Same R setup as build.yaml (renv.lock, R 4.4), so the bundle parquets are
     # written by the same arrow version as the scheduled build. Parquets written
@@ -92,43 +95,40 @@ jobs:
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
-      # Output is also kept in a log so the last step can tell whether anything
-      # failed: dcf_process() exits 0 even when the script it runs errors.
-      - run: Rscript -e "dcf::dcf_process('yale_measles_vmoc')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
-      - run: Rscript -e "dcf::dcf_process('bundle_measles', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
-
-      - id: diff
-        run: |
-          if git diff --exit-code; then
-            echo "changed=false" >> $GITHUB_OUTPUT
-          else
-            echo "changed=true" >> $GITHUB_OUTPUT
-          fi
-
-      - if: ${{ steps.diff.outputs.changed == 'true' }}
-        name: Rebuild documentation and manifest
-        run: Rscript scripts/build_docs.R
-
-      - if: ${{ steps.diff.outputs.changed == 'true' }}
-        name: Rebuild data table
-        run: Rscript scripts/build_data_table.R
-
-      - if: ${{ steps.diff.outputs.changed == 'true' }}
-        name: Commit and push
+      # Each attempt starts from the current origin/main, not the commit the
+      # dispatch was sent at (the job may have waited, and other workflows push to
+      # main), and rebuilds everything on it. If the push is rejected because main
+      # moved meanwhile, the next attempt starts again from the new main instead
+      # of rebasing: a rebase would have to pick between two versions of the
+      # generated docs/ and manifest files, and either could drop updates.
+      # Output is kept in a log so the last step can tell whether anything failed:
+      # dcf_process() exits 0 even when the script it runs errors.
+      - name: Update, rebuild docs, commit and push
+        env:
+          # Upstream commit to read the tables at (sent by VMOC_Measles); empty
+          # for a manual run, and then ingest.R reads main.
+          VMOC_REF: ${{ github.event.client_payload.sha }}
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add -A
-          git commit -m "scheduled measles update"
-          # main can move while this runs; rebase onto whatever landed and retry
-          # (same as build.yaml and update_daily_data.yaml).
           for attempt in 1 2 3; do
-            if git push; then
+            git fetch origin main
+            git reset --hard origin/main
+            : > "$RUNNER_TEMP/process.log"
+            Rscript -e "dcf::dcf_process('yale_measles_vmoc')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+            Rscript -e "dcf::dcf_process('bundle_measles', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+            if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+              echo "No changes to commit."
               exit 0
             fi
-            echo "push rejected (attempt $attempt); rebasing onto origin/main"
-            git fetch origin
-            git rebase -X theirs origin/main || { git rebase --abort; exit 1; }
+            Rscript scripts/build_docs.R
+            Rscript scripts/build_data_table.R
+            git add -A
+            git commit -m "measles update after VMOC_Measles tables changed"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push rejected (attempt $attempt); starting again from the new origin/main"
           done
           echo "::error::could not push measles update after 3 attempts"
           exit 1
