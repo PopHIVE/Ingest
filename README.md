@@ -144,6 +144,16 @@ The Wisconsin county kindergarten MMR coverage in `schoolvax_washpost/standard/d
 
 In `census`, the Population Estimates Program file (`standard/data_pep.csv.gz`) moves from vintage 2023 to 2025 and the SAIPE file (`standard/data_saipe.csv.gz`) from 2024 to 2025. Vintage 2025 is the first to build its April 2020 base from full 2020 Census age, sex, race and Hispanic-origin detail ([Census Bureau release CB26-105](https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html)), so some shares change by more than two years of population change would explain. Nationally, 65 and older goes from 17.7% to 18.9%, female from 50.5% to 50.9%, and American Indian/Alaska Native from 1.3% to 2.1% (1.7% to 4.3% in California). The `pep_` values should not be compared with the 2023 values published before. The geographies are the same, and `bundle_census` and `bundle_county_access` pick up the new values at the next scheduled build.
 
+**December 17, 2026**
+The Epic Cosmos files in `bundle_youth_wellbeing` now apply one suppression rule to rates and percents. Epic suppresses counts of 10 or fewer and imputes them as 5. When the numerator of a rate or percent was imputed, the value is now dropped if it is more than 4 times the national value for the same measure, time and stratum. Otherwise it is kept with `suppressed = 1`. Imputed counts are always kept with `suppressed = 1`. As before, a stratum is dropped entirely when its denominator is missing, suppressed or under 100. Compared with the previous build:
+- `epic_concussions_state_age_sex.parquet`: 22,565 of 155,481 rows removed, all suppressed `epic_pct_concussion` values.
+- `epic_chronic_county_age.parquet`: 2,033 of 28,888 rows removed, all suppressed diabetes percents. Quitman County (MS), Taos County (NM) and Thayer County (NE) no longer appear.
+- `epic_mental_health_state_age_quarter.parquet`: 114 of 52,429 rows removed, all suppressed `epic_pct_ed_other` values.
+- `epic_injury_state_age_year.parquet` and `epic_injury_state_age_month.parquet`: every rate with an imputed count was previously dropped. 747 yearly and 9,954 monthly rates within 4 times the national rate are now included, flagged `suppressed = 1`.
+- `epic_chronic_state_age.parquet` is unchanged.
+
+No other values changed, and the columns are the same.
+
 # Guide to adding data and rebuilding the bundle
 
 ## Steps for adding new datasets
