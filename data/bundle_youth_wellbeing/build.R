@@ -97,14 +97,13 @@ YRBSS_RACE <- c('AI/AN'    = 'American Indian/Alaska Native',
                 'White'    = 'White',
                 'Multiple' = 'More than one race')
 
-# Epic Cosmos suppresses counts of 10 or fewer and imputes them as 5, so a
-# published count is always above EPIC_SUPPRESSED_MAX. Epic strata are dropped,
-# every measure in them, when their denominator is missing or suppressed
-# (flagged, or at or below EPIC_SUPPRESSED_MAX where the flag is absent): the
-# Epic patient count (n_patients_*) for Epic Chronic, and the all-diagnosis ED
-# count for Epic Injury, Concussions and Mental Health. No rate is computed from
-# an imputed denominator. Small but published denominators are kept.
-EPIC_SUPPRESSED_MAX <- 10
+# Epic Cosmos strata are dropped, every measure in them, when their denominator
+# is missing, flagged suppressed, or below EPIC_MIN_DENOM: the Epic patient
+# count (n_patients_*) for Epic Chronic, and the all-diagnosis ED count for Epic
+# Injury, Concussions and Mental Health. Below it a rate rests on too few
+# patients to be stable. Epic suppresses counts of 10 or fewer and imputes them
+# as 5, so the cutoff also removes every imputed denominator, flagged or not.
+EPIC_MIN_DENOM <- 100
 
 # A rate or percent whose numerator was suppressed (imputed as 5) is computed
 # from that 5. It is dropped when it is more than EPIC_NATIONAL_MULT times the
@@ -112,6 +111,7 @@ EPIC_SUPPRESSED_MAX <- 10
 # small denominator, 5 inflates it far beyond anything observed. The imputed
 # count stays, as do imputed rates within the limit, and both keep
 # suppressed = 1. A row with no national value to compare against is kept.
+# This applies on top of the EPIC_MIN_DENOM rule above, to the strata it keeps.
 EPIC_NATIONAL_MULT <- 4
 
 # Canonical column order; each file carries the subset that applies to it.
@@ -610,7 +610,7 @@ bind_rows(
 # all-cause ED encounters in the stratum, the same denominator for every topic,
 # so it is recovered as n / rate * 100,000 from any topic with a nonzero rate.
 # Strata where it cannot be recovered (rates missing at source, a few Alaska
-# months) or is at or below EPIC_SUPPRESSED_MAX (an imputed denominator) are
+# months) or is under EPIC_MIN_DENOM (which also removes an imputed one) are
 # dropped.
 #
 # Suppression is keyed on topic (firearm / opioid / heat) and shared by that
@@ -636,7 +636,7 @@ epic_injury_tall <- function(file) {
   raw <- raw %>%
     # Rounded: the rates are published rounded, so n / rate is not an exact integer.
     mutate(ed_denom = round(do.call(pmax, c(denoms, na.rm = TRUE)))) %>%
-    filter(!is.na(ed_denom), ed_denom > EPIC_SUPPRESSED_MAX)
+    filter(!is.na(ed_denom), ed_denom >= EPIC_MIN_DENOM)
   keys <- c('geography', 'time', 'age')
   suppressed <- raw %>%
     select(all_of(keys), starts_with('suppressed_')) %>%
@@ -713,8 +713,10 @@ epic_chronic_tall <- function(file, national = NULL) {
   # 5 / 5 * 100 = 100%, so neither the rate nor pct_captured means anything.
   # The source's suppressed_n_* flag does not catch every case (it misses N
   # that arrived as "10 or fewer" rather than blank), so the count is checked
-  # directly too: a denominator at or below EPIC_SUPPRESSED_MAX (10) is an
-  # imputed one. The denominator flag itself is not carried.
+  # directly too. Rows whose denominator is under EPIC_MIN_DENOM (100) are
+  # dropped as well -- this covers the imputed-5 case and also removes rates
+  # resting on too few patients to be stable. The denominator flag itself is
+  # not carried.
   #
   # A percent whose numerator is suppressed (imputed as 5) is dropped when it
   # is more than EPIC_NATIONAL_MULT times the national percent for the same
@@ -732,7 +734,7 @@ epic_chronic_tall <- function(file, national = NULL) {
            sample_size = if_else(is_obesity, n_Obesity, n_Diabetes),
            n_patients_suppressed = if_else(is_obesity, n_suppressed_Obesity, n_suppressed_Diabetes)) %>%
     rename(fips = geography) %>%
-    filter(!is.na(sample_size), sample_size > EPIC_SUPPRESSED_MAX,
+    filter(!is.na(sample_size), sample_size >= EPIC_MIN_DENOM,
            coalesce(n_patients_suppressed, 0) != 1) %>%
     left_join(epic_pop, by = c('fips', 'age')) %>%
     mutate(pct_captured = if_else(suppressed == 1, NA_real_,
@@ -776,8 +778,8 @@ epic_chronic_tall('county_year.csv.gz', national = epic_chronic_state) %>%
 # flag is what's left to carry -- see the "OR of the two flags" note in
 # measure_info.json.
 #
-# Strata whose epic_n_ed_encounters is missing or suppressed (flagged, or at
-# or below EPIC_SUPPRESSED_MAX) are dropped, so no value rests on an imputed
+# Strata whose epic_n_ed_encounters is missing, flagged suppressed or under
+# EPIC_MIN_DENOM are dropped, so no value rests on an imputed or very small
 # denominator.
 # epic_pct_concussion on a suppressed (imputed 5) numerator is dropped when it
 # is more than EPIC_NATIONAL_MULT times the national percent for the same
@@ -789,7 +791,7 @@ epic_concussions_measures <- SPEC %>% filter(dataset == 'epic_concussions') %>%
 
 vroom::vroom('../epic_concussions/standard/data.csv.gz', show_col_types = FALSE) %>%
   filter(age %in% names(AGE_EPIC_CC),
-         !is.na(epic_n_ed_encounters), epic_n_ed_encounters > EPIC_SUPPRESSED_MAX,
+         !is.na(epic_n_ed_encounters), epic_n_ed_encounters >= EPIC_MIN_DENOM,
          coalesce(epic_n_ed_encounters_suppressed_flag, 0) != 1) %>%
   mutate(age = unname(AGE_EPIC_CC[age]),
          epic_pct_concussion_suppressed_flag = epic_n_concussion_suppressed_flag) %>%
@@ -825,9 +827,9 @@ vroom::vroom('../epic_concussions/standard/data.csv.gz', show_col_types = FALSE)
 # plus the all-diagnosis baselines epic_ed_n_visits and epic_ed_los_median_all.
 #
 # Visit counts of 10 or fewer are imputed as 5 at source and flagged. Strata
-# whose all-diagnosis count (epic_ed_n_visits) is missing or suppressed
-# (flagged, or at or below EPIC_SUPPRESSED_MAX) are dropped, so no value rests
-# on an imputed denominator; a
+# whose all-diagnosis count (epic_ed_n_visits) is missing, flagged suppressed or
+# under EPIC_MIN_DENOM are dropped, so no value rests on an imputed or very small
+# denominator; a
 # percent carries its numerator's flag, and is dropped when that numerator is
 # imputed and the percent is more than EPIC_NATIONAL_MULT times the national
 # percent for the same quarter and age. Length-of-stay cells are suppressed to NA at source (no
@@ -843,7 +845,7 @@ epic_mh <- vroom::vroom('../epic_mental_health/standard/data.csv.gz', show_col_t
                         col_types = vroom::cols(geography = 'c', time = 'D', age = 'c',
                                                 .default = 'd')) %>%
   filter(age %in% names(AGE_EPIC_MH),
-         !is.na(epic_ed_n_visits), epic_ed_n_visits > EPIC_SUPPRESSED_MAX,
+         !is.na(epic_ed_n_visits), epic_ed_n_visits >= EPIC_MIN_DENOM,
          coalesce(epic_ed_n_visits_suppressed_flag, 0) != 1) %>%
   mutate(age = unname(AGE_EPIC_MH[age]))
 
