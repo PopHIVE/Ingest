@@ -980,7 +980,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_injury_state_age_year.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless."
+    "short_description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values."
   },
   "bundle_youth_wellbeing/dist/epic_injury_state_age_month.parquet|geography": {
     "short_name": "Geography",
@@ -1068,7 +1068,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_injury_state_age_month.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless."
+    "short_description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values."
   },
   "bundle_youth_wellbeing/dist/epic_chronic_state_age.parquet|geography": {
     "short_name": "Geography",
@@ -1150,7 +1150,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_chronic_state_age.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value."
+    "short_description": "1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values."
   },
   "bundle_youth_wellbeing/dist/epic_chronic_county_age.parquet|geography": {
     "short_name": "Geography",
@@ -1236,7 +1236,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_chronic_county_age.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value."
+    "short_description": "1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values."
   },
   "bundle_youth_wellbeing/dist/epic_concussions_state_age_sex.parquet|geography": {
     "short_name": "Geography",
@@ -1316,7 +1316,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_concussions_state_age_sex.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely rather than computed from an imputed denominator. Filter on suppressed == 0 before using value."
+    "short_description": "1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag and is left out when it is more than 4 times the national percent for the same month, age and sex; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely. Filter on suppressed == 0 before using value."
   },
   "bundle_youth_wellbeing/dist/epic_mental_health_state_age_quarter.parquet|geography": {
     "short_name": "Geography",
@@ -1361,7 +1361,7 @@
         "short_name": "Percent of ED visits: suicidal behavior",
         "long_name": "Emergency department visits for suicidal behavior as a percent of all ED visits",
         "short_description": "ED visits with a suicidal behavior diagnosis as a percent of all ED visits in the same state, quarter and age band.",
-        "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_suicidal_behavior / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1.",
+        "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_suicidal_behavior / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1; it is left out when the resulting percent is more than 4 times the national percent for the same quarter and age.",
         "measure_type": "Percent",
         "unit": "Percent",
         "time_resolution": "Quarter",
@@ -1371,7 +1371,7 @@
         "short_name": "Percent of ED visits: other mental health",
         "long_name": "Emergency department visits for other mental health reasons as a percent of all ED visits",
         "short_description": "ED visits in the Other mental health diagnosis group as a percent of all ED visits in the same state, quarter and age band.",
-        "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_other / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1.",
+        "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_other / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1; it is left out when the resulting percent is more than 4 times the national percent for the same quarter and age.",
         "measure_type": "Percent",
         "unit": "Percent",
         "time_resolution": "Quarter",
@@ -1396,7 +1396,7 @@
   },
   "bundle_youth_wellbeing/dist/epic_mental_health_state_age_quarter.parquet|suppressed": {
     "short_name": "Suppressed flag",
-    "short_description": "1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value."
+    "short_description": "1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag and is left out when it is more than 4 times the national percent for the same quarter and age, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value."
   },
   "bundle_youth_wellbeing/dist/ctl_state_age_quarter.parquet|geography": {
     "short_name": "Geography",

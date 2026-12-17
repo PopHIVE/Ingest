@@ -1,0 +1,185 @@
+---
+title: "Youth well-being: Epic suppression rules"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+params:
+  multiples: !r c(1, 3, 5, 10)  # proposed rule: drop an imputed value above this many times national
+  current_cutoff: 100           # current rule: EPIC_MIN_DENOM in build.R
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 10, fig.height = 6)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Paths are relative to this file (data/bundle_youth_wellbeing/).
+read_epic <- function(path) {
+  vroom::vroom(path, show_col_types = FALSE,
+               col_types = vroom::cols(geography = 'c', time = 'D', age = 'c', .default = 'd'))
+}
+```
+
+* **Current**: suppress the row if the denominator is below
+  `r params$current_cutoff` (`EPIC_MIN_DENOM` in `build.R`).
+* **Proposed**: suppress the row only if the numerator is suppressed (10 or
+  fewer, imputed as 5) **and** the denominator is below the cutoff.
+    * The cutoff is set from the national value: at *N*x national, the cutoff
+      is the denominator at which an imputed 5 equals *N* times the national
+      value, i.e. 5 x unit / (*N* x national), where unit is 100,000 for injury
+      rates and 100 for percents. That is the same as dropping an imputed value
+      that is more than *N* times the national value for its measure, period
+      and age group. The report tries *N* =
+      `r paste(params$multiples, collapse = ', ')`.
+
+Under both rules a row is always dropped if its denominator is itself
+suppressed (10 or fewer) or missing.
+
+```{r data}
+# ---- Epic Injury: firearm and opioid ED visits per 100,000 ED encounters, yearly
+inj <- read_epic('../epic_injury/standard/yearly_injury.csv.gz') %>%
+  filter(age %in% c('<15 Years', '15-24 Years', '15-25 Years')) %>%
+  mutate(age = if_else(age == '<15 Years', '0-14 years', '15-24 years'))
+# The source has no denominator column: recover it as n / rate * 100,000 from
+# any topic with a nonzero rate (every topic shares the same denominator).
+rec <- function(n, r) if_else(!is.na(r) & r > 0, n / r * 1e5, NA_real_)
+inj$denom <- round(pmax(rec(inj$epic_n_ed_firearm, inj$epic_rate_ed_firearm),
+                        rec(inj$epic_n_ed_opioid,  inj$epic_rate_ed_opioid),
+                        rec(inj$epic_n_ed_heat,    inj$epic_rate_ed_heat), na.rm = TRUE))
+injury <- bind_rows(Map(function(outcome, topic) {
+  inj %>% transmute(outcome, level = 'State', measure = paste0('epic_rate_ed_', topic),
+                    geography, time, age,
+                    value = .data[[paste0('epic_rate_ed_', topic)]], denom,
+                    num_supp = coalesce(.data[[paste0('suppressed_', topic)]], 0) == 1,
+                    denom_supp = FALSE)
+}, c('Firearms', 'Opioids'), c('firearm', 'opioid')))
+
+# ---- Epic Mental Health: share of ED visits by diagnosis group, quarterly
+mh <- read_epic('../epic_mental_health/standard/data.csv.gz') %>%
+  filter(age %in% c('0-9', '10-14', '15-19', '20-24', '0-24'))
+mental <- bind_rows(lapply(c('suicidal_behavior', 'other'), function(dx) {
+  n <- paste0('epic_ed_n_visits_', dx)
+  mh %>% transmute(outcome = 'Mental health', level = 'State',
+                   measure = paste0('epic_pct_ed_', dx), geography, time, age,
+                   value = 100 * .data[[n]] / epic_ed_n_visits,
+                   denom = epic_ed_n_visits,
+                   num_supp = coalesce(.data[[paste0(n, '_suppressed_flag')]], 0) == 1,
+                   denom_supp = coalesce(epic_ed_n_visits_suppressed_flag, 0) == 1)
+}))
+
+# ---- Epic Chronic: percent of patients under 18, yearly, state and county.
+# Obesity measures use the obesity patient count, diabetes measures the
+# chronic-condition patient count.
+chronic_read <- function(file, level) {
+  d <- read_epic(file.path('../epic_chronic/standard', file)) %>% filter(age == '<18 Years')
+  ob_n <- grep('^n_patients_ob', names(d), value = TRUE)
+  bind_rows(lapply(c('obesity_bmi', 'obesity_dx_ccw', 'diabetes_a1c_6_5', 'diabetes_dx_ccw'),
+                   function(m) {
+    dn <- if (grepl('^obesity', m)) ob_n else 'n_patients_chronic'
+    d %>% transmute(outcome = if (grepl('^obesity', m)) 'Obesity' else 'Diabetes',
+                    level, measure = m, geography, time, age = '0-17 years',
+                    value = .data[[m]], denom = .data[[dn]],
+                    num_supp = coalesce(.data[[paste0('suppressed_', m)]], 0) == 1,
+                    denom_supp = coalesce(.data[[paste0('suppressed_', dn)]], 0) == 1)
+  }))
+}
+chronic <- bind_rows(chronic_read('state_year.csv.gz', 'State'),
+                     chronic_read('county_year.csv.gz', 'County'))
+
+all_rows <- bind_rows(injury, mental, chronic) %>%
+  # A denominator of 10 or fewer is suppressed at source even when the flag
+  # missed it (it arrives imputed as 5).
+  mutate(denom_supp = denom_supp | coalesce(denom <= 10, FALSE))
+
+national <- all_rows %>%
+  filter(geography == '00') %>%
+  distinct(outcome, measure, time, age, national = value)
+
+dat <- all_rows %>%
+  filter(geography != '00',
+         # 50 states + DC (no territories), or counties
+         (level == 'State' & nchar(geography) == 2 & as.integer(geography) <= 56) |
+           (level == 'County' & nchar(geography) == 5),
+         !is.na(value)) %>%
+  left_join(national, by = c('outcome', 'measure', 'time', 'age')) %>%
+  mutate(ratio = if_else(!is.na(national) & national > 0, value / national, NA_real_))
+```
+
+## What goes in
+
+Rows with a value, before any cutoff is applied. *Suppressed numerator* rows
+carry the imputed count of 5. *Suppressed denominator* rows are always dropped.
+
+```{r inputs}
+dat %>%
+  group_by(Outcome = outcome, Level = level, Measure = measure, Age = age) %>%
+  summarize(Rows = n(),
+            `National rate (median)` = signif(median(national, na.rm = TRUE), 3),
+            Unit = if_else(first(outcome) %in% c('Firearms', 'Opioids'),
+                           'per 100,000 ED encounters', 'percent'),
+            `Suppressed numerator (%)` = round(100 * mean(num_supp), 1),
+            `Suppressed / missing denominator (%)` = round(100 * mean(denom_supp | is.na(denom)), 1),
+            `Median denominator` = median(denom, na.rm = TRUE),
+            .groups = 'drop') %>%
+  arrange(Outcome, desc(Level), Measure,
+          match(Age, c('0-14 years', '15-24 years', '0-17 years',
+                       '0-9', '10-14', '15-19', '20-24', '0-24'))) %>%
+  knitr::kable(format.args = list(big.mark = ','))
+```
+
+```{r evaluate}
+# Proposed rule at each multiple m: drop an imputed value (suppressed
+# numerator) that is more than m times the national value; always drop a
+# suppressed or missing denominator.
+summ <- bind_rows(lapply(params$multiples, function(m) {
+  dat %>%
+    mutate(multiple = m,
+           dropped = denom_supp | is.na(denom) | (num_supp & coalesce(ratio > m, FALSE)))
+})) %>%
+  group_by(outcome, level, multiple) %>%
+  summarize(rows = n(),
+            n_dropped = sum(dropped),
+            pct_dropped = 100 * n_dropped / rows,
+            .groups = 'drop') %>%
+  mutate(panel = paste(outcome, '-', level))
+```
+
+## Rows dropped at each cutoff
+
+Percent of rows dropped under the proposed rule at 1x, 3x, 5x and 10x the
+national value. That includes rows dropped because the denominator itself is
+suppressed or missing, which are lost at every cutoff.
+
+```{r dropped}
+ggplot(summ, aes(multiple, pct_dropped)) +
+  geom_line(colour = '#2b6cb0') + geom_point(colour = '#2b6cb0') +
+  facet_wrap(~ panel) +
+  scale_x_continuous(breaks = params$multiples, labels = paste0(params$multiples, 'x')) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(x = 'Cutoff (multiple of the national value)', y = 'Rows dropped (%)') +
+  theme_minimal()
+```
+
+```{r dropped-table}
+summ %>%
+  mutate(cell = paste0(round(pct_dropped, 1), '% (', format(n_dropped, big.mark = ','), ')')) %>%
+  select(Outcome = outcome, Level = level, Rows = rows, multiple, cell) %>%
+  pivot_wider(names_from = multiple, values_from = cell,
+              names_glue = '{multiple}x national') %>%
+  knitr::kable(format.args = list(big.mark = ','),
+               caption = 'Rows dropped, percent (count)')
+```
+
+## Notes
+
+* Epic Injury has no denominator column. It is recovered as n / rate x 100,000
+  from any topic with a nonzero rate, as `build.R` does.
+* Mental health percentages are computed here as visits with the diagnosis /
+  all ED visits x 100, the same way `build.R` derives `epic_pct_ed_*`.
+* The national value is Epic's own '00' row for the same measure, period and
+  age. County diabetes and obesity rows are compared with the national value
+  too, not with their state. Rows with no national value are never dropped by
+  the proposed rule.
