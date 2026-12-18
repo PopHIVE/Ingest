@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: December 17, 2026</span>
+          <span class="navbar-text text-light">Last updated: December 18, 2026</span>
         </div>
       </div>
     </nav>
@@ -36699,13 +36699,20 @@
                   <code>data/yale_measles_vmoc</code>
                 </a>
               </p>
-              <p class="lead">The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).</p>
+              <p class="lead">The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026). The US state and county combined files (data_state_combined.csv.gz, data_county_combined.csv.gz) also include confirmed case counts read daily from state health department websites by the VMOC_Measles direct scrapers (rows with source = direct_scraper), which can be more recent than the latest brief.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
                   <a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank">Data Source</a>
                    | 
                   <a href="https://ysph.yale.edu/" target="_blank">Yale School of Public Health</a>
+                </li>
+                <li>
+                  <a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/direct_scrapers" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://ysph.yale.edu/" target="_blank">Yale School of Public Health / PopHIVE</a>
+                   | 
+                  <a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/tables" target="_blank">API/Data Location</a>
                 </li>
                 <li>
                   <a href="https://www.argentina.gob.ar/salud/sarampion" target="_blank">Data Source</a>
@@ -37122,6 +37129,13 @@
                       : 
                     </strong>
                     Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      VMOC_Measles direct scrapers of state health department measles pages
+                      : 
+                    </strong>
+                    Data can be reused with attribution of the state health departments named in source_url, compiled by the Yale School of Public Health VMOC_Measles project and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
                   </li>
                   <li>
                     <strong>
@@ -37694,6 +37708,258 @@
               </div>
               <h4 class="mt-4">Variables</h4>
               <h5 class="mt-3">
+                <code>data_county_combined.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_date</code>
+                      </td>
+                      <td>VMoC brief date</td>
+                      <td>Date of the VMoC brief the row comes from (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>data_as_of</code>
+                      </td>
+                      <td>Data as of (as printed)</td>
+                      <td>Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.</td>
+                      <td>Date</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_id</code>
+                      </td>
+                      <td>Report or update ID</td>
+                      <td>Identifier of the VMoC brief (e.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>country</code>
+                      </td>
+                      <td>Country</td>
+                      <td>Country name (United States).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>iso3</code>
+                      </td>
+                      <td>Country ISO3 code</td>
+                      <td>ISO 3166-1 alpha-3 country code (USA).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin1</code>
+                      </td>
+                      <td>State name</td>
+                      <td>State name.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin2</code>
+                      </td>
+                      <td>County name</td>
+                      <td>County, city or jurisdiction name as given by the source.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin2_type</code>
+                      </td>
+                      <td>County unit type</td>
+                      <td>Type of the admin2 unit (County, City, County/Jurisdiction).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025</code>
+                      </td>
+                      <td>Confirmed cases, 2025</td>
+                      <td>Confirmed measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026</code>
+                      </td>
+                      <td>Confirmed cases, 2026</td>
+                      <td>Confirmed measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_cumulative</code>
+                      </td>
+                      <td>Cumulative confirmed cases since 2025</td>
+                      <td>Confirmed measles cases since the start of 2025, as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_range_text</code>
+                      </td>
+                      <td>Case count range (text)</td>
+                      <td>County case count printed as a range rather than a number (e.g. 'Between 1- 5'); Kansas 2025 only.</td>
+                      <td>Category</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>new_cases_reported</code>
+                      </td>
+                      <td>New cases reported</td>
+                      <td>New cases as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>pct_of_admin1_cases</code>
+                      </td>
+                      <td>Share of state cases (%)</td>
+                      <td>County's percent of the state's cases, from the '% of total cases' column of the 2025 county tables.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths</code>
+                      </td>
+                      <td>Deaths</td>
+                      <td>Measles deaths as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>mmr_kindergarten_coverage_pct</code>
+                      </td>
+                      <td>Kindergarten MMR coverage (%)</td>
+                      <td>Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>districts_below_95pct</code>
+                      </td>
+                      <td>School districts below 95% MMR</td>
+                      <td>Texas 2025 only: school districts in the county with MMR vaccination rates below 95%, as printed.</td>
+                      <td>Count</td>
+                      <td>Districts</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_slide</code>
+                      </td>
+                      <td>Brief slide number</td>
+                      <td>Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.</td>
+                      <td>Identifier</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>case_definition</code>
+                      </td>
+                      <td>Case definition</td>
+                      <td>Which cases the row counts: Confirmed; Confirmed + probable (Collier County, FL briefs); or Confirmed, 2025-26 combined (Idaho and Utah scraper rows, cases_cumulative only).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>case_definition_note</code>
+                      </td>
+                      <td>Case definition note</td>
+                      <td>Reason a row's case_definition is not plain Confirmed.</td>
+                      <td>Category</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Row source</td>
+                      <td>Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>as_of_date</code>
+                      </td>
+                      <td>Data as-of date</td>
+                      <td>Date the counts refer to (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>retrieved_date</code>
+                      </td>
+                      <td>Scraper retrieval date</td>
+                      <td>First scraper run that saw this value with this posting date.</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_url</code>
+                      </td>
+                      <td>Scraper source URL</td>
+                      <td>Web page the direct-scraper row was read from.</td>
+                      <td>Identifier</td>
+                      <td>URL</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
                 <code>data_county.csv.gz</code>
               </h5>
               <div class="table-responsive">
@@ -37770,6 +38036,249 @@
                       <td>Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.</td>
                       <td>Percent</td>
                       <td>Percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_state_combined.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_date</code>
+                      </td>
+                      <td>VMoC brief date</td>
+                      <td>Date of the VMoC brief the row comes from (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>data_as_of</code>
+                      </td>
+                      <td>Data as of (as printed)</td>
+                      <td>Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.</td>
+                      <td>Date</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_id</code>
+                      </td>
+                      <td>Report or update ID</td>
+                      <td>Identifier of the VMoC brief (e.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state</code>
+                      </td>
+                      <td>State name</td>
+                      <td>State name (New York includes New York City).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state_abbr</code>
+                      </td>
+                      <td>State abbreviation</td>
+                      <td>Two-letter state abbreviation.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025_confirmed</code>
+                      </td>
+                      <td>Confirmed cases, 2025</td>
+                      <td>Confirmed measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025_probable</code>
+                      </td>
+                      <td>Probable cases, 2025</td>
+                      <td>Probable measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_2025</code>
+                      </td>
+                      <td>Deaths, 2025</td>
+                      <td>Measles deaths reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026_confirmed</code>
+                      </td>
+                      <td>Confirmed cases, 2026</td>
+                      <td>Confirmed measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026_probable</code>
+                      </td>
+                      <td>Probable cases, 2026</td>
+                      <td>Probable measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_2026</code>
+                      </td>
+                      <td>Deaths, 2026</td>
+                      <td>Measles deaths reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_cumulative</code>
+                      </td>
+                      <td>Cumulative confirmed cases since 2025</td>
+                      <td>Confirmed measles cases since the start of 2025, as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>hospitalizations</code>
+                      </td>
+                      <td>Hospitalizations</td>
+                      <td>Measles hospitalizations as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Hospitalizations</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_cumulative</code>
+                      </td>
+                      <td>Cumulative deaths</td>
+                      <td>Measles deaths in 2025 and 2026 combined, added up from the brief's death columns.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>new_cases_since_prior</code>
+                      </td>
+                      <td>New cases since prior brief</td>
+                      <td>New cases as printed in the brief's US state table; negative when a count was revised down.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>outbreak_associated_cases</code>
+                      </td>
+                      <td>Outbreak-associated cases</td>
+                      <td>Texas only, March-August 2025 briefs: Texas cases associated with the outbreak, as printed.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>non_outbreak_cases</code>
+                      </td>
+                      <td>Non-outbreak cases</td>
+                      <td>Texas only, March-August 2025 briefs: Texas cases not associated with the outbreak, where a number is printed.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>mmr_kindergarten_coverage_pct</code>
+                      </td>
+                      <td>Kindergarten MMR coverage (%)</td>
+                      <td>Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_slide</code>
+                      </td>
+                      <td>Brief slide number</td>
+                      <td>Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.</td>
+                      <td>Identifier</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Row source</td>
+                      <td>Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>as_of_date</code>
+                      </td>
+                      <td>Data as-of date</td>
+                      <td>Date the counts refer to (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>retrieved_date</code>
+                      </td>
+                      <td>Scraper retrieval date</td>
+                      <td>First scraper run that saw this value with this posting date.</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_url</code>
+                      </td>
+                      <td>Scraper source URL</td>
+                      <td>Web page the direct-scraper row was read from.</td>
+                      <td>Identifier</td>
+                      <td>URL</td>
                     </tr>
                   </tbody>
                 </table>
@@ -57003,8 +57512,8 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_county.csv.gz</code>
                 </a>
-                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
-                  <code>yale_measles_vmoc/standard/data_county.csv.gz</code>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_county_combined.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_county_combined.csv.gz</code>
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_county.csv.gz</code>
@@ -57137,8 +57646,8 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_state.csv.gz</code>
                 </a>
-                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
-                  <code>yale_measles_vmoc/standard/data_state.csv.gz</code>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_state_combined.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_state_combined.csv.gz</code>
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_state.csv.gz</code>
@@ -64346,7 +64855,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64500,7 +65009,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64644,7 +65153,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely rather than computed from an imputed denominator. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag and is left out when it is more than 4 times the national percent for the same month, age and sex; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely. Filter on suppressed == 0 before using value.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64782,7 +65291,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless.</td>
+                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64920,7 +65429,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless.</td>
+                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -65078,7 +65587,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag and is left out when it is more than 4 times the national percent for the same quarter and age, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.</td>
                       <td></td>
                       <td></td>
                     </tr>

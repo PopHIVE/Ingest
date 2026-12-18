@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T14:09:41Z",
+  "generated": "2026-12-18T13:39:42Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -9606,13 +9606,16 @@
                   "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
                   "category": "immunization",
                   "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
-                  "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
+                  "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and, where newer, from state health department websites read by the VMOC_Measles direct scrapers (yale_measles_vmoc/standard/data_county_combined.csv.gz). A scraper count is used only if its as-of date is later than the county's latest brief; for a county listed in the briefs it is put on the briefs' since-2025 basis by adding the county's 2025 count from its latest brief to the scraper's 2026 count. For counties not in the briefs only the scraper's 2026 count is used (Idaho and Utah: counts since their 2025 outbreaks). Values are computed in build.R as the change in each county's cumulative count since its previous listed week; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before it was listed (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31, and the 2026 totals of counties first listed by the scrapers in December 2026), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. Collier County, FL briefs include probable cases while the scraper counts confirmed cases only.",
                   "measure_type": "Count",
                   "unit": "Cases",
                   "time_resolution": "Week",
                   "sources": [
                     {
                       "id": "yale_vmoc"
+                    },
+                    {
+                      "id": "vmoc_direct_scrapers"
                     }
                   ]
                 },
@@ -9739,13 +9742,16 @@
                   "long_name": "State-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
                   "category": "immunization",
                   "short_description": "Weekly newly reported confirmed measles cases at state level compiled from Yale School of Public Health VMoC Special Reports.",
-                  "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each state's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_state.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
+                  "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and, where newer, from state health department websites read by the VMOC_Measles direct scrapers (yale_measles_vmoc/standard/data_state_combined.csv.gz). A scraper count is used only if its as-of date is later than the state's latest brief; it is put on the briefs' since-2025 basis by adding the state's 2025 count from that brief to the scraper's 2026 count. Values are computed in build.R as the change in each state's cumulative count since its previous listed week; decreases are set to 0. New York is New York State plus New York City. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
                   "measure_type": "Count",
                   "unit": "Cases",
                   "time_resolution": "Week",
                   "sources": [
                     {
                       "id": "yale_vmoc"
+                    },
+                    {
+                      "id": "vmoc_direct_scrapers"
                     }
                   ]
                 },
@@ -19962,7 +19968,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.",
+              "description": "1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20102,7 +20108,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.",
+              "description": "1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20236,7 +20242,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely rather than computed from an imputed denominator. Filter on suppressed == 0 before using value.",
+              "description": "1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag and is left out when it is more than 4 times the national percent for the same month, age and sex; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely. Filter on suppressed == 0 before using value.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20374,7 +20380,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless.",
+              "description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20512,7 +20518,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). Suppressed counts are kept with this flag; rates for suppressed cells are not in this file, since a rate built on the imputed count is meaningless.",
+              "description": "1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -20602,7 +20608,7 @@
                   "short_name": "Percent of ED visits: suicidal behavior",
                   "long_name": "Emergency department visits for suicidal behavior as a percent of all ED visits",
                   "short_description": "ED visits with a suicidal behavior diagnosis as a percent of all ED visits in the same state, quarter and age band.",
-                  "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_suicidal_behavior / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1.",
+                  "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_suicidal_behavior / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1; it is left out when the resulting percent is more than 4 times the national percent for the same quarter and age.",
                   "measure_type": "Percent",
                   "unit": "Percent",
                   "time_resolution": "Quarter",
@@ -20616,7 +20622,7 @@
                   "short_name": "Percent of ED visits: other mental health",
                   "long_name": "Emergency department visits for other mental health reasons as a percent of all ED visits",
                   "short_description": "ED visits in the Other mental health diagnosis group as a percent of all ED visits in the same state, quarter and age band.",
-                  "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_other / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1.",
+                  "long_description": "Derived in this bundle as 100 * epic_ed_n_visits_other / epic_ed_n_visits. Rows where the denominator (epic_ed_n_visits) is missing or suppressed are dropped rather than computed from an imputed count. When the numerator was 10 or fewer it is imputed as 5 at source and the row carries suppressed = 1; it is left out when the resulting percent is more than 4 times the national percent for the same quarter and age.",
                   "measure_type": "Percent",
                   "unit": "Percent",
                   "time_resolution": "Quarter",
@@ -20658,7 +20664,7 @@
             {
               "name": "suppressed",
               "short_name": "Suppressed flag",
-              "description": "1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.",
+              "description": "1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag and is left out when it is more than 4 times the national percent for the same quarter and age, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.",
               "measure_type": "",
               "unit": "",
               "levels": {}
@@ -48072,8 +48078,195 @@
     "yale_measles_vmoc": {
       "name": "yale_measles_vmoc",
       "display_name": "Yale Measles Vmoc",
-      "description": "The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).",
+      "description": "The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026). The US state and county combined files (data_state_combined.csv.gz, data_county_combined.csv.gz) also include confirmed case counts read daily from state health department websites by the VMOC_Measles direct scrapers (rows with source = direct_scraper), which can be more recent than the latest brief.",
       "standard_files": [
+        {
+          "filename": "data_county_combined.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "report_date",
+              "short_name": "VMoC brief date",
+              "description": "Date of the VMoC brief the row comes from (YYYY-mm-dd).",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "data_as_of",
+              "short_name": "Data as of (as printed)",
+              "description": "Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.",
+              "measure_type": "Date",
+              "unit": "Text"
+            },
+            {
+              "name": "report_id",
+              "short_name": "Report or update ID",
+              "description": "Identifier of the VMoC brief (e.",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "country",
+              "short_name": "Country",
+              "description": "Country name (United States).",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "iso3",
+              "short_name": "Country ISO3 code",
+              "description": "ISO 3166-1 alpha-3 country code (USA).",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "admin1",
+              "short_name": "State name",
+              "description": "State name.",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "admin2",
+              "short_name": "County name",
+              "description": "County, city or jurisdiction name as given by the source.",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "admin2_type",
+              "short_name": "County unit type",
+              "description": "Type of the admin2 unit (County, City, County/Jurisdiction).",
+              "measure_type": "Category",
+              "unit": "Category"
+            },
+            {
+              "name": "cases_2025",
+              "short_name": "Confirmed cases, 2025",
+              "description": "Confirmed measles cases reported for 2025.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "cases_2026",
+              "short_name": "Confirmed cases, 2026",
+              "description": "Confirmed measles cases reported for 2026.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "cases_cumulative",
+              "short_name": "Cumulative confirmed cases since 2025",
+              "description": "Confirmed measles cases since the start of 2025, as printed in the brief.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "cases_range_text",
+              "short_name": "Case count range (text)",
+              "description": "County case count printed as a range rather than a number (e.g. 'Between 1- 5'); Kansas 2025 only.",
+              "measure_type": "Category",
+              "unit": "Text"
+            },
+            {
+              "name": "new_cases_reported",
+              "short_name": "New cases reported",
+              "description": "New cases as printed in the brief.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "pct_of_admin1_cases",
+              "short_name": "Share of state cases (%)",
+              "description": "County's percent of the state's cases, from the '% of total cases' column of the 2025 county tables.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            },
+            {
+              "name": "deaths",
+              "short_name": "Deaths",
+              "description": "Measles deaths as printed in the brief.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "mmr_kindergarten_coverage_pct",
+              "short_name": "Kindergarten MMR coverage (%)",
+              "description": "Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            },
+            {
+              "name": "districts_below_95pct",
+              "short_name": "School districts below 95% MMR",
+              "description": "Texas 2025 only: school districts in the county with MMR vaccination rates below 95%, as printed.",
+              "measure_type": "Count",
+              "unit": "Districts"
+            },
+            {
+              "name": "source_slide",
+              "short_name": "Brief slide number",
+              "description": "Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.",
+              "measure_type": "Identifier",
+              "unit": "Count"
+            },
+            {
+              "name": "case_definition",
+              "short_name": "Case definition",
+              "description": "Which cases the row counts: Confirmed; Confirmed + probable (Collier County, FL briefs); or Confirmed, 2025-26 combined (Idaho and Utah scraper rows, cases_cumulative only).",
+              "measure_type": "Category",
+              "unit": "Category"
+            },
+            {
+              "name": "case_definition_note",
+              "short_name": "Case definition note",
+              "description": "Reason a row's case_definition is not plain Confirmed.",
+              "measure_type": "Category",
+              "unit": "Text"
+            },
+            {
+              "name": "source",
+              "short_name": "Row source",
+              "description": "Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).",
+              "measure_type": "Category",
+              "unit": "Category"
+            },
+            {
+              "name": "as_of_date",
+              "short_name": "Data as-of date",
+              "description": "Date the counts refer to (YYYY-mm-dd).",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "retrieved_date",
+              "short_name": "Scraper retrieval date",
+              "description": "First scraper run that saw this value with this posting date.",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "source_url",
+              "short_name": "Scraper source URL",
+              "description": "Web page the direct-scraper row was read from.",
+              "measure_type": "Identifier",
+              "unit": "URL"
+            }
+          ]
+        },
         {
           "filename": "data_county.csv.gz",
           "columns": [
@@ -48125,6 +48318,186 @@
               "description": "Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.",
               "measure_type": "Percent",
               "unit": "Percent"
+            }
+          ]
+        },
+        {
+          "filename": "data_state_combined.csv.gz",
+          "columns": [
+            {
+              "name": "geography",
+              "short_name": "Geography",
+              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
+              "measure_type": "identifier",
+              "unit": "FIPS code"
+            },
+            {
+              "name": "time",
+              "short_name": "Time",
+              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
+              "measure_type": "date",
+              "unit": "date"
+            },
+            {
+              "name": "report_date",
+              "short_name": "VMoC brief date",
+              "description": "Date of the VMoC brief the row comes from (YYYY-mm-dd).",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "data_as_of",
+              "short_name": "Data as of (as printed)",
+              "description": "Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.",
+              "measure_type": "Date",
+              "unit": "Text"
+            },
+            {
+              "name": "report_id",
+              "short_name": "Report or update ID",
+              "description": "Identifier of the VMoC brief (e.",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "state",
+              "short_name": "State name",
+              "description": "State name (New York includes New York City).",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "state_abbr",
+              "short_name": "State abbreviation",
+              "description": "Two-letter state abbreviation.",
+              "measure_type": "Identifier",
+              "unit": "Text"
+            },
+            {
+              "name": "cases_2025_confirmed",
+              "short_name": "Confirmed cases, 2025",
+              "description": "Confirmed measles cases reported for 2025.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "cases_2025_probable",
+              "short_name": "Probable cases, 2025",
+              "description": "Probable measles cases reported for 2025.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "deaths_2025",
+              "short_name": "Deaths, 2025",
+              "description": "Measles deaths reported for 2025.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "cases_2026_confirmed",
+              "short_name": "Confirmed cases, 2026",
+              "description": "Confirmed measles cases reported for 2026.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "cases_2026_probable",
+              "short_name": "Probable cases, 2026",
+              "description": "Probable measles cases reported for 2026.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "deaths_2026",
+              "short_name": "Deaths, 2026",
+              "description": "Measles deaths reported for 2026.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "cases_cumulative",
+              "short_name": "Cumulative confirmed cases since 2025",
+              "description": "Confirmed measles cases since the start of 2025, as printed in the brief.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "hospitalizations",
+              "short_name": "Hospitalizations",
+              "description": "Measles hospitalizations as printed in the brief.",
+              "measure_type": "Count",
+              "unit": "Hospitalizations"
+            },
+            {
+              "name": "deaths_cumulative",
+              "short_name": "Cumulative deaths",
+              "description": "Measles deaths in 2025 and 2026 combined, added up from the brief's death columns.",
+              "measure_type": "Count",
+              "unit": "Deaths"
+            },
+            {
+              "name": "new_cases_since_prior",
+              "short_name": "New cases since prior brief",
+              "description": "New cases as printed in the brief's US state table; negative when a count was revised down.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "outbreak_associated_cases",
+              "short_name": "Outbreak-associated cases",
+              "description": "Texas only, March-August 2025 briefs: Texas cases associated with the outbreak, as printed.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "non_outbreak_cases",
+              "short_name": "Non-outbreak cases",
+              "description": "Texas only, March-August 2025 briefs: Texas cases not associated with the outbreak, where a number is printed.",
+              "measure_type": "Count",
+              "unit": "Cases"
+            },
+            {
+              "name": "mmr_kindergarten_coverage_pct",
+              "short_name": "Kindergarten MMR coverage (%)",
+              "description": "Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.",
+              "measure_type": "Percent",
+              "unit": "Percent"
+            },
+            {
+              "name": "source_slide",
+              "short_name": "Brief slide number",
+              "description": "Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.",
+              "measure_type": "Identifier",
+              "unit": "Count"
+            },
+            {
+              "name": "source",
+              "short_name": "Row source",
+              "description": "Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).",
+              "measure_type": "Category",
+              "unit": "Category"
+            },
+            {
+              "name": "as_of_date",
+              "short_name": "Data as-of date",
+              "description": "Date the counts refer to (YYYY-mm-dd).",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "retrieved_date",
+              "short_name": "Scraper retrieval date",
+              "description": "First scraper run that saw this value with this posting date.",
+              "measure_type": "Date",
+              "unit": "Date"
+            },
+            {
+              "name": "source_url",
+              "short_name": "Scraper source URL",
+              "description": "Web page the direct-scraper row was read from.",
+              "measure_type": "Identifier",
+              "unit": "URL"
             }
           ]
         },
