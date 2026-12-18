@@ -4,7 +4,8 @@
 #         tree/main/data/cosmos_diarrhea
 # Pulls pre-processed standard files from the epic_preprocessing repository.
 # Includes: all-cause diarrhea ED visits (weekly, by state and
-# age), all-encounter (non-ED) diarrhea, and cyclospora lab test results.
+# age), all-encounter (non-ED) diarrhea, cyclospora lab test results, and
+# monthly rotavirus positive lab encounters (by state).
 # =============================================================================
 
 library(dplyr)
@@ -17,7 +18,8 @@ base_url <- "https://raw.githubusercontent.com/PopHIVE/epic_preprocessing/main/d
 # Standard files to download
 standard_files <- c(
   "data_weekly.csv.gz",
-  "weekly_tests.csv.gz"
+  "weekly_tests.csv.gz",
+  "rotavirus_tests_monthly.csv.gz"
 )
 
 # Download each standard file and track hashes for change detection
