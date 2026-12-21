@@ -290,6 +290,9 @@
                 <a class="nav-link" href="#bundle-antimicrobial-resistance">Bundle: Antimicrobial Resistance</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="#bundle-calcat">Bundle: Calcat</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="#bundle-cancer-screening">Bundle: Cancer Screening</a>
               </li>
               <li class="nav-item">
@@ -48697,6 +48700,1286 @@
                       <td>Measurement status</td>
                       <td>Categorical flag explaining whether the values on this row are real measurements.</td>
                       <td>Category</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section id="bundle-calcat" class="mb-5">
+              <h2 class="border-bottom pb-2">Bundle: Calcat</h2>
+              <p class="small mb-3">
+                <a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_calcat" target="_blank" rel="noopener">
+                  View on GitHub: 
+                  <code>data/bundle_calcat</code>
+                </a>
+              </p>
+              <p class="text-muted">
+                <em>Combined output bundle. Dist files: 9 parquet file(s).</em>
+              </p>
+              <p class="mb-3">
+                <strong>Data sources: </strong>
+                <a href="#calcat" class="bundle-source-link">Calcat</a>
+              </p>
+              <h4 class="mt-4">Output Files (dist/)</h4>
+              <h5 class="mt-3">
+                <code>calcat_hosp_admissions_forecast_county.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>5-digit FIPS code of the California county.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Saturday that ends the week the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_admissions</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of hospital admissions in the week, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_hosp_admissions_forecast_state.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>2-digit state FIPS code. Always 06, California.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Saturday that ends the week the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_admissions</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of hospital admissions in the week, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_hosp_admissions_forecast_substate.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast_substate.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast_substate.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code.</td>
+                      <td>identifier</td>
+                      <td>CDPH region code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>geography_name</code>
+                      </td>
+                      <td>Region name</td>
+                      <td>CDPH's name for the public health region.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state_fips</code>
+                      </td>
+                      <td>State FIPS</td>
+                      <td>2-digit FIPS code of the state that contains the region. Always 06.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Saturday that ends the week the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_admissions</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of hospital admissions in the week, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Admissions</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_hosp_census_forecast_county.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>5-digit FIPS code of the California county.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_census</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_icu_census</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of patients on the day for the measure named in the measure column, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_hosp_census_forecast_state.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>2-digit state FIPS code. Always 06, California.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_census</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_icu_census</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of patients on the day for the measure named in the measure column, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_hosp_census_forecast_substate.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_forecast_substate.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_forecast_substate.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code.</td>
+                      <td>identifier</td>
+                      <td>CDPH region code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>geography_name</code>
+                      </td>
+                      <td>Region name</td>
+                      <td>CDPH's name for the public health region.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state_fips</code>
+                      </td>
+                      <td>State FIPS</td>
+                      <td>2-digit FIPS code of the state that contains the region. Always 06.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the forecast is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the forecast is for, covid or influenza.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_lead</code>
+                      </td>
+                      <td>Forecast lead</td>
+                      <td>Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.</td>
+                      <td>category</td>
+                      <td>Weeks</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>forecast_issued</code>
+                      </td>
+                      <td>Forecast date</td>
+                      <td>Date CDPH captured the forecast.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_hosp_census</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_icu_census</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Forecast number of patients on the day for the measure named in the measure column, from the model named in the model column.</td>
+                      <td>Count</td>
+                      <td>Patients</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_rt_county.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_rt.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_rt.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>5-digit FIPS code of the California county.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the estimate is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the estimate is for. Always covid.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_rt</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Estimated R-effective for the day, from the model named in the model column.</td>
+                      <td>Rate</td>
+                      <td>Reproduction number</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>projection_flag</code>
+                      </td>
+                      <td>Projected value</td>
+                      <td>1 if the day is after the archive date of the estimate, 0 otherwise.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>archive_date</code>
+                      </td>
+                      <td>Archive date</td>
+                      <td>Date CDPH captured the estimate.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_rt_state.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_rt.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_rt.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>2-digit state FIPS code. Always 06, California.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the estimate is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>virus</code>
+                      </td>
+                      <td>Virus</td>
+                      <td>Disease the estimate is for. Always covid.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_rt</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Estimated R-effective for the day, from the model named in the model column.</td>
+                      <td>Rate</td>
+                      <td>Reproduction number</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>projection_flag</code>
+                      </td>
+                      <td>Projected value</td>
+                      <td>1 if the day is after the archive date of the estimate, 0 otherwise.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>archive_date</code>
+                      </td>
+                      <td>Archive date</td>
+                      <td>Date CDPH captured the estimate.</td>
+                      <td>identifier</td>
+                      <td></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>calcat_variants_state.parquet</code>
+              </h5>
+              <div class="mb-2 small">
+                <span class="text-muted">
+                  <em>Source files: </em>
+                </span>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/calcat/standard/data_variants.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>calcat/standard/data_variants.csv.gz</code>
+                </a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>2-digit state FIPS code. Always 06, California.</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Date</td>
+                      <td>Day the proportion is for.</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Data source</td>
+                      <td>
+                        Dataset the row comes from.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">CDPH CalCAT</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>model</code>
+                      </td>
+                      <td>Model</td>
+                      <td>Name of the model or the affiliation of the modeler, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>variant</code>
+                      </td>
+                      <td>Variant</td>
+                      <td>Name of the COVID-19 variant, as published.</td>
+                      <td>category</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>measure</code>
+                      </td>
+                      <td>Measure</td>
+                      <td>
+                        Measure the row's value belongs to.
+                        <div class="mt-1">
+                          <small class="text-muted">
+                            <em>Values: </em>
+                          </small>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">calcat_variant_proportion</span>
+                        </div>
+                      </td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value</code>
+                      </td>
+                      <td>Value</td>
+                      <td>Proportion of the variant among circulating COVID-19 variants on the day, from 0 to 1.</td>
+                      <td>Prevalence</td>
+                      <td>Proportion (0-1)</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_lcl</code>
+                      </td>
+                      <td>Lower bound</td>
+                      <td>2.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>value_ucl</code>
+                      </td>
+                      <td>Upper bound</td>
+                      <td>97.5th percentile of the value. Empty where the model publishes none.</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>archive_date</code>
+                      </td>
+                      <td>Archive date</td>
+                      <td>Date CDPH captured the estimate.</td>
+                      <td>identifier</td>
                       <td></td>
                     </tr>
                   </tbody>
