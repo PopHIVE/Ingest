@@ -42,11 +42,36 @@ state_signals <- as.vector(outer(
 ))
 names(state_signals) <- paste0("delphi_nrevss_", state_signals)
 
+# Stops the pull when the API asks for a long wait before a retry. epidatr
+# waits as long as the server's Retry-After header says, which kept the two
+# Delphi claims sources waiting for two hours each on 2026-12-18. httr2
+# signals each wait before it starts, so the wait is refused there.
+max_retry_wait <- 120 # seconds
+stop_on_long_wait <- function(expr) {
+  withCallingHandlers(
+    expr,
+    httr2_retry = function(cnd) {
+      if (isTRUE(cnd$delay > max_retry_wait)) {
+        stop(
+          "the Delphi API asked to wait ", round(cnd$delay), " seconds before a retry; ",
+          "stopping instead of waiting more than ", max_retry_wait, " seconds",
+          call. = FALSE
+        )
+      }
+    }
+  )
+}
+# The metadata is a small response, so an API that is not answering fails here
+# in two minutes instead of epidatr's default of fifteen
+meta_fetch_args <- epidatr::fetch_args_list(timeout_seconds = 120)
+
 # Recorded for provenance only; the md5 of the raw file decides whether to
 # reprocess (as in the other delphi_* sources).
 # epidatr >= 1.4.0 returns the metadata without a source-name wrapper; older
 # versions nested it under the source name, so accept both
-delphi_meta <- epidatr::epidata_meta(source = "nrevss")
+delphi_meta <- stop_on_long_wait(
+  epidatr::epidata_meta(source = "nrevss", fetch_args = meta_fetch_args)
+)
 delphi_maxdate <- delphi_meta$latest_update
 if (is.null(delphi_maxdate)) delphi_maxdate <- delphi_meta$nrevss$latest_update
 if (is.null(delphi_maxdate)) {
@@ -57,7 +82,10 @@ if (is.null(delphi_maxdate)) {
 # minute, so wait and retry on HTTP 429 instead of failing
 snapshot_with_retry <- function(..., tries = 4) {
   for (i in seq_len(tries)) {
-    res <- tryCatch(epidatr::epidata_snapshot(...), error = function(e) e)
+    res <- tryCatch(
+      stop_on_long_wait(epidatr::epidata_snapshot(...)),
+      error = function(e) e
+    )
     if (!inherits(res, "error")) return(res)
     rate_limited <- inherits(res, "httr2_http_429") ||
       inherits(res$parent, "httr2_http_429")
