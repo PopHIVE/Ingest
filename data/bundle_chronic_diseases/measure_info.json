@@ -153,9 +153,23 @@
     "short_name": "Epic patient count (state)",
     "long_name": "Number of Epic Cosmos Patients in State-Level Analysis",
     "category": "chronic_disease",
-    "short_description": "Number of Epic Cosmos patients in the state-level analysis. Values <=10 are reported as '10 or fewer'.",
+    "short_description": "Number of Epic Cosmos patients in the state-level analysis: the obesity sample for obesity rows, the chronic disease sample for diabetes rows. Counts of 10 or fewer are suppressed and imputed as 5.",
     "measure_type": "Count",
     "unit": "Count",
+    "time_resolution": "Year",
+    "sources": [
+      {
+        "id": "epic"
+      }
+    ]
+  },
+  "bundle_chronic_diseases/dist/epic_prevalence_by_geography_year.parquet|suppressed_flag": {
+    "short_name": "Suppressed flag",
+    "long_name": "Suppressed Value Flag (Epic, state)",
+    "category": "chronic_disease",
+    "short_description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise.",
+    "measure_type": "Binary",
+    "unit": "0/1",
     "time_resolution": "Year",
     "sources": [
       {
@@ -283,7 +297,7 @@
     "long_name": "Sample Size for Prevalence Estimate",
     "category": "chronic_disease",
     "short_description": "Survey respondents (BRFSS), patient count (Epic), or beneficiary count (Medicare) for the prevalence estimate.",
-    "long_description": "Sample size underlying the prevalence estimate. Interpretation varies by source: for BRFSS, this is the number of survey respondents; for Epic Cosmos, this is the number of active patients (values <=10 are reported as '10 or fewer'); for Medicare FFS, this is the number of beneficiaries with a Medicare claim.",
+    "long_description": "Sample size underlying the prevalence estimate. Interpretation varies by source: for BRFSS, this is the number of survey respondents; for Epic Cosmos, this is the number of active patients in the obesity sample (obesity rows) or the chronic disease sample (diabetes rows), with counts of 10 or fewer suppressed and imputed as 5; for Medicare FFS, this is the number of beneficiaries with a Medicare claim.",
     "measure_type": "Count",
     "unit": "Count",
     "time_resolution": "Year",
@@ -296,6 +310,20 @@
       },
       {
         "id": "cms_mmd"
+      }
+    ]
+  },
+  "bundle_chronic_diseases/dist/prevalence_by_geography_and_year_and_source.parquet|suppressed_flag": {
+    "short_name": "Suppressed flag",
+    "long_name": "Suppressed Value Flag",
+    "category": "chronic_disease",
+    "short_description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise. NA for BRFSS and Medicare FFS rows, which carry no suppression flag.",
+    "measure_type": "Binary",
+    "unit": "0/1",
+    "time_resolution": "Year",
+    "sources": [
+      {
+        "id": "epic"
       }
     ]
   },
@@ -396,7 +424,7 @@
     "short_name": "Patient count (county)",
     "long_name": "Number of Patients in County-Level Analysis",
     "category": "chronic_disease",
-    "short_description": "Number of patients used in the county-level analysis. Small counts from Epic Cosmos are reported as '10 or fewer'.",
+    "short_description": "Number of patients used in the county-level analysis. For Epic Cosmos: the obesity sample for BMI rows, the chronic disease sample for HbA1c rows; counts of 10 or fewer are suppressed and imputed as 5.",
     "measure_type": "Count",
     "unit": "Count",
     "time_resolution": "Year",
@@ -406,6 +434,20 @@
       },
       {
         "id": "cms_mmd"
+      }
+    ]
+  },
+  "bundle_chronic_diseases/dist/epic_prevalence_by_geography_county_and_source.parquet|suppressed_flag": {
+    "short_name": "Suppressed flag (county)",
+    "long_name": "Suppressed Value Flag (county)",
+    "category": "chronic_disease",
+    "short_description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise. NA for Medicare FFS rows, which carry no suppression flag.",
+    "measure_type": "Binary",
+    "unit": "0/1",
+    "time_resolution": "Year",
+    "sources": [
+      {
+        "id": "epic"
       }
     ]
   },

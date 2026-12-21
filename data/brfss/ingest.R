@@ -54,7 +54,9 @@ wide1 <- chronic %>%
                         if_else(Topic=="Binge Drinking",'pct_binge_drinking',NA_character_ 
                       ))))) 
           ) %>%
+  # source sample sizes are text with thousands separators ("1,292")
   rename(sample_size=Sample_Size) %>%
+  mutate(sample_size = readr::parse_number(as.character(sample_size))) %>%
   reshape2::melt(.,id.vars=c('time','age','geography','Topic')) %>%
     reshape2::dcast(., time+age+geography~Topic+variable) %>%
   mutate( age = if_else( age=='Overall', 'Total', age),
