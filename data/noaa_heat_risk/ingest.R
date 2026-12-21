@@ -285,13 +285,5 @@ if (!identical(today_str, last_fcst_run)) {
 }
 
 
-#Daily Heat risk ED bundled
-all_fips <- vroom::vroom('../../resources/all_fips.csv.gz') 
-
-heat_forecast <- vroom::vroom('./standard/data_county.csv.gz') %>%
-  filter(forecast_day >=1) %>%
-  left_join(all_fips, by='geography') %>%
-  dplyr::select(geography, time, value, forecast_day) %>%
-  ungroup()
-
-arrow::write_parquet(heat_forecast, "../bundle_injury_overdose/dist/heat_risk.parquet")
+# The forecast file for the site (heat_risk.parquet) is written by
+# bundle_injury_overdose/build.R

@@ -250,7 +250,9 @@ build_county_age <- function(deaths_raw, pop_raw, time_val) {
   deaths_df %>%
     left_join(pop_df, by = c("geography", "age")) %>%
     mutate(
-      missing_denom_flag = as.integer(coalesce(missing_denom_flag, 1L) == 1),
+      # a population of 0 (e.g. Kalawao, HI) gives no rate, so it is flagged too
+      missing_denom_flag = as.integer(coalesce(missing_denom_flag, 1L) == 1 |
+                                        coalesce(drowning_population == 0, FALSE)),
       drowning_crude_rate = ifelse(
         is.na(drowning_deaths) | is.na(drowning_population) | missing_denom_flag == 1 | drowning_population == 0,
         NA_real_,

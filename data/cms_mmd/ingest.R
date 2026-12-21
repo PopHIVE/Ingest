@@ -65,7 +65,9 @@ if (!identical(process$raw_state, raw_state)) {
            race_ethnicity = if_else(race_ethnicity == 'All_Races', 'Total', race_ethnicity),
            sex = if_else(sex == 'All_Sexes', 'Total', sex)
     ) %>%
-    mutate(geography = if_else(geography == "46113", "46102", geography))
+    mutate(geography = if_else(geography == "46113", "46102", geography)) %>%
+    # XX990 is CMS's "unknown county" bucket for a state, not a real county
+    filter(!(geography_level == 'c' & grepl('990$', geography)))
 
 
   #aggregated total
