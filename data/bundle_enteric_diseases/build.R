@@ -43,8 +43,7 @@ nnds_vars <- c(
   'salmonella_typhi_infection',
   'salmonella_paratyphi_infection',
   'shiga_toxin_producing_escherichia_coli_stec',
-  'shigellosis',
-  'salmonella_paratyphi_infection_2'
+  'shigellosis'
 )
 
 nnds_long <- vroom::vroom('../nnds/standard/data.csv.gz', show_col_types = FALSE) %>%

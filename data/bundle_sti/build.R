@@ -53,8 +53,6 @@ CMS_MEASURES <- "cms_scrn_prvnt_sti"
 
 NCHS_MEASURES <- "rate_hiv_disease"
 
-# hepatitis_b_acute_2 is left out: it holds five weeks of late 2023 that
-# duplicate hepatitis_b_acute.
 NNDS_MEASURES <- c(
   "chlamydia_trachomatis_infection",
   "gonorrhea",
