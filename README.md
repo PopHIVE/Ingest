@@ -83,6 +83,9 @@ The NARMS Now human clinical files (resistance by agent and by pattern) were reb
 **November 13, 2026**
 Several respiratory sources changed how they are read in, mostly because Delphi is retiring its older API endpoints. No existing column in any bundle file was renamed; `rsv_positive_tests.parquet` gained a `suppressed_flag` column (see below).
 
+**December 15, 2026**
+We were alerted the the Wisconsin Kindergarten MMR data that were sourced from the Washington Post were pulled from the wrong source (IIS data instead of Kindergarten data). We now pull the data directly from the Wisconsin Department of Health for Kindergarten rates
+
 *NHSN hospital admissions now come directly from CDC.* The CDC NHSN hospital admissions series (COVID-19, influenza and RSV) in the respiratory and flu bundles had not updated since the week ending September 12, 2026, because Delphi stopped updating the legacy COVIDcast endpoint they were read from. They are now taken from CDC's own NHSN file (the `nhsn_hospital_capacity` source), and the `delphi_nhsn` source has been retired. In the flu bundle the series is now `nhsn_adm_flu` (previously `delphi_nhsn_flu`); its `source` label is still "CDC NHSN". The series start in the same week and cover the same geographies as before, and run through the latest week again. Earlier weeks pick up NHSN's routine revisions (for example, national COVID-19 admissions for the week ending September 12 changed from 4,095 to 4,368).
 
 *FluView (ILINet) is read from Delphi's Epidata v5 API.* It moved ahead of the retirement of the endpoint it was read from, which Delphi deprecated in October 2026. Values are unchanged apart from CDC's routine revisions, with these changes:
@@ -135,6 +138,21 @@ In `yale_measles_vmoc/standard/data_county.csv.gz`, `vmoc_cases_confirmed_cum` f
 
 **December 11, 2026**
 `bundle_measles/dist/measles_state.parquet` now also has `source = "yale_vmoc_measles_cases"`: weekly state cases computed in `build.R` as the change in each state's cumulative count from `yale_measles_vmoc/standard/data_state.csv.gz`, with backlog cases in a state's first listed week or the week it reappears after a gap (3,366 rows, 50 states, March 2025 – December 2026, no national rows). The rebuild also adds the week ending 2026-12-05 for `cdc_measles_cases_nnds_cum` (51 rows), which was in `nnds/standard/data.csv.gz` but missing from the parquet; no other values changed.
+
+**December 15, 2026**
+The Wisconsin county kindergarten MMR coverage in `schoolvax_washpost/standard/data_counties.csv.gz` now comes from the Wisconsin Department of Health Services School Immunization Assessment Data ([P-01892](https://www.dhs.wisconsin.gov/publications/p01892.xlsx), "Kindergarten: % Met Minimum MMR Requirements"), the same data shown on the measles resources page, in place of the Washington Post data, as was done for Tennessee. The Wisconsin rows now cover the 2023–24 and 2024–25 school years for all 72 counties. The DHS file also has 2025–26, which is left out until the other states have that year, so the newest year is not Wisconsin alone. The 2019–20 Washington Post rows were removed because the DHS file reports N/A for every county from 2018–19 to 2022–23, and 71 of the 72 county values for 2024–25 changed, by up to 40 percentage points (the median across Wisconsin counties is now 86%, about 76% before). One value the source reports as ">95" (Eau Claire County, 2023–24) is stored as 95, and a new column in the source file, `wapo_county_vax_rate_label`, holds the reported text (">95%"). `bundle_measles/dist/measles_county.parquet` (`source = "wapo_county_vax_rate"`) and `bundle_childhood_immunizations/dist/wapo_vax_counties.parquet` were rebuilt; their columns are unchanged, and the label column is not carried into either.
+
+In `census`, the Population Estimates Program file (`standard/data_pep.csv.gz`) moves from vintage 2023 to 2025 and the SAIPE file (`standard/data_saipe.csv.gz`) from 2024 to 2025. Vintage 2025 is the first to build its April 2020 base from full 2020 Census age, sex, race and Hispanic-origin detail ([Census Bureau release CB26-105](https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html)), so some shares change by more than two years of population change would explain. Nationally, 65 and older goes from 17.7% to 18.9%, female from 50.5% to 50.9%, and American Indian/Alaska Native from 1.3% to 2.1% (1.7% to 4.3% in California). The `pep_` values should not be compared with the 2023 values published before. The geographies are the same, and `bundle_census` and `bundle_county_access` pick up the new values at the next scheduled build.
+
+**December 17, 2026**
+The Epic Cosmos files in `bundle_youth_wellbeing` now apply one suppression rule to rates and percents. Epic suppresses counts of 10 or fewer and imputes them as 5. When the numerator of a rate or percent was imputed, the value is now dropped if it is more than 4 times the national value for the same measure, time and stratum. Otherwise it is kept with `suppressed = 1`. Imputed counts are always kept with `suppressed = 1`. As before, a stratum is dropped entirely when its denominator is missing, suppressed or under 100. Compared with the previous build:
+- `epic_concussions_state_age_sex.parquet`: 22,565 of 155,481 rows removed, all suppressed `epic_pct_concussion` values.
+- `epic_chronic_county_age.parquet`: 2,033 of 28,888 rows removed, all suppressed diabetes percents. Quitman County (MS), Taos County (NM) and Thayer County (NE) no longer appear.
+- `epic_mental_health_state_age_quarter.parquet`: 114 of 52,429 rows removed, all suppressed `epic_pct_ed_other` values.
+- `epic_injury_state_age_year.parquet` and `epic_injury_state_age_month.parquet`: every rate with an imputed count was previously dropped. 747 yearly and 9,954 monthly rates within 4 times the national rate are now included, flagged `suppressed = 1`.
+- `epic_chronic_state_age.parquet` is unchanged.
+
+No other values changed, and the columns are the same.
 
 # Guide to adding data and rebuilding the bundle
 
@@ -293,3 +311,30 @@ Fixes that change published output data.
   - `epic_injury_state_age_month.parquet`: 1,353 rows removed (58,005 → 56,652): Alaska, DC and Utah months. This includes 9 Alaska months whose rates were missing at the source but which still showed counts of 5.
   - `epic_mental_health_state_age_quarter.parquet`: 8 rows removed (DC, 10-14 years, 2 quarters).
   - `epic_injury_state_age_year.parquet` and the Epic Chronic files are unchanged. Alaska's yearly Epic Injury denominators (about 140–380 ED encounters) are above the floor, so its yearly heat and opioid rates, which reach 1,300–3,600 per 100,000, are still there.
+- **2026-12-15 — data integrity fixes**
+  - **`narms`, `bundle_antimicrobial_resistance`, `bundle_enteric_diseases`**
+    - Resistance by pattern showed zero resistant isolates for New York in every year, and too few for California and Texas. CDC lists New York City, Los Angeles County and Houston apart from their states in these tables, and they are now included. In 2023, the share of nontyphoidal *Salmonella* (AST) resistant to three or more drug classes goes from 0% to 14.6% in New York, 5.4% to 7.9% in California and 7.5% to 8.4% in Texas. National values are unaffected by this fix.
+    - The FDA files regain antimicrobials that were read as empty: 13,741 rows in retail meats and 6,212 in food-producing animals. 5,162 streptomycin rows now have an MIC. 210 animal pathogen rows with no state, which had been copied to six territories, are removed.
+    - CDC's revisions since December 2 are included.
+  - **`vaccine_exemptions_fattah`, `bundle_measles`**
+    - In `measles_county.parquet`, `vaccine_exemption_rate` is now the total of medical and non-medical exemptions, as it already was in `measles_state.parquet`. It was the non-medical rate before. 4,222 county values rise.
+    - The two parts are new sources, `vaccine_exemption_rate_medical` and `vaccine_exemption_rate_nonmedical`. The earlier county series continues unchanged as `vaccine_exemption_rate_nonmedical`.
+    - There is no total where the source has no medical rate (1,661 county rows: Mississippi, Louisiana, Wyoming, most of Vermont and a few other counties).
+    - The United States exemption row, an average of five states, is removed. District of Columbia rows are added.
+    - `measles_state.parquet` now names the territories. 55 Guam wastewater rows had no geography, and 1,285 NNDSS rows for five territories (all zero) were missing.
+  - **`schoolvaxview`, `schoolvax_washpost`, `bundle_childhood_immunizations`**
+    - Varicella had up to three rows per state and year. One is kept: the value for being up to date with the state's requirement where CDC reports it, otherwise the dose with an estimate, and 2 doses where both have one. `schoolvaxview_overall.parquet` goes from 5,015 to 4,357 rows.
+    - In `schoolvaxview_overall.parquet`, `value` is now a number instead of text, and a new `not_required_flag` marks vaccines a state does not require.
+    - School-level rates in `wapo_vax_schools.parquet` are now 0–100 instead of 0–1.
+  - **`county_health_rankings`, `bundle_county_access`**: measures that start with missing years were read as empty or as TRUE/FALSE and now hold their values. `bundle_county_access` gains 703 rows and no existing value changes.
+  - **`gtrends`**
+    - `gtrends_rsv_adjusted` is on 0–100 like the other terms (was 0–1).
+    - 155 counties were assigned to the wrong media market, for example Portland, Maine and Portland, Oregon, and 53 had none. Because values are scaled across all counties, every county value for a term shifts by a constant factor (8% for narcan, 2% or less for the others).
+  - **`yrbss`**: New York is included again. CDC changed its location code.
+  - **`iis_vax`, `nis_flu_rsv`, `vsd_pregnancy_vax`**: RSV data for the 2026–27 season are added.
+  - **`mmr_healthmap`**: dates are `2024-12-31` instead of `12-31-2024`.
+- **2026-12-16 — Google Trends yearly values**
+  - **`gtrends`, `bundle_injury_overdose`**
+    - Yearly values are now scaled separately from weekly values, so 100 is the highest yearly value of each term. They were scaled against the weekly maximum before, which kept most terms low. The highest state value was 14 for narcan, 9 for heat exhaustion, 10 for heat stroke, 49 for 9mm and 62 for shotgun. State and county yearly files both change. The pattern across places and years stays the same.
+    - Weekly values for overdose rise by 2% in the state file, and weekly county values fall by 3% for narcan and by less than 1% for the other terms. RSV and RSV vaccine do not change.
+    - `google_dma.parquet` gains the counties added by the media market fix of 2026-12-15, and the territories in the overdose files now have names.

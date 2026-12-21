@@ -9,14 +9,15 @@
   },
   "resources": [
     {
-      "bytes": 318561,
+      "bytes": 329641,
       "encoding": "UTF-16BE",
-      "md5": "fb1e633f75d17bb169bf0e1a4ca076df",
+      "md5": "6012c7da7bbea52f46573c589ac689ec",
       "format": "parquet",
       "name": "sti_county",
       "filename": "sti_county.parquet",
       "versions": {
         "hash": [
+          "77928625facf3c2ebd7c6478280cd75b443729f3",
           "806db6ca4f95d74ec74a04bc3d798794e8033aca",
           "e3080ced63f3b4733dc217667966c729da0286aa",
           "cb1f7216de7c9a436393a7fb839c13fa7d207232",
@@ -56,6 +57,7 @@
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -83,6 +85,7 @@
           "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>"
         ],
         "date": [
+          "Thu Dec 10 17:11:47 2026 +0000",
           "Wed Dec 9 03:49:32 2026 +0000",
           "Tue Dec 8 19:25:19 2026 +0000",
           "Sat Dec 5 01:01:56 2026 +0000",
@@ -116,6 +119,7 @@
           "Mon Sep 14 14:44:29 2026 -0400"
         ],
         "message": [
+          "scheduled daily data update",
           "scheduled data build",
           "scheduled daily data update",
           "scheduled data build",
@@ -159,8 +163,8 @@
       "id_length": 5,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-12-10 17:08:29.058398",
-      "last_modified": "2026-12-10 17:08:29.058398",
+      "created": "2026-12-19 02:08:01.141366",
+      "last_modified": "2026-12-19 02:08:01.141366",
       "vintage": {},
       "row_count": 94278,
       "entity_count": 3271,
@@ -3495,7 +3499,41 @@
                   "measure_type": "Rate",
                   "unit": "Per 100,000 population",
                   "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
-                  "id": "chr_sexually_transmitted_infections"
+                  "id": "chr_sexually_transmitted_infections",
+                  "name": "chr_sexually_transmitted_infections",
+                  "duplicates": 66,
+                  "info": {
+                    "id": "chr_sexually_transmitted_infections",
+                    "short_name": "Sexually Transmitted Infections",
+                    "long_name": "Chlamydia Incidence Rate",
+                    "category": "chronic",
+                    "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
+                    "long_description": "Number of newly diagnosed chlamydia cases per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+                    "statement": "In {location}, there were {value} new chlamydia cases per 100,000 population.",
+                    "measure_type": "Rate",
+                    "unit": "Per 100,000 population",
+                    "time_resolution": "Year",
+                    "sources": [
+                      {
+                        "id": "chr"
+                      }
+                    ],
+                    "source_file": {
+                      "project": "county_health_rankings",
+                      "data_dir": "/data/county_health_rankings/standard",
+                      "file": "data_state.csv.gz"
+                    }
+                  },
+                  "time_range": [
+                    0,
+                    15
+                  ],
+                  "type": "float",
+                  "missing": 5,
+                  "mean": 460.929633,
+                  "sd": 155.114792,
+                  "min": 141,
+                  "max": 1321.6
                 },
                 "chr_hiv_prevalence": {
                   "short_name": "HIV Prevalence",
@@ -3503,7 +3541,41 @@
                   "measure_type": "Rate",
                   "unit": "Per 100,000 population",
                   "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
-                  "id": "chr_hiv_prevalence"
+                  "id": "chr_hiv_prevalence",
+                  "name": "chr_hiv_prevalence",
+                  "duplicates": 255,
+                  "info": {
+                    "id": "chr_hiv_prevalence",
+                    "short_name": "HIV Prevalence",
+                    "long_name": "HIV Prevalence Rate",
+                    "category": "chronic",
+                    "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
+                    "long_description": "Number of people aged 13 years and older living with a diagnosis of HIV infection per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+                    "statement": "In {location}, there were {value} people living with diagnosed HIV per 100,000 population.",
+                    "measure_type": "Rate",
+                    "unit": "Per 100,000 population",
+                    "time_resolution": "Year",
+                    "sources": [
+                      {
+                        "id": "chr"
+                      }
+                    ],
+                    "source_file": {
+                      "project": "county_health_rankings",
+                      "data_dir": "/data/county_health_rankings/standard",
+                      "file": "data_state.csv.gz"
+                    }
+                  },
+                  "time_range": [
+                    2,
+                    15
+                  ],
+                  "type": "float",
+                  "missing": 126,
+                  "mean": 299.849047,
+                  "sd": 334.606411,
+                  "min": 30.9,
+                  "max": 2812.473925
                 },
                 "cms_scrn_prvnt_sti": {
                   "short_name": "STI screening, Medicare FFS",
@@ -3603,17 +3675,18 @@
           }
         ]
       },
-      "sha512": "894df97ca820f83307ecf8fa194494032759d256e94e8d4047a3cf48d3416dc677a58c6eed21ecd09d57a361ab4a1d4a2fd82d1a0a8e082ed1f2519a62f59ca4"
+      "sha512": "63458f54fbf38dd7f8e2a67fe7f0709afbe50a3bee3e4c05798eb1c67020433a97988e53fba82ea13ee52072d197037246b791dc1c6817cd2d0c3f89b467046c"
     },
     {
-      "bytes": 2719,
+      "bytes": 2716,
       "encoding": "windows-1252",
-      "md5": "b7ba2629cb7330ef3b6e6e4b71faa3ad",
+      "md5": "73b302f64f6228b878b63f36542bc57b",
       "format": "parquet",
       "name": "sti_quarterly",
       "filename": "sti_quarterly.parquet",
       "versions": {
         "hash": [
+          "77928625facf3c2ebd7c6478280cd75b443729f3",
           "806db6ca4f95d74ec74a04bc3d798794e8033aca",
           "e3080ced63f3b4733dc217667966c729da0286aa",
           "cb1f7216de7c9a436393a7fb839c13fa7d207232",
@@ -3651,6 +3724,7 @@
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -3676,6 +3750,7 @@
           "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>"
         ],
         "date": [
+          "Thu Dec 10 17:11:47 2026 +0000",
           "Wed Dec 9 03:49:32 2026 +0000",
           "Tue Dec 8 19:25:19 2026 +0000",
           "Sat Dec 5 01:01:56 2026 +0000",
@@ -3707,6 +3782,7 @@
           "Mon Sep 14 14:44:29 2026 -0400"
         ],
         "message": [
+          "scheduled daily data update",
           "scheduled data build",
           "scheduled daily data update",
           "scheduled data build",
@@ -3748,8 +3824,8 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-12-10 17:08:29.064399",
-      "last_modified": "2026-12-10 17:08:29.064399",
+      "created": "2026-12-19 02:08:01.145366",
+      "last_modified": "2026-12-19 02:08:01.145366",
       "vintage": {},
       "row_count": 518,
       "entity_count": 51,
@@ -3939,17 +4015,18 @@
           }
         ]
       },
-      "sha512": "301584d800579dbea0fbe4356ffcf4ac7597a491fdcea58ef7d5993c348591a708a539117708a688ff682d9dbb9560a76af0f7f8f3516fb12a8aac5f761568ed"
+      "sha512": "506cb04a9796633e3f2af4ea000a6b7f8e377e16cfcbf03ac33c6be350b642571b4730d27f7b2dc0edeca80be51eb9b68573ec237639d40b5740b29879a89dbc"
     },
     {
-      "bytes": 18872,
+      "bytes": 18885,
       "encoding": "windows-1252",
-      "md5": "4dfd0af20556d77fcd21ea7d668aeab5",
+      "md5": "c7cad70e3f5ce255ee0ad2c3000de369",
       "format": "parquet",
       "name": "sti_state",
       "filename": "sti_state.parquet",
       "versions": {
         "hash": [
+          "77928625facf3c2ebd7c6478280cd75b443729f3",
           "806db6ca4f95d74ec74a04bc3d798794e8033aca",
           "e3080ced63f3b4733dc217667966c729da0286aa",
           "cb1f7216de7c9a436393a7fb839c13fa7d207232",
@@ -3990,6 +4067,7 @@
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -4018,6 +4096,7 @@
           "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>"
         ],
         "date": [
+          "Thu Dec 10 17:11:47 2026 +0000",
           "Wed Dec 9 03:49:32 2026 +0000",
           "Tue Dec 8 19:25:19 2026 +0000",
           "Sat Dec 5 01:01:56 2026 +0000",
@@ -4052,6 +4131,7 @@
           "Mon Sep 14 14:44:29 2026 -0400"
         ],
         "message": [
+          "scheduled daily data update",
           "scheduled data build",
           "scheduled daily data update",
           "scheduled data build",
@@ -4096,8 +4176,8 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-12-10 17:08:29.025398",
-      "last_modified": "2026-12-10 17:08:29.025398",
+      "created": "2026-12-19 02:08:01.102366",
+      "last_modified": "2026-12-19 02:08:01.102366",
       "vintage": {},
       "row_count": 4899,
       "entity_count": 57,
@@ -4218,7 +4298,41 @@
                   "measure_type": "Rate",
                   "unit": "Per 100,000 population",
                   "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
-                  "id": "chr_sexually_transmitted_infections"
+                  "id": "chr_sexually_transmitted_infections",
+                  "name": "chr_sexually_transmitted_infections",
+                  "duplicates": 66,
+                  "info": {
+                    "id": "chr_sexually_transmitted_infections",
+                    "short_name": "Sexually Transmitted Infections",
+                    "long_name": "Chlamydia Incidence Rate",
+                    "category": "chronic",
+                    "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
+                    "long_description": "Number of newly diagnosed chlamydia cases per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+                    "statement": "In {location}, there were {value} new chlamydia cases per 100,000 population.",
+                    "measure_type": "Rate",
+                    "unit": "Per 100,000 population",
+                    "time_resolution": "Year",
+                    "sources": [
+                      {
+                        "id": "chr"
+                      }
+                    ],
+                    "source_file": {
+                      "project": "county_health_rankings",
+                      "data_dir": "/data/county_health_rankings/standard",
+                      "file": "data_state.csv.gz"
+                    }
+                  },
+                  "time_range": [
+                    0,
+                    15
+                  ],
+                  "type": "float",
+                  "missing": 5,
+                  "mean": 460.929633,
+                  "sd": 155.114792,
+                  "min": 141,
+                  "max": 1321.6
                 },
                 "chr_hiv_prevalence": {
                   "short_name": "HIV Prevalence",
@@ -4226,7 +4340,41 @@
                   "measure_type": "Rate",
                   "unit": "Per 100,000 population",
                   "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
-                  "id": "chr_hiv_prevalence"
+                  "id": "chr_hiv_prevalence",
+                  "name": "chr_hiv_prevalence",
+                  "duplicates": 255,
+                  "info": {
+                    "id": "chr_hiv_prevalence",
+                    "short_name": "HIV Prevalence",
+                    "long_name": "HIV Prevalence Rate",
+                    "category": "chronic",
+                    "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
+                    "long_description": "Number of people aged 13 years and older living with a diagnosis of HIV infection per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+                    "statement": "In {location}, there were {value} people living with diagnosed HIV per 100,000 population.",
+                    "measure_type": "Rate",
+                    "unit": "Per 100,000 population",
+                    "time_resolution": "Year",
+                    "sources": [
+                      {
+                        "id": "chr"
+                      }
+                    ],
+                    "source_file": {
+                      "project": "county_health_rankings",
+                      "data_dir": "/data/county_health_rankings/standard",
+                      "file": "data_state.csv.gz"
+                    }
+                  },
+                  "time_range": [
+                    2,
+                    15
+                  ],
+                  "type": "float",
+                  "missing": 126,
+                  "mean": 299.849047,
+                  "sd": 334.606411,
+                  "min": 30.9,
+                  "max": 2812.473925
                 },
                 "medicaid_chl_ch_rate": {
                   "short_name": "CHL: Chlamydia Screening in Women Ages 16 to 20",
@@ -4414,17 +4562,19 @@
           }
         ]
       },
-      "sha512": "0364e1ae2f1a1bd7363a38ef9f6d781c4eb9a000e39acbb8a27fc2e9ac954eb4edc9a1ac11c0d350eab0c6471258c837e2c260b8509ff358acb0891035cca1c4"
+      "sha512": "3553c420bf4c0945f403643dbcdfb7b762ab9b1e01c7425476035f0fb80e8c3b6895043ca36f1bebbc48953e1678b533a66ad2c8eea7ac8b281277ebcb2db9fc"
     },
     {
-      "bytes": 183225,
-      "encoding": "ISO-8859-5",
-      "md5": "790daf158d550e0b761a336f0ab8cfea",
+      "bytes": 152870,
+      "encoding": "windows-1252",
+      "md5": "1505e615a01c38f36cb3f274eeaacda7",
       "format": "parquet",
       "name": "sti_weekly",
       "filename": "sti_weekly.parquet",
       "versions": {
         "hash": [
+          "40b3cc134ec6f31ebdaeb1eef2562e0334ff8c6e",
+          "77928625facf3c2ebd7c6478280cd75b443729f3",
           "806db6ca4f95d74ec74a04bc3d798794e8033aca",
           "e3080ced63f3b4733dc217667966c729da0286aa",
           "cb1f7216de7c9a436393a7fb839c13fa7d207232",
@@ -4467,6 +4617,8 @@
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -4495,6 +4647,8 @@
           "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>"
         ],
         "date": [
+          "Thu Dec 17 14:13:25 2026 +0000",
+          "Thu Dec 10 17:11:47 2026 +0000",
           "Wed Dec 9 03:49:32 2026 +0000",
           "Tue Dec 8 19:25:19 2026 +0000",
           "Sat Dec 5 01:01:56 2026 +0000",
@@ -4530,6 +4684,8 @@
           "Mon Sep 14 14:44:29 2026 -0400"
         ],
         "message": [
+          "scheduled daily data update",
+          "scheduled daily data update",
           "scheduled data build",
           "scheduled daily data update",
           "scheduled data build",
@@ -4575,93 +4731,93 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-12-10 17:08:29.115399",
-      "last_modified": "2026-12-10 17:08:29.115399",
+      "created": "2026-12-19 02:08:01.205367",
+      "last_modified": "2026-12-19 02:08:01.205367",
       "vintage": {},
-      "row_count": 204744,
+      "row_count": 205656,
       "entity_count": 57,
       "schema": {
         "fields": [
           {
             "name": "geography",
-            "duplicates": 204687,
+            "duplicates": 205599,
             "info": {
               "id": "geography",
               "short_name": "Geography",
               "short_description": "2-digit state or territory FIPS code. 00 is the national total."
             },
-            "time_range": [0, 256],
+            "time_range": [0, 257],
             "type": "string",
             "missing": 0,
             "table": {
-              "00": 3592,
-              "01": 3592,
-              "02": 3592,
-              "04": 3592,
-              "05": 3592,
-              "06": 3592,
-              "08": 3592,
-              "09": 3592,
-              "10": 3592,
-              "11": 3592,
-              "12": 3592,
-              "13": 3592,
-              "15": 3592,
-              "16": 3592,
-              "17": 3592,
-              "18": 3592,
-              "19": 3592,
-              "20": 3592,
-              "21": 3592,
-              "22": 3592,
-              "23": 3592,
-              "24": 3592,
-              "25": 3592,
-              "26": 3592,
-              "27": 3592,
-              "28": 3592,
-              "29": 3592,
-              "30": 3592,
-              "31": 3592,
-              "32": 3592,
-              "33": 3592,
-              "34": 3592,
-              "35": 3592,
-              "36": 3592,
-              "37": 3592,
-              "38": 3592,
-              "39": 3592,
-              "40": 3592,
-              "41": 3592,
-              "42": 3592,
-              "44": 3592,
-              "45": 3592,
-              "46": 3592,
-              "47": 3592,
-              "48": 3592,
-              "49": 3592,
-              "50": 3592,
-              "51": 3592,
-              "53": 3592,
-              "54": 3592,
-              "55": 3592,
-              "56": 3592,
-              "60": 3592,
-              "66": 3592,
-              "69": 3592,
-              "72": 3592,
-              "78": 3592
+              "00": 3608,
+              "01": 3608,
+              "02": 3608,
+              "04": 3608,
+              "05": 3608,
+              "06": 3608,
+              "08": 3608,
+              "09": 3608,
+              "10": 3608,
+              "11": 3608,
+              "12": 3608,
+              "13": 3608,
+              "15": 3608,
+              "16": 3608,
+              "17": 3608,
+              "18": 3608,
+              "19": 3608,
+              "20": 3608,
+              "21": 3608,
+              "22": 3608,
+              "23": 3608,
+              "24": 3608,
+              "25": 3608,
+              "26": 3608,
+              "27": 3608,
+              "28": 3608,
+              "29": 3608,
+              "30": 3608,
+              "31": 3608,
+              "32": 3608,
+              "33": 3608,
+              "34": 3608,
+              "35": 3608,
+              "36": 3608,
+              "37": 3608,
+              "38": 3608,
+              "39": 3608,
+              "40": 3608,
+              "41": 3608,
+              "42": 3608,
+              "44": 3608,
+              "45": 3608,
+              "46": 3608,
+              "47": 3608,
+              "48": 3608,
+              "49": 3608,
+              "50": 3608,
+              "51": 3608,
+              "53": 3608,
+              "54": 3608,
+              "55": 3608,
+              "56": 3608,
+              "60": 3608,
+              "66": 3608,
+              "69": 3608,
+              "72": 3608,
+              "78": 3608
             }
           },
           {
             "name": "time",
-            "duplicates": 204487,
+            "duplicates": 205398,
             "info": {
               "id": "time",
               "short_name": "Week",
               "short_description": "MMWR week-ending date (Saturday)."
             },
-            "time_range": [0, 256],
+            "time_range": [0, 257],
             "type": "string",
             "missing": 0,
             "table": {
@@ -4921,12 +5077,13 @@
               "2026-11-14": 912,
               "2026-11-21": 912,
               "2026-11-28": 912,
-              "2026-12-05": 912
+              "2026-12-05": 912,
+              "2026-12-12": 912
             }
           },
           {
             "name": "measure",
-            "duplicates": 204725,
+            "duplicates": 205637,
             "info": {
               "id": "measure",
               "short_name": "Measure",
@@ -4939,7 +5096,7 @@
                   "short_description": "Weekly number of Chlamydia trachomatis infection cases reported to NNDSS.",
                   "id": "chlamydia_trachomatis_infection",
                   "name": "chlamydia_trachomatis_infection",
-                  "duplicates": 5970,
+                  "duplicates": 5996,
                   "info": {
                     "id": "chlamydia_trachomatis_infection",
                     "short_name": "Chlamydia cases",
@@ -4962,12 +5119,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 22941.204997,
-                  "sd": 102008.723997,
+                  "mean": 23011.466476,
+                  "sd": 102263.664485,
                   "min": 0,
                   "max": 1483270
                 },
@@ -4978,7 +5135,7 @@
                   "short_description": "Weekly number of gonorrhea cases reported to NNDSS.",
                   "id": "gonorrhea",
                   "name": "gonorrhea",
-                  "duplicates": 8238,
+                  "duplicates": 8269,
                   "info": {
                     "id": "gonorrhea",
                     "short_name": "Gonorrhea cases",
@@ -5001,12 +5158,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 8230.878968,
-                  "sd": 36974.438471,
+                  "mean": 8253.263974,
+                  "sd": 37049.24177,
                   "min": 0,
                   "max": 567711
                 },
@@ -5017,7 +5174,7 @@
                   "short_description": "Weekly number of primary and secondary syphilis cases reported to NNDSS.",
                   "id": "syphilis_primary_and_secondary",
                   "name": "syphilis_primary_and_secondary",
-                  "duplicates": 12817,
+                  "duplicates": 12871,
                   "info": {
                     "id": "syphilis_primary_and_secondary",
                     "short_name": "Syphilis P&S cases",
@@ -5040,12 +5197,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 545.359547,
-                  "sd": 2608.000069,
+                  "mean": 545.474636,
+                  "sd": 2606.380982,
                   "min": 0,
                   "max": 44726
                 },
@@ -5056,7 +5213,7 @@
                   "short_description": "Weekly number of congenital syphilis cases reported to NNDSS.",
                   "id": "syphilis_congenital",
                   "name": "syphilis_congenital",
-                  "duplicates": 14172,
+                  "duplicates": 14227,
                   "info": {
                     "id": "syphilis_congenital",
                     "short_name": "Congenital syphilis cases",
@@ -5079,12 +5236,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 34.728241,
-                  "sd": 168.76751,
+                  "mean": 34.840337,
+                  "sd": 169.134909,
                   "min": 0,
                   "max": 2573
                 },
@@ -5095,7 +5252,7 @@
                   "short_description": "Weekly number of chancroid cases reported to NNDSS.",
                   "id": "chancroid",
                   "name": "chancroid",
-                  "duplicates": 14632,
+                  "duplicates": 14689,
                   "info": {
                     "id": "chancroid",
                     "short_name": "Chancroid cases",
@@ -5118,12 +5275,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 0.215851,
-                  "sd": 1.121798,
+                  "mean": 0.216374,
+                  "sd": 1.123805,
                   "min": 0,
                   "max": 16
                 },
@@ -5134,7 +5291,7 @@
                   "short_description": "Weekly number of mpox cases reported to NNDSS. Reported to NNDSS from 2024.",
                   "id": "mpox",
                   "name": "mpox",
-                  "duplicates": 14253,
+                  "duplicates": 14308,
                   "info": {
                     "id": "mpox",
                     "short_name": "Mpox cases",
@@ -5157,12 +5314,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 21.091133,
-                  "sd": 135.308221,
+                  "mean": 21.25595,
+                  "sd": 135.973881,
                   "min": 0,
                   "max": 2613
                 },
@@ -5173,7 +5330,7 @@
                   "short_description": "Weekly number of acute hepatitis B cases reported to NNDSS. Reported under this label through 2023; from 2024 NNDSS splits it into confirmed and probable columns.",
                   "id": "hepatitis_b_acute",
                   "name": "hepatitis_b_acute",
-                  "duplicates": 14397,
+                  "duplicates": 14454,
                   "info": {
                     "id": "hepatitis_b_acute",
                     "short_name": "Hep B acute cases",
@@ -5196,12 +5353,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 11.872619,
-                  "sd": 88.128351,
+                  "mean": 11.826601,
+                  "sd": 87.960476,
                   "min": 0,
                   "max": 1877
                 },
@@ -5212,7 +5369,7 @@
                   "short_description": "Weekly number of confirmed acute hepatitis B cases reported to NNDSS. Reported from 2024; earlier years use the single unsplit column.",
                   "id": "hepatitis_b_acute_confirmed",
                   "name": "hepatitis_b_acute_confirmed",
-                  "duplicates": 14303,
+                  "duplicates": 14358,
                   "info": {
                     "id": "hepatitis_b_acute_confirmed",
                     "short_name": "Hep B acute confirmed",
@@ -5235,12 +5392,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 19.273124,
-                  "sd": 116.606814,
+                  "mean": 19.430709,
+                  "sd": 117.27165,
                   "min": 0,
                   "max": 2373
                 },
@@ -5251,7 +5408,7 @@
                   "short_description": "Weekly number of probable acute hepatitis B cases reported to NNDSS. Reported from 2024; earlier years use the single unsplit column.",
                   "id": "hepatitis_b_acute_probable",
                   "name": "hepatitis_b_acute_probable",
-                  "duplicates": 14478,
+                  "duplicates": 14534,
                   "info": {
                     "id": "hepatitis_b_acute_probable",
                     "short_name": "Hep B acute probable",
@@ -5274,12 +5431,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 3.283091,
-                  "sd": 19.376612,
+                  "mean": 3.308174,
+                  "sd": 19.481828,
                   "min": 0,
                   "max": 327
                 },
@@ -5290,7 +5447,7 @@
                   "short_description": "Weekly number of confirmed chronic hepatitis B cases reported to NNDSS. Reported from 2024.",
                   "id": "hepatitis_b_chronic_confirmed",
                   "name": "hepatitis_b_chronic_confirmed",
-                  "duplicates": 13587,
+                  "duplicates": 13637,
                   "info": {
                     "id": "hepatitis_b_chronic_confirmed",
                     "short_name": "Hep B chronic confirmed",
@@ -5313,12 +5470,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 182.726193,
-                  "sd": 1104.405187,
+                  "mean": 183.928669,
+                  "sd": 1108.60425,
                   "min": 0,
                   "max": 18988
                 },
@@ -5329,7 +5486,7 @@
                   "short_description": "Weekly number of probable chronic hepatitis B cases reported to NNDSS. Reported from 2024.",
                   "id": "hepatitis_b_chronic_probable",
                   "name": "hepatitis_b_chronic_probable",
-                  "duplicates": 13570,
+                  "duplicates": 13623,
                   "info": {
                     "id": "hepatitis_b_chronic_probable",
                     "short_name": "Hep B chronic probable",
@@ -5352,12 +5509,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 151.535258,
-                  "sd": 877.778184,
+                  "mean": 152.46226,
+                  "sd": 881.015986,
                   "min": 0,
                   "max": 15514
                 },
@@ -5368,7 +5525,7 @@
                   "short_description": "Weekly number of perinatal hepatitis B infection cases reported to NNDSS. Reported under this label through 2023; from late 2023 NNDSS uses the confirmed column.",
                   "id": "hepatitis_b_perinatal_infection",
                   "name": "hepatitis_b_perinatal_infection",
-                  "duplicates": 14634,
+                  "duplicates": 14691,
                   "info": {
                     "id": "hepatitis_b_perinatal_infection",
                     "short_name": "Hep B perinatal cases",
@@ -5391,12 +5548,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 0.069766,
-                  "sd": 0.559212,
+                  "mean": 0.069495,
+                  "sd": 0.558144,
                   "min": 0,
                   "max": 14
                 },
@@ -5407,7 +5564,7 @@
                   "short_description": "Weekly number of confirmed perinatal hepatitis B infection cases reported to NNDSS. Reported from late 2023.",
                   "id": "hepatitis_b_perinatal_confirmed",
                   "name": "hepatitis_b_perinatal_confirmed",
-                  "duplicates": 14641,
+                  "duplicates": 14698,
                   "info": {
                     "id": "hepatitis_b_perinatal_confirmed",
                     "short_name": "Hep B perinatal confirmed",
@@ -5430,12 +5587,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 0.039593,
-                  "sd": 0.341975,
+                  "mean": 0.039712,
+                  "sd": 0.341886,
                   "min": 0,
                   "max": 8
                 },
@@ -5446,7 +5603,7 @@
                   "short_description": "Weekly number of confirmed acute hepatitis C cases reported to NNDSS.",
                   "id": "hepatitis_c_acute_confirmed",
                   "name": "hepatitis_c_acute_confirmed",
-                  "duplicates": 13998,
+                  "duplicates": 14052,
                   "info": {
                     "id": "hepatitis_c_acute_confirmed",
                     "short_name": "Hep C acute confirmed",
@@ -5469,12 +5626,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 62.958564,
-                  "sd": 298.938953,
+                  "mean": 63.162587,
+                  "sd": 299.751262,
                   "min": 0,
                   "max": 4134
                 },
@@ -5485,7 +5642,7 @@
                   "short_description": "Weekly number of probable acute hepatitis C cases reported to NNDSS.",
                   "id": "hepatitis_c_acute_probable",
                   "name": "hepatitis_c_acute_probable",
-                  "duplicates": 14361,
+                  "duplicates": 14417,
                   "info": {
                     "id": "hepatitis_c_acute_probable",
                     "short_name": "Hep C acute probable",
@@ -5508,12 +5665,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 9.178237,
-                  "sd": 44.07316,
+                  "mean": 9.178839,
+                  "sd": 44.047565,
                   "min": 0,
                   "max": 767
                 },
@@ -5524,7 +5681,7 @@
                   "short_description": "Weekly number of confirmed chronic hepatitis C cases reported to NNDSS. Reported from 2024.",
                   "id": "hepatitis_c_chronic_confirmed",
                   "name": "hepatitis_c_chronic_confirmed",
-                  "duplicates": 12555,
+                  "duplicates": 12601,
                   "info": {
                     "id": "hepatitis_c_chronic_confirmed",
                     "short_name": "Hep C chronic confirmed",
@@ -5547,12 +5704,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 596.941156,
-                  "sd": 3500.523785,
+                  "mean": 599.982796,
+                  "sd": 3508.838525,
                   "min": 0,
                   "max": 65875
                 },
@@ -5563,7 +5720,7 @@
                   "short_description": "Weekly number of probable chronic hepatitis C cases reported to NNDSS. Reported from 2024.",
                   "id": "hepatitis_c_chronic_probable",
                   "name": "hepatitis_c_chronic_probable",
-                  "duplicates": 12807,
+                  "duplicates": 12853,
                   "info": {
                     "id": "hepatitis_c_chronic_probable",
                     "short_name": "Hep C chronic probable",
@@ -5586,12 +5743,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 466.232166,
-                  "sd": 2651.545274,
+                  "mean": 468.546172,
+                  "sd": 2658.416524,
                   "min": 0,
                   "max": 46107
                 },
@@ -5602,7 +5759,7 @@
                   "short_description": "Weekly number of perinatal hepatitis C infection cases reported to NNDSS. Reported under this label through 2023; from late 2023 NNDSS uses the confirmed column.",
                   "id": "hepatitis_c_perinatal_infection",
                   "name": "hepatitis_c_perinatal_infection",
-                  "duplicates": 14556,
+                  "duplicates": 14613,
                   "info": {
                     "id": "hepatitis_c_perinatal_infection",
                     "short_name": "Hep C perinatal cases",
@@ -5625,12 +5782,12 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 1.062325,
-                  "sd": 8.038047,
+                  "mean": 1.058208,
+                  "sd": 8.022724,
                   "min": 0,
                   "max": 196
                 },
@@ -5641,7 +5798,7 @@
                   "short_description": "Weekly number of confirmed perinatal hepatitis C infection cases reported to NNDSS. Reported from late 2023.",
                   "id": "hepatitis_c_perinatal_confirmed",
                   "name": "hepatitis_c_perinatal_confirmed",
-                  "duplicates": 14533,
+                  "duplicates": 14589,
                   "info": {
                     "id": "hepatitis_c_perinatal_confirmed",
                     "short_name": "Hep C perinatal confirmed",
@@ -5664,62 +5821,62 @@
                   },
                   "time_range": [
                     0,
-                    256
+                    257
                   ],
                   "type": "integer",
                   "missing": 0,
-                  "mean": 1.742371,
-                  "sd": 10.394143,
+                  "mean": 1.750306,
+                  "sd": 10.413201,
                   "min": 0,
                   "max": 188
                 }
               }
             },
-            "time_range": [0, 256],
+            "time_range": [0, 257],
             "type": "string",
             "missing": 0,
             "table": {
-              "chancroid": 14649,
-              "chlamydia_trachomatis_infection": 14649,
-              "gonorrhea": 14649,
+              "chancroid": 14706,
+              "chlamydia_trachomatis_infection": 14706,
+              "gonorrhea": 14706,
               "hepatitis_b_acute": 5928,
-              "hepatitis_b_acute_confirmed": 8721,
-              "hepatitis_b_acute_probable": 8721,
-              "hepatitis_b_chronic_confirmed": 8721,
-              "hepatitis_b_chronic_probable": 8721,
-              "hepatitis_b_perinatal_confirmed": 11685,
+              "hepatitis_b_acute_confirmed": 8778,
+              "hepatitis_b_acute_probable": 8778,
+              "hepatitis_b_chronic_confirmed": 8778,
+              "hepatitis_b_chronic_probable": 8778,
+              "hepatitis_b_perinatal_confirmed": 11742,
               "hepatitis_b_perinatal_infection": 5928,
-              "hepatitis_c_acute_confirmed": 14649,
-              "hepatitis_c_acute_probable": 14649,
-              "hepatitis_c_chronic_confirmed": 8721,
-              "hepatitis_c_chronic_probable": 8721,
-              "hepatitis_c_perinatal_confirmed": 11685,
+              "hepatitis_c_acute_confirmed": 14706,
+              "hepatitis_c_acute_probable": 14706,
+              "hepatitis_c_chronic_confirmed": 8778,
+              "hepatitis_c_chronic_probable": 8778,
+              "hepatitis_c_perinatal_confirmed": 11742,
               "hepatitis_c_perinatal_infection": 5928,
-              "mpox": 8721,
-              "syphilis_congenital": 14649,
-              "syphilis_primary_and_secondary": 14649
+              "mpox": 8778,
+              "syphilis_congenital": 14706,
+              "syphilis_primary_and_secondary": 14706
             }
           },
           {
             "name": "value",
-            "duplicates": 201718,
+            "duplicates": 202625,
             "info": {
               "id": "value",
               "measure_column": "measure",
               "short_name": "Value",
               "short_description": "Weekly case count for the measure named in the measure column, derived by differencing CDC's cumulative year-to-date counts. Negative values are downward revisions by CDC. Measure-years with no national reporting are omitted."
             },
-            "time_range": [0, 256],
+            "time_range": [0, 257],
             "type": "integer",
             "missing": 0,
-            "mean": 94.909765,
-            "sd": 1110.864332,
+            "mean": 94.820064,
+            "sd": 1109.825893,
             "min": -31744,
             "max": 62531
           },
           {
             "name": "source",
-            "duplicates": 204743,
+            "duplicates": 205655,
             "info": {
               "id": "source",
               "short_name": "Data source",
@@ -5730,26 +5887,28 @@
                 }
               }
             },
-            "time_range": [0, 256],
+            "time_range": [0, 257],
             "type": "string",
             "missing": 0,
             "table": {
-              "CDC NNDSS": 204744
+              "CDC NNDSS": 205656
             }
           }
         ]
       },
-      "sha512": "6b9bf5de17d30ee5da29879e604d5c11ae055cc5fdeaf8aa3a9b8ea1bad697059ce5bedae1fa680192f13ac1c1d915d617b896dd9d041ff677e0f3782d480e0e"
+      "sha512": "3bf2481c19b09371650aacb02dce362268e187b146daaed78903ea5cf8a90148cc2c2a0734152e8a19d1b5c2e77c060bcb3100b84bab505e4720bb52ae3ec9b2"
     },
     {
-      "bytes": 21966,
+      "bytes": 22460,
       "encoding": "windows-1252",
-      "md5": "97d842cff552896eb87f1a2857d3ae14",
+      "md5": "c47334f26437b518c04282f616f548bb",
       "format": "parquet",
       "name": "sti_youth",
       "filename": "sti_youth.parquet",
       "versions": {
         "hash": [
+          "40b3cc134ec6f31ebdaeb1eef2562e0334ff8c6e",
+          "77928625facf3c2ebd7c6478280cd75b443729f3",
           "806db6ca4f95d74ec74a04bc3d798794e8033aca",
           "e3080ced63f3b4733dc217667966c729da0286aa",
           "cb1f7216de7c9a436393a7fb839c13fa7d207232",
@@ -5791,6 +5950,8 @@
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
           "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
+          "GitHub Actions <actions@github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
           "anshap32 <73296024+anshap32@users.noreply.github.com>",
@@ -5820,6 +5981,8 @@
           "Madi Baltagulov <156106808+MadiBal@users.noreply.github.com>"
         ],
         "date": [
+          "Thu Dec 17 14:13:25 2026 +0000",
+          "Thu Dec 10 17:11:47 2026 +0000",
           "Wed Dec 9 03:49:32 2026 +0000",
           "Tue Dec 8 19:25:19 2026 +0000",
           "Sat Dec 5 01:01:56 2026 +0000",
@@ -5855,6 +6018,8 @@
           "Mon Sep 14 14:44:29 2026 -0400"
         ],
         "message": [
+          "scheduled daily data update",
+          "scheduled daily data update",
           "scheduled data build",
           "scheduled daily data update",
           "scheduled data build",
@@ -5900,16 +6065,16 @@
       "id_length": 2,
       "time": "time",
       "profile": "data-resource",
-      "created": "2026-12-10 17:08:29.121399",
-      "last_modified": "2026-12-10 17:08:29.121399",
+      "created": "2026-12-19 02:08:01.212367",
+      "last_modified": "2026-12-19 02:08:01.212367",
       "vintage": {},
-      "row_count": 4200,
-      "entity_count": 44,
+      "row_count": 4340,
+      "entity_count": 45,
       "schema": {
         "fields": [
           {
             "name": "geography",
-            "duplicates": 4156,
+            "duplicates": 4295,
             "info": {
               "id": "geography",
               "short_name": "Geography",
@@ -5949,6 +6114,7 @@
               "33": 84,
               "34": 126,
               "35": 84,
+              "36": 140,
               "37": 84,
               "40": 140,
               "42": 140,
@@ -5967,7 +6133,7 @@
           },
           {
             "name": "time",
-            "duplicates": 4189,
+            "duplicates": 4329,
             "info": {
               "id": "time",
               "short_name": "Survey year",
@@ -5982,17 +6148,17 @@
               "2009-12-31": 98,
               "2011-12-31": 84,
               "2013-12-31": 154,
-              "2015-12-31": 392,
-              "2017-12-31": 420,
-              "2019-12-31": 868,
-              "2021-12-31": 826,
-              "2023-12-31": 658,
-              "2025-12-31": 644
+              "2015-12-31": 406,
+              "2017-12-31": 434,
+              "2019-12-31": 896,
+              "2021-12-31": 854,
+              "2023-12-31": 686,
+              "2025-12-31": 672
             }
           },
           {
             "name": "age",
-            "duplicates": 4195,
+            "duplicates": 4335,
             "info": {
               "id": "age",
               "short_name": "Age",
@@ -6002,16 +6168,16 @@
             "type": "string",
             "missing": 0,
             "table": {
-              "14": 300,
-              "15": 300,
-              "16": 300,
-              "17": 300,
-              "Overall": 3000
+              "14": 310,
+              "15": 310,
+              "16": 310,
+              "17": 310,
+              "Overall": 3100
             }
           },
           {
             "name": "sex",
-            "duplicates": 4197,
+            "duplicates": 4337,
             "info": {
               "id": "sex",
               "short_name": "Sex",
@@ -6021,14 +6187,14 @@
             "type": "string",
             "missing": 0,
             "table": {
-              "Female": 300,
-              "Male": 300,
-              "Overall": 3600
+              "Female": 310,
+              "Male": 310,
+              "Overall": 3720
             }
           },
           {
             "name": "race_ethnicity",
-            "duplicates": 4192,
+            "duplicates": 4332,
             "info": {
               "id": "race_ethnicity",
               "short_name": "Race/ethnicity",
@@ -6038,19 +6204,19 @@
             "type": "string",
             "missing": 0,
             "table": {
-              "AI/AN": 300,
-              "Asian": 300,
-              "Black": 300,
-              "Hispanic": 300,
-              "Multiple": 300,
-              "NH/PI": 300,
-              "Overall": 2100,
-              "White": 300
+              "AI/AN": 310,
+              "Asian": 310,
+              "Black": 310,
+              "Hispanic": 310,
+              "Multiple": 310,
+              "NH/PI": 310,
+              "Overall": 2170,
+              "White": 310
             }
           },
           {
             "name": "measure",
-            "duplicates": 4198,
+            "duplicates": 4338,
             "info": {
               "id": "measure",
               "short_name": "Measure",
@@ -6061,7 +6227,7 @@
                   "source_id": "pct_never_tested_hiv",
                   "id": "pct_never_tested_hiv",
                   "name": "pct_never_tested_hiv",
-                  "duplicates": 2021,
+                  "duplicates": 2074,
                   "info": {
                     "id": "pct_never_tested_hiv",
                     "short_name": "Not tested for HIV",
@@ -6090,9 +6256,9 @@
                     10
                   ],
                   "type": "float",
-                  "missing": 1255,
-                  "mean": 89.166327,
-                  "sd": 6.280418,
+                  "missing": 1280,
+                  "mean": 89.084158,
+                  "sd": 6.246135,
                   "min": 39.5,
                   "max": 98.5
                 },
@@ -6101,7 +6267,7 @@
                   "source_id": "pct_not_tested_std",
                   "id": "pct_not_tested_std",
                   "name": "pct_not_tested_std",
-                  "duplicates": 2075,
+                  "duplicates": 2129,
                   "info": {
                     "id": "pct_not_tested_std",
                     "short_name": "Not tested for an STD",
@@ -6130,9 +6296,9 @@
                     10
                   ],
                   "type": "float",
-                  "missing": 1715,
-                  "mean": 92.274808,
-                  "sd": 4.8507,
+                  "missing": 1750,
+                  "mean": 92.188519,
+                  "sd": 4.83454,
                   "min": 59.3,
                   "max": 99.8
                 }
@@ -6142,13 +6308,13 @@
             "type": "string",
             "missing": 0,
             "table": {
-              "pct_never_tested_hiv": 2744,
-              "pct_not_tested_std": 1456
+              "pct_never_tested_hiv": 2828,
+              "pct_not_tested_std": 1512
             }
           },
           {
             "name": "value",
-            "duplicates": 3885,
+            "duplicates": 4019,
             "info": {
               "id": "value",
               "measure_column": "measure",
@@ -6157,15 +6323,15 @@
             },
             "time_range": [0, 10],
             "type": "float",
-            "missing": 586,
-            "mean": 89.846292,
-            "sd": 6.185672,
+            "missing": 596,
+            "mean": 89.742121,
+            "sd": 6.22078,
             "min": 39.5,
             "max": 100
           },
           {
             "name": "value_lcl",
-            "duplicates": 3769,
+            "duplicates": 3906,
             "info": {
               "id": "value_lcl",
               "short_name": "Lower 95% CI",
@@ -6173,15 +6339,15 @@
             },
             "time_range": [0, 10],
             "type": "float",
-            "missing": 586,
-            "mean": 84.674931,
-            "sd": 9.059094,
+            "missing": 596,
+            "mean": 84.528152,
+            "sd": 9.084293,
             "min": 17.7,
             "max": 100
           },
           {
             "name": "value_ucl",
-            "duplicates": 3951,
+            "duplicates": 4085,
             "info": {
               "id": "value_ucl",
               "short_name": "Upper 95% CI",
@@ -6189,15 +6355,15 @@
             },
             "time_range": [0, 10],
             "type": "float",
-            "missing": 586,
-            "mean": 92.977089,
-            "sd": 5.203545,
+            "missing": 596,
+            "mean": 92.902698,
+            "sd": 5.219167,
             "min": 41.6,
             "max": 100
           },
           {
             "name": "suppressed_flag",
-            "duplicates": 4198,
+            "duplicates": 4338,
             "info": {
               "id": "suppressed_flag",
               "short_name": "Suppressed flag",
@@ -6206,14 +6372,14 @@
             "time_range": [0, 10],
             "type": "integer",
             "missing": 0,
-            "mean": 0.139524,
-            "sd": 0.346534,
+            "mean": 0.137327,
+            "sd": 0.344232,
             "min": 0,
             "max": 1
           },
           {
             "name": "source",
-            "duplicates": 4199,
+            "duplicates": 4339,
             "info": {
               "id": "source",
               "short_name": "Data source",
@@ -6228,12 +6394,12 @@
             "type": "string",
             "missing": 0,
             "table": {
-              "CDC YRBSS": 4200
+              "CDC YRBSS": 4340
             }
           }
         ]
       },
-      "sha512": "c5392369043266a0871103df6efcd47162da835aa44a6698229c16ce5c921defbd9f9999cf57dacfe3212f41a44ffee064f1de7e4b86eaf80fb5babc9918b9eb"
+      "sha512": "04425d89126ebd0b9f8da5b475f4f4b76601f9a326030ddaea994a5873e69cb2189e796049bb3667a9108b3af64e634aab2482898f9e826b5f1e44e8e8c1536f"
     }
   ],
   "measure_info": {
@@ -6258,7 +6424,41 @@
           "measure_type": "Rate",
           "unit": "Per 100,000 population",
           "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
-          "id": "chr_sexually_transmitted_infections"
+          "id": "chr_sexually_transmitted_infections",
+          "name": "chr_sexually_transmitted_infections",
+          "duplicates": 66,
+          "info": {
+            "id": "chr_sexually_transmitted_infections",
+            "short_name": "Sexually Transmitted Infections",
+            "long_name": "Chlamydia Incidence Rate",
+            "category": "chronic",
+            "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
+            "long_description": "Number of newly diagnosed chlamydia cases per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+            "statement": "In {location}, there were {value} new chlamydia cases per 100,000 population.",
+            "measure_type": "Rate",
+            "unit": "Per 100,000 population",
+            "time_resolution": "Year",
+            "sources": [
+              {
+                "id": "chr"
+              }
+            ],
+            "source_file": {
+              "project": "county_health_rankings",
+              "data_dir": "/data/county_health_rankings/standard",
+              "file": "data_state.csv.gz"
+            }
+          },
+          "time_range": [
+            0,
+            15
+          ],
+          "type": "float",
+          "missing": 5,
+          "mean": 460.929633,
+          "sd": 155.114792,
+          "min": 141,
+          "max": 1321.6
         },
         "chr_hiv_prevalence": {
           "short_name": "HIV Prevalence",
@@ -6266,7 +6466,41 @@
           "measure_type": "Rate",
           "unit": "Per 100,000 population",
           "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
-          "id": "chr_hiv_prevalence"
+          "id": "chr_hiv_prevalence",
+          "name": "chr_hiv_prevalence",
+          "duplicates": 255,
+          "info": {
+            "id": "chr_hiv_prevalence",
+            "short_name": "HIV Prevalence",
+            "long_name": "HIV Prevalence Rate",
+            "category": "chronic",
+            "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
+            "long_description": "Number of people aged 13 years and older living with a diagnosis of HIV infection per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+            "statement": "In {location}, there were {value} people living with diagnosed HIV per 100,000 population.",
+            "measure_type": "Rate",
+            "unit": "Per 100,000 population",
+            "time_resolution": "Year",
+            "sources": [
+              {
+                "id": "chr"
+              }
+            ],
+            "source_file": {
+              "project": "county_health_rankings",
+              "data_dir": "/data/county_health_rankings/standard",
+              "file": "data_state.csv.gz"
+            }
+          },
+          "time_range": [
+            2,
+            15
+          ],
+          "type": "float",
+          "missing": 126,
+          "mean": 299.849047,
+          "sd": 334.606411,
+          "min": 30.9,
+          "max": 2812.473925
         },
         "medicaid_chl_ch_rate": {
           "short_name": "CHL: Chlamydia Screening in Women Ages 16 to 20",
@@ -6421,7 +6655,41 @@
           "measure_type": "Rate",
           "unit": "Per 100,000 population",
           "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
-          "id": "chr_sexually_transmitted_infections"
+          "id": "chr_sexually_transmitted_infections",
+          "name": "chr_sexually_transmitted_infections",
+          "duplicates": 66,
+          "info": {
+            "id": "chr_sexually_transmitted_infections",
+            "short_name": "Sexually Transmitted Infections",
+            "long_name": "Chlamydia Incidence Rate",
+            "category": "chronic",
+            "short_description": "Number of newly diagnosed chlamydia cases per 100,000 population.",
+            "long_description": "Number of newly diagnosed chlamydia cases per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+            "statement": "In {location}, there were {value} new chlamydia cases per 100,000 population.",
+            "measure_type": "Rate",
+            "unit": "Per 100,000 population",
+            "time_resolution": "Year",
+            "sources": [
+              {
+                "id": "chr"
+              }
+            ],
+            "source_file": {
+              "project": "county_health_rankings",
+              "data_dir": "/data/county_health_rankings/standard",
+              "file": "data_state.csv.gz"
+            }
+          },
+          "time_range": [
+            0,
+            15
+          ],
+          "type": "float",
+          "missing": 5,
+          "mean": 460.929633,
+          "sd": 155.114792,
+          "min": 141,
+          "max": 1321.6
         },
         "chr_hiv_prevalence": {
           "short_name": "HIV Prevalence",
@@ -6429,7 +6697,41 @@
           "measure_type": "Rate",
           "unit": "Per 100,000 population",
           "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
-          "id": "chr_hiv_prevalence"
+          "id": "chr_hiv_prevalence",
+          "name": "chr_hiv_prevalence",
+          "duplicates": 255,
+          "info": {
+            "id": "chr_hiv_prevalence",
+            "short_name": "HIV Prevalence",
+            "long_name": "HIV Prevalence Rate",
+            "category": "chronic",
+            "short_description": "People aged 13+ living with diagnosed HIV per 100,000 population.",
+            "long_description": "Number of people aged 13 years and older living with a diagnosis of HIV infection per 100,000 population, from the CDC National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention.",
+            "statement": "In {location}, there were {value} people living with diagnosed HIV per 100,000 population.",
+            "measure_type": "Rate",
+            "unit": "Per 100,000 population",
+            "time_resolution": "Year",
+            "sources": [
+              {
+                "id": "chr"
+              }
+            ],
+            "source_file": {
+              "project": "county_health_rankings",
+              "data_dir": "/data/county_health_rankings/standard",
+              "file": "data_state.csv.gz"
+            }
+          },
+          "time_range": [
+            2,
+            15
+          ],
+          "type": "float",
+          "missing": 126,
+          "mean": 299.849047,
+          "sd": 334.606411,
+          "min": 30.9,
+          "max": 2812.473925
         },
         "cms_scrn_prvnt_sti": {
           "short_name": "STI screening, Medicare FFS",
@@ -6589,7 +6891,7 @@
           "short_description": "Weekly number of Chlamydia trachomatis infection cases reported to NNDSS.",
           "id": "chlamydia_trachomatis_infection",
           "name": "chlamydia_trachomatis_infection",
-          "duplicates": 5970,
+          "duplicates": 5996,
           "info": {
             "id": "chlamydia_trachomatis_infection",
             "short_name": "Chlamydia cases",
@@ -6612,12 +6914,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 22941.204997,
-          "sd": 102008.723997,
+          "mean": 23011.466476,
+          "sd": 102263.664485,
           "min": 0,
           "max": 1483270
         },
@@ -6628,7 +6930,7 @@
           "short_description": "Weekly number of gonorrhea cases reported to NNDSS.",
           "id": "gonorrhea",
           "name": "gonorrhea",
-          "duplicates": 8238,
+          "duplicates": 8269,
           "info": {
             "id": "gonorrhea",
             "short_name": "Gonorrhea cases",
@@ -6651,12 +6953,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 8230.878968,
-          "sd": 36974.438471,
+          "mean": 8253.263974,
+          "sd": 37049.24177,
           "min": 0,
           "max": 567711
         },
@@ -6667,7 +6969,7 @@
           "short_description": "Weekly number of primary and secondary syphilis cases reported to NNDSS.",
           "id": "syphilis_primary_and_secondary",
           "name": "syphilis_primary_and_secondary",
-          "duplicates": 12817,
+          "duplicates": 12871,
           "info": {
             "id": "syphilis_primary_and_secondary",
             "short_name": "Syphilis P&S cases",
@@ -6690,12 +6992,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 545.359547,
-          "sd": 2608.000069,
+          "mean": 545.474636,
+          "sd": 2606.380982,
           "min": 0,
           "max": 44726
         },
@@ -6706,7 +7008,7 @@
           "short_description": "Weekly number of congenital syphilis cases reported to NNDSS.",
           "id": "syphilis_congenital",
           "name": "syphilis_congenital",
-          "duplicates": 14172,
+          "duplicates": 14227,
           "info": {
             "id": "syphilis_congenital",
             "short_name": "Congenital syphilis cases",
@@ -6729,12 +7031,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 34.728241,
-          "sd": 168.76751,
+          "mean": 34.840337,
+          "sd": 169.134909,
           "min": 0,
           "max": 2573
         },
@@ -6745,7 +7047,7 @@
           "short_description": "Weekly number of chancroid cases reported to NNDSS.",
           "id": "chancroid",
           "name": "chancroid",
-          "duplicates": 14632,
+          "duplicates": 14689,
           "info": {
             "id": "chancroid",
             "short_name": "Chancroid cases",
@@ -6768,12 +7070,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 0.215851,
-          "sd": 1.121798,
+          "mean": 0.216374,
+          "sd": 1.123805,
           "min": 0,
           "max": 16
         },
@@ -6784,7 +7086,7 @@
           "short_description": "Weekly number of mpox cases reported to NNDSS. Reported to NNDSS from 2024.",
           "id": "mpox",
           "name": "mpox",
-          "duplicates": 14253,
+          "duplicates": 14308,
           "info": {
             "id": "mpox",
             "short_name": "Mpox cases",
@@ -6807,12 +7109,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 21.091133,
-          "sd": 135.308221,
+          "mean": 21.25595,
+          "sd": 135.973881,
           "min": 0,
           "max": 2613
         },
@@ -6823,7 +7125,7 @@
           "short_description": "Weekly number of acute hepatitis B cases reported to NNDSS. Reported under this label through 2023; from 2024 NNDSS splits it into confirmed and probable columns.",
           "id": "hepatitis_b_acute",
           "name": "hepatitis_b_acute",
-          "duplicates": 14397,
+          "duplicates": 14454,
           "info": {
             "id": "hepatitis_b_acute",
             "short_name": "Hep B acute cases",
@@ -6846,12 +7148,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 11.872619,
-          "sd": 88.128351,
+          "mean": 11.826601,
+          "sd": 87.960476,
           "min": 0,
           "max": 1877
         },
@@ -6862,7 +7164,7 @@
           "short_description": "Weekly number of confirmed acute hepatitis B cases reported to NNDSS. Reported from 2024; earlier years use the single unsplit column.",
           "id": "hepatitis_b_acute_confirmed",
           "name": "hepatitis_b_acute_confirmed",
-          "duplicates": 14303,
+          "duplicates": 14358,
           "info": {
             "id": "hepatitis_b_acute_confirmed",
             "short_name": "Hep B acute confirmed",
@@ -6885,12 +7187,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 19.273124,
-          "sd": 116.606814,
+          "mean": 19.430709,
+          "sd": 117.27165,
           "min": 0,
           "max": 2373
         },
@@ -6901,7 +7203,7 @@
           "short_description": "Weekly number of probable acute hepatitis B cases reported to NNDSS. Reported from 2024; earlier years use the single unsplit column.",
           "id": "hepatitis_b_acute_probable",
           "name": "hepatitis_b_acute_probable",
-          "duplicates": 14478,
+          "duplicates": 14534,
           "info": {
             "id": "hepatitis_b_acute_probable",
             "short_name": "Hep B acute probable",
@@ -6924,12 +7226,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 3.283091,
-          "sd": 19.376612,
+          "mean": 3.308174,
+          "sd": 19.481828,
           "min": 0,
           "max": 327
         },
@@ -6940,7 +7242,7 @@
           "short_description": "Weekly number of confirmed chronic hepatitis B cases reported to NNDSS. Reported from 2024.",
           "id": "hepatitis_b_chronic_confirmed",
           "name": "hepatitis_b_chronic_confirmed",
-          "duplicates": 13587,
+          "duplicates": 13637,
           "info": {
             "id": "hepatitis_b_chronic_confirmed",
             "short_name": "Hep B chronic confirmed",
@@ -6963,12 +7265,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 182.726193,
-          "sd": 1104.405187,
+          "mean": 183.928669,
+          "sd": 1108.60425,
           "min": 0,
           "max": 18988
         },
@@ -6979,7 +7281,7 @@
           "short_description": "Weekly number of probable chronic hepatitis B cases reported to NNDSS. Reported from 2024.",
           "id": "hepatitis_b_chronic_probable",
           "name": "hepatitis_b_chronic_probable",
-          "duplicates": 13570,
+          "duplicates": 13623,
           "info": {
             "id": "hepatitis_b_chronic_probable",
             "short_name": "Hep B chronic probable",
@@ -7002,12 +7304,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 151.535258,
-          "sd": 877.778184,
+          "mean": 152.46226,
+          "sd": 881.015986,
           "min": 0,
           "max": 15514
         },
@@ -7018,7 +7320,7 @@
           "short_description": "Weekly number of perinatal hepatitis B infection cases reported to NNDSS. Reported under this label through 2023; from late 2023 NNDSS uses the confirmed column.",
           "id": "hepatitis_b_perinatal_infection",
           "name": "hepatitis_b_perinatal_infection",
-          "duplicates": 14634,
+          "duplicates": 14691,
           "info": {
             "id": "hepatitis_b_perinatal_infection",
             "short_name": "Hep B perinatal cases",
@@ -7041,12 +7343,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 0.069766,
-          "sd": 0.559212,
+          "mean": 0.069495,
+          "sd": 0.558144,
           "min": 0,
           "max": 14
         },
@@ -7057,7 +7359,7 @@
           "short_description": "Weekly number of confirmed perinatal hepatitis B infection cases reported to NNDSS. Reported from late 2023.",
           "id": "hepatitis_b_perinatal_confirmed",
           "name": "hepatitis_b_perinatal_confirmed",
-          "duplicates": 14641,
+          "duplicates": 14698,
           "info": {
             "id": "hepatitis_b_perinatal_confirmed",
             "short_name": "Hep B perinatal confirmed",
@@ -7080,12 +7382,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 0.039593,
-          "sd": 0.341975,
+          "mean": 0.039712,
+          "sd": 0.341886,
           "min": 0,
           "max": 8
         },
@@ -7096,7 +7398,7 @@
           "short_description": "Weekly number of confirmed acute hepatitis C cases reported to NNDSS.",
           "id": "hepatitis_c_acute_confirmed",
           "name": "hepatitis_c_acute_confirmed",
-          "duplicates": 13998,
+          "duplicates": 14052,
           "info": {
             "id": "hepatitis_c_acute_confirmed",
             "short_name": "Hep C acute confirmed",
@@ -7119,12 +7421,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 62.958564,
-          "sd": 298.938953,
+          "mean": 63.162587,
+          "sd": 299.751262,
           "min": 0,
           "max": 4134
         },
@@ -7135,7 +7437,7 @@
           "short_description": "Weekly number of probable acute hepatitis C cases reported to NNDSS.",
           "id": "hepatitis_c_acute_probable",
           "name": "hepatitis_c_acute_probable",
-          "duplicates": 14361,
+          "duplicates": 14417,
           "info": {
             "id": "hepatitis_c_acute_probable",
             "short_name": "Hep C acute probable",
@@ -7158,12 +7460,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 9.178237,
-          "sd": 44.07316,
+          "mean": 9.178839,
+          "sd": 44.047565,
           "min": 0,
           "max": 767
         },
@@ -7174,7 +7476,7 @@
           "short_description": "Weekly number of confirmed chronic hepatitis C cases reported to NNDSS. Reported from 2024.",
           "id": "hepatitis_c_chronic_confirmed",
           "name": "hepatitis_c_chronic_confirmed",
-          "duplicates": 12555,
+          "duplicates": 12601,
           "info": {
             "id": "hepatitis_c_chronic_confirmed",
             "short_name": "Hep C chronic confirmed",
@@ -7197,12 +7499,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 596.941156,
-          "sd": 3500.523785,
+          "mean": 599.982796,
+          "sd": 3508.838525,
           "min": 0,
           "max": 65875
         },
@@ -7213,7 +7515,7 @@
           "short_description": "Weekly number of probable chronic hepatitis C cases reported to NNDSS. Reported from 2024.",
           "id": "hepatitis_c_chronic_probable",
           "name": "hepatitis_c_chronic_probable",
-          "duplicates": 12807,
+          "duplicates": 12853,
           "info": {
             "id": "hepatitis_c_chronic_probable",
             "short_name": "Hep C chronic probable",
@@ -7236,12 +7538,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 466.232166,
-          "sd": 2651.545274,
+          "mean": 468.546172,
+          "sd": 2658.416524,
           "min": 0,
           "max": 46107
         },
@@ -7252,7 +7554,7 @@
           "short_description": "Weekly number of perinatal hepatitis C infection cases reported to NNDSS. Reported under this label through 2023; from late 2023 NNDSS uses the confirmed column.",
           "id": "hepatitis_c_perinatal_infection",
           "name": "hepatitis_c_perinatal_infection",
-          "duplicates": 14556,
+          "duplicates": 14613,
           "info": {
             "id": "hepatitis_c_perinatal_infection",
             "short_name": "Hep C perinatal cases",
@@ -7275,12 +7577,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 1.062325,
-          "sd": 8.038047,
+          "mean": 1.058208,
+          "sd": 8.022724,
           "min": 0,
           "max": 196
         },
@@ -7291,7 +7593,7 @@
           "short_description": "Weekly number of confirmed perinatal hepatitis C infection cases reported to NNDSS. Reported from late 2023.",
           "id": "hepatitis_c_perinatal_confirmed",
           "name": "hepatitis_c_perinatal_confirmed",
-          "duplicates": 14533,
+          "duplicates": 14589,
           "info": {
             "id": "hepatitis_c_perinatal_confirmed",
             "short_name": "Hep C perinatal confirmed",
@@ -7314,12 +7616,12 @@
           },
           "time_range": [
             0,
-            256
+            257
           ],
           "type": "integer",
           "missing": 0,
-          "mean": 1.742371,
-          "sd": 10.394143,
+          "mean": 1.750306,
+          "sd": 10.413201,
           "min": 0,
           "max": 188
         }
@@ -7391,7 +7693,7 @@
           "source_id": "pct_never_tested_hiv",
           "id": "pct_never_tested_hiv",
           "name": "pct_never_tested_hiv",
-          "duplicates": 2021,
+          "duplicates": 2074,
           "info": {
             "id": "pct_never_tested_hiv",
             "short_name": "Not tested for HIV",
@@ -7420,9 +7722,9 @@
             10
           ],
           "type": "float",
-          "missing": 1255,
-          "mean": 89.166327,
-          "sd": 6.280418,
+          "missing": 1280,
+          "mean": 89.084158,
+          "sd": 6.246135,
           "min": 39.5,
           "max": 98.5
         },
@@ -7431,7 +7733,7 @@
           "source_id": "pct_not_tested_std",
           "id": "pct_not_tested_std",
           "name": "pct_not_tested_std",
-          "duplicates": 2075,
+          "duplicates": 2129,
           "info": {
             "id": "pct_not_tested_std",
             "short_name": "Not tested for an STD",
@@ -7460,9 +7762,9 @@
             10
           ],
           "type": "float",
-          "missing": 1715,
-          "mean": 92.274808,
-          "sd": 4.8507,
+          "missing": 1750,
+          "mean": 92.188519,
+          "sd": 4.83454,
           "min": 59.3,
           "max": 99.8
         }
@@ -7666,7 +7968,7 @@
         "time": {
           "status": "present",
           "same_type": true,
-          "added_levels": "2026-12-05",
+          "added_levels": [],
           "dropped_levels": []
         },
         "measure": {

@@ -198,10 +198,10 @@ flowchart LR
     end
     subgraph census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/census" target="_blank" rel="noreferrer">census</a></strong>`"]
         direction LR
-        n3["`data_oqm.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n4["`data_pep.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n5["`data_sahie.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n6["`data_saipe.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
+        n3["`data_oqm.csv.gz`"]:::pass
+        n4["`data_pep.csv.gz`"]:::pass
+        n5["`data_sahie.csv.gz`"]:::pass
+        n6["`data_saipe.csv.gz`"]:::pass
     end
     subgraph bundle_census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_census" target="_blank" rel="noreferrer">bundle_census</a></strong>`"]
         direction LR
@@ -215,7 +215,7 @@ flowchart LR
     s1 --> n2
     s4---s5["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
     s5 --> n3
-    s6---s7["<strong><a href="https://api.census.gov/data/2023/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
+    s6---s7["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
     s7 --> n4
     s8---s9["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
     s9 --> n5
@@ -250,8 +250,8 @@ flowchart LR
     end
     subgraph schoolvaxview["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/schoolvaxview" target="_blank" rel="noreferrer">schoolvaxview</a></strong>`"]
         direction LR
-        n3["`data_exemptions.csv.gz`"]:::pass
-        n4["`data.csv.gz`"]:::pass
+        n3["`data_exemptions.csv.gz<br/><br/><ul><li><code>type_changed: value</code></li></ul>`"]:::warn
+        n4["`data.csv.gz<br/><br/><ul><li><code>type_changed: value</code></li></ul>`"]:::warn
     end
     subgraph nis["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nis" target="_blank" rel="noreferrer">nis</a></strong>`"]
         direction LR
@@ -368,89 +368,96 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">Comprehensive Housing Affordability Strategy (CHAS) data</a></strong>"))
-    s2(("<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">Area Health Resource File (AHRF)</a></strong>"))
-    s4(("<strong><a href="https://www.bls.gov/lau/" target="_blank" rel="noreferrer">Local Area Unemployment Statistics (LAUS)</a></strong>"))
-    s6(("<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/" target="_blank" rel="noreferrer">Food Environment Atlas</a></strong>"))
-    s8(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
-    s10(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
-    s12(("<strong><a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/data-quality.html" target="_blank" rel="noreferrer">2020 Census Operational Quality Metrics</a></strong>"))
-    s14(("<strong><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noreferrer">Population Estimates Program (PEP): Annual Population Estimates by Age, Sex, Race, and Hispanic Origin</a></strong>"))
-    s16(("<strong><a href="https://www.census.gov/programs-surveys/sahie.html" target="_blank" rel="noreferrer">Small Area Health Insurance Estimates (SAHIE)</a></strong>"))
-    s18(("<strong><a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank" rel="noreferrer">Small Area Income and Poverty Estimates (SAIPE)</a></strong>"))
+    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
+    s2(("<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">Comprehensive Housing Affordability Strategy (CHAS) data</a></strong>"))
+    s4(("<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">Area Health Resource File (AHRF)</a></strong>"))
+    s6(("<strong><a href="https://www.bls.gov/lau/" target="_blank" rel="noreferrer">Local Area Unemployment Statistics (LAUS)</a></strong>"))
+    s8(("<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/" target="_blank" rel="noreferrer">Food Environment Atlas</a></strong>"))
+    s10(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
+    s12(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
+    s14(("<strong><a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/data-quality.html" target="_blank" rel="noreferrer">2020 Census Operational Quality Metrics</a></strong>"))
+    s16(("<strong><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noreferrer">Population Estimates Program (PEP): Annual Population Estimates by Age, Sex, Race, and Hispanic Origin</a></strong>"))
+    s18(("<strong><a href="https://www.census.gov/programs-surveys/sahie.html" target="_blank" rel="noreferrer">Small Area Health Insurance Estimates (SAHIE)</a></strong>"))
+    s20(("<strong><a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank" rel="noreferrer">Small Area Income and Poverty Estimates (SAIPE)</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
+        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
+        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph hud_chas["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/hud_chas" target="_blank" rel="noreferrer">hud_chas</a></strong>`"]
         direction LR
-        n1["`data_county.csv.gz`"]:::pass
-        n2["`data_state.csv.gz`"]:::pass
+        n3["`data_county.csv.gz`"]:::pass
+        n4["`data_state.csv.gz`"]:::pass
     end
     subgraph area_health_resource_file["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/area_health_resource_file" target="_blank" rel="noreferrer">area_health_resource_file</a></strong>`"]
         direction LR
-        n3["`data.csv.gz`"]:::pass
+        n5["`data.csv.gz`"]:::pass
     end
     subgraph bls_laus["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bls_laus" target="_blank" rel="noreferrer">bls_laus</a></strong>`"]
         direction LR
-        n4["`data_county.csv.gz`"]:::pass
-        n5["`data_state.csv.gz`"]:::pass
+        n6["`data_county.csv.gz`"]:::pass
+        n7["`data_state.csv.gz`"]:::pass
     end
     subgraph usda_food_access["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/usda_food_access" target="_blank" rel="noreferrer">usda_food_access</a></strong>`"]
         direction LR
-        n6["`data_county.csv.gz`"]:::pass
+        n8["`data_county.csv.gz`"]:::pass
     end
     subgraph ACS_estimates["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/ACS_estimates" target="_blank" rel="noreferrer">ACS_estimates</a></strong>`"]
         direction LR
-        n7["`data_county.csv.gz`"]:::pass
-        n8["`data_state.csv.gz`"]:::pass
+        n9["`data_county.csv.gz`"]:::pass
+        n10["`data_state.csv.gz`"]:::pass
     end
     subgraph census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/census" target="_blank" rel="noreferrer">census</a></strong>`"]
         direction LR
-        n9["`data_oqm.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n10["`data_pep.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n11["`data_sahie.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
-        n12["`data_saipe.csv.gz<br /><br />Script Failed:<br />In argument: 'pep_pct_female = safe_div(female, total)'.`"]:::fail
+        n11["`data_oqm.csv.gz`"]:::pass
+        n12["`data_pep.csv.gz`"]:::pass
+        n13["`data_sahie.csv.gz`"]:::pass
+        n14["`data_saipe.csv.gz`"]:::pass
     end
     subgraph bundle_county_access["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_county_access" target="_blank" rel="noreferrer">bundle_county_access</a></strong>`"]
         direction LR
-        n13["`county_access.parquet`"]
-        n14["`county_determinants.parquet`"]
-        n15["`state_determinants.parquet`"]
+        n15["`county_access.parquet`"]
+        n16["`county_determinants.parquet`"]
+        n17["`state_determinants.parquet`"]
     end
-    s0---s1["<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">CHAS county-level (sumlevel 050) CSV download</a></strong>"]
+    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
     s1 --> n1
     s1 --> n2
-    s2---s3["<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">AHRF County-Level Data Files</a></strong>"]
+    s2---s3["<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">CHAS county-level (sumlevel 050) CSV download</a></strong>"]
     s3 --> n3
-    s4---s5["<strong><a href="https://www.bls.gov/developers/api_signature_v2.htm" target="_blank" rel="noreferrer">BLS API v2 — api.bls.gov/publicAPI/v2/timeseries/data/</a></strong>"]
-    s5 --> n4
+    s3 --> n4
+    s4---s5["<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">AHRF County-Level Data Files</a></strong>"]
     s5 --> n5
-    s6---s7["<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads" target="_blank" rel="noreferrer">Food Environment Atlas data download</a></strong>"]
+    s6---s7["<strong><a href="https://www.bls.gov/developers/api_signature_v2.htm" target="_blank" rel="noreferrer">BLS API v2 — api.bls.gov/publicAPI/v2/timeseries/data/</a></strong>"]
     s7 --> n6
-    s8---s9["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
-    s9 --> n7
-    s10---s11["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
-    s11 --> n7
+    s7 --> n7
+    s8---s9["<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads" target="_blank" rel="noreferrer">Food Environment Atlas data download</a></strong>"]
     s9 --> n8
-    s12---s13["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
+    s10---s11["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
+    s11 --> n9
+    s12---s13["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
     s13 --> n9
-    s14---s15["<strong><a href="https://api.census.gov/data/2023/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
-    s15 --> n10
-    s16---s17["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
-    s17 --> n11
-    s18---s19["<strong><a href="https://api.census.gov/data/timeseries/poverty/saipe.html" target="_blank" rel="noreferrer">Census API — timeseries/poverty/saipe</a></strong>"]
-    s19 --> n12
+    s11 --> n10
+    s14---s15["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
+    s15 --> n11
+    s16---s17["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
+    s17 --> n12
+    s18---s19["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
+    s19 --> n13
+    s20---s21["<strong><a href="https://api.census.gov/data/timeseries/poverty/saipe.html" target="_blank" rel="noreferrer">Census API — timeseries/poverty/saipe</a></strong>"]
+    s21 --> n14
     n1 --> bundle_county_access
-    n2 --> bundle_county_access
     n3 --> bundle_county_access
     n4 --> bundle_county_access
     n5 --> bundle_county_access
     n6 --> bundle_county_access
-    n8 --> bundle_county_access
     n7 --> bundle_county_access
-    n11 --> bundle_county_access
-    n12 --> bundle_county_access
+    n8 --> bundle_county_access
+    n10 --> bundle_county_access
     n9 --> bundle_county_access
+    n13 --> bundle_county_access
+    n14 --> bundle_county_access
+    n11 --> bundle_county_access
 ```
 
 ## bundle_county_chronic
@@ -460,13 +467,20 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
+    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
+        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
+        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph bundle_county_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_county_chronic" target="_blank" rel="noreferrer">bundle_county_chronic</a></strong>`"]
         direction LR
-        n1["`county_chronic.parquet`"]
+        n3["`county_chronic.parquet`"]
     end
+    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
+    s1 --> n1
+    s1 --> n2
+    n1 --> bundle_county_chronic
 ```
 
 ## bundle_enteric_diseases
@@ -503,19 +517,20 @@ flowchart LR
     subgraph epic_diarrhea["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_diarrhea" target="_blank" rel="noreferrer">epic_diarrhea</a></strong>`"]
         direction LR
         n8["`data_weekly.csv.gz`"]:::pass
-        n9["`weekly_tests.csv.gz`"]:::pass
+        n9["`rotavirus_tests_monthly.csv.gz`"]:::pass
+        n10["`weekly_tests.csv.gz`"]:::pass
     end
     subgraph epic_health_alerts["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_health_alerts" target="_blank" rel="noreferrer">epic_health_alerts</a></strong>`"]
         direction LR
-        n10["`data.csv.gz`"]:::pass
+        n11["`data.csv.gz`"]:::pass
     end
     subgraph bundle_enteric_diseases["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_enteric_diseases" target="_blank" rel="noreferrer">bundle_enteric_diseases</a></strong>`"]
         direction LR
-        n11["`enteric_diseases.parquet`"]
-        n12["`epic_diarrhea.parquet`"]
-        n13["`epic_health_alerts.parquet`"]
-        n14["`resistance_by_agent.parquet`"]
-        n15["`resistance_by_pattern.parquet`"]
+        n12["`enteric_diseases.parquet`"]
+        n13["`epic_diarrhea.parquet`"]
+        n14["`epic_health_alerts.parquet`"]
+        n15["`resistance_by_agent.parquet`"]
+        n16["`resistance_by_pattern.parquet`"]
     end
     s0 --> n1
     s1---s2["<strong><a href="https://www.cdc.gov/beam/dashboard/" target="_blank" rel="noreferrer">BEAM (Bacteria, Enterics, Amoeba, and Mycotics) Dashboard</a></strong>"]
@@ -543,7 +558,8 @@ flowchart LR
     s7 --> n7
     s8 --> n8
     s8 --> n9
-    s9 --> n10
+    s8 --> n10
+    s9 --> n11
     n1 --> bundle_enteric_diseases
     n2 --> bundle_enteric_diseases
     n5 --> bundle_enteric_diseases
@@ -552,7 +568,7 @@ flowchart LR
     n4 --> bundle_enteric_diseases
     n6 --> bundle_enteric_diseases
     n8 --> bundle_enteric_diseases
-    n10 --> bundle_enteric_diseases
+    n11 --> bundle_enteric_diseases
 ```
 
 ## bundle_flu
@@ -628,7 +644,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n15["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
+        n15["`data.csv.gz`"]:::pass
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
@@ -1019,9 +1035,10 @@ flowchart LR
     classDef fail stroke:#f44336
     s0(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
     s2(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
-    s4(("<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">CDC WONDER Natality, 2016-2024 expanded</a></strong>"))
-    s6(("<strong><a href="https://data.cdc.gov/d/e2d5-ggg7" target="_blank" rel="noreferrer">NCHS VSRR Provisional Maternal Death Counts and Rates</a></strong>"))
-    s7(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
+    s4(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
+    s6(("<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">CDC WONDER Natality, 2016-2024 expanded</a></strong>"))
+    s8(("<strong><a href="https://data.cdc.gov/d/e2d5-ggg7" target="_blank" rel="noreferrer">NCHS VSRR Provisional Maternal Death Counts and Rates</a></strong>"))
+    s9(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph ACS_estimates["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/ACS_estimates" target="_blank" rel="noreferrer">ACS_estimates</a></strong>`"]
         direction LR
         n1["`data_county.csv.gz`"]:::pass
@@ -1029,49 +1046,56 @@ flowchart LR
     end
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
+        n3["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
+        n4["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph cdc_wonder_natality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_wonder_natality" target="_blank" rel="noreferrer">cdc_wonder_natality</a></strong>`"]
         direction LR
-        n3["`data_county_detail.csv.gz`"]:::pass
-        n4["`data_county.csv.gz`"]:::pass
-        n5["`data_state_detail.csv.gz`"]:::pass
-        n6["`data_state.csv.gz`"]:::pass
+        n5["`data_county_detail.csv.gz`"]:::pass
+        n6["`data_county.csv.gz`"]:::pass
+        n7["`data_state_detail.csv.gz`"]:::pass
+        n8["`data_state.csv.gz`"]:::pass
     end
     subgraph cdc_vssr["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_vssr" target="_blank" rel="noreferrer">cdc_vssr</a></strong>`"]
         direction LR
-        n7["`data.csv.gz`"]:::pass
+        n9["`data.csv.gz`"]:::pass
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
-        n8["`data_adult_core_set.csv.gz`"]:::pass
-        n9["`data_child_core_set.csv.gz`"]:::pass
+        n10["`data_adult_core_set.csv.gz`"]:::pass
+        n11["`data_child_core_set.csv.gz`"]:::pass
     end
     subgraph bundle_maternal_health["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_maternal_health" target="_blank" rel="noreferrer">bundle_maternal_health</a></strong>`"]
         direction LR
-        n10["`maternal_county.parquet`"]
-        n11["`maternal_mortality.parquet`"]
-        n12["`maternal_state.parquet`"]
+        n12["`maternal_county.parquet`"]
+        n13["`maternal_mortality.parquet`"]
+        n14["`maternal_state.parquet`"]
     end
     s0---s1["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
     s1 --> n1
     s2---s3["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
     s3 --> n1
     s1 --> n2
-    s4---s5["<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">Natality, 2016-2024 expanded (Single Race), database D149</a></strong>"]
+    s4---s5["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
     s5 --> n3
     s5 --> n4
-    s5 --> n5
-    s5 --> n6
-    s6 --> n7
-    s7---s8["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
-    s8 --> n8
+    s6---s7["<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">Natality, 2016-2024 expanded (Single Race), database D149</a></strong>"]
+    s7 --> n5
+    s7 --> n6
+    s7 --> n7
+    s7 --> n8
     s8 --> n9
+    s9---s10["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
+    s10 --> n10
+    s10 --> n11
     n2 --> bundle_maternal_health
     n1 --> bundle_maternal_health
-    n6 --> bundle_maternal_health
-    n7 --> bundle_maternal_health
-    n9 --> bundle_maternal_health
+    n4 --> bundle_maternal_health
+    n3 --> bundle_maternal_health
     n8 --> bundle_maternal_health
+    n9 --> bundle_maternal_health
+    n11 --> bundle_maternal_health
+    n10 --> bundle_maternal_health
 ```
 
 ## bundle_measles
@@ -1085,94 +1109,95 @@ flowchart LR
     s1(("<strong><a href="https://jamanetwork.com/journals/jama/fullarticle/2843870" target="_blank" rel="noreferrer">Medical Exemptions From Childhood Vaccination in the US (Kiang et al. 2025)</a></strong>"))
     s2(("<strong><a href="https://github.com/CSSEGISandData/measles_data" target="_blank" rel="noreferrer">Johns Hopkins University Measles Tracking Team</a></strong>"))
     s3(("<strong><a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank" rel="noreferrer">Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports</a></strong>"))
-    s4(("<strong><a href="https://www.argentina.gob.ar/salud/sarampion" target="_blank" rel="noreferrer">Ministerio de Salud de la Nación Argentina / PAHO — Measles Surveillance (Argentina)</a></strong>"))
-    s5(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">RIVM / Caribbean Netherlands Public Health / PAHO — Measles Surveillance (Bonaire)</a></strong>"))
-    s6(("<strong><a href="https://www.pressoffice.gov.bz/wp-content/uploads/2025/08/July-21-PR130-25-MoHW-Announces-Containment-of-Recent-Measles-Outbreak.pdf" target="_blank" rel="noreferrer">Ministry of Health and Wellness of Belize / PAHO — Measles Surveillance (Belize)</a></strong>"))
-    s7(("<strong><a href="https://www.minsalud.gob.bo/" target="_blank" rel="noreferrer">Ministerio de Salud y Deportes de Bolivia / PAHO Measles Dashboard — Measles Surveillance (Bolivia)</a></strong>"))
-    s8(("<strong><a href="https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/brasil-registra-34-casos-de-sarampo-ministerio-da-saude-emite-alerta" target="_blank" rel="noreferrer">Ministério da Saúde do Brasil / PAHO — Measles Surveillance (Brazil)</a></strong>"))
-    s9(("<strong><a href="https://health-infobase.canada.ca/measles-rubella/" target="_blank" rel="noreferrer">Public Health Agency of Canada (PHAC) — Measles and Rubella Weekly Monitoring Report — Measles Surveillance (Canada)</a></strong>"))
-    s10(("<strong><a href="https://www.alberta.ca/measles" target="_blank" rel="noreferrer">Alberta Health / Government of Alberta Measles Dashboard — Measles Surveillance (Alberta, Canada)</a></strong>"))
-    s11(("<strong><a href="https://www.bccdc.ca/health-info/diseases-conditions/measles" target="_blank" rel="noreferrer">BC Centre for Disease Control (BCCDC) — Measles Surveillance (British Columbia, Canada)</a></strong>"))
-    s12(("<strong><a href="https://www.gov.mb.ca/health/publichealth/diseases/measles.html" target="_blank" rel="noreferrer">Manitoba Health, Seniors and Long-Term Care — Measles Surveillance (Manitoba, Canada)</a></strong>"))
-    s13(("<strong><a href="https://www.gnb.ca/en/topic/laws-safety/health-environment-advisories/current-outbreaks.html" target="_blank" rel="noreferrer">Government of New Brunswick Public Health — Measles Surveillance (New Brunswick, Canada)</a></strong>"))
-    s14(("<strong><a href="https://www.hss.gov.nt.ca/en/services/measles" target="_blank" rel="noreferrer">Northwest Territories Health and Social Services — Measles Surveillance (Northwest Territories, Canada)</a></strong>"))
-    s15(("<strong><a href="https://www.nshealth.ca/public-health/infectious-diseases/measles" target="_blank" rel="noreferrer">Nova Scotia Health Public Health — Measles Surveillance (Nova Scotia, Canada)</a></strong>"))
-    s16(("<strong><a href="https://www.publichealthontario.ca/-/media/Documents/M/24/measles-ontario-epi-summary.pdf?rev=4a12b7e5656f446183ebc28c6a1c54c8&sc_lang=en&hash=F6B7451D53B1027FE47A0A142E4EEBA2" target="_blank" rel="noreferrer">Public Health Ontario (PHO) — Measles Surveillance (Ontario, Canada)</a></strong>"))
-    s17(("<strong><a href="https://www.princeedwardisland.ca/en/news/measles-cases-on-pei" target="_blank" rel="noreferrer">Government of Prince Edward Island Health and Wellness — Measles Surveillance (Prince Edward Island, Canada)</a></strong>"))
-    s18(("<strong><a href="https://www.quebec.ca/en/health/health-issues/a-z/measles/measles-outbreak" target="_blank" rel="noreferrer">Ministère de la Santé et des Services sociaux du Québec (MSSS) — Measles Surveillance (Quebec, Canada)</a></strong>"))
-    s19(("<strong><a href="https://www.saskatchewan.ca/residents/health/diseases-and-conditions/measles" target="_blank" rel="noreferrer">Government of Saskatchewan Ministry of Health — Measles Surveillance (Saskatchewan, Canada)</a></strong>"))
-    s20(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Pan American Health Organization (PAHO) / CARPHA Measles Surveillance — Measles Surveillance (Caribbean (unspecified PAHO))</a></strong>"))
-    s21(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Chile (MINSAL) / PAHO — Measles Surveillance (Chile)</a></strong>"))
-    s22(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Instituto Nacional de Salud de Colombia (INS) / PAHO — Measles Surveillance (Colombia)</a></strong>"))
-    s23(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Costa Rica / PAHO — Measles Surveillance (Costa Rica)</a></strong>"))
-    s24(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud Pública del Ecuador / PAHO — Measles Surveillance (Ecuador)</a></strong>"))
-    s25(("<strong><a href="https://saludjuntos.gt/situacion-actual/" target="_blank" rel="noreferrer">Ministerio de Salud Pública y Asistencia Social de Guatemala (MSPAS) / PAHO — Measles Surveillance (Guatemala)</a></strong>"))
-    s26(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Secretaría de Salud de Honduras / PAHO — Measles Surveillance (Honduras)</a></strong>"))
-    s27(("<strong><a href="https://www.gob.mx/salud/documentos/informe-diario-del-brote-de-sarampion-en-mexico-2026" target="_blank" rel="noreferrer">Secretaría de Salud / Dirección General de Epidemiología (SSA/DGE México — Informe Diario del Brote de Sarampión) — Measles Surveillance (Mexico)</a></strong>"))
-    s28(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Nicaragua / PAHO — Measles Surveillance (Nicaragua)</a></strong>"))
-    s29(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Panamá / PAHO — Measles Surveillance (Panama)</a></strong>"))
-    s30(("<strong><a href="https://app7.dge.gob.pe/maps3/shiny_SYR_web/" target="_blank" rel="noreferrer">Ministerio de Salud del Perú / Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (MINSA / CDC Perú) — Measles Surveillance (Peru)</a></strong>"))
-    s31(("<strong><a href="https://www.mspbs.gov.py/portal/34088/sarampion-riesgo-de-dispersion-sigue-latente-debido-a-poblaciones-no-vacunadas.html" target="_blank" rel="noreferrer">Ministerio de Salud Pública y Bienestar Social del Paraguay / PAHO — Measles Surveillance (Paraguay)</a></strong>"))
-    s32(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de El Salvador / PAHO — Measles Surveillance (El Salvador)</a></strong>"))
-    s33(("<strong><a href="https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/reporte-nacional-sarampion-diciembre-2025-enero-febrero-marzo-2026" target="_blank" rel="noreferrer">Ministerio de Salud Pública del Uruguay / PAHO — Measles Surveillance (Uruguay)</a></strong>"))
-    s34(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html#cdc_data_surveillance_section_10-measles-cases-in-2025" target="_blank" rel="noreferrer">US Centers for Disease Control and Prevention (CDC) / State Health Departments / JHU IVAC US Measles Tracker — Measles Surveillance (United States)</a></strong>"))
-    s35(("<strong><a href="https://www.alabamapublichealth.gov/blog/2025/08/nr-25.html" target="_blank" rel="noreferrer">Alabama Department of Public Health (ADPH) — Measles Surveillance (Alabama, United States)</a></strong>"))
-    s36(("<strong><a href="https://bbahc.org/index.asp?SEC=8A76256B-9F25-49CE-9907-4F2256459D71&DE=D5F67A87-7811-4E5A-AFB6-B842E843FD6B" target="_blank" rel="noreferrer">Alaska Department of Health — Measles Surveillance (Alaska, United States)</a></strong>"))
-    s37(("<strong><a href="https://www.azdhs.gov/preparedness/epidemiology-disease-control/measles/index.php" target="_blank" rel="noreferrer">Arizona Department of Health Services (AZDHS) — Measles Surveillance (Arizona, United States)</a></strong>"))
-    s38(("<strong><a href="https://healthy.arkansas.gov/programs-services/diseases-conditions/communicable-diseases/measles-rubeola/arkansas-measles-exposure-locations/" target="_blank" rel="noreferrer">Arkansas Department of Health (ADH) — Measles Surveillance (Arkansas, United States)</a></strong>"))
-    s39(("<strong><a href="https://www.cdph.ca.gov/Programs/CID/DCDC/Pages/Immunization/measles.aspx" target="_blank" rel="noreferrer">California Department of Public Health (CDPH) — Measles Surveillance (California, United States)</a></strong>"))
-    s40(("<strong><a href="https://cdphe.colorado.gov/diseases-a-to-z/measles/2026-case-information" target="_blank" rel="noreferrer">Colorado Department of Public Health and Environment (CDPHE) — Measles Surveillance (Colorado, United States)</a></strong>"))
-    s41(("<strong><a href="https://portal.ct.gov/dph/individuals-and-families/immunizations/measles?language=en_US" target="_blank" rel="noreferrer">Connecticut Department of Public Health (CT DPH) — Measles Surveillance (Connecticut, United States)</a></strong>"))
-    s42(("<strong><a href="https://publichealthalerts.delaware.gov/measles/" target="_blank" rel="noreferrer">Delaware Division of Public Health — Measles Surveillance (Delaware, United States)</a></strong>"))
-    s43(("<strong><a href="https://www.flhealthcharts.gov/ChartsReports/rdPage.aspx?rdReport=FrequencyMerlin.Frequency&FirstTime=True" target="_blank" rel="noreferrer">Florida Department of Health (FLHealthCHARTS / Merlin) — Measles Surveillance (Florida, United States)</a></strong>"))
-    s44(("<strong><a href="https://dph.georgia.gov/epidemiology/acute-disease-epidemiology/vaccine-preventable-diseases/measles" target="_blank" rel="noreferrer">Georgia Department of Public Health (GDPH) — Measles Surveillance (Georgia, United States)</a></strong>"))
-    s45(("<strong><a href="https://health.hawaii.gov/docd/disease_listing/measles/" target="_blank" rel="noreferrer">Hawaii State Department of Health — Measles Surveillance (Hawaii, United States)</a></strong>"))
-    s46(("<strong><a href="https://public.tableau.com/app/profile/idaho.division.of.public.health/viz/TrackingIdahoMeasles/StatewideSummary?publish=yes" target="_blank" rel="noreferrer">Idaho Department of Health and Welfare — Measles Surveillance (Idaho, United States)</a></strong>"))
-    s47(("<strong><a href="https://dph.illinois.gov/topics-services/diseases-and-conditions/measles.html" target="_blank" rel="noreferrer">Illinois Department of Public Health (IDPH) — Measles Surveillance (Illinois, United States)</a></strong>"))
-    s48(("<strong><a href="https://www.in.gov/health/idepd/diseases-and-conditions-resource-page/measles/" target="_blank" rel="noreferrer">Indiana Department of Health (IDOH) — Measles Surveillance (Indiana, United States)</a></strong>"))
-    s49(("<strong><a href="https://hhs.iowa.gov/center-acute-disease-epidemiology/disease-information" target="_blank" rel="noreferrer">Iowa Department of Health and Human Services (Iowa HHS) — Measles Surveillance (Iowa, United States)</a></strong>"))
-    s50(("<strong><a href="https://www.kdhe.ks.gov/2314/Measles-Data" target="_blank" rel="noreferrer">Kansas Department of Health and Environment (KDHE) — Measles Surveillance (Kansas, United States)</a></strong>"))
-    s51(("<strong><a href="https://dashboard.chfs.ky.gov/views/MeaslesDashboard/MeaslesDashboard?%3Aembed=y&%3AisGuestRedirectFromVizportal=y" target="_blank" rel="noreferrer">Kentucky Department for Public Health (KDPH) — Measles Surveillance (Kentucky, United States)</a></strong>"))
-    s52(("<strong><a href="https://ldh.la.gov/page/measles" target="_blank" rel="noreferrer">Louisiana Department of Health (LDH) — Measles Surveillance (Louisiana, United States)</a></strong>"))
-    s53(("<strong><a href="https://www.maine.gov/dhhs/mecdc/diseases-conditions/infectious-diseases/rash-illness/measles" target="_blank" rel="noreferrer">Maine Center for Disease Control and Prevention — Measles Surveillance (Maine, United States)</a></strong>"))
-    s54(("<strong><a href="https://health.maryland.gov/phpa/OIDEOR/IMMUN/Pages/Measles.aspx" target="_blank" rel="noreferrer">Maryland Department of Health (MDH) — Measles Surveillance (Maryland, United States)</a></strong>"))
-    s55(("<strong><a href="https://www.mass.gov/news/state-public-health-officials-announce-first-two-confirmed-measles-cases-in-massachusetts-this-year" target="_blank" rel="noreferrer">Massachusetts Department of Public Health (MDPH) — Measles Surveillance (Massachusetts, United States)</a></strong>"))
-    s56(("<strong><a href="https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates" target="_blank" rel="noreferrer">Michigan Department of Health and Human Services (MDHHS) — Measles Surveillance (Michigan, United States)</a></strong>"))
-    s57(("<strong><a href="https://www.health.state.mn.us/diseases/measles/stats.html" target="_blank" rel="noreferrer">Minnesota Department of Health (MDH) — Measles Surveillance (Minnesota, United States)</a></strong>"))
-    s58(("<strong><a href="https://health.mo.gov/living/healthcondiseases/communicable/measles/" target="_blank" rel="noreferrer">Missouri Department of Health and Senior Services (DHSS) — Measles Surveillance (Missouri, United States)</a></strong>"))
-    s59(("<strong><a href="https://dphhs.mt.gov/InteractiveDashboards/Health/MeaslesCases" target="_blank" rel="noreferrer">Montana Department of Public Health and Human Services (DPHHS) — Measles Surveillance (Montana, United States)</a></strong>"))
-    s60(("<strong><a href="https://dhhs.ne.gov/Pages/Measles.aspx" target="_blank" rel="noreferrer">Nebraska Department of Health and Human Services (DHHS) — Measles Surveillance (Nebraska, United States)</a></strong>"))
-    s61(("<strong><a href="https://nvose.org/data-statistics/" target="_blank" rel="noreferrer">Nevada Department of Health and Human Services — Measles Surveillance (Nevada, United States)</a></strong>"))
-    s62(("<strong><a href="https://www.nj.gov/health/measles/" target="_blank" rel="noreferrer">New Jersey Department of Health (NJDOH) — Measles Surveillance (New Jersey, United States)</a></strong>"))
-    s63(("<strong><a href="https://www.nmhealth.org/about/erd/ideb/mog/" target="_blank" rel="noreferrer">New Mexico Department of Health (NMDOH) — Measles Surveillance (New Mexico, United States)</a></strong>"))
-    s64(("<strong><a href="https://www.health.ny.gov/diseases/communicable/measles/data.htm" target="_blank" rel="noreferrer">New York State Department of Health (NYSDOH) — Measles Surveillance (New York, United States)</a></strong>"))
-    s65(("<strong><a href="https://www.nyc.gov/site/doh/health/health-topics/measles.page" target="_blank" rel="noreferrer">New York City Department of Health and Mental Hygiene (NYC DOHMH) — Measles Surveillance (New York City, United States)</a></strong>"))
-    s66(("<strong><a href="https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/infectious-respiratory-diseases/measles-rubeola/measles-cases-and-outbreaks-north-carolina" target="_blank" rel="noreferrer">North Carolina Department of Health and Human Services (NCDHHS) — Measles Surveillance (North Carolina, United States)</a></strong>"))
-    s67(("<strong><a href="https://www.hhs.nd.gov/immunizations/measles" target="_blank" rel="noreferrer">North Dakota Health and Human Services (NDHHS) — Measles Surveillance (North Dakota, United States)</a></strong>"))
-    s68(("<strong><a href="https://data.ohio.gov/wps/portal/gov/data/view/summary-of-infectious-diseases-in-ohio?visualize=true" target="_blank" rel="noreferrer">Ohio Department of Health (ODH) — Measles Surveillance (Ohio, United States)</a></strong>"))
-    s69(("<strong><a href="https://www.oregon.gov/oha/PH/DISEASESCONDITIONS/DISEASESAZ/Pages/measles.aspx?utm_medium=email&utm_source=govdelivery" target="_blank" rel="noreferrer">Oregon Health Authority (OHA) — Measles Surveillance (Oregon, United States)</a></strong>"))
-    s70(("<strong><a href="https://www.pa.gov/agencies/health/diseases-conditions/infectious-disease/measles" target="_blank" rel="noreferrer">Pennsylvania Department of Health (PA DOH) — Measles Surveillance (Pennsylvania, United States)</a></strong>"))
-    s71(("<strong><a href="https://www.ri.gov/press/view/48669" target="_blank" rel="noreferrer">Rhode Island Department of Health (RIDOH) — Measles Surveillance (Rhode Island, United States)</a></strong>"))
-    s72(("<strong><a href="https://dph.sc.gov/diseases-conditions/infectious-diseases/measles-rubeola/2025-measles-outbreak" target="_blank" rel="noreferrer">South Carolina Department of Public Health (SCDPH) — Measles Surveillance (South Carolina, United States)</a></strong>"))
-    s73(("<strong><a href="https://doh.sd.gov/diseases/measles/" target="_blank" rel="noreferrer">South Dakota Department of Health (SD DOH) — Measles Surveillance (South Dakota, United States)</a></strong>"))
-    s74(("<strong><a href="https://www.tn.gov/health/rpd/measles.html" target="_blank" rel="noreferrer">Tennessee Department of Health (TDH) — Measles Surveillance (Tennessee, United States)</a></strong>"))
-    s75(("<strong><a href="https://www.dshs.texas.gov/vaccine-preventable-diseases/vaccine-preventable-disease-conditions/measles-rubeola/measles-rubeola/measles-rubeola-data" target="_blank" rel="noreferrer">Texas Department of State Health Services (TX DSHS) — Measles Surveillance (Texas, United States)</a></strong>"))
-    s76(("<strong><a href="https://epi.utah.gov/measles-response/" target="_blank" rel="noreferrer">Utah Department of Health and Human Services (Utah DHHS) — Measles Surveillance (Utah, United States)</a></strong>"))
-    s77(("<strong><a href="https://avrpublic.dhhs.utah.gov/uwss/" target="_blank" rel="noreferrer">Utah Wastewater Surveillance System (UWSS / Utah DHHS) — Measles Surveillance (Utah Local Health Departments (Wastewater Surveillance))</a></strong>"))
-    s78(("<strong><a href="https://www.healthvermont.gov/media/current-news-releases/vermont-department-health-confirms-measles-cases-orleans-county" target="_blank" rel="noreferrer">Vermont Department of Health — Measles Surveillance (Vermont, United States)</a></strong>"))
-    s79(("<strong><a href="https://www.vdh.virginia.gov/measles/" target="_blank" rel="noreferrer">Virginia Department of Health (VDH) — Measles Surveillance (Virginia, United States)</a></strong>"))
-    s80(("<strong><a href="https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state-2025" target="_blank" rel="noreferrer">Washington State Department of Health (WA DOH) — Measles Surveillance (Washington, United States)</a></strong>"))
-    s81(("<strong><a href="https://health.wv.gov/" target="_blank" rel="noreferrer">West Virginia Department of Health — Measles Surveillance (West Virginia, United States)</a></strong>"))
-    s82(("<strong><a href="https://www.dhs.wisconsin.gov/immunization/measles.htm" target="_blank" rel="noreferrer">Wisconsin Department of Health Services (WI DHS) — Measles Surveillance (Wisconsin, United States)</a></strong>"))
-    s83(("<strong><a href="https://health.wyo.gov/publichealth/infectious-disease-epidemiology-unit/disease/measles/" target="_blank" rel="noreferrer">Wyoming Department of Health (WDH) — Measles Surveillance (Wyoming, United States)</a></strong>"))
-    s84(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio del Poder Popular para la Salud / PAHO — Measles Surveillance (Venezuela)</a></strong>"))
-    s85(("<strong><a href="https://github.com/eric-gengzhou/MMR_vaccine_estimates" target="_blank" rel="noreferrer">HealthMap MMR Vaccine Coverage Estimates</a></strong>"))
-    s86(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks</a></strong>"))
-    s87(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
-    s88(("<strong><a href="https://github.com/washingtonpost/data-school-vaccination-rates" target="_blank" rel="noreferrer">Washington Post School Vaccination Rates</a></strong>"))
-    s89(("<strong><a href="https://www.tn.gov/health/cedep/immunization/school-immunization-requirements.html" target="_blank" rel="noreferrer">Tennessee Kindergarten Immunization Compliance Assessment</a></strong>"))
-    s90(("<strong><a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noreferrer">Wisconsin School Immunization Assessment Data (P-01892)</a></strong>"))
-    s91(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks - Age and Vaccination Status</a></strong>"))
+    s4(("<strong><a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/direct_scrapers" target="_blank" rel="noreferrer">VMOC_Measles direct scrapers of state health department measles pages</a></strong>"))
+    s6(("<strong><a href="https://www.argentina.gob.ar/salud/sarampion" target="_blank" rel="noreferrer">Ministerio de Salud de la Nación Argentina / PAHO — Measles Surveillance (Argentina)</a></strong>"))
+    s7(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">RIVM / Caribbean Netherlands Public Health / PAHO — Measles Surveillance (Bonaire)</a></strong>"))
+    s8(("<strong><a href="https://www.pressoffice.gov.bz/wp-content/uploads/2025/08/July-21-PR130-25-MoHW-Announces-Containment-of-Recent-Measles-Outbreak.pdf" target="_blank" rel="noreferrer">Ministry of Health and Wellness of Belize / PAHO — Measles Surveillance (Belize)</a></strong>"))
+    s9(("<strong><a href="https://www.minsalud.gob.bo/" target="_blank" rel="noreferrer">Ministerio de Salud y Deportes de Bolivia / PAHO Measles Dashboard — Measles Surveillance (Bolivia)</a></strong>"))
+    s10(("<strong><a href="https://agenciabrasil.ebc.com.br/saude/noticia/2025-10/brasil-registra-34-casos-de-sarampo-ministerio-da-saude-emite-alerta" target="_blank" rel="noreferrer">Ministério da Saúde do Brasil / PAHO — Measles Surveillance (Brazil)</a></strong>"))
+    s11(("<strong><a href="https://health-infobase.canada.ca/measles-rubella/" target="_blank" rel="noreferrer">Public Health Agency of Canada (PHAC) — Measles and Rubella Weekly Monitoring Report — Measles Surveillance (Canada)</a></strong>"))
+    s12(("<strong><a href="https://www.alberta.ca/measles" target="_blank" rel="noreferrer">Alberta Health / Government of Alberta Measles Dashboard — Measles Surveillance (Alberta, Canada)</a></strong>"))
+    s13(("<strong><a href="https://www.bccdc.ca/health-info/diseases-conditions/measles" target="_blank" rel="noreferrer">BC Centre for Disease Control (BCCDC) — Measles Surveillance (British Columbia, Canada)</a></strong>"))
+    s14(("<strong><a href="https://www.gov.mb.ca/health/publichealth/diseases/measles.html" target="_blank" rel="noreferrer">Manitoba Health, Seniors and Long-Term Care — Measles Surveillance (Manitoba, Canada)</a></strong>"))
+    s15(("<strong><a href="https://www.gnb.ca/en/topic/laws-safety/health-environment-advisories/current-outbreaks.html" target="_blank" rel="noreferrer">Government of New Brunswick Public Health — Measles Surveillance (New Brunswick, Canada)</a></strong>"))
+    s16(("<strong><a href="https://www.hss.gov.nt.ca/en/services/measles" target="_blank" rel="noreferrer">Northwest Territories Health and Social Services — Measles Surveillance (Northwest Territories, Canada)</a></strong>"))
+    s17(("<strong><a href="https://www.nshealth.ca/public-health/infectious-diseases/measles" target="_blank" rel="noreferrer">Nova Scotia Health Public Health — Measles Surveillance (Nova Scotia, Canada)</a></strong>"))
+    s18(("<strong><a href="https://www.publichealthontario.ca/-/media/Documents/M/24/measles-ontario-epi-summary.pdf?rev=4a12b7e5656f446183ebc28c6a1c54c8&sc_lang=en&hash=F6B7451D53B1027FE47A0A142E4EEBA2" target="_blank" rel="noreferrer">Public Health Ontario (PHO) — Measles Surveillance (Ontario, Canada)</a></strong>"))
+    s19(("<strong><a href="https://www.princeedwardisland.ca/en/news/measles-cases-on-pei" target="_blank" rel="noreferrer">Government of Prince Edward Island Health and Wellness — Measles Surveillance (Prince Edward Island, Canada)</a></strong>"))
+    s20(("<strong><a href="https://www.quebec.ca/en/health/health-issues/a-z/measles/measles-outbreak" target="_blank" rel="noreferrer">Ministère de la Santé et des Services sociaux du Québec (MSSS) — Measles Surveillance (Quebec, Canada)</a></strong>"))
+    s21(("<strong><a href="https://www.saskatchewan.ca/residents/health/diseases-and-conditions/measles" target="_blank" rel="noreferrer">Government of Saskatchewan Ministry of Health — Measles Surveillance (Saskatchewan, Canada)</a></strong>"))
+    s22(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Pan American Health Organization (PAHO) / CARPHA Measles Surveillance — Measles Surveillance (Caribbean (unspecified PAHO))</a></strong>"))
+    s23(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Chile (MINSAL) / PAHO — Measles Surveillance (Chile)</a></strong>"))
+    s24(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Instituto Nacional de Salud de Colombia (INS) / PAHO — Measles Surveillance (Colombia)</a></strong>"))
+    s25(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Costa Rica / PAHO — Measles Surveillance (Costa Rica)</a></strong>"))
+    s26(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud Pública del Ecuador / PAHO — Measles Surveillance (Ecuador)</a></strong>"))
+    s27(("<strong><a href="https://saludjuntos.gt/situacion-actual/" target="_blank" rel="noreferrer">Ministerio de Salud Pública y Asistencia Social de Guatemala (MSPAS) / PAHO — Measles Surveillance (Guatemala)</a></strong>"))
+    s28(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Secretaría de Salud de Honduras / PAHO — Measles Surveillance (Honduras)</a></strong>"))
+    s29(("<strong><a href="https://www.gob.mx/salud/documentos/informe-diario-del-brote-de-sarampion-en-mexico-2026" target="_blank" rel="noreferrer">Secretaría de Salud / Dirección General de Epidemiología (SSA/DGE México — Informe Diario del Brote de Sarampión) — Measles Surveillance (Mexico)</a></strong>"))
+    s30(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Nicaragua / PAHO — Measles Surveillance (Nicaragua)</a></strong>"))
+    s31(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de Panamá / PAHO — Measles Surveillance (Panama)</a></strong>"))
+    s32(("<strong><a href="https://app7.dge.gob.pe/maps3/shiny_SYR_web/" target="_blank" rel="noreferrer">Ministerio de Salud del Perú / Centro Nacional de Epidemiología, Prevención y Control de Enfermedades (MINSA / CDC Perú) — Measles Surveillance (Peru)</a></strong>"))
+    s33(("<strong><a href="https://www.mspbs.gov.py/portal/34088/sarampion-riesgo-de-dispersion-sigue-latente-debido-a-poblaciones-no-vacunadas.html" target="_blank" rel="noreferrer">Ministerio de Salud Pública y Bienestar Social del Paraguay / PAHO — Measles Surveillance (Paraguay)</a></strong>"))
+    s34(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio de Salud de El Salvador / PAHO — Measles Surveillance (El Salvador)</a></strong>"))
+    s35(("<strong><a href="https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/reporte-nacional-sarampion-diciembre-2025-enero-febrero-marzo-2026" target="_blank" rel="noreferrer">Ministerio de Salud Pública del Uruguay / PAHO — Measles Surveillance (Uruguay)</a></strong>"))
+    s36(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html#cdc_data_surveillance_section_10-measles-cases-in-2025" target="_blank" rel="noreferrer">US Centers for Disease Control and Prevention (CDC) / State Health Departments / JHU IVAC US Measles Tracker — Measles Surveillance (United States)</a></strong>"))
+    s37(("<strong><a href="https://www.alabamapublichealth.gov/blog/2025/08/nr-25.html" target="_blank" rel="noreferrer">Alabama Department of Public Health (ADPH) — Measles Surveillance (Alabama, United States)</a></strong>"))
+    s38(("<strong><a href="https://bbahc.org/index.asp?SEC=8A76256B-9F25-49CE-9907-4F2256459D71&DE=D5F67A87-7811-4E5A-AFB6-B842E843FD6B" target="_blank" rel="noreferrer">Alaska Department of Health — Measles Surveillance (Alaska, United States)</a></strong>"))
+    s39(("<strong><a href="https://www.azdhs.gov/preparedness/epidemiology-disease-control/measles/index.php" target="_blank" rel="noreferrer">Arizona Department of Health Services (AZDHS) — Measles Surveillance (Arizona, United States)</a></strong>"))
+    s40(("<strong><a href="https://healthy.arkansas.gov/programs-services/diseases-conditions/communicable-diseases/measles-rubeola/arkansas-measles-exposure-locations/" target="_blank" rel="noreferrer">Arkansas Department of Health (ADH) — Measles Surveillance (Arkansas, United States)</a></strong>"))
+    s41(("<strong><a href="https://www.cdph.ca.gov/Programs/CID/DCDC/Pages/Immunization/measles.aspx" target="_blank" rel="noreferrer">California Department of Public Health (CDPH) — Measles Surveillance (California, United States)</a></strong>"))
+    s42(("<strong><a href="https://cdphe.colorado.gov/diseases-a-to-z/measles/2026-case-information" target="_blank" rel="noreferrer">Colorado Department of Public Health and Environment (CDPHE) — Measles Surveillance (Colorado, United States)</a></strong>"))
+    s43(("<strong><a href="https://portal.ct.gov/dph/individuals-and-families/immunizations/measles?language=en_US" target="_blank" rel="noreferrer">Connecticut Department of Public Health (CT DPH) — Measles Surveillance (Connecticut, United States)</a></strong>"))
+    s44(("<strong><a href="https://publichealthalerts.delaware.gov/measles/" target="_blank" rel="noreferrer">Delaware Division of Public Health — Measles Surveillance (Delaware, United States)</a></strong>"))
+    s45(("<strong><a href="https://www.flhealthcharts.gov/ChartsReports/rdPage.aspx?rdReport=FrequencyMerlin.Frequency&FirstTime=True" target="_blank" rel="noreferrer">Florida Department of Health (FLHealthCHARTS / Merlin) — Measles Surveillance (Florida, United States)</a></strong>"))
+    s46(("<strong><a href="https://dph.georgia.gov/epidemiology/acute-disease-epidemiology/vaccine-preventable-diseases/measles" target="_blank" rel="noreferrer">Georgia Department of Public Health (GDPH) — Measles Surveillance (Georgia, United States)</a></strong>"))
+    s47(("<strong><a href="https://health.hawaii.gov/docd/disease_listing/measles/" target="_blank" rel="noreferrer">Hawaii State Department of Health — Measles Surveillance (Hawaii, United States)</a></strong>"))
+    s48(("<strong><a href="https://public.tableau.com/app/profile/idaho.division.of.public.health/viz/TrackingIdahoMeasles/StatewideSummary?publish=yes" target="_blank" rel="noreferrer">Idaho Department of Health and Welfare — Measles Surveillance (Idaho, United States)</a></strong>"))
+    s49(("<strong><a href="https://dph.illinois.gov/topics-services/diseases-and-conditions/measles.html" target="_blank" rel="noreferrer">Illinois Department of Public Health (IDPH) — Measles Surveillance (Illinois, United States)</a></strong>"))
+    s50(("<strong><a href="https://www.in.gov/health/idepd/diseases-and-conditions-resource-page/measles/" target="_blank" rel="noreferrer">Indiana Department of Health (IDOH) — Measles Surveillance (Indiana, United States)</a></strong>"))
+    s51(("<strong><a href="https://hhs.iowa.gov/center-acute-disease-epidemiology/disease-information" target="_blank" rel="noreferrer">Iowa Department of Health and Human Services (Iowa HHS) — Measles Surveillance (Iowa, United States)</a></strong>"))
+    s52(("<strong><a href="https://www.kdhe.ks.gov/2314/Measles-Data" target="_blank" rel="noreferrer">Kansas Department of Health and Environment (KDHE) — Measles Surveillance (Kansas, United States)</a></strong>"))
+    s53(("<strong><a href="https://dashboard.chfs.ky.gov/views/MeaslesDashboard/MeaslesDashboard?%3Aembed=y&%3AisGuestRedirectFromVizportal=y" target="_blank" rel="noreferrer">Kentucky Department for Public Health (KDPH) — Measles Surveillance (Kentucky, United States)</a></strong>"))
+    s54(("<strong><a href="https://ldh.la.gov/page/measles" target="_blank" rel="noreferrer">Louisiana Department of Health (LDH) — Measles Surveillance (Louisiana, United States)</a></strong>"))
+    s55(("<strong><a href="https://www.maine.gov/dhhs/mecdc/diseases-conditions/infectious-diseases/rash-illness/measles" target="_blank" rel="noreferrer">Maine Center for Disease Control and Prevention — Measles Surveillance (Maine, United States)</a></strong>"))
+    s56(("<strong><a href="https://health.maryland.gov/phpa/OIDEOR/IMMUN/Pages/Measles.aspx" target="_blank" rel="noreferrer">Maryland Department of Health (MDH) — Measles Surveillance (Maryland, United States)</a></strong>"))
+    s57(("<strong><a href="https://www.mass.gov/news/state-public-health-officials-announce-first-two-confirmed-measles-cases-in-massachusetts-this-year" target="_blank" rel="noreferrer">Massachusetts Department of Public Health (MDPH) — Measles Surveillance (Massachusetts, United States)</a></strong>"))
+    s58(("<strong><a href="https://www.michigan.gov/mdhhs/adult-child-serv/childrenfamilies/immunizations/measlesupdates" target="_blank" rel="noreferrer">Michigan Department of Health and Human Services (MDHHS) — Measles Surveillance (Michigan, United States)</a></strong>"))
+    s59(("<strong><a href="https://www.health.state.mn.us/diseases/measles/stats.html" target="_blank" rel="noreferrer">Minnesota Department of Health (MDH) — Measles Surveillance (Minnesota, United States)</a></strong>"))
+    s60(("<strong><a href="https://health.mo.gov/living/healthcondiseases/communicable/measles/" target="_blank" rel="noreferrer">Missouri Department of Health and Senior Services (DHSS) — Measles Surveillance (Missouri, United States)</a></strong>"))
+    s61(("<strong><a href="https://dphhs.mt.gov/InteractiveDashboards/Health/MeaslesCases" target="_blank" rel="noreferrer">Montana Department of Public Health and Human Services (DPHHS) — Measles Surveillance (Montana, United States)</a></strong>"))
+    s62(("<strong><a href="https://dhhs.ne.gov/Pages/Measles.aspx" target="_blank" rel="noreferrer">Nebraska Department of Health and Human Services (DHHS) — Measles Surveillance (Nebraska, United States)</a></strong>"))
+    s63(("<strong><a href="https://nvose.org/data-statistics/" target="_blank" rel="noreferrer">Nevada Department of Health and Human Services — Measles Surveillance (Nevada, United States)</a></strong>"))
+    s64(("<strong><a href="https://www.nj.gov/health/measles/" target="_blank" rel="noreferrer">New Jersey Department of Health (NJDOH) — Measles Surveillance (New Jersey, United States)</a></strong>"))
+    s65(("<strong><a href="https://www.nmhealth.org/about/erd/ideb/mog/" target="_blank" rel="noreferrer">New Mexico Department of Health (NMDOH) — Measles Surveillance (New Mexico, United States)</a></strong>"))
+    s66(("<strong><a href="https://www.health.ny.gov/diseases/communicable/measles/data.htm" target="_blank" rel="noreferrer">New York State Department of Health (NYSDOH) — Measles Surveillance (New York, United States)</a></strong>"))
+    s67(("<strong><a href="https://www.nyc.gov/site/doh/health/health-topics/measles.page" target="_blank" rel="noreferrer">New York City Department of Health and Mental Hygiene (NYC DOHMH) — Measles Surveillance (New York City, United States)</a></strong>"))
+    s68(("<strong><a href="https://www.dph.ncdhhs.gov/programs/epidemiology/communicable-disease/infectious-respiratory-diseases/measles-rubeola/measles-cases-and-outbreaks-north-carolina" target="_blank" rel="noreferrer">North Carolina Department of Health and Human Services (NCDHHS) — Measles Surveillance (North Carolina, United States)</a></strong>"))
+    s69(("<strong><a href="https://www.hhs.nd.gov/immunizations/measles" target="_blank" rel="noreferrer">North Dakota Health and Human Services (NDHHS) — Measles Surveillance (North Dakota, United States)</a></strong>"))
+    s70(("<strong><a href="https://data.ohio.gov/wps/portal/gov/data/view/summary-of-infectious-diseases-in-ohio?visualize=true" target="_blank" rel="noreferrer">Ohio Department of Health (ODH) — Measles Surveillance (Ohio, United States)</a></strong>"))
+    s71(("<strong><a href="https://www.oregon.gov/oha/PH/DISEASESCONDITIONS/DISEASESAZ/Pages/measles.aspx?utm_medium=email&utm_source=govdelivery" target="_blank" rel="noreferrer">Oregon Health Authority (OHA) — Measles Surveillance (Oregon, United States)</a></strong>"))
+    s72(("<strong><a href="https://www.pa.gov/agencies/health/diseases-conditions/infectious-disease/measles" target="_blank" rel="noreferrer">Pennsylvania Department of Health (PA DOH) — Measles Surveillance (Pennsylvania, United States)</a></strong>"))
+    s73(("<strong><a href="https://www.ri.gov/press/view/48669" target="_blank" rel="noreferrer">Rhode Island Department of Health (RIDOH) — Measles Surveillance (Rhode Island, United States)</a></strong>"))
+    s74(("<strong><a href="https://dph.sc.gov/diseases-conditions/infectious-diseases/measles-rubeola/2025-measles-outbreak" target="_blank" rel="noreferrer">South Carolina Department of Public Health (SCDPH) — Measles Surveillance (South Carolina, United States)</a></strong>"))
+    s75(("<strong><a href="https://doh.sd.gov/diseases/measles/" target="_blank" rel="noreferrer">South Dakota Department of Health (SD DOH) — Measles Surveillance (South Dakota, United States)</a></strong>"))
+    s76(("<strong><a href="https://www.tn.gov/health/rpd/measles.html" target="_blank" rel="noreferrer">Tennessee Department of Health (TDH) — Measles Surveillance (Tennessee, United States)</a></strong>"))
+    s77(("<strong><a href="https://www.dshs.texas.gov/vaccine-preventable-diseases/vaccine-preventable-disease-conditions/measles-rubeola/measles-rubeola/measles-rubeola-data" target="_blank" rel="noreferrer">Texas Department of State Health Services (TX DSHS) — Measles Surveillance (Texas, United States)</a></strong>"))
+    s78(("<strong><a href="https://epi.utah.gov/measles-response/" target="_blank" rel="noreferrer">Utah Department of Health and Human Services (Utah DHHS) — Measles Surveillance (Utah, United States)</a></strong>"))
+    s79(("<strong><a href="https://avrpublic.dhhs.utah.gov/uwss/" target="_blank" rel="noreferrer">Utah Wastewater Surveillance System (UWSS / Utah DHHS) — Measles Surveillance (Utah Local Health Departments (Wastewater Surveillance))</a></strong>"))
+    s80(("<strong><a href="https://www.healthvermont.gov/media/current-news-releases/vermont-department-health-confirms-measles-cases-orleans-county" target="_blank" rel="noreferrer">Vermont Department of Health — Measles Surveillance (Vermont, United States)</a></strong>"))
+    s81(("<strong><a href="https://www.vdh.virginia.gov/measles/" target="_blank" rel="noreferrer">Virginia Department of Health (VDH) — Measles Surveillance (Virginia, United States)</a></strong>"))
+    s82(("<strong><a href="https://doh.wa.gov/you-and-your-family/illness-and-disease-z/measles/measles-cases-washington-state-2025" target="_blank" rel="noreferrer">Washington State Department of Health (WA DOH) — Measles Surveillance (Washington, United States)</a></strong>"))
+    s83(("<strong><a href="https://health.wv.gov/" target="_blank" rel="noreferrer">West Virginia Department of Health — Measles Surveillance (West Virginia, United States)</a></strong>"))
+    s84(("<strong><a href="https://www.dhs.wisconsin.gov/immunization/measles.htm" target="_blank" rel="noreferrer">Wisconsin Department of Health Services (WI DHS) — Measles Surveillance (Wisconsin, United States)</a></strong>"))
+    s85(("<strong><a href="https://health.wyo.gov/publichealth/infectious-disease-epidemiology-unit/disease/measles/" target="_blank" rel="noreferrer">Wyoming Department of Health (WDH) — Measles Surveillance (Wyoming, United States)</a></strong>"))
+    s86(("<strong><a href="https://www.paho.org/en/topics/measles" target="_blank" rel="noreferrer">Ministerio del Poder Popular para la Salud / PAHO — Measles Surveillance (Venezuela)</a></strong>"))
+    s87(("<strong><a href="https://github.com/eric-gengzhou/MMR_vaccine_estimates" target="_blank" rel="noreferrer">HealthMap MMR Vaccine Coverage Estimates</a></strong>"))
+    s88(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks</a></strong>"))
+    s89(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
+    s90(("<strong><a href="https://github.com/washingtonpost/data-school-vaccination-rates" target="_blank" rel="noreferrer">Washington Post School Vaccination Rates</a></strong>"))
+    s91(("<strong><a href="https://www.tn.gov/health/cedep/immunization/school-immunization-requirements.html" target="_blank" rel="noreferrer">Tennessee Kindergarten Immunization Compliance Assessment</a></strong>"))
+    s92(("<strong><a href="https://www.dhs.wisconsin.gov/publications/p01892.xlsx" target="_blank" rel="noreferrer">Wisconsin School Immunization Assessment Data (P-01892)</a></strong>"))
+    s93(("<strong><a href="https://www.cdc.gov/measles/data-research/index.html" target="_blank" rel="noreferrer">CDC Measles Cases and Outbreaks - Age and Vaccination Status</a></strong>"))
     subgraph wastewater_measles["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wastewater_measles" target="_blank" rel="noreferrer">wastewater_measles</a></strong>`"]
         direction LR
         n1["`data_county.csv.gz`"]:::pass
@@ -1181,50 +1206,52 @@ flowchart LR
     subgraph vaccine_exemptions_fattah["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/vaccine_exemptions_fattah" target="_blank" rel="noreferrer">vaccine_exemptions_fattah</a></strong>`"]
         direction LR
         n3["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: is_state_estimate</code></li></ul>`"]:::warn
-        n4["`data_state.csv.gz`"]:::pass
-        n5["`data.csv.gz`"]:::pass
+        n4["`data_state.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>type_changed: exemption_rate_mmr_med, exemption_rate_mmr_nonmed</code></li></ul>`"]:::warn
+        n5["`data.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>type_changed: exemption_rate_mmr_med, exemption_rate_mmr_nonmed</code></li></ul>`"]:::warn
     end
     subgraph measles_jhu["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/measles_jhu" target="_blank" rel="noreferrer">measles_jhu</a></strong>`"]
         direction LR
-        n6["`data_county.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
-        n7["`data_state.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
-        n8["`data.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
+        n6["`data_county.csv.gz`"]:::pass
+        n7["`data_state.csv.gz`"]:::pass
+        n8["`data.csv.gz`"]:::pass
     end
     subgraph yale_measles_vmoc["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yale_measles_vmoc" target="_blank" rel="noreferrer">yale_measles_vmoc</a></strong>`"]
         direction LR
-        n9["`data_county.csv.gz`"]:::pass
-        n10["`data_state.csv.gz`"]:::pass
-        n11["`data_substate_americas.csv.gz`"]:::pass
-        n12["`data.csv.gz`"]:::pass
+        n9["`data_county_combined.csv.gz`"]:::pass
+        n10["`data_county.csv.gz`"]:::pass
+        n11["`data_state_combined.csv.gz`"]:::pass
+        n12["`data_state.csv.gz`"]:::pass
+        n13["`data_substate_americas.csv.gz`"]:::pass
+        n14["`data.csv.gz`"]:::pass
     end
     subgraph mmr_healthmap["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/mmr_healthmap" target="_blank" rel="noreferrer">mmr_healthmap</a></strong>`"]
         direction LR
-        n13["`data_county.csv.gz`"]:::pass
-        n14["`data_state.csv.gz`"]:::pass
-        n15["`data_zcta.csv.gz`"]:::pass
+        n15["`data_county.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
+        n16["`data_state.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
+        n17["`data_zcta.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
     end
     subgraph measles_cdc["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/measles_cdc" target="_blank" rel="noreferrer">measles_cdc</a></strong>`"]
         direction LR
-        n16["`data.csv.gz`"]:::pass
+        n18["`data.csv.gz`"]:::pass
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
         direction LR
-        n17["`data.csv.gz`"]:::pass
+        n19["`data.csv.gz`"]:::pass
     end
     subgraph schoolvax_washpost["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/schoolvax_washpost" target="_blank" rel="noreferrer">schoolvax_washpost</a></strong>`"]
         direction LR
-        n18["`data_counties.csv.gz`"]:::pass
-        n19["`data_schools.csv.gz`"]:::pass
+        n20["`data_counties.csv.gz`"]:::pass
+        n21["`data_schools.csv.gz`"]:::pass
     end
     subgraph measles_age_cdc2["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/measles_age_cdc2" target="_blank" rel="noreferrer">measles_age_cdc2</a></strong>`"]
         direction LR
-        n20["`data.csv.gz<br/><br/><ul><li><code>missing_info: year, week</code></li></ul>`"]:::warn
+        n22["`data.csv.gz<br/><br/><ul><li><code>missing_info: year, week</code></li></ul>`"]:::warn
     end
     subgraph bundle_measles["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_measles" target="_blank" rel="noreferrer">bundle_measles</a></strong>`"]
         direction LR
-        n21["`measles_cases_by_age.parquet`"]
-        n22["`measles_county.parquet`"]
-        n23["`measles_state.parquet`"]
+        n23["`measles_cases_by_age.parquet`"]
+        n24["`measles_county.parquet`"]
+        n25["`measles_state.parquet`"]
     end
     s0 --> n1
     s0 --> n2
@@ -1235,90 +1262,9 @@ flowchart LR
     s2 --> n7
     s2 --> n8
     s3 --> n9
-    s4 --> n9
+    s4---s5["<strong><a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/tables" target="_blank" rel="noreferrer">us_state_cases_combined.csv and us_county_cases_combined.csv</a></strong>"]
     s5 --> n9
-    s6 --> n9
-    s7 --> n9
-    s8 --> n9
-    s9 --> n9
-    s10 --> n9
-    s11 --> n9
-    s12 --> n9
-    s13 --> n9
-    s14 --> n9
-    s15 --> n9
-    s16 --> n9
-    s17 --> n9
-    s18 --> n9
-    s19 --> n9
-    s20 --> n9
-    s21 --> n9
-    s22 --> n9
-    s23 --> n9
-    s24 --> n9
-    s25 --> n9
-    s26 --> n9
-    s27 --> n9
-    s28 --> n9
-    s29 --> n9
-    s30 --> n9
-    s31 --> n9
-    s32 --> n9
-    s33 --> n9
-    s34 --> n9
-    s35 --> n9
-    s36 --> n9
-    s37 --> n9
-    s38 --> n9
-    s39 --> n9
-    s40 --> n9
-    s41 --> n9
-    s42 --> n9
-    s43 --> n9
-    s44 --> n9
-    s45 --> n9
-    s46 --> n9
-    s47 --> n9
-    s48 --> n9
-    s49 --> n9
-    s50 --> n9
-    s51 --> n9
-    s52 --> n9
-    s53 --> n9
-    s54 --> n9
-    s55 --> n9
-    s56 --> n9
-    s57 --> n9
-    s58 --> n9
-    s59 --> n9
-    s60 --> n9
-    s61 --> n9
-    s62 --> n9
-    s63 --> n9
-    s64 --> n9
-    s65 --> n9
-    s66 --> n9
-    s67 --> n9
-    s68 --> n9
-    s69 --> n9
-    s70 --> n9
-    s71 --> n9
-    s72 --> n9
-    s73 --> n9
-    s74 --> n9
-    s75 --> n9
-    s76 --> n9
-    s77 --> n9
-    s78 --> n9
-    s79 --> n9
-    s80 --> n9
-    s81 --> n9
-    s82 --> n9
-    s83 --> n9
-    s84 --> n9
     s3 --> n10
-    s4 --> n10
-    s5 --> n10
     s6 --> n10
     s7 --> n10
     s8 --> n10
@@ -1398,91 +1344,11 @@ flowchart LR
     s82 --> n10
     s83 --> n10
     s84 --> n10
+    s85 --> n10
+    s86 --> n10
     s3 --> n11
-    s4 --> n11
     s5 --> n11
-    s6 --> n11
-    s7 --> n11
-    s8 --> n11
-    s9 --> n11
-    s10 --> n11
-    s11 --> n11
-    s12 --> n11
-    s13 --> n11
-    s14 --> n11
-    s15 --> n11
-    s16 --> n11
-    s17 --> n11
-    s18 --> n11
-    s19 --> n11
-    s20 --> n11
-    s21 --> n11
-    s22 --> n11
-    s23 --> n11
-    s24 --> n11
-    s25 --> n11
-    s26 --> n11
-    s27 --> n11
-    s28 --> n11
-    s29 --> n11
-    s30 --> n11
-    s31 --> n11
-    s32 --> n11
-    s33 --> n11
-    s34 --> n11
-    s84 --> n11
-    s35 --> n11
-    s36 --> n11
-    s37 --> n11
-    s38 --> n11
-    s39 --> n11
-    s40 --> n11
-    s41 --> n11
-    s42 --> n11
-    s43 --> n11
-    s44 --> n11
-    s45 --> n11
-    s46 --> n11
-    s47 --> n11
-    s48 --> n11
-    s49 --> n11
-    s50 --> n11
-    s51 --> n11
-    s52 --> n11
-    s53 --> n11
-    s54 --> n11
-    s55 --> n11
-    s56 --> n11
-    s57 --> n11
-    s58 --> n11
-    s59 --> n11
-    s60 --> n11
-    s61 --> n11
-    s62 --> n11
-    s63 --> n11
-    s64 --> n11
-    s65 --> n11
-    s66 --> n11
-    s67 --> n11
-    s68 --> n11
-    s69 --> n11
-    s70 --> n11
-    s71 --> n11
-    s72 --> n11
-    s73 --> n11
-    s74 --> n11
-    s75 --> n11
-    s76 --> n11
-    s77 --> n11
-    s78 --> n11
-    s79 --> n11
-    s80 --> n11
-    s81 --> n11
-    s82 --> n11
-    s83 --> n11
     s3 --> n12
-    s4 --> n12
-    s5 --> n12
     s6 --> n12
     s7 --> n12
     s8 --> n12
@@ -1562,31 +1428,197 @@ flowchart LR
     s82 --> n12
     s83 --> n12
     s84 --> n12
+    s85 --> n12
+    s86 --> n12
+    s3 --> n13
+    s6 --> n13
+    s7 --> n13
+    s8 --> n13
+    s9 --> n13
+    s10 --> n13
+    s11 --> n13
+    s12 --> n13
+    s13 --> n13
+    s14 --> n13
+    s15 --> n13
+    s16 --> n13
+    s17 --> n13
+    s18 --> n13
+    s19 --> n13
+    s20 --> n13
+    s21 --> n13
+    s22 --> n13
+    s23 --> n13
+    s24 --> n13
+    s25 --> n13
+    s26 --> n13
+    s27 --> n13
+    s28 --> n13
+    s29 --> n13
+    s30 --> n13
+    s31 --> n13
+    s32 --> n13
+    s33 --> n13
+    s34 --> n13
+    s35 --> n13
+    s36 --> n13
+    s86 --> n13
+    s37 --> n13
+    s38 --> n13
+    s39 --> n13
+    s40 --> n13
+    s41 --> n13
+    s42 --> n13
+    s43 --> n13
+    s44 --> n13
+    s45 --> n13
+    s46 --> n13
+    s47 --> n13
+    s48 --> n13
+    s49 --> n13
+    s50 --> n13
+    s51 --> n13
+    s52 --> n13
+    s53 --> n13
+    s54 --> n13
+    s55 --> n13
+    s56 --> n13
+    s57 --> n13
+    s58 --> n13
+    s59 --> n13
+    s60 --> n13
+    s61 --> n13
+    s62 --> n13
+    s63 --> n13
+    s64 --> n13
+    s65 --> n13
+    s66 --> n13
+    s67 --> n13
+    s68 --> n13
+    s69 --> n13
+    s70 --> n13
+    s71 --> n13
+    s72 --> n13
+    s73 --> n13
+    s74 --> n13
+    s75 --> n13
+    s76 --> n13
+    s77 --> n13
+    s78 --> n13
+    s79 --> n13
+    s80 --> n13
+    s81 --> n13
+    s82 --> n13
+    s83 --> n13
+    s84 --> n13
     s85 --> n13
+    s3 --> n14
+    s6 --> n14
+    s7 --> n14
+    s8 --> n14
+    s9 --> n14
+    s10 --> n14
+    s11 --> n14
+    s12 --> n14
+    s13 --> n14
+    s14 --> n14
+    s15 --> n14
+    s16 --> n14
+    s17 --> n14
+    s18 --> n14
+    s19 --> n14
+    s20 --> n14
+    s21 --> n14
+    s22 --> n14
+    s23 --> n14
+    s24 --> n14
+    s25 --> n14
+    s26 --> n14
+    s27 --> n14
+    s28 --> n14
+    s29 --> n14
+    s30 --> n14
+    s31 --> n14
+    s32 --> n14
+    s33 --> n14
+    s34 --> n14
+    s35 --> n14
+    s36 --> n14
+    s37 --> n14
+    s38 --> n14
+    s39 --> n14
+    s40 --> n14
+    s41 --> n14
+    s42 --> n14
+    s43 --> n14
+    s44 --> n14
+    s45 --> n14
+    s46 --> n14
+    s47 --> n14
+    s48 --> n14
+    s49 --> n14
+    s50 --> n14
+    s51 --> n14
+    s52 --> n14
+    s53 --> n14
+    s54 --> n14
+    s55 --> n14
+    s56 --> n14
+    s57 --> n14
+    s58 --> n14
+    s59 --> n14
+    s60 --> n14
+    s61 --> n14
+    s62 --> n14
+    s63 --> n14
+    s64 --> n14
+    s65 --> n14
+    s66 --> n14
+    s67 --> n14
+    s68 --> n14
+    s69 --> n14
+    s70 --> n14
+    s71 --> n14
+    s72 --> n14
+    s73 --> n14
+    s74 --> n14
+    s75 --> n14
+    s76 --> n14
+    s77 --> n14
+    s78 --> n14
+    s79 --> n14
+    s80 --> n14
+    s81 --> n14
+    s82 --> n14
+    s83 --> n14
+    s84 --> n14
     s85 --> n14
-    s85 --> n15
-    s86 --> n16
+    s86 --> n14
+    s87 --> n15
+    s87 --> n16
     s87 --> n17
     s88 --> n18
-    s89 --> n18
-    s90 --> n18
-    s88 --> n19
+    s89 --> n19
+    s90 --> n20
     s91 --> n20
+    s92 --> n20
+    s90 --> n21
+    s93 --> n22
     n2 --> bundle_measles
     n5 --> bundle_measles
     n7 --> bundle_measles
-    n10 --> bundle_measles
-    n14 --> bundle_measles
+    n11 --> bundle_measles
     n16 --> bundle_measles
-    n17 --> bundle_measles
+    n18 --> bundle_measles
+    n19 --> bundle_measles
     n6 --> bundle_measles
     n9 --> bundle_measles
-    n13 --> bundle_measles
+    n15 --> bundle_measles
     n3 --> bundle_measles
-    n18 --> bundle_measles
-    n1 --> bundle_measles
-    n19 --> bundle_measles
     n20 --> bundle_measles
+    n1 --> bundle_measles
+    n21 --> bundle_measles
+    n22 --> bundle_measles
 ```
 
 ## bundle_preventative_services
@@ -1737,7 +1769,7 @@ flowchart LR
     end
     subgraph cdc_cfa_rt["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_cfa_rt" target="_blank" rel="noreferrer">cdc_cfa_rt</a></strong>`"]
         direction LR
-        n34["`data.csv.gz<br /><br />Script Failed:<br />cannot open URL 'https://data.cdc.gov/resource/ahfs-x44r.csv?$where=estimate_level%20in(%27national%27,%27state%27)&$order=origin_date,estimate_level,state_code,disease,target_date&$limit=1000000'`"]:::fail
+        n34["`data.csv.gz`"]:::pass
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
@@ -1958,9 +1990,9 @@ flowchart LR
     end
     subgraph yrbss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yrbss" target="_blank" rel="noreferrer">yrbss</a></strong>`"]
         direction LR
-        n36["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
-        n37["`data_age_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n38["`data_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age</code></li></ul>`"]:::warn
+        n36["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
+        n37["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n38["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
     end
     subgraph bundle_sex_disparities["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_sex_disparities" target="_blank" rel="noreferrer">bundle_sex_disparities</a></strong>`"]
         direction LR
@@ -2062,79 +2094,87 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://data.cdc.gov" target="_blank" rel="noreferrer">Center of Medicare and Medicaid Services (CMS)</a></strong>"))
-    s2(("<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"))
-    s3(("<strong><a href="https://data.cdc.gov/d/xkb8-kh2a" target="_blank" rel="noreferrer">NCHS VSRR Provisional Drug Overdose Death Counts (State)</a></strong>"))
-    s4(("<strong><a href="https://data.cdc.gov/d/gb4e-yj24" target="_blank" rel="noreferrer">NCHS VSRR Provisional County-Level Drug Overdose Death Counts</a></strong>"))
-    s5(("<strong><a href="https://data.cdc.gov/d/489q-934x" target="_blank" rel="noreferrer">NCHS VSRR Quarterly Provisional Estimates for Selected Indicators of Mortality</a></strong>"))
-    s6(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
-    s7(("<strong><a href="https://yrbs-explorer.services.cdc.gov/" target="_blank" rel="noreferrer">CDC Youth Risk Behavior Surveillance System (YRBSS)</a></strong>"))
-    s8(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
+    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
+    s2(("<strong><a href="https://data.cdc.gov" target="_blank" rel="noreferrer">Center of Medicare and Medicaid Services (CMS)</a></strong>"))
+    s4(("<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"))
+    s5(("<strong><a href="https://data.cdc.gov/d/xkb8-kh2a" target="_blank" rel="noreferrer">NCHS VSRR Provisional Drug Overdose Death Counts (State)</a></strong>"))
+    s6(("<strong><a href="https://data.cdc.gov/d/gb4e-yj24" target="_blank" rel="noreferrer">NCHS VSRR Provisional County-Level Drug Overdose Death Counts</a></strong>"))
+    s7(("<strong><a href="https://data.cdc.gov/d/489q-934x" target="_blank" rel="noreferrer">NCHS VSRR Quarterly Provisional Estimates for Selected Indicators of Mortality</a></strong>"))
+    s8(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
+    s9(("<strong><a href="https://yrbs-explorer.services.cdc.gov/" target="_blank" rel="noreferrer">CDC Youth Risk Behavior Surveillance System (YRBSS)</a></strong>"))
+    s10(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
+        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
+        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n1["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n2["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n3["`data_state_county_age.csv.gz`"]:::pass
+        n3["`data_state_county_age_by_race.csv.gz`"]:::pass
+        n4["`data_state_county_age_by_sex.csv.gz`"]:::pass
+        n5["`data_state_county_age.csv.gz`"]:::pass
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
-        n4["`data_county.csv.gz`"]:::pass
-        n5["`data_state_21_causes.csv.gz`"]:::pass
-        n6["`data.csv.gz`"]:::pass
+        n6["`data_county.csv.gz`"]:::pass
+        n7["`data_state_21_causes.csv.gz`"]:::pass
+        n8["`data.csv.gz`"]:::pass
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
         direction LR
-        n7["`data.csv.gz`"]:::pass
+        n9["`data.csv.gz`"]:::pass
     end
     subgraph yrbss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yrbss" target="_blank" rel="noreferrer">yrbss</a></strong>`"]
         direction LR
-        n8["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
-        n9["`data_age_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n10["`data_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age</code></li></ul>`"]:::warn
+        n10["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
+        n11["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n12["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
-        n11["`data_adult_core_set.csv.gz`"]:::pass
-        n12["`data_child_core_set.csv.gz`"]:::pass
+        n13["`data_adult_core_set.csv.gz`"]:::pass
+        n14["`data_child_core_set.csv.gz`"]:::pass
     end
     subgraph bundle_sti["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_sti" target="_blank" rel="noreferrer">bundle_sti</a></strong>`"]
         direction LR
-        n13["`sti_county.parquet`"]
-        n14["`sti_quarterly.parquet`"]
-        n15["`sti_state.parquet`"]
-        n16["`sti_weekly.parquet`"]
-        n17["`sti_youth.parquet`"]
+        n15["`sti_county.parquet`"]
+        n16["`sti_quarterly.parquet`"]
+        n17["`sti_state.parquet`"]
+        n18["`sti_weekly.parquet`"]
+        n19["`sti_youth.parquet`"]
     end
-    s0---s1["<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"]
+    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
     s1 --> n1
-    s2 --> n1
     s1 --> n2
-    s2 --> n2
-    s1 --> n3
-    s2 --> n3
+    s2---s3["<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"]
+    s3 --> n3
+    s4 --> n3
     s3 --> n4
     s4 --> n4
-    s5 --> n5
-    s3 --> n6
-    s4 --> n6
-    s6 --> n7
-    s7 --> n8
-    s7 --> n9
-    s7 --> n10
-    s8---s9["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
+    s3 --> n5
+    s4 --> n5
+    s5 --> n6
+    s6 --> n6
+    s7 --> n7
+    s5 --> n8
+    s6 --> n8
+    s8 --> n9
+    s9 --> n10
     s9 --> n11
     s9 --> n12
-    n3 --> bundle_sti
+    s10---s11["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
+    s11 --> n13
+    s11 --> n14
+    n2 --> bundle_sti
+    n1 --> bundle_sti
     n5 --> bundle_sti
     n7 --> bundle_sti
-    n10 --> bundle_sti
     n9 --> bundle_sti
-    n8 --> bundle_sti
     n12 --> bundle_sti
     n11 --> bundle_sti
+    n10 --> bundle_sti
+    n14 --> bundle_sti
+    n13 --> bundle_sti
 ```
 
 ## bundle_vector_borne
@@ -2195,8 +2235,9 @@ flowchart LR
     s11(("<strong><a href="https://wonder.cdc.gov/ucd-icd10-expanded.html" target="_blank" rel="noreferrer">CDC WONDER Underlying Cause of Death, 2018-2024 (ICD-10, expanded)</a></strong>"))
     s12(("<strong><a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html" target="_blank" rel="noreferrer">CDC DOSE Nonfatal Overdose Discharge Data (DOSE-DIS)</a></strong>"))
     s14(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
-    s16(("<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data/archive/" target="_blank" rel="noreferrer">NOAA WPC HeatRisk</a></strong>"))
-    s18(("<strong><a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data" target="_blank" rel="noreferrer">National Electronic Injury Surveillance System (NEISS)</a></strong>"))
+    s16(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
+    s18(("<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data/archive/" target="_blank" rel="noreferrer">NOAA WPC HeatRisk</a></strong>"))
+    s20(("<strong><a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data" target="_blank" rel="noreferrer">National Electronic Injury Surveillance System (NEISS)</a></strong>"))
     subgraph wisqars["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wisqars" target="_blank" rel="noreferrer">wisqars</a></strong>`"]
         direction LR
         n1["`data.csv.gz`"]:::pass
@@ -2214,9 +2255,9 @@ flowchart LR
     end
     subgraph yrbss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yrbss" target="_blank" rel="noreferrer">yrbss</a></strong>`"]
         direction LR
-        n7["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
-        n8["`data_age_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n9["`data_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age</code></li></ul>`"]:::warn
+        n7["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
+        n8["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n9["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
     end
     subgraph nsch["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nsch" target="_blank" rel="noreferrer">nsch</a></strong>`"]
         direction LR
@@ -2268,68 +2309,70 @@ flowchart LR
     end
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
+        n31["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
+        n32["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph noaa_heat_risk["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/noaa_heat_risk" target="_blank" rel="noreferrer">noaa_heat_risk</a></strong>`"]
         direction LR
-        n31["`data_county.csv.gz`"]:::pass
-        n32["`data_state.csv.gz`"]:::pass
+        n33["`data_county.csv.gz`"]:::pass
+        n34["`data_state.csv.gz`"]:::pass
     end
     subgraph neiss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/neiss" target="_blank" rel="noreferrer">neiss</a></strong>`"]
         direction LR
-        n33["`data_agegroup_diagnosis_rate.csv.gz`"]:::pass
-        n34["`data_agegroup_diagnosis.csv.gz`"]:::pass
-        n35["`data_agegroup_product_code.csv.gz`"]:::pass
-        n36["`data_agegroup_product_rate.csv.gz`"]:::pass
-        n37["`data_agegroup_product.csv.gz`"]:::pass
-        n38["`data_infant_diagnosis_rate.csv.gz`"]:::pass
-        n39["`data_infant_diagnosis.csv.gz`"]:::pass
-        n40["`data_infant_product_code.csv.gz`"]:::pass
-        n41["`data_infant_product_rate.csv.gz`"]:::pass
-        n42["`data_infant_product.csv.gz`"]:::pass
+        n35["`data_agegroup_diagnosis_rate.csv.gz`"]:::pass
+        n36["`data_agegroup_diagnosis.csv.gz`"]:::pass
+        n37["`data_agegroup_product_code.csv.gz`"]:::pass
+        n38["`data_agegroup_product_rate.csv.gz`"]:::pass
+        n39["`data_agegroup_product.csv.gz`"]:::pass
+        n40["`data_infant_diagnosis_rate.csv.gz`"]:::pass
+        n41["`data_infant_diagnosis.csv.gz`"]:::pass
+        n42["`data_infant_product_code.csv.gz`"]:::pass
+        n43["`data_infant_product_rate.csv.gz`"]:::pass
+        n44["`data_infant_product.csv.gz`"]:::pass
     end
     subgraph bundle_childhood_immunizations["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_childhood_immunizations" target="_blank" rel="noreferrer">bundle_childhood_immunizations</a></strong>`"]
         direction LR
-        n43["`epic_birth_vaccines_cpt_birth.parquet`"]
-        n44["`epic_birth_vaccines_long.parquet`"]
-        n45["`epic_birth_vaccines.parquet`"]
-        n46["`nis_insurance.parquet`"]
-        n47["`nis_overall.parquet`"]
-        n48["`nis_urban.parquet`"]
-        n49["`overall_rates_by_source.parquet`"]
-        n50["`schoolvaxview_exemptions.parquet`"]
-        n51["`schoolvaxview_overall.parquet`"]
-        n52["`state_compare.parquet`"]
-        n53["`wapo_vax_counties.parquet`"]
-        n54["`wapo_vax_schools.parquet`"]
+        n45["`epic_birth_vaccines_cpt_birth.parquet`"]
+        n46["`epic_birth_vaccines_long.parquet`"]
+        n47["`epic_birth_vaccines.parquet`"]
+        n48["`nis_insurance.parquet`"]
+        n49["`nis_overall.parquet`"]
+        n50["`nis_urban.parquet`"]
+        n51["`overall_rates_by_source.parquet`"]
+        n52["`schoolvaxview_exemptions.parquet`"]
+        n53["`schoolvaxview_overall.parquet`"]
+        n54["`state_compare.parquet`"]
+        n55["`wapo_vax_counties.parquet`"]
+        n56["`wapo_vax_schools.parquet`"]
     end
     subgraph bundle_youth_wellbeing["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_youth_wellbeing" target="_blank" rel="noreferrer">bundle_youth_wellbeing</a></strong>`"]
         direction LR
-        n55["`chr_disconnected_county.parquet`"]
-        n56["`chr_disconnected_state.parquet`"]
-        n57["`chr_teen_births_food_county.parquet`"]
-        n58["`ctl_state_age_quarter.parquet`"]
-        n59["`dose_dis_national_age_sex_year.parquet`"]
-        n60["`dose_dis_state_year.parquet`"]
-        n61["`drowning_county_age.parquet`"]
-        n62["`drowning_state_age.parquet`"]
-        n63["`epic_chronic_county_age.parquet`"]
-        n64["`epic_chronic_state_age.parquet`"]
-        n65["`epic_concussions_state_age_sex.parquet`"]
-        n66["`epic_injury_state_age_month.parquet`"]
-        n67["`epic_injury_state_age_year.parquet`"]
-        n68["`epic_mental_health_state_age_quarter.parquet`"]
-        n69["`immunizations_state_age_vaccine.parquet`"]
-        n70["`medicaid_state_payer.parquet`"]
-        n71["`neiss_diagnosis_age_sex_year.parquet`"]
-        n72["`neiss_product_age_sex_year.parquet`"]
-        n73["`neiss_product_code_age_sex_year.parquet`"]
-        n74["`nhtsa_county_age_sex.parquet`"]
-        n75["`nhtsa_state_age_sex.parquet`"]
-        n76["`noaa_heat_risk_county.parquet`"]
-        n77["`noaa_heat_risk_state.parquet`"]
-        n78["`nsch_state_age_demographics.parquet`"]
-        n79["`wisqars_state_age_demographics.parquet`"]
-        n80["`yrbss_state_age_demographics.parquet`"]
+        n57["`chr_disconnected_county.parquet`"]
+        n58["`chr_disconnected_state.parquet`"]
+        n59["`chr_teen_births_food_county.parquet`"]
+        n60["`ctl_state_age_quarter.parquet`"]
+        n61["`dose_dis_national_age_sex_year.parquet`"]
+        n62["`dose_dis_state_year.parquet`"]
+        n63["`drowning_county_age.parquet`"]
+        n64["`drowning_state_age.parquet`"]
+        n65["`epic_chronic_county_age.parquet`"]
+        n66["`epic_chronic_state_age.parquet`"]
+        n67["`epic_concussions_state_age_sex.parquet`"]
+        n68["`epic_injury_state_age_month.parquet`"]
+        n69["`epic_injury_state_age_year.parquet`"]
+        n70["`epic_mental_health_state_age_quarter.parquet`"]
+        n71["`immunizations_state_age_vaccine.parquet`"]
+        n72["`medicaid_state_payer.parquet`"]
+        n73["`neiss_diagnosis_age_sex_year.parquet`"]
+        n74["`neiss_product_age_sex_year.parquet`"]
+        n75["`neiss_product_code_age_sex_year.parquet`"]
+        n76["`nhtsa_county_age_sex.parquet`"]
+        n77["`nhtsa_state_age_sex.parquet`"]
+        n78["`noaa_heat_risk_county.parquet`"]
+        n79["`noaa_heat_risk_state.parquet`"]
+        n80["`nsch_state_age_demographics.parquet`"]
+        n81["`wisqars_state_age_demographics.parquet`"]
+        n82["`yrbss_state_age_demographics.parquet`"]
     end
     s0---s1["<strong><a href="https://wisqars.cdc.gov/reports/?o=MORT&i=8&m=20810&s=0&r=0&ry=2&y1=2018&y2=2023&a=ALL&g1=0&g2=199&a1=0&a2=199&r1=MECH&r2=AGEGP&r3=STATE&r4=YEAR&r5=NONE&r6=NONE&g=00&e=0&yp=65&me=0&t=0" target="_blank" rel="noreferrer">Fatal Injury Report</a></strong>"]
     s1 --> n1
@@ -2367,20 +2410,23 @@ flowchart LR
     s14---s15["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
     s15 --> n29
     s15 --> n30
-    s16---s17["<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data.html" target="_blank" rel="noreferrer">HeatRisk GeoTIFF Archive and 7-Day Forecast</a></strong>"]
+    s16---s17["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
     s17 --> n31
     s17 --> n32
-    s18---s19["<strong><a href="https://www.cpsc.gov/cgibin/NEISSQuery/" target="_blank" rel="noreferrer">NEISS public query / archived data files</a></strong>"]
+    s18---s19["<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data.html" target="_blank" rel="noreferrer">HeatRisk GeoTIFF Archive and 7-Day Forecast</a></strong>"]
     s19 --> n33
     s19 --> n34
-    s19 --> n35
-    s19 --> n36
-    s19 --> n37
-    s19 --> n38
-    s19 --> n39
-    s19 --> n40
-    s19 --> n41
-    s19 --> n42
+    s20---s21["<strong><a href="https://www.cpsc.gov/cgibin/NEISSQuery/" target="_blank" rel="noreferrer">NEISS public query / archived data files</a></strong>"]
+    s21 --> n35
+    s21 --> n36
+    s21 --> n37
+    s21 --> n38
+    s21 --> n39
+    s21 --> n40
+    s21 --> n41
+    s21 --> n42
+    s21 --> n43
+    s21 --> n44
     n1 --> bundle_youth_wellbeing
     n2 --> bundle_youth_wellbeing
     n6 --> bundle_youth_wellbeing
@@ -2403,12 +2449,14 @@ flowchart LR
     n30 --> bundle_youth_wellbeing
     n32 --> bundle_youth_wellbeing
     n31 --> bundle_youth_wellbeing
+    n34 --> bundle_youth_wellbeing
+    n33 --> bundle_youth_wellbeing
+    n39 --> bundle_youth_wellbeing
+    n44 --> bundle_youth_wellbeing
+    n36 --> bundle_youth_wellbeing
+    n41 --> bundle_youth_wellbeing
     n37 --> bundle_youth_wellbeing
     n42 --> bundle_youth_wellbeing
-    n34 --> bundle_youth_wellbeing
-    n39 --> bundle_youth_wellbeing
-    n35 --> bundle_youth_wellbeing
-    n40 --> bundle_youth_wellbeing
 ```
 
 ```mermaid
@@ -2422,9 +2470,9 @@ flowchart LR
     subgraph calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/calcat" target="_blank" rel="noreferrer">calcat</a></strong>`"]
         direction LR
         n1["`data_forecast_substate.csv.gz`"]:::pass
-        n2["`data_forecast.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
-        n3["`data_rt.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
-        n4["`data_variants.csv.gz<br/><br/><ul><li><code>type_changed: geography</code></li></ul>`"]:::warn
+        n2["`data_forecast.csv.gz`"]:::pass
+        n3["`data_rt.csv.gz`"]:::pass
+        n4["`data_variants.csv.gz`"]:::pass
     end
     subgraph cms_birth["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_birth" target="_blank" rel="noreferrer">cms_birth</a></strong>`"]
         direction LR

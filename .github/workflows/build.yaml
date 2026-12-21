@@ -78,11 +78,14 @@ jobs:
         # Pinned to a commit rather than @dev so a change upstream can't alter
         # what the Delphi sources receive without a commit here (f8951bbe was
         # dev's head on 2026-09-25, the version behind the last good builds).
+        # dcf is pinned for the same reason (83cb3f44 is 0.1.1, 2026-12-10). To
+        # update it, change the commit in build.yaml, update_daily_data.yaml,
+        # update_narms.yaml and update_ncbi.yaml together.
         # Also retry, since api.github.com calls can still hit GitHub's
         # secondary rate limit on shared Actions runners (rstudio/renv#324).
         run: |
           for attempt in 1 2 3; do
-            Rscript -e "renv::install('dissc-yale/dcf'); renv::install('cmu-delphi/epidatr@f8951bbe36a88591af0c0ace5978b8378ad14a0b')" && exit 0
+            Rscript -e "renv::install('dissc-yale/dcf@83cb3f44936dfc0baabcd885f6c491e4e9186c97'); renv::install('cmu-delphi/epidatr@f8951bbe36a88591af0c0ace5978b8378ad14a0b')" && exit 0
             echo "install failed (attempt $attempt); retrying after backoff"
             sleep $((attempt * 15))
           done

@@ -1972,14 +1972,717 @@
     ],
     "citations": []
   },
+    "report_date": {
+      "id": "report_date",
+      "short_name": "VMoC brief date",
+      "long_name": "VMoC brief date",
+      "category": "infectious_disease",
+      "short_description": "Date of the VMoC brief the row comes from (YYYY-mm-dd).",
+      "long_description": "Date of the VMoC brief the row comes from (YYYY-mm-dd). On state direct-scraper rows it is blank; on county direct-scraper rows it equals as_of_date. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Date",
+      "unit": "Date",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "data_as_of": {
+      "id": "data_as_of",
+      "short_name": "Data as of (as printed)",
+      "long_name": "Data as of (as printed)",
+      "category": "infectious_disease",
+      "short_description": "Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.",
+      "long_description": "VMoC brief rows: the data-currency date printed on the slide the row was read from (an 'AS OF', 'Data as of', 'DATA CURRENT' or 'through' date), kept as printed, so formats vary (e.g. 3/11/2025, March 11, 2025). When a slide prints several such dates, the upstream extraction (scripts/02_extract_quantitative_tables.py, extract_as_of_date) keeps the latest one that falls between 120 days before and 7 days after the brief's report_date, and fixes a stale-year typo (e.g. 2/1/2025 printed in the 2026-02-01 brief is read as 2/1/2026). If the slide prints no date, report_date is used. In the 2025 Kansas/New Mexico/Oklahoma county tables, each state's own header date is used. Direct-scraper rows: the same ISO date as as_of_date. Use as_of_date for an ISO date. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Date",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "report_id": {
+      "id": "report_id",
+      "short_name": "Report or update ID",
+      "long_name": "Report or update ID",
+      "category": "infectious_disease",
+      "short_description": "Identifier of the VMoC brief (e.",
+      "long_description": "Identifier of the VMoC brief (e.g. 2026-02-01_slideshare_286085961) or of the scraper update (e.g. direct_al_2026-10-13). Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "source": {
+      "id": "source",
+      "short_name": "Row source",
+      "long_name": "Row source",
+      "category": "infectious_disease",
+      "short_description": "Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).",
+      "long_description": "Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers). Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Category",
+      "unit": "Category",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "as_of_date": {
+      "id": "as_of_date",
+      "short_name": "Data as-of date",
+      "long_name": "Data as-of date",
+      "category": "infectious_disease",
+      "short_description": "Date the counts refer to (YYYY-mm-dd).",
+      "long_description": "Date the counts refer to (YYYY-mm-dd). For scraper rows, the state's posting date. bundle_measles uses a scraper row only if this date is later than the geography's latest brief. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Date",
+      "unit": "Date",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "retrieved_date": {
+      "id": "retrieved_date",
+      "short_name": "Scraper retrieval date",
+      "long_name": "Scraper retrieval date",
+      "category": "infectious_disease",
+      "short_description": "First scraper run that saw this value with this posting date.",
+      "long_description": "First scraper run that saw this value with this posting date. Blank on brief rows and on scraper rows collected before December 2026. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Date",
+      "unit": "Date",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "source_url": {
+      "id": "source_url",
+      "short_name": "Scraper source URL",
+      "long_name": "Scraper source URL",
+      "category": "infectious_disease",
+      "short_description": "Web page the direct-scraper row was read from.",
+      "long_description": "Web page the direct-scraper row was read from. Blank on brief rows. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "URL",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "source_slide": {
+      "id": "source_slide",
+      "short_name": "Brief slide number",
+      "long_name": "Brief slide number",
+      "category": "infectious_disease",
+      "short_description": "Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.",
+      "long_description": "Number of the slide, counting from 1, in the archived VMoC brief (PopHIVE/VMOC_Measles raw/) that the row's case table was read from (scripts/02_extract_quantitative_tables.py). Some columns of a state row come from other slides of the same brief: hospitalizations and the 2025 Texas/New Mexico/Oklahoma/Kansas deaths come from a separate hospitalizations-and-deaths table, and mmr_kindergarten_coverage_pct from a separate kindergarten coverage slide. Blank on direct-scraper rows. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Count",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "cases_cumulative": {
+      "id": "cases_cumulative",
+      "short_name": "Cumulative confirmed cases since 2025",
+      "long_name": "Cumulative confirmed cases since 2025",
+      "category": "infectious_disease",
+      "short_description": "Confirmed measles cases since the start of 2025, as printed in the brief.",
+      "long_description": "Confirmed measles cases since the start of 2025, as printed in the brief. On scraper rows it is blank, except Idaho and Utah county rows, which give counts since their 2025 outbreaks. Collier County, FL brief rows include probable cases (see case_definition). Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "mmr_kindergarten_coverage_pct": {
+      "id": "mmr_kindergarten_coverage_pct",
+      "short_name": "Kindergarten MMR coverage (%)",
+      "long_name": "Kindergarten MMR coverage (%)",
+      "category": "infectious_disease",
+      "short_description": "Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.",
+      "long_description": "Percent of kindergarteners vaccinated with MMR, as printed in the brief, for the 2023-2024 school year as the slides label it. State rows: only the 2025-03-04 brief, from its slide 'MMR vaccine coverage for kindergarteners by school year (2023-2024)', filled for the states in that brief's case table. County rows: the '% kindergarteners vaccinated (2023-2024)' column of the 2025 Texas and Kansas/New Mexico/Oklahoma county EPI SUMMARY tables. Blank on all other rows, including direct-scraper rows. Column of data_state_combined.csv.gz and data_county_combined.csv.gz.",
+      "measure_type": "Percent",
+      "unit": "Percent",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "state": {
+      "id": "state",
+      "short_name": "State name",
+      "long_name": "State name",
+      "category": "infectious_disease",
+      "short_description": "State name (New York includes New York City).",
+      "long_description": "State name. New York City rows are added into New York (see ingest.R). Column of data_state_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "state_abbr": {
+      "id": "state_abbr",
+      "short_name": "State abbreviation",
+      "long_name": "State abbreviation",
+      "category": "infectious_disease",
+      "short_description": "Two-letter state abbreviation.",
+      "long_description": "Two-letter state abbreviation. Column of data_state_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2025_confirmed": {
+      "id": "cases_2025_confirmed",
+      "short_name": "Confirmed cases, 2025",
+      "long_name": "Confirmed cases, 2025",
+      "category": "infectious_disease",
+      "short_description": "Confirmed measles cases reported for 2025.",
+      "long_description": "Confirmed measles cases reported for 2025. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2025_probable": {
+      "id": "cases_2025_probable",
+      "short_name": "Probable cases, 2025",
+      "long_name": "Probable cases, 2025",
+      "category": "infectious_disease",
+      "short_description": "Probable measles cases reported for 2025.",
+      "long_description": "Probable measles cases reported for 2025. From the VMoC briefs; blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "deaths_2025": {
+      "id": "deaths_2025",
+      "short_name": "Deaths, 2025",
+      "long_name": "Deaths, 2025",
+      "category": "infectious_disease",
+      "short_description": "Measles deaths reported for 2025.",
+      "long_description": "Measles deaths reported for 2025. From the VMoC briefs; blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Deaths",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2026_confirmed": {
+      "id": "cases_2026_confirmed",
+      "short_name": "Confirmed cases, 2026",
+      "long_name": "Confirmed cases, 2026",
+      "category": "infectious_disease",
+      "short_description": "Confirmed measles cases reported for 2026.",
+      "long_description": "Confirmed measles cases reported for 2026. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2026_probable": {
+      "id": "cases_2026_probable",
+      "short_name": "Probable cases, 2026",
+      "long_name": "Probable cases, 2026",
+      "category": "infectious_disease",
+      "short_description": "Probable measles cases reported for 2026.",
+      "long_description": "Probable measles cases reported for 2026. From the VMoC briefs; blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "deaths_2026": {
+      "id": "deaths_2026",
+      "short_name": "Deaths, 2026",
+      "long_name": "Deaths, 2026",
+      "category": "infectious_disease",
+      "short_description": "Measles deaths reported for 2026.",
+      "long_description": "Measles deaths reported for 2026. From the VMoC briefs; blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Deaths",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "hospitalizations": {
+      "id": "hospitalizations",
+      "short_name": "Hospitalizations",
+      "long_name": "Hospitalizations",
+      "category": "infectious_disease",
+      "short_description": "Measles hospitalizations as printed in the brief.",
+      "long_description": "Measles hospitalizations as printed in the brief. From the VMoC briefs; blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Hospitalizations",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "deaths_cumulative": {
+      "id": "deaths_cumulative",
+      "short_name": "Cumulative deaths",
+      "long_name": "Cumulative deaths",
+      "category": "infectious_disease",
+      "short_description": "Measles deaths in 2025 and 2026 combined, added up from the brief's death columns.",
+      "long_description": "Measles deaths in 2025 and 2026 combined. The briefs do not print this total: the upstream extraction (scripts/02_extract_quantitative_tables.py) computes it. From 2026-01-11 on, it is deaths_2026 + deaths_2025 from the US state table (blank when both are blank). Before that, it is filled only for Texas, New Mexico, Oklahoma and Kansas, from the deaths column of the brief's separate hospitalizations-and-deaths table. Blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Deaths",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "new_cases_since_prior": {
+      "id": "new_cases_since_prior",
+      "short_name": "New cases since prior brief",
+      "long_name": "New cases since prior brief",
+      "category": "infectious_disease",
+      "short_description": "New cases as printed in the brief's US state table; negative when a count was revised down.",
+      "long_description": "New cases as printed in the brief's US state table. In 2025 briefs, it is the '(+N)' printed after the state's case count, and blank when none is printed. From 2025-12-28 on, it is the NEW / NEW CASES column, and a blank cell is recorded as 0. It is the brief's own figure, not recomputed from cases_cumulative. In the rows checked, it matches the change in the state's count since the previous brief, so it is negative when the count was revised down: on 2026-12-13, Iowa and New Mexico are printed -1, matching a drop of 1 in their 2026 confirmed counts (Iowa 90 to 89, New Mexico 19 to 18). One published value is corrected upstream: Ohio 2026-08-23 was printed 42 and is set to 32 (US_STATE_SOURCE_ERRATA in scripts/02_extract_quantitative_tables.py). Blank on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "outbreak_associated_cases": {
+      "id": "outbreak_associated_cases",
+      "short_name": "Outbreak-associated cases",
+      "long_name": "Outbreak-associated cases",
+      "category": "infectious_disease",
+      "short_description": "Texas only, March-August 2025 briefs: Texas cases associated with the outbreak, as printed.",
+      "long_description": "Texas rows only: the number printed after 'Texas cases associated with the outbreak:' beneath the US state table of the briefs from 2025-03-04 to 2025-08-24. Blank for every other state, for briefs that do not print it, and on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "non_outbreak_cases": {
+      "id": "non_outbreak_cases",
+      "short_name": "Non-outbreak cases",
+      "long_name": "Non-outbreak cases",
+      "category": "infectious_disease",
+      "short_description": "Texas only, March-August 2025 briefs: Texas cases not associated with the outbreak, where a number is printed.",
+      "long_description": "Texas rows only: the number printed after 'Texas cases not associated with outbreak:' beneath the US state table, filled in the briefs from 2025-03-22 to 2025-08-24. Blank where the brief lists those cases without giving a total, for every other state, and on direct-scraper rows. Column of data_state_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "country": {
+      "id": "country",
+      "short_name": "Country",
+      "long_name": "Country",
+      "category": "infectious_disease",
+      "short_description": "Country name (United States).",
+      "long_description": "Country name (United States). Column of data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "iso3": {
+      "id": "iso3",
+      "short_name": "Country ISO3 code",
+      "long_name": "Country ISO3 code",
+      "category": "infectious_disease",
+      "short_description": "ISO 3166-1 alpha-3 country code (USA).",
+      "long_description": "ISO 3166-1 alpha-3 country code (USA). Column of data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "admin1": {
+      "id": "admin1",
+      "short_name": "State name",
+      "long_name": "State name",
+      "category": "infectious_disease",
+      "short_description": "State name.",
+      "long_description": "State name. Column of data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "admin2": {
+      "id": "admin2",
+      "short_name": "County name",
+      "long_name": "County name",
+      "category": "infectious_disease",
+      "short_description": "County, city or jurisdiction name as given by the source.",
+      "long_description": "County, city or jurisdiction name as given by the source. Column of data_county_combined.csv.gz.",
+      "measure_type": "Identifier",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "admin2_type": {
+      "id": "admin2_type",
+      "short_name": "County unit type",
+      "long_name": "County unit type",
+      "category": "infectious_disease",
+      "short_description": "Type of the admin2 unit (County, City, County/Jurisdiction).",
+      "long_description": "Type of the admin2 unit (County, City, County/Jurisdiction). Column of data_county_combined.csv.gz.",
+      "measure_type": "Category",
+      "unit": "Category",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2025": {
+      "id": "cases_2025",
+      "short_name": "Confirmed cases, 2025",
+      "long_name": "Confirmed cases, 2025",
+      "category": "infectious_disease",
+      "short_description": "Confirmed measles cases reported for 2025.",
+      "long_description": "Confirmed measles cases reported for 2025. Column of data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_2026": {
+      "id": "cases_2026",
+      "short_name": "Confirmed cases, 2026",
+      "long_name": "Confirmed cases, 2026",
+      "category": "infectious_disease",
+      "short_description": "Confirmed measles cases reported for 2026.",
+      "long_description": "Confirmed measles cases reported for 2026. Texas brief tables in 2026 give 2026-only counts. Column of data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "cases_range_text": {
+      "id": "cases_range_text",
+      "short_name": "Case count range (text)",
+      "long_name": "Case count range (text)",
+      "category": "infectious_disease",
+      "short_description": "County case count printed as a range rather than a number (e.g. 'Between 1- 5'); Kansas 2025 only.",
+      "long_description": "County case count printed as a range rather than a number, kept as printed (e.g. 'Between 1- 5'). Only the Kansas rows of the 2025 Kansas/New Mexico/Oklahoma county EPI SUMMARY tables use it; on those rows cases_cumulative is blank. Blank on all other rows, including direct-scraper rows. Column of data_county_combined.csv.gz.",
+      "measure_type": "Category",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "new_cases_reported": {
+      "id": "new_cases_reported",
+      "short_name": "New cases reported",
+      "long_name": "New cases reported",
+      "category": "infectious_disease",
+      "short_description": "New cases as printed in the brief.",
+      "long_description": "New cases as printed in the brief. From the VMoC briefs; blank on direct-scraper rows. Column of data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Cases",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "pct_of_admin1_cases": {
+      "id": "pct_of_admin1_cases",
+      "short_name": "Share of state cases (%)",
+      "long_name": "Share of state cases (%)",
+      "category": "infectious_disease",
+      "short_description": "County's percent of the state's cases, from the '% of total cases' column of the 2025 county tables.",
+      "long_description": "The '% of total cases' column of the 2025 Texas and Kansas/New Mexico/Oklahoma county EPI SUMMARY tables, as printed: the county's share of the cases listed for its state on that slide. The Texas slides of the seven briefs from 2025-03-04 to 2025-03-30 have no '% of total cases' column, so it is blank on those rows. Blank on all other rows, including direct-scraper rows. Column of data_county_combined.csv.gz.",
+      "measure_type": "Percent",
+      "unit": "Percent",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "deaths": {
+      "id": "deaths",
+      "short_name": "Deaths",
+      "long_name": "Deaths",
+      "category": "infectious_disease",
+      "short_description": "Measles deaths as printed in the brief.",
+      "long_description": "Measles deaths as printed in the brief. From the VMoC briefs; blank on direct-scraper rows. Column of data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Deaths",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "districts_below_95pct": {
+      "id": "districts_below_95pct",
+      "short_name": "School districts below 95% MMR",
+      "long_name": "School districts below 95% MMR",
+      "category": "infectious_disease",
+      "short_description": "Texas 2025 only: school districts in the county with MMR vaccination rates below 95%, as printed.",
+      "long_description": "Texas rows of the 2025 county EPI SUMMARY tables only: the column 'Number of school districts in each county with MMR vaccination rates below herd immunity levels (95%)', as printed (briefs from 2025-03-04 to 2025-07-27). Blank on all other rows, including direct-scraper rows. Column of data_county_combined.csv.gz.",
+      "measure_type": "Count",
+      "unit": "Districts",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        }
+      ],
+      "citations": []
+    },
+    "case_definition": {
+      "id": "case_definition",
+      "short_name": "Case definition",
+      "long_name": "Case definition",
+      "category": "infectious_disease",
+      "short_description": "Which cases the row counts: Confirmed; Confirmed + probable (Collier County, FL briefs); or Confirmed, 2025-26 combined (Idaho and Utah scraper rows, cases_cumulative only).",
+      "long_description": "Which cases the row counts: Confirmed; Confirmed + probable (Collier County, FL briefs); or Confirmed, 2025-26 combined (Idaho and Utah scraper rows, cases_cumulative only). Column of data_county_combined.csv.gz.",
+      "measure_type": "Category",
+      "unit": "Category",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
+    "case_definition_note": {
+      "id": "case_definition_note",
+      "short_name": "Case definition note",
+      "long_name": "Case definition note",
+      "category": "infectious_disease",
+      "short_description": "Reason a row's case_definition is not plain Confirmed.",
+      "long_description": "Reason a row's case_definition is not plain Confirmed. Column of data_county_combined.csv.gz.",
+      "measure_type": "Category",
+      "unit": "Text",
+      "time_resolution": "Week",
+      "sources": [
+        {
+          "id": "yale_vmoc"
+        },
+        {
+          "id": "vmoc_direct_scrapers"
+        }
+      ],
+      "citations": []
+    },
   "_sources": {
     "yale_vmoc": {
       "name": "Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports",
       "url": "https://github.com/PopHIVE/VMOC_Measles",
       "organization": "Yale School of Public Health",
       "organization_url": "https://ysph.yale.edu/",
-      "description": "The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).",
+      "description": "The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026). The US state and county combined files (data_state_combined.csv.gz, data_county_combined.csv.gz) also include confirmed case counts read daily from state health department websites by the VMOC_Measles direct scrapers (rows with source = direct_scraper), which can be more recent than the latest brief.",
       "restrictions": "Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).",
+      "date_accessed": 2026
+    },
+    "vmoc_direct_scrapers": {
+      "name": "VMOC_Measles direct scrapers of state health department measles pages",
+      "url": "https://github.com/PopHIVE/VMOC_Measles/tree/main/direct_scrapers",
+      "organization": "Yale School of Public Health / PopHIVE",
+      "organization_url": "https://ysph.yale.edu/",
+      "location": "us_state_cases_combined.csv and us_county_cases_combined.csv",
+      "location_url": "https://github.com/PopHIVE/VMOC_Measles/tree/main/data/tables",
+      "description": "Daily scrapers of state (and New York City) health department measles pages. The combined tables add one row per jurisdiction per posting date (source = direct_scraper) to the VMoC brief rows. Scraper rows give confirmed case counts by year only (Idaho and Utah counties: counts since their 2025 outbreaks); probable cases, deaths and the other brief columns are blank. Each row's source_url names the page it was read from.",
+      "restrictions": "Data can be reused with attribution of the state health departments named in source_url, compiled by the Yale School of Public Health VMOC_Measles project and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).",
       "date_accessed": 2026
     },
     "arg_national": {
@@ -2730,7 +3433,9 @@
       "data.csv.gz": "Combined US state and county measles metrics from Yale VMoC briefs",
       "data_state.csv.gz": "US state-level (2-digit FIPS) measles metrics from Yale VMoC briefs",
       "data_county.csv.gz": "US county-level (5-digit FIPS) measles metrics from Yale VMoC briefs",
-      "data_substate_americas.csv.gz": "PAHO/Americas country and subnational (Canada, Mexico, Bolivia, Guatemala, Peru) measles metrics"
+      "data_substate_americas.csv.gz": "PAHO/Americas country and subnational (Canada, Mexico, Bolivia, Guatemala, Peru) measles metrics",
+      "data_state_combined.csv.gz": "US state cases by brief or state-website update",
+      "data_county_combined.csv.gz": "US county cases by brief or state-website update"
     }
   }
 }

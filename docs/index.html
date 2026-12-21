@@ -26,7 +26,7 @@
         <a class="navbar-brand" href="#">PopHIVE Data Documentation</a>
         <div class="d-flex align-items-center">
           <a class="btn btn-outline-light btn-sm me-3" href="data-table.html">Data Table →</a>
-          <span class="navbar-text text-light">Last updated: December 15, 2026</span>
+          <span class="navbar-text text-light">Last updated: December 20, 2026</span>
         </div>
       </div>
     </nav>
@@ -5760,7 +5760,7 @@
                   <code>data/census</code>
                 </a>
               </p>
-              <p class="lead">The Population Estimates Program (PEP) produces annual postcensal estimates of the resident population for the nation, states, and counties by age, sex, race, and Hispanic origin, benchmarked to the most recent decennial census and updated using birth, death, and migration data. Used here as the Census Bureau's own source for county population totals and demographic composition, rather than pulling those figures from a downstream redistribution.</p>
+              <p class="lead">The Population Estimates Program (PEP) produces annual postcensal estimates of the resident population for the nation, states, and counties by age, sex, race, and Hispanic origin, benchmarked to the most recent decennial census and updated using birth, death, and migration data. The PEP values here are from Vintage 2025, whose April 1, 2020 base is built from the 2020 Modified Age and Race Census file. The Census Bureau advises comparing years only within the same vintage, so these values should not be compared with earlier vintages. Used here as the Census Bureau's own source for county population totals and demographic composition, rather than pulling those figures from a downstream redistribution.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -5768,7 +5768,7 @@
                    | 
                   <a href="https://www.census.gov" target="_blank">U.S. Census Bureau</a>
                    | 
-                  <a href="https://api.census.gov/data/2023/pep/charv.html" target="_blank">API/Data Location</a>
+                  <a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank">API/Data Location</a>
                 </li>
                 <li>
                   <a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank">Data Source</a>
@@ -15567,6 +15567,96 @@
                 </table>
               </div>
               <h5 class="mt-3">
+                <code>rotavirus_tests_monthly.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_rotavirus_abnormal_lab</code>
+                      </td>
+                      <td>Rotavirus Positive Lab Encounters</td>
+                      <td>Number of encounters with an abnormal (positive) rotavirus lab result.</td>
+                      <td>Count</td>
+                      <td>encounters</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_rotavirus_abnormal_lab_suppressed_flag</code>
+                      </td>
+                      <td>Rotavirus Positive Lab Count Suppressed?</td>
+                      <td>Binary indicator: 1 if the rotavirus-positive encounter count was suppressed and imputed, 0 otherwise.</td>
+                      <td>binary</td>
+                      <td>0/1</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_encounters_total</code>
+                      </td>
+                      <td>Total Encounters</td>
+                      <td>Total number of encounters of any type, used as the denominator for rotavirus lab positivity.</td>
+                      <td>Count</td>
+                      <td>encounters</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_n_encounters_total_suppressed_flag</code>
+                      </td>
+                      <td>Total Encounters Count Suppressed?</td>
+                      <td>Binary indicator: 1 if the total encounter count was suppressed and imputed, 0 otherwise.</td>
+                      <td>binary</td>
+                      <td>0/1</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rotavirus_abnormal_lab</code>
+                      </td>
+                      <td>% Encounters with Positive Rotavirus Lab</td>
+                      <td>Encounters with a positive rotavirus lab result as a percent of all encounters.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>epic_pct_rotavirus_abnormal_lab_suppressed_flag</code>
+                      </td>
+                      <td>% Positive Rotavirus Lab Suppressed?</td>
+                      <td>Binary indicator: 1 if the percent was computed from a suppressed, imputed count.</td>
+                      <td>binary</td>
+                      <td>0/1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
                 <code>weekly_tests.csv.gz</code>
               </h5>
               <div class="table-responsive">
@@ -17985,7 +18075,7 @@
                   <code>data/gtrends</code>
                 </a>
               </p>
-              <p class="lead">Google Health Trends data accessed via the Google Health Trends API, processed and collected using Yale DISSC's gtrends_collection framework. The data represents the probability of a short search session including a specific health-related term within a geography and timeframe, multiplied by 10 million for readability. Search volumes are provided at the DMA (Designated Market Area) and state level on a weekly basis. This data source enables tracking of public interest in health topics such as RSV, overdose, and naloxone as potential early indicators of disease activity or public health concerns.</p>
+              <p class="lead">Google Health Trends data accessed via the Google Health Trends API, processed and collected using Yale DISSC's gtrends_collection framework. The API returns the probability of a short search session including a specific health-related term within a geography and timeframe. Values are given as an index from 0 to 100 for each term, where 100 is the highest value of the term. Search volumes are provided weekly and annually, for states and for media markets (DMAs) mapped to counties. Weekly and annual values are scaled separately. This data source enables tracking of public interest in health topics such as RSV, overdose, and naloxone as potential early indicators of disease activity or public health concerns.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -18038,8 +18128,8 @@
                       </td>
                       <td>Google Search Volume: Drug Overdose</td>
                       <td>Google search volume for the term drug overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18047,8 +18137,8 @@
                       </td>
                       <td>Google Search Volume: naloxone</td>
                       <td>Google search volume of the term naloxone.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18056,8 +18146,8 @@
                       </td>
                       <td>Google Search Volume: narcan</td>
                       <td>Google search volume of the term narcan.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18065,8 +18155,8 @@
                       </td>
                       <td>Google Search Volume: overdose</td>
                       <td>Google search volume of the term overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18074,8 +18164,8 @@
                       </td>
                       <td>Google Search Volume: rsv_vaccine</td>
                       <td>Google search volume of the term rsv_vaccine.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18083,8 +18173,8 @@
                       </td>
                       <td>Google Search Volume: rsv</td>
                       <td>Google search volume of the term rsv.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18092,8 +18182,8 @@
                       </td>
                       <td>Google Search Volume: Heat Exhaustion</td>
                       <td>Google search volume for the term heat exhaustion.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18101,8 +18191,8 @@
                       </td>
                       <td>Google Search Volume: Heat Stroke</td>
                       <td>Google search volume for the term heat stroke.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18110,8 +18200,8 @@
                       </td>
                       <td>Google Search Volume: 9mm</td>
                       <td>Google search volume for the term 9mm.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18119,8 +18209,8 @@
                       </td>
                       <td>Google Search Volume: Shotgun</td>
                       <td>Google search volume for the term shotgun.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -18164,8 +18254,8 @@
                       </td>
                       <td>Google Search Volume: Drug Overdose</td>
                       <td>Google search volume for the term drug overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18173,8 +18263,8 @@
                       </td>
                       <td>Google Search Volume: naloxone</td>
                       <td>Google search volume of the term naloxone.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18182,8 +18272,8 @@
                       </td>
                       <td>Google Search Volume: narcan</td>
                       <td>Google search volume of the term narcan.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18191,8 +18281,8 @@
                       </td>
                       <td>Google Search Volume: overdose</td>
                       <td>Google search volume of the term overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18200,8 +18290,8 @@
                       </td>
                       <td>Google Search Volume: rsv_vaccine</td>
                       <td>Google search volume of the term rsv_vaccine.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18209,8 +18299,8 @@
                       </td>
                       <td>Google Search Volume: rsv</td>
                       <td>Google search volume of the term rsv.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18218,8 +18308,8 @@
                       </td>
                       <td>Google Search Volume: Heat Exhaustion</td>
                       <td>Google search volume for the term heat exhaustion.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18227,8 +18317,8 @@
                       </td>
                       <td>Google Search Volume: Heat Stroke</td>
                       <td>Google search volume for the term heat stroke.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18236,8 +18326,8 @@
                       </td>
                       <td>Google Search Volume: 9mm</td>
                       <td>Google search volume for the term 9mm.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18245,8 +18335,8 @@
                       </td>
                       <td>Google Search Volume: Shotgun</td>
                       <td>Google search volume for the term shotgun.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -18290,8 +18380,8 @@
                       </td>
                       <td>Google Search Volume: rsv_vaccine</td>
                       <td>Google search volume of the term rsv_vaccine.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18299,8 +18389,8 @@
                       </td>
                       <td>Google Search Volume: 9mm</td>
                       <td>Google search volume for the term 9mm.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18308,8 +18398,8 @@
                       </td>
                       <td>Google Search Volume: naloxone</td>
                       <td>Google search volume of the term naloxone.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18317,8 +18407,8 @@
                       </td>
                       <td>Google Search Volume: Drug Overdose</td>
                       <td>Google search volume for the term drug overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18326,8 +18416,8 @@
                       </td>
                       <td>Google Search Volume: Heat Exhaustion</td>
                       <td>Google search volume for the term heat exhaustion.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18335,8 +18425,8 @@
                       </td>
                       <td>Google Search Volume: Heat Stroke</td>
                       <td>Google search volume for the term heat stroke.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18344,8 +18434,8 @@
                       </td>
                       <td>Google Search Volume: narcan</td>
                       <td>Google search volume of the term narcan.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18353,8 +18443,8 @@
                       </td>
                       <td>Google Search Volume: overdose</td>
                       <td>Google search volume of the term overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18362,8 +18452,8 @@
                       </td>
                       <td>Google Search Volume: rsv</td>
                       <td>Google search volume of the term rsv.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18371,17 +18461,17 @@
                       </td>
                       <td>Google Search Volume: Shotgun</td>
                       <td>Google search volume for the term shotgun.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
                         <code>gtrends_rsv_adjusted</code>
                       </td>
-                      <td>Google Search Volume: rsv_adjusted</td>
-                      <td>Google search volume of the term rsv_adjusted.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Google Search Volume: RSV, adjusted</td>
+                      <td>Google search volume for the term rsv with vaccine-related searches removed.</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -18425,8 +18515,8 @@
                       </td>
                       <td>Google Search Volume: rsv_vaccine</td>
                       <td>Google search volume of the term rsv_vaccine.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18434,8 +18524,8 @@
                       </td>
                       <td>Google Search Volume: 9mm</td>
                       <td>Google search volume for the term 9mm.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18443,8 +18533,8 @@
                       </td>
                       <td>Google Search Volume: naloxone</td>
                       <td>Google search volume of the term naloxone.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18452,8 +18542,8 @@
                       </td>
                       <td>Google Search Volume: Drug Overdose</td>
                       <td>Google search volume for the term drug overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18461,8 +18551,8 @@
                       </td>
                       <td>Google Search Volume: Heat Exhaustion</td>
                       <td>Google search volume for the term heat exhaustion.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18470,8 +18560,8 @@
                       </td>
                       <td>Google Search Volume: Heat Stroke</td>
                       <td>Google search volume for the term heat stroke.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18479,8 +18569,8 @@
                       </td>
                       <td>Google Search Volume: narcan</td>
                       <td>Google search volume of the term narcan.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18488,8 +18578,8 @@
                       </td>
                       <td>Google Search Volume: overdose</td>
                       <td>Google search volume of the term overdose.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18497,8 +18587,8 @@
                       </td>
                       <td>Google Search Volume: rsv</td>
                       <td>Google search volume of the term rsv.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
@@ -18506,17 +18596,17 @@
                       </td>
                       <td>Google Search Volume: Shotgun</td>
                       <td>Google search volume for the term shotgun.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                     <tr>
                       <td>
                         <code>gtrends_rsv_adjusted</code>
                       </td>
-                      <td>Google Search Volume: rsv_adjusted</td>
-                      <td>Google search volume of the term rsv_adjusted.</td>
-                      <td>probability</td>
-                      <td>probability * 10M</td>
+                      <td>Google Search Volume: RSV, adjusted</td>
+                      <td>Google search volume for the term rsv with vaccine-related searches removed.</td>
+                      <td>Index</td>
+                      <td>Index (0-100)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -22451,7 +22541,7 @@
                   <code>data/narms</code>
                 </a>
               </p>
-              <p class="lead">Antimicrobial resistance surveillance data from the NARMS (National Antimicrobial Resistance Monitoring System) program across four sources: CDC human clinical isolates (1999 to present; 30 species/serotypes across 5 genera, 22 agents, 29 multidrug resistance patterns; AST and WGS results, with WGS beginning in 2016), FDA retail meats (2002-2021; 221 genus/species/serotype combinations across Campylobacter, Enterococcus, E. coli, and Salmonella, 31 agents; chicken, ground beef, ground turkey, pork chops, veal), FDA animal diagnostic pathogens (2017-2024; E. coli, Klebsiella, S. pseudintermedius, Salmonella; 74 agents; state level), and FDA food-producing animals (1997-2023; HACCP slaughter, cecal, and minor species programs; 638 combinations, 628 of them Salmonella serotypes; 35 agents; national level only). FDA calls are SIR (Susceptible/Intermediate/Resistant) based on CLSI breakpoints. Recent CDC years are preliminary, with a higher share of 'not_tested' cells, and CDC revises earlier years, so all years are re-scraped when national totals change. Animal diagnostic testing is ordered per clinical case, so about half of its 'not_tested' cells fall in years where the same organism and antimicrobial pair was tested in another host species or source. The 'tested_no_mic' flag occurs only in the food-producing animal file, mostly for streptomycin, where resistance counts exist without MIC values. The 'no_isolates_tested' flag does not occur in the FDA files, which are built by aggregating isolate-level records. CDC data were extracted from the NARMS Now Power BI dashboard.</p>
+              <p class="lead">Antimicrobial resistance surveillance data from the NARMS (National Antimicrobial Resistance Monitoring System) program across four sources: CDC human clinical isolates (1999 to present; 30 species/serotypes across 5 genera, 22 agents, 29 multidrug resistance patterns; AST and WGS results, with WGS beginning in 2016), FDA retail meats (2002-2021; 221 genus/species/serotype combinations across Campylobacter, Enterococcus, E. coli, and Salmonella, 46 agents; chicken, ground beef, ground turkey, pork chops, veal), FDA animal diagnostic pathogens (2017-2024; E. coli, Klebsiella, S. pseudintermedius, Salmonella; 74 agents; state level), and FDA food-producing animals (1997-2023; HACCP slaughter, cecal, and minor species programs; 638 combinations, 628 of them Salmonella serotypes; 44 agents; national level only). FDA calls are SIR (Susceptible/Intermediate/Resistant) based on CLSI breakpoints. In the CDC human data, New York, California and Texas include the isolates that New York City, Los Angeles County and Houston report separately. Recent CDC years are preliminary, with a higher share of 'not_tested' cells, and CDC revises earlier years, so all years are re-scraped when national totals change. Animal diagnostic testing is ordered per clinical case, so about half of its 'not_tested' cells fall in years where the same organism and antimicrobial pair was tested in another host species or source. The 'tested_no_mic' flag occurs only in the food-producing animal file, in a small number of rows where resistance counts exist without MIC values. The 'no_isolates_tested' flag does not occur in the FDA files, which are built by aggregating isolate-level records. CDC data were extracted from the NARMS Now Power BI dashboard.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -35307,6 +35397,15 @@
                     </tr>
                     <tr>
                       <td>
+                        <code>not_required_flag</code>
+                      </td>
+                      <td>Vaccine not required</td>
+                      <td>1 if the source marks the vaccine as not required for school entry in that state and year, 0 otherwise</td>
+                      <td>Flag</td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
                         <code>percent_surveyed</code>
                       </td>
                       <td>Percent surveyed</td>
@@ -35572,7 +35671,7 @@
                   <code>data/vaccine_exemptions_fattah</code>
                 </a>
               </p>
-              <p class="lead">A comprehensive study of medical vaccine exemption rates among U.S. kindergartners from 2009-2024, published in JAMA by Kiang et al. The study compiled exemption data from all 50 U.S. states and Washington, DC, providing state- and county-level medical exemption rates for MMR vaccination. The dataset spans prepandemic (2009-2019) and postpandemic (2020-2024) periods, enabling analysis of how exemption patterns changed over time and following the COVID-19 pandemic. Medical exemptions are granted when a physician determines that vaccination poses a health risk to a specific child, distinct from religious or philosophical exemptions. Values are rounded for privacy protection. The research was conducted in collaboration with NBC News and methodology is documented in an accompanying article. Full data and code are available on GitHub.</p>
+              <p class="lead">A comprehensive study of medical vaccine exemption rates among U.S. kindergartners from 2009-2024, published in JAMA by Kiang et al. The study compiled exemption data from all 50 U.S. states and Washington, DC, providing state- and county-level medical exemption rates for MMR vaccination. The dataset spans prepandemic (2009-2019) and postpandemic (2020-2024) periods, enabling analysis of how exemption patterns changed over time and following the COVID-19 pandemic. Medical exemptions are granted when a physician determines that vaccination poses a health risk to a specific child, distinct from religious or philosophical exemptions. Values are rounded for privacy protection. Kansas reports by school district and Nebraska by health district, so neither state is in the county file. The research was conducted in collaboration with NBC News and methodology is documented in an accompanying article. Full data and code are available on GitHub.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
@@ -36690,13 +36789,20 @@
                   <code>data/yale_measles_vmoc</code>
                 </a>
               </p>
-              <p class="lead">The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026).</p>
+              <p class="lead">The Virtual Medical Operations Center (VMoC) Briefs are produced by Yale School of Public Health faculty and graduate students (led by LTC (R) Joanne McGovern) as a rapid situational-awareness series synthesizing measles case, hospitalization, mortality, wastewater, and vaccination data from 81 official state, provincial, and national public health departments, CDC, PAHO, and curated surveillance trackers across 90 briefs (March 2025 - December 2026). The US state and county combined files (data_state_combined.csv.gz, data_county_combined.csv.gz) also include confirmed case counts read daily from state health department websites by the VMOC_Measles direct scrapers (rows with source = direct_scraper), which can be more recent than the latest brief.</p>
               <h5>Sources</h5>
               <ul class="list-unstyled">
                 <li>
                   <a href="https://github.com/PopHIVE/VMOC_Measles" target="_blank">Data Source</a>
                    | 
                   <a href="https://ysph.yale.edu/" target="_blank">Yale School of Public Health</a>
+                </li>
+                <li>
+                  <a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/direct_scrapers" target="_blank">Data Source</a>
+                   | 
+                  <a href="https://ysph.yale.edu/" target="_blank">Yale School of Public Health / PopHIVE</a>
+                   | 
+                  <a href="https://github.com/PopHIVE/VMOC_Measles/tree/main/data/tables" target="_blank">API/Data Location</a>
                 </li>
                 <li>
                   <a href="https://www.argentina.gob.ar/salud/sarampion" target="_blank">Data Source</a>
@@ -37113,6 +37219,13 @@
                       : 
                     </strong>
                     Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
+                  </li>
+                  <li>
+                    <strong>
+                      VMOC_Measles direct scrapers of state health department measles pages
+                      : 
+                    </strong>
+                    Data can be reused with attribution of the state health departments named in source_url, compiled by the Yale School of Public Health VMOC_Measles project and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).
                   </li>
                   <li>
                     <strong>
@@ -37685,6 +37798,258 @@
               </div>
               <h4 class="mt-4">Variables</h4>
               <h5 class="mt-3">
+                <code>data_county_combined.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_date</code>
+                      </td>
+                      <td>VMoC brief date</td>
+                      <td>Date of the VMoC brief the row comes from (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>data_as_of</code>
+                      </td>
+                      <td>Data as of (as printed)</td>
+                      <td>Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.</td>
+                      <td>Date</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_id</code>
+                      </td>
+                      <td>Report or update ID</td>
+                      <td>Identifier of the VMoC brief (e.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>country</code>
+                      </td>
+                      <td>Country</td>
+                      <td>Country name (United States).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>iso3</code>
+                      </td>
+                      <td>Country ISO3 code</td>
+                      <td>ISO 3166-1 alpha-3 country code (USA).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin1</code>
+                      </td>
+                      <td>State name</td>
+                      <td>State name.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin2</code>
+                      </td>
+                      <td>County name</td>
+                      <td>County, city or jurisdiction name as given by the source.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>admin2_type</code>
+                      </td>
+                      <td>County unit type</td>
+                      <td>Type of the admin2 unit (County, City, County/Jurisdiction).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025</code>
+                      </td>
+                      <td>Confirmed cases, 2025</td>
+                      <td>Confirmed measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026</code>
+                      </td>
+                      <td>Confirmed cases, 2026</td>
+                      <td>Confirmed measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_cumulative</code>
+                      </td>
+                      <td>Cumulative confirmed cases since 2025</td>
+                      <td>Confirmed measles cases since the start of 2025, as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_range_text</code>
+                      </td>
+                      <td>Case count range (text)</td>
+                      <td>County case count printed as a range rather than a number (e.g. 'Between 1- 5'); Kansas 2025 only.</td>
+                      <td>Category</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>new_cases_reported</code>
+                      </td>
+                      <td>New cases reported</td>
+                      <td>New cases as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>pct_of_admin1_cases</code>
+                      </td>
+                      <td>Share of state cases (%)</td>
+                      <td>County's percent of the state's cases, from the '% of total cases' column of the 2025 county tables.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths</code>
+                      </td>
+                      <td>Deaths</td>
+                      <td>Measles deaths as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>mmr_kindergarten_coverage_pct</code>
+                      </td>
+                      <td>Kindergarten MMR coverage (%)</td>
+                      <td>Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>districts_below_95pct</code>
+                      </td>
+                      <td>School districts below 95% MMR</td>
+                      <td>Texas 2025 only: school districts in the county with MMR vaccination rates below 95%, as printed.</td>
+                      <td>Count</td>
+                      <td>Districts</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_slide</code>
+                      </td>
+                      <td>Brief slide number</td>
+                      <td>Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.</td>
+                      <td>Identifier</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>case_definition</code>
+                      </td>
+                      <td>Case definition</td>
+                      <td>Which cases the row counts: Confirmed; Confirmed + probable (Collier County, FL briefs); or Confirmed, 2025-26 combined (Idaho and Utah scraper rows, cases_cumulative only).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>case_definition_note</code>
+                      </td>
+                      <td>Case definition note</td>
+                      <td>Reason a row's case_definition is not plain Confirmed.</td>
+                      <td>Category</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Row source</td>
+                      <td>Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>as_of_date</code>
+                      </td>
+                      <td>Data as-of date</td>
+                      <td>Date the counts refer to (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>retrieved_date</code>
+                      </td>
+                      <td>Scraper retrieval date</td>
+                      <td>First scraper run that saw this value with this posting date.</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_url</code>
+                      </td>
+                      <td>Scraper source URL</td>
+                      <td>Web page the direct-scraper row was read from.</td>
+                      <td>Identifier</td>
+                      <td>URL</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
                 <code>data_county.csv.gz</code>
               </h5>
               <div class="table-responsive">
@@ -37761,6 +38126,249 @@
                       <td>Percentage of kindergartners vaccinated with MMR cited in Yale VMoC Special Reports.</td>
                       <td>Percent</td>
                       <td>Percent</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <h5 class="mt-3">
+                <code>data_state_combined.csv.gz</code>
+              </h5>
+              <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                  <thead>
+                    <tr>
+                      <th>Variable</th>
+                      <th>Short Name</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Unit</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <code>geography</code>
+                      </td>
+                      <td>Geography</td>
+                      <td>FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)</td>
+                      <td>identifier</td>
+                      <td>FIPS code</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>time</code>
+                      </td>
+                      <td>Time</td>
+                      <td>Date in MM-DD-YYYY format (Saturday for weekly data)</td>
+                      <td>date</td>
+                      <td>date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_date</code>
+                      </td>
+                      <td>VMoC brief date</td>
+                      <td>Date of the VMoC brief the row comes from (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>data_as_of</code>
+                      </td>
+                      <td>Data as of (as printed)</td>
+                      <td>Date the row's counts are current to, as printed on the brief's slide or as dated by the scraper.</td>
+                      <td>Date</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>report_id</code>
+                      </td>
+                      <td>Report or update ID</td>
+                      <td>Identifier of the VMoC brief (e.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state</code>
+                      </td>
+                      <td>State name</td>
+                      <td>State name (New York includes New York City).</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>state_abbr</code>
+                      </td>
+                      <td>State abbreviation</td>
+                      <td>Two-letter state abbreviation.</td>
+                      <td>Identifier</td>
+                      <td>Text</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025_confirmed</code>
+                      </td>
+                      <td>Confirmed cases, 2025</td>
+                      <td>Confirmed measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2025_probable</code>
+                      </td>
+                      <td>Probable cases, 2025</td>
+                      <td>Probable measles cases reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_2025</code>
+                      </td>
+                      <td>Deaths, 2025</td>
+                      <td>Measles deaths reported for 2025.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026_confirmed</code>
+                      </td>
+                      <td>Confirmed cases, 2026</td>
+                      <td>Confirmed measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_2026_probable</code>
+                      </td>
+                      <td>Probable cases, 2026</td>
+                      <td>Probable measles cases reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_2026</code>
+                      </td>
+                      <td>Deaths, 2026</td>
+                      <td>Measles deaths reported for 2026.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>cases_cumulative</code>
+                      </td>
+                      <td>Cumulative confirmed cases since 2025</td>
+                      <td>Confirmed measles cases since the start of 2025, as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>hospitalizations</code>
+                      </td>
+                      <td>Hospitalizations</td>
+                      <td>Measles hospitalizations as printed in the brief.</td>
+                      <td>Count</td>
+                      <td>Hospitalizations</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>deaths_cumulative</code>
+                      </td>
+                      <td>Cumulative deaths</td>
+                      <td>Measles deaths in 2025 and 2026 combined, added up from the brief's death columns.</td>
+                      <td>Count</td>
+                      <td>Deaths</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>new_cases_since_prior</code>
+                      </td>
+                      <td>New cases since prior brief</td>
+                      <td>New cases as printed in the brief's US state table; negative when a count was revised down.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>outbreak_associated_cases</code>
+                      </td>
+                      <td>Outbreak-associated cases</td>
+                      <td>Texas only, March-August 2025 briefs: Texas cases associated with the outbreak, as printed.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>non_outbreak_cases</code>
+                      </td>
+                      <td>Non-outbreak cases</td>
+                      <td>Texas only, March-August 2025 briefs: Texas cases not associated with the outbreak, where a number is printed.</td>
+                      <td>Count</td>
+                      <td>Cases</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>mmr_kindergarten_coverage_pct</code>
+                      </td>
+                      <td>Kindergarten MMR coverage (%)</td>
+                      <td>Percent of kindergarteners vaccinated with MMR (2023-2024 school year), as printed in a 2025 brief.</td>
+                      <td>Percent</td>
+                      <td>Percent</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_slide</code>
+                      </td>
+                      <td>Brief slide number</td>
+                      <td>Number of the slide (counting from 1) in the archived VMoC brief that the row's case table was read from.</td>
+                      <td>Identifier</td>
+                      <td>Count</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source</code>
+                      </td>
+                      <td>Row source</td>
+                      <td>Where the row comes from: vmoc_brief (VMoC brief) or direct_scraper (state health department website, read daily by the VMOC_Measles direct scrapers).</td>
+                      <td>Category</td>
+                      <td>Category</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>as_of_date</code>
+                      </td>
+                      <td>Data as-of date</td>
+                      <td>Date the counts refer to (YYYY-mm-dd).</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>retrieved_date</code>
+                      </td>
+                      <td>Scraper retrieval date</td>
+                      <td>First scraper run that saw this value with this posting date.</td>
+                      <td>Date</td>
+                      <td>Date</td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <code>source_url</code>
+                      </td>
+                      <td>Scraper source URL</td>
+                      <td>Web page the direct-scraper row was read from.</td>
+                      <td>Identifier</td>
+                      <td>URL</td>
                     </tr>
                   </tbody>
                 </table>
@@ -50268,6 +50876,15 @@
                     </tr>
                     <tr>
                       <td>
+                        <code>not_required_flag</code>
+                      </td>
+                      <td>not_required_flag</td>
+                      <td>(source variable: not_required_flag)</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                    <tr>
+                      <td>
                         <code>percent_surveyed</code>
                       </td>
                       <td>percent_surveyed</td>
@@ -51352,6 +51969,35 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_pop_density</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_medicare_per_capita</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_ed_per_1k_medicare</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_pretrm</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_to_teens</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_low_birth_wgt</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_very_low_birth_wgt</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_inf_mort_rate</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obstetric_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obstetric_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_icu_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_icu_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_interm_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_interm_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_teen_outreach_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obgyn_nf_md</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_birth_room_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obgyn_nf_do</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">bls_pct_unemployment</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">usda_pct_limited_access_low_income</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">acs_INB</span>
@@ -51409,7 +52055,7 @@
                         <code>value</code>
                       </td>
                       <td>Value</td>
-                      <td>Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are proportions (0-1); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.</td>
+                      <td>Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are percentages (0-100); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.</td>
                       <td>Mixed</td>
                       <td>Varies by measure</td>
                     </tr>
@@ -51528,6 +52174,34 @@
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_pop_density</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_medicare_per_capita</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_ed_per_1k_medicare</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_pretrm</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_births_to_teens</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_low_birth_wgt</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_very_low_birth_wgt</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_fem_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_wh</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_bl</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_hsp</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_infant_deaths_mal_oth</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obstetric_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obstetric_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_icu_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_icu_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_interm_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_neonatal_interm_beds</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_teen_outreach_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obgyn_nf_md</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_birth_room_hospitals</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">ahrf_obgyn_nf_do</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">bls_pct_unemployment</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">acs_INB</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">acs_INC</span>
@@ -51581,7 +52255,7 @@
                         <code>value</code>
                       </td>
                       <td>Value</td>
-                      <td>Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are proportions (0-1); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.</td>
+                      <td>Value for the measure identified by the `outcome_name` column. Units differ by measure: HUD, BLS, USDA and every Census rate or share are percentages (0-100); AHRF measures are counts, rates, codes, or percentages; the remaining Census measures are dollars, ratios or index values as documented for each source variable.</td>
                       <td>Mixed</td>
                       <td>Varies by measure</td>
                     </tr>
@@ -56928,8 +57602,8 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_county.csv.gz</code>
                 </a>
-                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
-                  <code>yale_measles_vmoc/standard/data_county.csv.gz</code>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_county_combined.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_county_combined.csv.gz</code>
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_county.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_county.csv.gz</code>
@@ -57023,6 +57697,8 @@
                           </small>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">wastewater_detection_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate_medical</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate_nonmedical</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">jhu_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">yale_vmoc_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">mmr_coverage_healthmap</span>
@@ -57060,8 +57736,8 @@
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/measles_jhu/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>measles_jhu/standard/data_state.csv.gz</code>
                 </a>
-                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
-                  <code>yale_measles_vmoc/standard/data_state.csv.gz</code>
+                <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/yale_measles_vmoc/standard/data_state_combined.csv.gz" target="_blank" class="me-2 text-decoration-none">
+                  <code>yale_measles_vmoc/standard/data_state_combined.csv.gz</code>
                 </a>
                 <a href="https://raw.githubusercontent.com/PopHIVE/Ingest/main/data/mmr_healthmap/standard/data_state.csv.gz" target="_blank" class="me-2 text-decoration-none">
                   <code>mmr_healthmap/standard/data_state.csv.gz</code>
@@ -57134,6 +57810,8 @@
                           </small>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">wastewater_detection_rate</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate_medical</span>
+                          <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">vaccine_exemption_rate_nonmedical</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">jhu_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">yale_vmoc_measles_cases</span>
                           <span class="badge bg-secondary me-1 mb-1" style="font-weight: normal;">mmr_coverage_healthmap</span>
@@ -64267,7 +64945,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64421,7 +65099,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the numerator (10 or fewer patients, imputed as 5), so the percent is computed from the imputed 5. Such percents more than 4 times the national percent for the same year and age are left out of this file; the rest are kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64565,7 +65243,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely rather than computed from an imputed denominator. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the estimate (a count of 10 or fewer, imputed as 5). epic_pct_concussion carries its numerator's flag and is left out when it is more than 4 times the national percent for the same month, age and sex; rows where the denominator (epic_n_ed_encounters) was suppressed are dropped entirely. Filter on suppressed == 0 before using value.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64703,7 +65381,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64841,7 +65519,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Suppressed YRBSS rows have no value (NA); suppressed Epic Cosmos rows carry an imputed count of 5, which makes the derived rate meaningless and can push it into the tens of thousands per 100,000. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the count (10 or fewer visits, imputed as 5). The rate for a suppressed cell is computed from the imputed 5: it is left out of this file when it is more than 4 times the national rate for the same time and age, and otherwise kept with this flag. Filter on suppressed == 0 for published values.</td>
                       <td></td>
                       <td></td>
                     </tr>
@@ -64999,7 +65677,7 @@
                         <code>suppressed</code>
                       </td>
                       <td>Suppressed flag</td>
-                      <td>1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.</td>
+                      <td>1 if the source suppressed the estimate. Visit counts of 10 or fewer are imputed as 5; epic_pct_ed_* carries its numerator's flag and is left out when it is more than 4 times the national percent for the same quarter and age, and rows whose denominator (epic_ed_n_visits) was suppressed are dropped entirely. Suppressed length-of-stay cells are NA at source and are not in this file. Filter on suppressed == 0 before using value.</td>
                       <td></td>
                       <td></td>
                     </tr>

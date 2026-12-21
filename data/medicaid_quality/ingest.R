@@ -17,21 +17,26 @@ get_medicaid_data_complete <- function(dataset_id, limit = 1000) {
   # Try to get data with pagination
   all_data <- list()
   offset <- 0
+  expected_rows <- NULL
 
   repeat {
     # Try the datastore endpoint with pagination
     data_url <- paste0("https://data.medicaid.gov/api/1/datastore/query/",
                        dataset_id, "/0?offset=", offset, "&limit=", limit)
 
-    response <- GET(data_url)
+    response <- RETRY("GET", data_url, times = 3, quiet = TRUE)
 
+    # A failed page must not end the loop quietly: the rows fetched so far
+    # would be saved as the full year, and the stored state (a hash of the
+    # dataset ids) would keep that partial file until CMS adds a new year.
     if (status_code(response) != 200) {
-      cat("Request failed at offset", offset, "with status:", status_code(response), "\n")
-      break
+      stop("Medicaid dataset ", dataset_id, ": request failed at offset ", offset,
+           " with status ", status_code(response))
     }
 
     data_raw <- content(response, "text", encoding = "UTF-8")
     data_list <- fromJSON(data_raw)
+    if (is.null(expected_rows)) expected_rows <- data_list$count
 
     # Extract results
     if ("results" %in% names(data_list) && length(data_list$results) > 0) {
@@ -59,6 +64,10 @@ get_medicaid_data_complete <- function(dataset_id, limit = 1000) {
   if (length(all_data) > 0) {
     final_data <- do.call(rbind, all_data)
     cat("Final dataset:", nrow(final_data), "rows,", ncol(final_data), "columns\n")
+    if (!is.null(expected_rows) && nrow(final_data) != expected_rows) {
+      stop("Medicaid dataset ", dataset_id, ": downloaded ", nrow(final_data),
+           " rows but the API reports ", expected_rows)
+    }
     return(final_data)
   } else {
     cat("No data retrieved\n")

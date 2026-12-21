@@ -10,8 +10,32 @@
       "wastewater_detection_rate": { "source_id": "ww_detection_rate" },
       "vaccine_exemption_rate": {
         "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate",
-        "short_name": "MMR vaccine exemption rate",
-        "long_name": "Kindergarten MMR Vaccine Exemption Rate (State)",
+        "short_name": "MMR vaccine exemption rate, total",
+        "long_name": "Kindergarten MMR Vaccine Exemption Rate, Medical and Non-medical (State)",
+        "category": "immunization",
+        "short_description": "Percentage of kindergartners with a medical or non-medical exemption from MMR vaccination requirements at state level.",
+        "long_description": "State-level percentage of kindergartners with any exemption from MMR vaccination requirements, calculated as the sum of the medical and non-medical exemption rates. A total is given only where the source reports both parts. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
+        "measure_type": "Percent",
+        "unit": "%",
+        "time_resolution": "Year",
+        "sources": [{ "id": "fattah_exemptions" }]
+      },
+      "vaccine_exemption_rate_medical": {
+        "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate_medical",
+        "short_name": "MMR medical exemption rate",
+        "long_name": "Kindergarten Medical MMR Vaccine Exemption Rate (State)",
+        "category": "immunization",
+        "short_description": "Percentage of kindergartners with medical exemptions from MMR vaccination requirements at state level.",
+        "long_description": "State-level percentage of kindergartners with medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
+        "measure_type": "Percent",
+        "unit": "%",
+        "time_resolution": "Year",
+        "sources": [{ "id": "fattah_exemptions" }]
+      },
+      "vaccine_exemption_rate_nonmedical": {
+        "id": "bundle_measles/dist/measles_state.parquet|source=vaccine_exemption_rate_nonmedical",
+        "short_name": "MMR non-medical exemption rate",
+        "long_name": "Kindergarten Non-medical MMR Vaccine Exemption Rate (State)",
         "category": "immunization",
         "short_description": "Percentage of kindergartners with non-medical exemptions from MMR vaccination requirements at state level.",
         "long_description": "State-level percentage of kindergartners with non-medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024, covering prepandemic (2009–2019) and postpandemic (2020–2024) periods. Data from Fattah et al. 2026 (JAMA).",
@@ -28,11 +52,11 @@
         "long_name": "State-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
         "category": "immunization",
         "short_description": "Weekly newly reported confirmed measles cases at state level compiled from Yale School of Public Health VMoC Special Reports.",
-        "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each state's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_state.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
+        "long_description": "State-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and, where newer, from state health department websites read by the VMOC_Measles direct scrapers (yale_measles_vmoc/standard/data_state_combined.csv.gz). A scraper count is used only if its as-of date is later than the state's latest brief; it is put on the briefs' since-2025 basis by adding the state's 2025 count from that brief to the scraper's 2026 count. Values are computed in build.R as the change in each state's cumulative count since its previous listed week; decreases are set to 0. New York is New York State plus New York City. Some weeks include cases from earlier weeks: a state's first listed week holds all cases reported before VMoC started listing it, and the week a state reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. No national rows: the briefs give no national figures.",
         "measure_type": "Count",
         "unit": "Cases",
         "time_resolution": "Week",
-        "sources": [{ "id": "yale_vmoc" }]
+        "sources": [{ "id": "yale_vmoc" }, { "id": "vmoc_direct_scrapers" }]
       },
       "mmr_coverage_healthmap": { "source_id": "mmr_coverage_state" },
       "cdc_measles_cases": { "source_id": "cdc_measles_cases" },
@@ -69,15 +93,39 @@
       "wastewater_detection_rate": { "source_id": "ww_detection_rate" },
       "vaccine_exemption_rate": {
         "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate",
-        "short_name": "MMR vaccine exemption rate",
-        "long_name": "Kindergarten non-medical MMR Vaccine Exemption Rate (County)",
+        "short_name": "MMR vaccine exemption rate, total",
+        "long_name": "Kindergarten MMR Vaccine Exemption Rate, Medical and Non-medical (County)",
+        "category": "immunization",
+        "short_description": "Percentage of kindergartners with a medical or non-medical exemption from MMR vaccination requirements at county level.",
+        "long_description": "County-level percentage of kindergartners with any exemption from MMR vaccination requirements, calculated as the sum of the medical and non-medical exemption rates. A total is given only where the source reports both parts. The source has no medical exemption rate for Mississippi (2010–2024), Louisiana (2021–2024), Wyoming (2017–2021), most Vermont counties (2017–2024) and a few counties in other states, so these have no total and appear only under vaccine_exemption_rate_nonmedical. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
+        "measure_type": "Percent",
+        "unit": "%",
+        "time_resolution": "Year",
+        "sources": [{ "id": "fattah_exemptions" }]
+      },
+      "vaccine_exemption_rate_medical": {
+        "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate_medical",
+        "short_name": "MMR medical exemption rate",
+        "long_name": "Kindergarten Medical MMR Vaccine Exemption Rate (County)",
+        "category": "immunization",
+        "short_description": "Percentage of kindergartners with medical exemptions from MMR vaccination requirements at county level.",
+        "long_description": "County-level percentage of kindergartners with medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
+        "measure_type": "Percent",
+        "unit": "%",
+        "time_resolution": "Year",
+        "sources": [{ "id": "fattah_exemptions" }]
+      },
+      "vaccine_exemption_rate_nonmedical": {
+        "id": "bundle_measles/dist/measles_county.parquet|source=vaccine_exemption_rate_nonmedical",
+        "short_name": "MMR non-medical exemption rate",
+        "long_name": "Kindergarten Non-medical MMR Vaccine Exemption Rate (County)",
         "category": "immunization",
         "short_description": "Percentage of kindergartners with non-medical exemptions from MMR vaccination requirements at county level.",
         "long_description": "County-level percentage of kindergartners with non-medical exemptions from MMR vaccination requirements. Compiled from state-reported exemption data spanning 2009–2024. County-level coverage varies by state, as not all states report at the county level. Data from Fattah et al. 2026 (JAMA).",
         "measure_type": "Percent",
         "unit": "%",
         "time_resolution": "Year",
-        "sources": [{ "id": "fattah_exemptions"}]
+        "sources": [{ "id": "fattah_exemptions" }]
       },
       "jhu_measles_cases": { "source_id": "measles_cases_county_jhu" },
       "yale_vmoc_measles_cases": {
@@ -87,11 +135,11 @@
         "long_name": "County-Level Weekly Newly Reported Measles Cases (Yale VMoC)",
         "category": "immunization",
         "short_description": "Weekly newly reported confirmed measles cases at county level compiled from Yale School of Public Health VMoC Special Reports.",
-        "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), compiled from state and county public health department releases in the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports. Values are computed in build.R as the change in each county's cumulative count (vmoc_cases_confirmed_cum in yale_measles_vmoc/standard/data_county.csv.gz) since its previous week in the briefs; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before VMoC started listing it (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week.",
+        "long_description": "County-level newly reported confirmed measles cases for the reporting week (weeks ending on Saturday), from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports and, where newer, from state health department websites read by the VMOC_Measles direct scrapers (yale_measles_vmoc/standard/data_county_combined.csv.gz). A scraper count is used only if its as-of date is later than the county's latest brief; for a county listed in the briefs it is put on the briefs' since-2025 basis by adding the county's 2025 count from its latest brief to the scraper's 2026 count. For counties not in the briefs only the scraper's 2026 count is used (Idaho and Utah: counts since their 2025 outbreaks). Values are computed in build.R as the change in each county's cumulative count since its previous listed week; decreases are set to 0. Some weeks include cases from earlier weeks: a county's first listed week holds all cases reported before it was listed (for example, 231 cases in Mohave County, AZ, in the week ending 2026-01-31, and the 2026 totals of counties first listed by the scrapers in December 2026), and the week a county reappears after a gap between listings holds the whole increase over the gap. Those weeks can show spikes that did not happen that week. Collier County, FL briefs include probable cases while the scraper counts confirmed cases only.",
         "measure_type": "Count",
         "unit": "Cases",
         "time_resolution": "Week",
-        "sources": [{ "id": "yale_vmoc" }]
+        "sources": [{ "id": "yale_vmoc" }, { "id": "vmoc_direct_scrapers" }]
       },
       "mmr_coverage_healthmap": { "source_id": "mmr_coverage_county" },
       "wapo_county_vax_rate": { "source_id": "wapo_county_vax_rate" }
@@ -153,7 +201,7 @@
     "long_name": "State-Level Measles-Related Indicator Value",
     "category": "immunization",
     "short_description": "Value for the measles-related measure identified by the source column. Units vary by source.",
-    "long_description": "Combined state-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive for measles RNA; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts from JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), cdc_measles_cases (national weekly CDC case counts), cdc_measles_cases_nnds_cum (state cumulative case counts from CDC NNDSS). Units and time resolutions differ by source.",
+    "long_description": "Combined state-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive for measles RNA; CDC NWSS), vaccine_exemption_rate, vaccine_exemption_rate_medical and vaccine_exemption_rate_nonmedical (% kindergartners with any, medical or non-medical MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts from JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), cdc_measles_cases (national weekly CDC case counts), cdc_measles_cases_nnds_cum (state cumulative case counts from CDC NNDSS). Units and time resolutions differ by source.",
     "measure_type": "Varies by source",
     "unit": "Varies by source",
     "time_resolution": "Week or Year",
@@ -173,7 +221,7 @@
     "long_name": "County-Level Measles-Related Indicator Value",
     "category": "immunization",
     "short_description": "Value for the measles-related measure identified by the source column. Units vary by source.",
-    "long_description": "Combined county-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive; CDC NWSS), vaccine_exemption_rate (% kindergartners with MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts; JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), wapo_county_vax_rate (county MMR vaccination rate; Washington Post). Units and time resolutions differ by source.",
+    "long_description": "Combined county-level measles indicators from multiple sources in long format. The source column identifies the measure type: wastewater_detection_rate (% wastewater samples positive; CDC NWSS), vaccine_exemption_rate, vaccine_exemption_rate_medical and vaccine_exemption_rate_nonmedical (% kindergartners with any, medical or non-medical MMR exemptions; Fattah et al.), jhu_measles_cases (weekly confirmed case counts; JHU), yale_vmoc_measles_cases (weekly newly reported confirmed case counts; Yale VMoC), mmr_coverage_healthmap (estimated % children with MMR coverage; HealthMap), wapo_county_vax_rate (county MMR vaccination rate; Washington Post). Units and time resolutions differ by source.",
     "measure_type": "Varies by source",
     "unit": "Varies by source",
     "time_resolution": "Week or Year",
@@ -227,7 +275,7 @@
           "wastewater_measles/standard/data.csv.gz",
           "vaccine_exemptions_fattah/standard/data.csv.gz",
           "measles_jhu/standard/data_state.csv.gz",
-          "yale_measles_vmoc/standard/data_state.csv.gz",
+          "yale_measles_vmoc/standard/data_state_combined.csv.gz",
           "mmr_healthmap/standard/data_state.csv.gz",
           "nnds/standard/data.csv.gz",
           "measles_cdc/standard/data.csv.gz"
@@ -244,7 +292,7 @@
         ],
         "source_files": [
           "measles_jhu/standard/data_county.csv.gz",
-          "yale_measles_vmoc/standard/data_county.csv.gz",
+          "yale_measles_vmoc/standard/data_county_combined.csv.gz",
           "mmr_healthmap/standard/data_county.csv.gz",
           "vaccine_exemptions_fattah/standard/data_county.csv.gz",
           "schoolvax_washpost/standard/data_counties.csv.gz",
@@ -274,6 +322,15 @@
       "organization_url": "https://ysph.yale.edu/",
       "description": "Weekly county-level newly reported confirmed measles case counts scraped from 90 Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports (March 2025 - December 2026), synthesizing state and local health department releases across US outbreak counties.",
       "restrictions": "Data can be reused with attribution of data from the Yale School of Public Health Virtual Medical Operations Center (VMoC) Measles Special Reports, obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).",
+      "date_accessed": 2026
+    },
+    "vmoc_direct_scrapers": {
+      "name": "VMOC_Measles direct scrapers of state health department measles pages",
+      "url": "https://github.com/PopHIVE/VMOC_Measles/tree/main/direct_scrapers",
+      "organization": "Yale School of Public Health / PopHIVE",
+      "organization_url": "https://ysph.yale.edu/",
+      "description": "Daily scrapers of state (and New York City) health department measles pages, added to the VMoC brief rows in the VMOC_Measles combined state and county tables. Scraper rows give confirmed case counts by year only (Idaho and Utah counties: counts since their 2025 outbreaks).",
+      "restrictions": "Data can be reused with attribution of the state health departments named in the source_url column of the yale_measles_vmoc combined files, compiled by the Yale School of Public Health VMOC_Measles project and obtained via the PopHIVE platform (https://github.com/PopHIVE/Ingest).",
       "date_accessed": 2026
     }
   }

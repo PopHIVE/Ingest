@@ -6,6 +6,9 @@
 #   - standard/data_county.csv.gz            (5-digit US county FIPS)
 #   - standard/data.csv.gz                   (Combined US state + county)
 #   - standard/data_substate_americas.csv.gz (PAHO countries + Canada/Mexico/LatAm admin1)
+#   - standard/data_state_combined.csv.gz    (upstream us_state_cases_combined.csv:
+#                                             VMoC briefs + direct state-website scrapers)
+#   - standard/data_county_combined.csv.gz   (upstream us_county_cases_combined.csv)
 # =============================================================================
 
 library(dplyr)
@@ -37,6 +40,12 @@ to_epiweek_saturday <- function(d) {
   as.Date(ifelse(u == 7L, d - 1L, d + (6L - u)), origin = "1970-01-01")
 }
 
+# Saturday ending the Sunday-Saturday epiweek that contains date d
+epiweek_end <- function(d) {
+  d <- as.Date(d)
+  d + (6L - as.integer(format(d, "%w"))) # %w: 0 = Sun ... 6 = Sat
+}
+
 # -----------------------------------------------------------------------------
 # 1. Load FIPS reference table for US states and counties
 # -----------------------------------------------------------------------------
@@ -63,14 +72,22 @@ county_fips <- all_fips %>%
 # -----------------------------------------------------------------------------
 # 2. Download upstream CSV tables from PopHIVE/VMOC_Measles
 # -----------------------------------------------------------------------------
-base_url <- "https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/main/data/tables/"
+# VMOC_REF: an upstream commit SHA to read the tables at. Set by
+# .github/workflows/update_measles.yaml from the commit VMOC_Measles just pushed,
+# since raw.githubusercontent.com can serve main's previous copy for a few minutes.
+# Unset (local runs, the scheduled build), main is used.
+vmoc_ref <- Sys.getenv("VMOC_REF", unset = "")
+if (!grepl("^[0-9a-f]{40}$", vmoc_ref)) vmoc_ref <- "main"
+base_url <- paste0("https://raw.githubusercontent.com/PopHIVE/VMOC_Measles/", vmoc_ref, "/data/tables/")
 
 raw_files <- c(
   "us_state_cases_by_report.csv",
   "subnational_county_department_cases_by_report.csv",
   "americas_country_morbidity_by_report.csv",
   "canada_province_cases_by_report.csv",
-  "mexico_state_cases_by_report.csv"
+  "mexico_state_cases_by_report.csv",
+  "us_state_cases_combined.csv",
+  "us_county_cases_combined.csv"
 )
 
 dir.create("raw", showWarnings = FALSE, recursive = TRUE)
@@ -120,14 +137,17 @@ for (f in raw_files) {
   fetch_vmoc_table(f)
 }
 
-# Write publisher-timestamp sidecar (`rowsUpdatedAt`) for PopHIVE freshness tracking
+# Write publisher-timestamp sidecar (`rowsUpdatedAt`) for PopHIVE freshness tracking:
+# latest as_of_date in the combined tables (VMoC briefs and direct scrapers)
 tryCatch({
-  latest_dt <- vroom::vroom(
-    "raw/us_state_cases_by_report.csv.xz",
-    col_select = "report_date",
-    show_col_types = FALSE
+  latest_dt <- c(
+    "raw/us_state_cases_combined.csv.xz",
+    "raw/us_county_cases_combined.csv.xz"
   ) %>%
-    pull(report_date) %>%
+    lapply(function(f) {
+      vroom::vroom(f, col_select = "as_of_date", col_types = "c", show_col_types = FALSE)$as_of_date
+    }) %>%
+    unlist() %>%
     as.Date() %>%
     max(na.rm = TRUE)
   writeLines(
@@ -411,7 +431,144 @@ if (!identical(process$raw_state, raw_state)) {
   vroom::vroom_write(data_americas_final, "standard/data_substate_americas.csv.gz", delim = ",")
 
   # ---------------------------------------------------------------------------
-  # 7. Record processed state
+  # 7. Combined VMoC brief + direct scraper tables
+  #    (`standard/data_state_combined.csv.gz`, `standard/data_county_combined.csv.gz`)
+  # ---------------------------------------------------------------------------
+  # The upstream tables plus `geography` and `time` (NYC added into New York, below). Rows with
+  # source = "vmoc_brief" are the rows of the by-report tables used above; rows with
+  # source = "direct_scraper" come from state health department websites and give only
+  # the yearly confirmed counts (Idaho and Utah county rows: cases_cumulative since 2025).
+  # One row per geography per brief or scraper update, so a week can have several rows;
+  # bundle_measles/build.R picks the row to use.
+  # time: brief rows -> to_epiweek_saturday(report_date), as in the tables above;
+  #       scraper rows -> Saturday ending the epiweek of as_of_date.
+  combined_time <- function(d) {
+    format(
+      if_else(
+        d$source == "vmoc_brief",
+        to_epiweek_saturday(d$report_date),
+        epiweek_end(d$as_of_date)
+      ),
+      "%Y-%m-%d"
+    )
+  }
+
+  # State: geography = upstream fips, with New York City ("3651000") added into
+  # New York ("36"). The briefs list NYC separately up to 2025-03-26 and again from
+  # 2026-04-12 (New York then excludes NYC); in between there is no NYC row and the
+  # New York row includes NYC.
+  # - brief rows: the New York and NYC rows of the same brief are added (count
+  #   columns; other columns are taken from the New York row when there is one).
+  # - scraper rows: the row's yearly confirmed counts plus the other part's counts
+  #   from its latest row on or before the scraper's as_of_date, if the other part
+  #   is listed in or after the latest New York brief up to that date (blank
+  #   otherwise, and blank when either part's count is blank).
+  state_combined <- vroom::vroom(
+    "raw/us_state_cases_combined.csv.xz",
+    col_types = vroom::cols(.default = "c"),
+    show_col_types = FALSE
+  )
+
+  ny_codes <- c("36", "3651000")
+  ny_count_cols <- c(
+    "cases_2025_confirmed", "cases_2025_probable", "deaths_2025",
+    "cases_2026_confirmed", "cases_2026_probable", "deaths_2026",
+    "cases_cumulative", "hospitalizations", "deaths_cumulative",
+    "new_cases_since_prior", "outbreak_associated_cases", "non_outbreak_cases"
+  )
+  num_chr <- function(x) ifelse(is.na(x), NA_character_, format(x, scientific = FALSE, trim = TRUE))
+
+  ny_rows <- state_combined %>%
+    filter(fips %in% ny_codes) %>%
+    mutate(as_of = as.Date(as_of_date), report_dt = as.Date(report_date))
+
+  ny_brief <- ny_rows %>%
+    filter(source == "vmoc_brief") %>%
+    arrange(report_id, fips) %>% # "36" before "3651000"
+    group_by(report_id) %>%
+    summarize(
+      across(all_of(ny_count_cols), ~ num_chr(sum_or_na(as.numeric(.x)))),
+      across(!all_of(ny_count_cols), first),
+      .groups = "drop"
+    )
+
+  latest_ny_brief <- ny_rows %>%
+    filter(source == "vmoc_brief") %>%
+    distinct(brief_as_of = as_of)
+
+  ny_scraper <- ny_rows %>%
+    filter(source == "direct_scraper") %>%
+    mutate(row = row_number(), other = if_else(fips == "36", "3651000", "36"))
+
+  ny_other <- ny_scraper %>%
+    select(row, other, as_of) %>%
+    left_join(
+      latest_ny_brief %>% cross_join(ny_scraper %>% select(row, as_of)) %>%
+        filter(brief_as_of <= as_of) %>%
+        group_by(row) %>%
+        summarize(last_brief = max(brief_as_of), .groups = "drop"),
+      by = "row"
+    ) %>%
+    inner_join(
+      ny_rows %>% select(other = fips, o_as_of = as_of, o_report_dt = report_dt,
+                         o_2025 = cases_2025_confirmed, o_2026 = cases_2026_confirmed),
+      by = "other", relationship = "many-to-many"
+    ) %>%
+    filter(o_as_of <= as_of, is.na(last_brief) | o_as_of >= last_brief) %>%
+    arrange(row, o_as_of, o_report_dt) %>%
+    group_by(row) %>%
+    slice_tail(n = 1) %>%
+    ungroup() %>%
+    select(row, o_2025, o_2026)
+
+  ny_scraper <- ny_scraper %>%
+    left_join(ny_other, by = "row") %>%
+    mutate(
+      cases_2025_confirmed = num_chr(as.numeric(cases_2025_confirmed) + as.numeric(o_2025)),
+      cases_2026_confirmed = num_chr(as.numeric(cases_2026_confirmed) + as.numeric(o_2026))
+    ) %>%
+    select(-row, -other, -o_2025, -o_2026)
+
+  state_combined <- state_combined %>%
+    filter(!fips %in% ny_codes) %>%
+    bind_rows(
+      bind_rows(ny_brief, ny_scraper) %>%
+        select(-as_of, -report_dt) %>%
+        mutate(fips = "36", state = "New York", state_abbr = "NY")
+    )
+  state_combined <- state_combined %>%
+    mutate(geography = fips, time = combined_time(state_combined)) %>%
+    select(geography, time, everything(), -fips) %>%
+    arrange(geography, time, as_of_date)
+
+  vroom::vroom_write(state_combined, "standard/data_state_combined.csv.gz", delim = ",")
+
+  # County: geography = upstream county_fips. Brief rows with no county FIPS
+  # (e.g. "Unknown", "Not specified", "Tulsa and Cherokee Nation") are dropped.
+  county_combined <- vroom::vroom(
+    "raw/us_county_cases_combined.csv.xz",
+    col_types = vroom::cols(.default = "c"),
+    show_col_types = FALSE
+  )
+  no_fips <- county_combined %>% filter(is.na(county_fips)) %>% count(admin1, admin2)
+  if (nrow(no_fips) > 0) {
+    message("Combined county rows with no county_fips (dropped): ",
+            paste0(no_fips$admin2, ", ", no_fips$admin1, " (", no_fips$n, ")", collapse = "; "))
+  }
+  # incidence_per_100k is dropped: it is filled only for Latin American departments,
+  # which are not in this US county table.
+  county_combined <- county_combined %>%
+    filter(!is.na(county_fips)) %>%
+    select(-incidence_per_100k)
+  county_combined <- county_combined %>%
+    mutate(geography = county_fips, time = combined_time(county_combined)) %>%
+    select(geography, time, everything(), -county_fips) %>%
+    arrange(geography, time, as_of_date)
+
+  vroom::vroom_write(county_combined, "standard/data_county_combined.csv.gz", delim = ",")
+
+  # ---------------------------------------------------------------------------
+  # 8. Record processed state
   # ---------------------------------------------------------------------------
   process$raw_state <- raw_state
   dcf::dcf_process_record(updated = process)

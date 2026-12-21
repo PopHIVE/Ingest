@@ -344,6 +344,105 @@
       }
     ]
   },
+  "epic_n_rotavirus_abnormal_lab": {
+    "id": "epic_n_rotavirus_abnormal_lab",
+    "short_name": "Rotavirus Positive Lab Encounters",
+    "long_name": "Encounters with an Abnormal (Positive) Rotavirus Lab Component",
+    "short_description": "Number of encounters with an abnormal (positive) rotavirus lab result.",
+    "long_description": "Number of encounters of any type (population base: All Encounters, Country of Residence = United States) with an abnormal rotavirus lab component, with any diagnosis, by state and month (standard/rotavirus_tests_monthly.csv.gz, time = last day of month). Data from Epic Cosmos SlicerDicer session 2891846. Counts of 10 or fewer are suppressed by Epic and imputed as 5 (see epic_n_rotavirus_abnormal_lab_suppressed_flag); about 45% of state-months are suppressed. Not restricted to emergency department encounters, unlike epic_n_ed_rotavirus (ED encounters with an A08.0 diagnosis). The same session also splits by A08.0 diagnosis; those columns are not released because the A08.0 count is suppressed far more often (about 66% of state-months).",
+    "statement": "In {location}, {value} encounters had a positive rotavirus lab result.",
+    "measure_type": "Count",
+    "unit": "encounters",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
+  "epic_n_rotavirus_abnormal_lab_suppressed_flag": {
+    "id": "epic_n_rotavirus_abnormal_lab_suppressed_flag",
+    "short_name": "Rotavirus Positive Lab Count Suppressed?",
+    "long_name": "Suppression flag: 10 or fewer encounters with a positive rotavirus lab result",
+    "short_description": "Binary indicator: 1 if the rotavirus-positive encounter count was suppressed and imputed, 0 otherwise.",
+    "long_description": "1 when Epic Cosmos reported the count as '10 or fewer'; the value of epic_n_rotavirus_abnormal_lab is then imputed as 5. 0 when the count was reported. Computed before imputation.",
+    "measure_type": "binary",
+    "unit": "0/1",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
+  "epic_n_encounters_total": {
+    "id": "epic_n_encounters_total",
+    "short_name": "Total Encounters",
+    "long_name": "Total Encounters, Any Type (Rotavirus Lab Denominator)",
+    "short_description": "Total number of encounters of any type, used as the denominator for rotavirus lab positivity.",
+    "long_description": "Total encounters of any type for US residents, by state, from the same SlicerDicer session as epic_n_rotavirus_abnormal_lab (the export's Total x Total column, which includes encounters without any rotavirus lab). Monthly. Counts of 10 or fewer would be imputed as 5; none are suppressed in practice.",
+    "statement": "In {location}, there were {value} encounters.",
+    "measure_type": "Count",
+    "unit": "encounters",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
+  "epic_n_encounters_total_suppressed_flag": {
+    "id": "epic_n_encounters_total_suppressed_flag",
+    "short_name": "Total Encounters Count Suppressed?",
+    "long_name": "Suppression flag: 10 or fewer total encounters",
+    "short_description": "Binary indicator: 1 if the total encounter count was suppressed and imputed, 0 otherwise.",
+    "long_description": "1 when Epic Cosmos reported the total encounter count as '10 or fewer' (then imputed as 5); 0 otherwise. Computed before imputation.",
+    "measure_type": "binary",
+    "unit": "0/1",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
+  "epic_pct_rotavirus_abnormal_lab": {
+    "id": "epic_pct_rotavirus_abnormal_lab",
+    "short_name": "% Encounters with Positive Rotavirus Lab",
+    "long_name": "Percent of All Encounters with an Abnormal (Positive) Rotavirus Lab Component",
+    "short_description": "Encounters with a positive rotavirus lab result as a percent of all encounters.",
+    "long_description": "100 * epic_n_rotavirus_abnormal_lab / epic_n_encounters_total, by state and month. The denominator is all encounters, not rotavirus tests performed, so this is a burden measure rather than test positivity. Where the numerator was suppressed it is imputed as 5, so the value is 5 / denominator * 100 and is flagged in epic_pct_rotavirus_abnormal_lab_suppressed_flag.",
+    "statement": "In {location}, {value}% of encounters had a positive rotavirus lab result.",
+    "measure_type": "Percent",
+    "unit": "Percent",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
+  "epic_pct_rotavirus_abnormal_lab_suppressed_flag": {
+    "id": "epic_pct_rotavirus_abnormal_lab_suppressed_flag",
+    "short_name": "% Positive Rotavirus Lab Suppressed?",
+    "long_name": "Suppression flag for percent of encounters with a positive rotavirus lab result",
+    "short_description": "Binary indicator: 1 if the percent was computed from a suppressed, imputed count.",
+    "long_description": "1 when either the numerator (epic_n_rotavirus_abnormal_lab) or the denominator (epic_n_encounters_total) was suppressed and imputed as 5; 0 otherwise.",
+    "measure_type": "binary",
+    "unit": "0/1",
+    "time_resolution": "Month",
+    "sources": [
+      {
+        "id": "epic_cosmos"
+      }
+    ],
+    "citations": []
+  },
   "_sources": {
     "epic_cosmos": {
       "name": "Epic Cosmos",
@@ -357,19 +456,21 @@
   },
   "_catalog": {
     "name": "Epic Diarrhea",
-    "summary": "These data track health care encounters and emergency room visits for diarrhea and vomiting and cyclospora testing rates. Data come from Epic Cosmos, a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems.",
+    "summary": "These data track health care encounters and emergency room visits for diarrhea and vomiting, cyclospora testing rates, and positive rotavirus lab tests. Data come from Epic Cosmos, a collaborative research platform containing de-identified patient data from hospitals and health systems using Epic electronic health record systems.",
     "search_terms": [
       "Enteric diseases",
       "diarrhea",
       "vomiting",
-      "cyclospora"
+      "cyclospora",
+      "rotavirus"
     ],
     "bucket": [
       "Infectious disease"
     ],
     "files": {
       "data_weekly.csv.gz": "Enterics related health care encounters counts by age",
-      "weekly_tests.csv.gz": "State-level cyclospora testing counts"
+      "weekly_tests.csv.gz": "State-level cyclospora testing counts",
+      "rotavirus_tests_monthly.csv.gz": "Monthly state-level positive rotavirus lab encounters"
     }
   }
 }

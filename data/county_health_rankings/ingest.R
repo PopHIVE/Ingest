@@ -70,15 +70,25 @@ if (!identical(process$raw_state, current_hashes)) {
 # ratio check against 2014 so this becomes a no-op if CHR ever corrects the
 # upstream file.
 # -----------------------------------------------------------------------------
+# The standard files are read, edited and written back below. Many measures
+# are empty for the first thousands of rows (they start in later years), and
+# a guessed column type turns those columns into all-NA logicals on the way
+# through. Reading every column as text leaves untouched columns exactly as
+# downloaded.
+read_as_text <- function(path) {
+  vroom::vroom(path, col_types = vroom::cols(.default = "c"), show_col_types = FALSE)
+}
+
 correct_2013_infant_mortality <- function(path) {
   if (!file.exists(path)) return(invisible(NULL))
-  df <- vroom::vroom(path, show_col_types = FALSE)
+  df <- read_as_text(path)
   if (!"chr_infant_mortality" %in% names(df)) return(invisible(NULL))
 
   year <- format(as.Date(df$time), "%Y")
   is_2013 <- year == "2013"
-  ratio <- median(df$chr_infant_mortality[is_2013], na.rm = TRUE) /
-    median(df$chr_infant_mortality[year == "2014"], na.rm = TRUE)
+  infant_mortality <- as.numeric(df$chr_infant_mortality)
+  ratio <- median(infant_mortality[is_2013], na.rm = TRUE) /
+    median(infant_mortality[year == "2014"], na.rm = TRUE)
 
   if (is.na(ratio) || ratio < 20) {
     message("  ", basename(path), ": 2013 infant mortality scale looks normal (ratio ",
@@ -88,7 +98,8 @@ correct_2013_infant_mortality <- function(path) {
 
   message("  ", basename(path), ": correcting 2013 chr_infant_mortality (100x scale bug, ratio ",
           round(ratio, 1), ")")
-  df$chr_infant_mortality[is_2013] <- df$chr_infant_mortality[is_2013] / 100
+  infant_mortality[is_2013] <- infant_mortality[is_2013] / 100
+  df$chr_infant_mortality <- infant_mortality
   vroom::vroom_write(df, path, delim = ",")
 }
 
@@ -128,6 +139,9 @@ percent_measures <- local({
   # columns are percentages on the same 0-1 scale and must convert with their
   # siblings, or the file ends up half on each convention. Verified against the
   # data: all 26 max out between 0.105 and 1.0.
+  #
+  # The second group is published for Wisconsin only. CHR&R's t_measure_years.csv
+  # (in the upstream repo) gives each of them the percent format, format_type 1.
   retired <- c(
     "chr_access_to_healthy_foods", "chr_adequate_social_emotional_support_fl",
     "chr_adult_smoking_fl", "chr_adult_smoking_ny",
@@ -142,14 +156,24 @@ percent_measures <- local({
     "chr_hospice_use", "chr_illiteracy", "chr_inadequate_social_support",
     "chr_insured_adults_fl", "chr_no_leisure_time_physical_activity_ny",
     "chr_obese_adults_ny", "chr_overweight_or_obese_adults_fl",
-    "chr_single_parent_households"
+    "chr_single_parent_households",
+
+    "chr_breastfeeding", "chr_cervical_cancer_screening",
+    "chr_childhood_immunizations", "chr_cholesterol_screening",
+    "chr_colon_cancer_screening", "chr_contaminants_in_municipal_water_wi",
+    "chr_dental_utilization", "chr_did_not_get_needed_health_care",
+    "chr_influenza_immunizations_65", "chr_lead_poisoned_children",
+    "chr_municipal_water_wi", "chr_no_recent_dental_visit",
+    "chr_older_adults_living_alone", "chr_population_growth", "chr_poverty",
+    "chr_reading_proficiency", "chr_smoking_during_pregnancy",
+    "chr_year_structure_built"
   )
   union(names(mi)[is_pct], retired)
 })
 
 to_percent_scale_file <- function(path) {
   if (!file.exists(path) || !length(percent_measures)) return(invisible(NULL))
-  df <- vroom::vroom(path, show_col_types = FALSE)
+  df <- read_as_text(path)
   cols <- intersect(names(df), percent_measures)
   if (!length(cols)) return(invisible(NULL))
 

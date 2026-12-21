@@ -15,8 +15,8 @@ out into `data/ACS_estimates/`; see that folder's README.
 
 | Program | Endpoint / file | Output | Geography | Vintage | Prefix |
 |---|---|---|---|---|---|
-| Population Estimates (PEP) | `pep/charv` | `data_pep.csv.gz` | national + state + county | 2023 | `pep_` |
-| Income & Poverty (SAIPE) | `timeseries/poverty/saipe` | `data_saipe.csv.gz` | national + state + county | 2024 | `saipe_` |
+| Population Estimates (PEP) | `pep/charv` | `data_pep.csv.gz` | national + state + county | 2025 | `pep_` |
+| Income & Poverty (SAIPE) | `timeseries/poverty/saipe` | `data_saipe.csv.gz` | national + state + county | 2025 | `saipe_` |
 | Health Insurance (SAHIE) | `timeseries/healthins/sahie` | `data_sahie.csv.gz` | national + state + county | 2024 | `sahie_` |
 | Operational Quality (OQM) | 2020 Decennial release 4 `.xlsx` | `data_oqm.csv.gz` | national + state + county | 2020 | `oqm_` |
 
@@ -28,7 +28,9 @@ out into `data/ACS_estimates/`; see that folder's README.
 
 Each program has its own guard, so a normal run short-circuits in seconds and a
 failure in one program does not lose another's progress. Each calls
-`dcf::dcf_process_record()` separately.
+`dcf::dcf_process_record()` separately. If a PEP download fails, the other
+programs still run and the PEP error is raised at the end of the script, so the
+run is marked as failed and PEP is retried next time.
 
 | Block | Guarded on |
 |---|---|
