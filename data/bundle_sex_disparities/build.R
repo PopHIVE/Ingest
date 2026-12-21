@@ -6,6 +6,9 @@
 # For every sex-stratified measure writes one tall file per source,
 # <out>_by_sex.parquet: geography, time, strata, sex, measure, value, source.
 # `sex` is Female, Male or Overall (the source's row for both sexes combined).
+# The Medicare file is written in two parts, national and state rows in
+# cms_prevalence_by_sex.parquet and county rows in
+# cms_prevalence_county_by_sex.parquet, because the county rows are 98% of it.
 # Ratios and differences are left to the consumer. Reads only standard/ files;
 # the cdc_wonder_natality source is deliberately excluded.
 # =============================================================================
@@ -25,13 +28,15 @@ library(arrow)
 # outright. `keep_aggregate` is a function of the source data frame that marks
 # rows whose Overall-sex value is kept even without a Female and a Male row.
 # `no_aggregate` declares that the file has no both-sexes row at all.
+# `split_county` writes the rows with a 5-character geography (counties) to
+# <out>_county_by_sex.parquet and the rest to <out>_by_sex.parquet.
 specs <- list(
   list(file = "abcs/standard/strep_rates.csv.gz", out = "abcs_strep",
        source = "CDC ABCs", values = "^abcs_rate_",
        drop_constant = c("age", "race_ethnicity", "onset")),
   list(file = "cms_mmd/standard/data_state_county_age_by_sex.csv.gz",
        out = "cms_prevalence", source = "Medicare FFS", values = "^cms_",
-       drop_cols = "geography_level"),
+       drop_cols = "geography_level", split_county = TRUE),
   list(file = "epic_concussions/standard/data.csv.gz",
        out = "epic_concussion_rate", source = "Epic Cosmos",
        values = "^epic_pct_concussion$",
@@ -185,12 +190,27 @@ for (out in outs) {
   tall <- tall %>%
     select(all_of(strata_first), sex, measure, value, suppressed_flag, source)
 
-  arrow::write_parquet(tall, file.path("dist", paste0(out, "_by_sex.parquet")),
-                       compression = "snappy")
-  log_lines <- c(log_lines, sprintf(
-    "  %-24s: %d rows (%d Overall), %d measures, %d geographies",
-    out, nrow(tall), sum(tall$sex == agg_label), n_distinct(tall$measure),
-    n_distinct(tall$geography)
-  ))
+  # One part per output file: the whole table, or county and non-county rows.
+  parts <- list(tall)
+  names(parts) <- out
+  if (any(vapply(members, function(s) isTRUE(s$split_county), logical(1)))) {
+    is_county <- nchar(tall$geography) == 5
+    parts <- list(tall[!is_county, ], tall[is_county, ])
+    names(parts) <- c(out, paste0(out, "_county"))
+    if (any(vapply(parts, nrow, integer(1)) == 0)) {
+      stop(out, ": a county or a non-county part is empty")
+    }
+  }
+
+  for (part in names(parts)) {
+    d <- parts[[part]]
+    arrow::write_parquet(d, file.path("dist", paste0(part, "_by_sex.parquet")),
+                         compression = "snappy")
+    log_lines <- c(log_lines, sprintf(
+      "  %-24s: %d rows (%d Overall), %d measures, %d geographies",
+      part, nrow(d), sum(d$sex == agg_label), n_distinct(d$measure),
+      n_distinct(d$geography)
+    ))
+  }
 }
 cat(log_lines, sep = "\n")

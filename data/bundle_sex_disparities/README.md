@@ -16,7 +16,8 @@ Each measure's unit and definition are on the `measure` column's levels in
 | `<name>_by_sex` | Source | Contents | Geography |
 |----------|--------|----------|-----------|
 | `abcs_strep` | `abcs` | Group A strep case rate (the death rate and Group B have no sex split) | national |
-| `cms_prevalence` | `cms_mmd` | 45 Medicare FFS chronic conditions | national, state, county |
+| `cms_prevalence` | `cms_mmd` | 45 Medicare FFS chronic conditions | national, state |
+| `cms_prevalence_county` | `cms_mmd` | The same 45 conditions, same columns | county |
 | `epic_concussion_rate` | `epic_concussions` | Concussion percent of ED encounters | national, state |
 | `epic_concussion_count` | `epic_concussions` | Concussion and ED encounter counts | national, state |
 | `nccr_incidence` | `nccr` | 15 childhood cancer incidence types | national |
@@ -30,6 +31,11 @@ Each measure's unit and definition are on the `measure` column's levels in
 
 Where a file combines several source files (`neiss_*`, `nhtsa_fatalities`), a
 `dataset` column says which one a row came from.
+
+The Medicare rows are in two files because the county rows are 98% of them
+(about 7.0 million of 7.1 million): `cms_prevalence_by_sex.parquet` holds the
+national (`00`) and state rows and `cms_prevalence_county_by_sex.parquet` the
+county rows. The columns and values are the same in both.
 
 `sex` is `Overall` on the source's row for both sexes combined (labelled Total,
 All or Overall in the source). That row is kept only for strata that also have

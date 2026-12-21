@@ -154,6 +154,9 @@ The Epic Cosmos files in `bundle_youth_wellbeing` now apply one suppression rule
 
 No other values changed, and the columns are the same.
 
+**December 21, 2026**
+`bundle_sex_disparities/dist/cms_prevalence_by_sex.parquet` is now two files. It keeps the national and state rows (125,972), and the county rows (6,995,684, 98% of the old file) move to the new `cms_prevalence_county_by_sex.parquet`. The columns are the same in both, and the two files together hold exactly the rows the old file held. Anything that read county rows from `cms_prevalence_by_sex.parquet` should read the county file instead.
+
 # Guide to adding data and rebuilding the bundle
 
 ## Steps for adding new datasets
