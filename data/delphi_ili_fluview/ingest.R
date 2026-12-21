@@ -20,9 +20,13 @@ select_signals <- c(
 )
 
 # Stops the pull when the API asks for a long wait before a retry. epidatr
-# waits as long as the server's Retry-After header says, which kept the two
-# Delphi claims sources waiting for two hours each on 2026-12-18. httr2
-# signals each wait before it starts, so the wait is refused there.
+# waits as long as the server's Retry-After header says. On 2026-12-18 the two
+# Delphi claims sources each ran for exactly two hours before failing, which
+# matches two one-hour waits. httr2 signals each wait before it starts, so the
+# wait is refused there.
+# The signal (condition class "httr2_retry") is not part of httr2's documented
+# interface; it was checked on httr2 1.2.1. If a later version drops it, this
+# guard does nothing, so test it again when httr2 is upgraded.
 max_retry_wait <- 120 # seconds
 stop_on_long_wait <- function(expr) {
   withCallingHandlers(

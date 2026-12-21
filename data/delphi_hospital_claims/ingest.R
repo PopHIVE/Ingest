@@ -26,6 +26,9 @@ end.date <- lubridate::floor_date(Sys.Date(), 'week') - 1 #most recent saturday
 # two hours before failing, which matches two one-hour waits, and the scheduled
 # build came close to GitHub's six-hour job limit. httr2 signals each wait
 # before it starts, so the wait is refused there.
+# The signal (condition class "httr2_retry") is not part of httr2's documented
+# interface; it was checked on httr2 1.2.1. If a later version drops it, this
+# guard does nothing, so test it again when httr2 is upgraded.
 max_retry_wait <- 120 # seconds
 stop_on_long_wait <- function(expr) {
   withCallingHandlers(
