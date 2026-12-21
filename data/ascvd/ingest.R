@@ -11,8 +11,12 @@
 # proportion (0.0795), converted here to percent (7.95). "." means no
 # observations and becomes NA (rows without a value are dropped). `time` is
 # the last date of the period represented (EndDate). Geography type is "zcta3"
-# (ZIP3 codes are not FIPS and are flagged by `geography_type`); the one row
-# with a blank zip3 is the all-area total and is mapped to national ("00").
+# (ZIP3 codes are not FIPS and are flagged by `geography_type`). The row with
+# a blank zip3 holds patients with no ZIP (3% of the cohort), not the all-area
+# total, so national ("00") is computed from all rows: patients summed and the
+# mean weighted by patients. zip3 000-004 are not assigned ZIP prefixes; their
+# patients count toward national only. "_age_70" is age 70 alone (the cohort is
+# ages 40-70), not 70 and over.
 # Only the first tab is used (the "MONTH BY ZIP3" tab is ignored).
 # =============================================================================
 
@@ -51,7 +55,7 @@ if (!identical(process$raw_state, raw_state)) {
     "_age_40_to_49", "40-49",   "Overall",       "Overall",
     "_age_50_to_59", "50-59",   "Overall",       "Overall",
     "_age_60_to_69", "60-69",   "Overall",       "Overall",
-    "_age_70",       "70+",     "Overall",       "Overall",
+    "_age_70",       "70",        "Overall",       "Overall",
     "_race_asian",   "Overall", "Asian",         "Overall",
     "_race_black",   "Overall", "Black",         "Overall",
     "_race_white",   "Overall", "White",         "Overall",
@@ -63,12 +67,11 @@ if (!identical(process$raw_state, raw_state)) {
 
   base <- raw %>%
     transmute(
-      geography = ifelse(is.na(zip3) | zip3 == "NA", "00", str_pad(zip3, 3, pad = "0")),
-      geography_type = ifelse(geography == "00", "national", "zcta3"),
+      zip3 = ifelse(zip3 == "NA", NA_character_, str_pad(zip3, 3, pad = "0")),
       time = as.Date(substr(EndDate, 1, 10))
     )
 
-  data_standard <- bind_rows(lapply(seq_len(nrow(strata)), function(i) {
+  data_all <- bind_rows(lapply(seq_len(nrow(strata)), function(i) {
     s <- strata[i, ]
     bind_cols(
       base,
@@ -81,7 +84,20 @@ if (!identical(process$raw_state, raw_state)) {
       )
     )
   })) %>%
-    filter(!is.na(ascvd_risk), !is.na(ascvd_n), ascvd_n > 0) %>%
+    filter(!is.na(ascvd_risk), !is.na(ascvd_n), ascvd_n > 0)
+
+  data_zip3 <- data_all %>%
+    filter(!is.na(zip3), as.integer(zip3) >= 5) %>%
+    mutate(geography = zip3, geography_type = "zcta3")
+
+  data_national <- data_all %>%
+    group_by(time, age, race_ethnicity, sex) %>%
+    summarise(ascvd_risk = weighted.mean(ascvd_risk, ascvd_n),
+              ascvd_n = sum(ascvd_n), .groups = "drop") %>%
+    mutate(geography = "00", geography_type = "national")
+
+  data_standard <- bind_rows(data_zip3, data_national) %>%
+    dplyr::select(geography, geography_type, time, age, race_ethnicity, sex, ascvd_risk, ascvd_n) %>%
     arrange(geography_type, geography, age, race_ethnicity, sex)
 
   # ---------------------------------------------------------------------------
