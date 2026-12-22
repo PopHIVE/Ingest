@@ -19,13 +19,43 @@ select_signals <- c(
 
 end.date <- lubridate::floor_date(Sys.Date(), 'week') - 1 #most recent saturday
 
+# Stops the pull when the API asks for a long wait before a retry. epidatr
+# retries a rate-limited or unavailable request and waits as long as the
+# server's Retry-After header says. On 2026-12-18 this source ran for exactly
+# two hours before failing, which matches two one-hour waits, and the scheduled
+# build came close to GitHub's six-hour job limit. httr2 signals each wait
+# before it starts, so the wait is refused there.
+# The signal (condition class "httr2_retry") is not part of httr2's documented
+# interface; it was checked on httr2 1.2.1. If a later version drops it, this
+# guard does nothing, so test it again when httr2 is upgraded.
+max_retry_wait <- 120 # seconds
+stop_on_long_wait <- function(expr) {
+  withCallingHandlers(
+    expr,
+    httr2_retry = function(cnd) {
+      if (isTRUE(cnd$delay > max_retry_wait)) {
+        stop(
+          "the Delphi API asked to wait ", round(cnd$delay), " seconds before a retry; ",
+          "stopping instead of waiting more than ", max_retry_wait, " seconds",
+          call. = FALSE
+        )
+      }
+    }
+  )
+}
+# The metadata is a small response, so an API that is not answering fails here
+# in two minutes instead of epidatr's default of fifteen
+meta_fetch_args <- epidatr::fetch_args_list(timeout_seconds = 120)
+
 # Recorded for provenance only. This is NOT a usable change signal: on
 # 2026-08-19 the metadata reported a latest report_time of 2026-08-14 while the
 # snapshot served 26,729 rows stamped as late as 2026-08-17, so gating on it
 # silently skips backfills. The pull itself is the only reliable signal.
 # epidatr >= 1.4.0 returns the metadata without a source-name wrapper; older
 # versions nested it under the source name, so accept both
-delphi_meta <- epidatr::epidata_meta(source = "claims_outpatient")
+delphi_meta <- stop_on_long_wait(
+  epidatr::epidata_meta(source = "claims_outpatient", fetch_args = meta_fetch_args)
+)
 delphi_maxdate <- delphi_meta$report_time_range$latest
 if (is.null(delphi_maxdate)) {
   delphi_maxdate <- delphi_meta$claims_outpatient$report_time_range$latest
@@ -41,11 +71,11 @@ all <- tidyr::expand_grid(
   geo_type = c("nation", "state", "county")
 ) %>%
   purrr::pmap(function(signal, geo_type) {
-    epidatr::epidata_snapshot(
+    stop_on_long_wait(epidatr::epidata_snapshot(
       source = "claims_outpatient",
       signals = signal,
       geo_type = geo_type
-    )
+    ))
   }) %>%
   bind_rows() %>%
   # the API returns counties in a different order on every call, which changes

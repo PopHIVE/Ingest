@@ -23,16 +23,47 @@ raw_state <- raw_state[grep(
 )]
 process <- dcf::dcf_process_record()
 
+# Downloads to a temporary file and replaces the raw file only once the download
+# is a readable parquet file. download.file() removes its destination when it
+# fails: on 2026-12-18 that deleted raw/term=%252Fg%252F11j30ybfx6/part-0.parquet
+# and the scheduled build committed the deletion.
+download_parquet <- function(url, dest, tries = 3) {
+  old_timeout <- options(timeout = max(300, getOption("timeout")))
+  tmp <- tempfile(fileext = ".parquet")
+  on.exit({
+    options(old_timeout)
+    unlink(tmp)
+  })
+  for (i in seq_len(tries)) {
+    problem <- tryCatch(
+      {
+        download.file(url, tmp, mode = "wb")
+        if (nrow(arrow::read_parquet(tmp, as_data_frame = FALSE)) == 0) {
+          stop("the downloaded file has no rows")
+        }
+        NULL
+      },
+      error = function(e) conditionMessage(e),
+      warning = function(w) conditionMessage(w)
+    )
+    if (is.null(problem)) break
+    if (i == tries) {
+      stop("could not download ", url, " after ", tries, " tries: ", problem)
+    }
+    message("download of ", url, " failed (", problem, "); retrying")
+    Sys.sleep(5 * i)
+  }
+  dir.create(dirname(dest), showWarnings = FALSE)
+  if (!file.copy(tmp, dest, overwrite = TRUE)) stop("could not write ", dest)
+}
+
 # process raw if state has changed
 if (!identical(process$raw_state, raw_state)) {
 
 for (term in terms) {
-  term_dir <- paste0("raw/term=", term)
-  dir.create(term_dir, showWarnings = FALSE)
-  download.file(
+  download_parquet(
     paste0(base_url, term, "/part-0.parquet"),
-    paste0(term_dir, "/part-0.parquet"),
-    mode = "wb"
+    paste0("raw/term=", term, "/part-0.parquet")
   )
 }
 
@@ -40,12 +71,9 @@ for (term in terms) {
 base_url_year <- "https://github.com/DISSC-yale/gtrends_collection/raw/refs/heads/main/data_yearly/term="
 
 for (term in terms_year) {
-  term_dir <- paste0("raw_year/term=", term)
-  dir.create(term_dir, showWarnings = FALSE)
-  download.file(
+  download_parquet(
     paste0(base_url_year, term, "/part-0.parquet"),
-    paste0(term_dir, "/part-0-year.parquet"),
-    mode = "wb"
+    paste0("raw_year/term=", term, "/part-0-year.parquet")
   )
 }
 
