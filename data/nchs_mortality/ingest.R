@@ -233,13 +233,14 @@ if (!identical(process$raw_state_quarterly, raw_state3)) {
     mutate(geography_name =  gsub('Rate ', '', name)) %>%
     mutate( geography_name = if_else(geography_name=='Rate_overall', 'United States', geography_name),
             qtr = str_extract(year_q, "(?<=\\s).*"),
-            month = if_else(qtr=='Q1', '01',
-                            if_else(qtr=='Q2', '04',
-                                    if_else(qtr=='Q3', '07',
-                                            if_else(qtr=='Q4', '10', '99'
+            # date each quarter by its last day
+            month_day = if_else(qtr=='Q1', '03-31',
+                            if_else(qtr=='Q2', '06-30',
+                                    if_else(qtr=='Q3', '09-30',
+                                            if_else(qtr=='Q4', '12-31', NA_character_
                                             )))),
             time = as.Date(
-              paste(substr(year_q,1,4), month, '01', sep='-')
+              paste(substr(year_q,1,4), month_day, sep='-')
             )
             ) %>%
     dplyr::select(geography_name,time, cause_of_death, value ) %>%

@@ -148,15 +148,6 @@ check_dupes <- function(df, label, key_cols = c("geography", "time", "measure"))
 # Annual sources store either YYYY-01-01 or YYYY-12-31; use the year end.
 year_end <- function(x) as.Date(paste0(substr(x, 1, 4), "-12-31"))
 
-# Quarterly source stores the first day of the quarter; use the last.
-quarter_end <- function(x) {
-  d <- as.Date(x)
-  y <- as.integer(format(d, "%Y"))
-  m <- as.integer(format(d, "%m")) + 3
-  next_q <- ifelse(m > 12, sprintf("%d-01-01", y + 1), sprintf("%d-%02d-01", y, m))
-  as.Date(next_q) - 1
-}
-
 # -----------------------------------------------------------------------------
 # 2. County Health Rankings (annual, state + county)
 # -----------------------------------------------------------------------------
@@ -232,7 +223,7 @@ sti_county <- bind_rows(chr_county, cms_county) %>%
 
 sti_quarterly <- read_chr("../nchs_mortality/standard/data_state_21_causes.csv.gz") %>%
   pivot_measures(NCHS_MEASURES) %>%
-  mutate(time = quarter_end(time), source = "NCHS VSRR") %>%
+  mutate(time = as.Date(time), source = "NCHS VSRR") %>%
   arrange(measure, geography, time) %>%
   check_dupes("sti_quarterly")
 
