@@ -168,12 +168,14 @@ if (!identical(process$raw_state, raw_state_new)) {
       time             = paste0(YEAR, "-12-31"),
       # Real county codes are < 997; 997/998 = not reported, 999 = unknown
       county_known     = as.integer(COUNTY) > 0 & as.integer(COUNTY) < 997,
-      # Rural/urban: handle both old (LAND_USE) and new (RUR_URB) column names
+      # Rural/urban: handle both old (LAND_USE) and new (RUR_URB) column names.
+      # NA in years that have neither (FARS used ROAD_FNC before 2015)
       rural_urban = dplyr::coalesce(
         if ("RUR_URB"   %in% names(.)) as.integer(RUR_URB)   else NA_integer_,
         if ("LAND_USE"  %in% names(.)) as.integer(LAND_USE)  else NA_integer_
       ),
-      single_vehicle   = !is.na(VE_TOTAL) & as.integer(VE_TOTAL) == 1
+      # NA in years without VE_TOTAL (before 2005)
+      single_vehicle   = as.integer(VE_TOTAL) == 1
     ) 
 
   # ---------------------------------------------------------------------------
@@ -334,9 +336,9 @@ if (!identical(process$raw_state, raw_state_new)) {
         TRUE                 ~ NA_character_
       ),
       per_typ_int              = as.integer(PER_TYP),
-      nhtsa_single_vehicle      = !is.na(single_vehicle)   & single_vehicle,
-      nhtsa_rural               = !is.na(rural_urban) & rural_urban == 1,
-      nhtsa_urban               = !is.na(rural_urban) & rural_urban == 2,
+      nhtsa_single_vehicle      = single_vehicle,
+      nhtsa_rural               = rural_urban == 1,
+      nhtsa_urban               = rural_urban == 2,
       nhtsa_pedestrian_involved = per_typ_int == 5,
       nhtsa_cyclist_involved    = per_typ_int %in% 6:7
     )
@@ -351,7 +353,8 @@ if (!identical(process$raw_state, raw_state_new)) {
       summarize(
         nhtsa_fatalities    = n(),
         nhtsa_fatal_crashes = n_distinct(ST_CASE, YEAR),
-        across(all_of(crash_type_cols), ~ sum(.x, na.rm = TRUE)),
+        # NA when the year has no data for the characteristic, not 0
+        across(all_of(crash_type_cols), ~ if (all(is.na(.x))) NA_integer_ else sum(.x, na.rm = TRUE)),
         .groups = "drop"
       )
   }

@@ -41,9 +41,12 @@ state_name_lookup <- all_fips %>%
   select(geography, geography_name)
 
 # -----------------------------------------------------------------------------
-# 1. ArboNET (state) + NNDSS: long-format annual/weekly case counts
+# 1. ArboNET (state) + NNDSS: long-format annual/weekly case counts. ArboNET
+#    columns are read as text and converted below, so vroom cannot guess a
+#    column's type from early rows and drop later values.
 # -----------------------------------------------------------------------------
-arbonet_state_long <- vroom::vroom('../arbonet/standard/data_state.csv.gz', show_col_types = FALSE) %>%
+arbonet_state_long <- vroom::vroom('../arbonet/standard/data_state.csv.gz', show_col_types = FALSE,
+                             col_types = vroom::cols(.default = 'c', time = 'D')) %>%
   filter(!is.na(geography)) %>%
   rename(fips = geography) %>%
   left_join(state_name_lookup, by = c("fips" = "geography")) %>%
@@ -110,7 +113,8 @@ nnds_long <- vroom::vroom('../nnds/standard/data.csv.gz', show_col_types = FALSE
 #    the county level. The national ("00") row present in the county file is
 #    dropped since it duplicates the "United States" rows above.
 # -----------------------------------------------------------------------------
-arbonet_county_long <- vroom::vroom('../arbonet/standard/data_county.csv.gz', show_col_types = FALSE) %>%
+arbonet_county_long <- vroom::vroom('../arbonet/standard/data_county.csv.gz', show_col_types = FALSE,
+                             col_types = vroom::cols(.default = 'c', time = 'D')) %>%
   filter(!is.na(geography), geography != '00') %>%
   rename(fips = geography) %>%
   mutate(geography_level = 'county') %>%

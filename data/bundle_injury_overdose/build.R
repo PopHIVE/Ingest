@@ -35,7 +35,11 @@ google <- vroom::vroom('../../data/gtrends/standard/data_year.csv.gz') %>%
                 gtrends_heat_exhaustion,gtrends_heat_stroke,gtrends_narcan,gtrends_overdose,gtrends_shotgun)
 
 #### WISQARS data
-wisqars <- vroom::vroom('../../data/wisqars/standard/data.csv.gz') %>%
+# explicit types: columns whose first rows are all blank are otherwise guessed
+# as logical and their values dropped
+wisqars <- vroom::vroom('../../data/wisqars/standard/data.csv.gz',
+                        col_types = vroom::cols(geography = 'c', time = 'D', age = 'c', sex = 'c',
+                                                race = 'c', ethnicity = 'c', .default = 'd')) %>%
   mutate( year= lubridate::year(time),
           time = as.Date(paste(year, '07','01', sep='-')),
           age = if_else(age == "0-14 Years" , "<15 Years", age)
@@ -127,8 +131,9 @@ cms <- vroom::vroom('../../data/cms_mmd/standard/data_state_county_age.csv.gz') 
   )
 
 #export to parquet; add in Epic county here later
+# counties only (no national, state or XX990 unknown-county rows)
 cms %>%
-  filter(age =='65+ Years') %>%
+  filter(age =='65+ Years', nchar(geography) == 5, !grepl('990$', geography)) %>%
   mutate(year = as.integer(year(time))) %>%
   rename(opioid_rate = cms_opioid_use_disorder_overarching) %>%
   dplyr::select(year, geography,opioid_rate) %>%
@@ -196,7 +201,7 @@ mutate(max_date = max(time),
        max_month = month(max_date),
        month = month(time)) %>%
   filter(month==12) %>%
-  dplyr::select(geography, time,n_deaths_overdose,rate_deaths_overdose) %>%
+  dplyr::select(geography, time,n_deaths_overdose,rate_deaths_overdose, suppressed) %>%
 write_parquet(. ,'./dist/overdose_deaths_county.parquet')
 
 nchs <- bind_rows(nchs_od_state, nchs_od_county)
@@ -278,10 +283,7 @@ dose_od <- bind_rows(
   dose_annual %>%
     transmute(geography, time, value = dose_hosp_rate_alldrug,
               suppressed = dose_hosp_rate_alldrug_suppressed, source = 'CDC/DOSE hospitalizations'),
-  # 11001 (DC) is named "District of Columbia" in all_fips, so combine_long
-  # would read it as a second DC state row; DC is already in dose_annual.
   dose_county %>%
-    filter(geography != '11001') %>%
     transmute(geography, time, value = dose_ed_rate_alldrug,
               suppressed = dose_ed_rate_alldrug_suppressed, source = 'CDC/DOSE ED visits')
 ) %>%
@@ -390,10 +392,12 @@ combine_long <- function() {
     group_by(source, age, fips) %>%
     mutate(value_scale = value/max(value, na.rm=T))
   
+  # split states and counties by FIPS code, not name: DC's county (11001) has
+  # the state's name
   drugs_month_source %>%
     ungroup() %>%
     rename(date = time) %>%
-    filter(geography_name %in% c('United States', 'District of Columbia', state.name)) %>%
+    filter(fips %in% c('00', state_fips)) %>%
     rename(geography = geography_name) %>%
     filter(!is.na(value)) %>%
     mutate(suppressed = if_else(is.na(suppressed),suppressed_opioid, suppressed)) %>%
@@ -402,11 +406,10 @@ combine_long <- function() {
   
   drugs_month_source %>%
     ungroup() %>%
-    filter(!(
-      geography_name %in% c('United States', 'District of Columbia', state.name)
-    )) %>%
+    filter(nchar(fips) == 5, !grepl('990$', fips)) %>%
     rename(date = time) %>%
-    dplyr::select(geography_name, fips, date, age, source, value) %>%
+    mutate(suppressed = if_else(is.na(suppressed), suppressed_opioid, suppressed)) %>%
+    dplyr::select(geography_name, fips, date, age, source, value, suppressed) %>%
     rename(geography = geography_name, geography_fips = fips) %>%
     #filter(!is.na(value)) %>%
     write_parquet(.,
@@ -660,3 +663,10 @@ d3 <- vroom::vroom('../gtrends/standard/data_dma_year.csv.gz') %>%
   mutate(fips = as.numeric(fips))
 
 arrow::write_parquet(d3, "dist/google_dma.parquet")
+
+## Heat risk forecast (NOAA HeatRisk, county, forecast days 1-7)
+vroom::vroom('../noaa_heat_risk/standard/data_county.csv.gz', show_col_types = FALSE,
+             col_types = vroom::cols(geography = 'c')) %>%
+  filter(forecast_day >= 1) %>%
+  dplyr::select(geography, time, value, forecast_day) %>%
+  arrow::write_parquet("dist/heat_risk.parquet")

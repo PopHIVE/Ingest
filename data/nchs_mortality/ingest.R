@@ -60,7 +60,14 @@ if (!identical(process$raw_state, raw_state1)) {
             time = month_end(as.Date(paste(Year, Month, '01', sep='-'), '%Y-%B-%d')),
             State = if_else(State=='YC','NY', State), #combines NYC and NY state
     ) %>%
-    group_by(time,State, Indicator) %>%
+    group_by(time,State, Indicator)
+
+  # NY and NYC are summed; a month where only one of them is suppressed would
+  # come out as NA and be filled with 5 below, so stop instead
+  ny_partial <- data_type %>% filter(any(is.na(`Data Value`)) & !all(is.na(`Data Value`)))
+  if (nrow(ny_partial) > 0) stop("nchs_mortality: NY or NYC suppressed in a month where the other is not")
+
+  data_type <- data_type %>%
     summarize( N_deaths = sum(`Data Value`)) %>%
     reshape2::dcast( time+State ~ Indicator , value.var='N_deaths') %>%
     left_join(state_fips_lookup, by = c("State" = "state")) %>%
@@ -220,19 +227,20 @@ if (!identical(process$raw_state_quarterly, raw_state3)) {
     filter(time_period == "3-month period" & type_rate == 'Age-adjusted'  ) %>%
     mutate(across(starts_with('Rate'), as_num)) %>%
     pivot_longer( cols= starts_with('Rate')) %>%
-    mutate(state = map_lgl(name, ~ any(str_detect(.x, c('Rate_overall',state.name))))
+    mutate(state = map_lgl(name, ~ any(str_detect(.x, c('Rate_overall','District of Columbia',state.name))))
            )%>%
     filter(state ==T ) %>%
     mutate(geography_name =  gsub('Rate ', '', name)) %>%
     mutate( geography_name = if_else(geography_name=='Rate_overall', 'United States', geography_name),
             qtr = str_extract(year_q, "(?<=\\s).*"),
-            month = if_else(qtr=='Q1', '01',
-                            if_else(qtr=='Q2', '04',
-                                    if_else(qtr=='Q3', '07',
-                                            if_else(qtr=='Q4', '10', '99'
+            # date each quarter by its last day
+            month_day = if_else(qtr=='Q1', '03-31',
+                            if_else(qtr=='Q2', '06-30',
+                                    if_else(qtr=='Q3', '09-30',
+                                            if_else(qtr=='Q4', '12-31', NA_character_
                                             )))),
             time = as.Date(
-              paste(substr(year_q,1,4), month, '01', sep='-')
+              paste(substr(year_q,1,4), month_day, sep='-')
             )
             ) %>%
     dplyr::select(geography_name,time, cause_of_death, value ) %>%
@@ -244,7 +252,9 @@ if (!identical(process$raw_state_quarterly, raw_state3)) {
       .cols = starts_with("rate_")
     )
     
-  fips_map <- vroom::vroom('../../resources/all_fips.csv.gz', altrep = FALSE)
+  # states only: DC's county (11001) has the same name as the state
+  fips_map <- vroom::vroom('../../resources/all_fips.csv.gz', altrep = FALSE) %>%
+    filter(nchar(geography) == 2)
   
   data_type <- data_type %>% 
     left_join(fips_map ,by='geography_name') %>%

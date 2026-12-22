@@ -101,15 +101,18 @@ epic_state <- vroom::vroom('../epic_chronic/standard/state_year.csv.gz') %>%
          ) %>%
   left_join(all_fips, by=c('fips'='geography')) %>%
   rename(geography =geography_name) %>%
+  dplyr::select(-starts_with('suppressed_n_patients')) %>%
+  rename_with(~ sub('^suppressed_', 'flag_', .x), starts_with('suppressed_')) %>%
   pivot_longer(
-            cols = c(starts_with("pct_")),
-            names_to = c("outcome_name"),
-            names_prefix  = "pct_",
-            values_to = "value"
+            cols = c(starts_with("pct_"), starts_with("flag_")),
+            names_to = c(".value", "outcome_name"),
+            names_pattern = "^(pct|flag)_(.*)$"
           ) %>%
-  rename(n_patients = n_patients_chronic) %>%
+  rename(value = pct, suppressed_flag = flag) %>%
+  # obesity percentages use the obesity sample as denominator, diabetes the chronic sample
+  mutate(n_patients = if_else(grepl('obesity', outcome_name), n_patients_ob, n_patients_chronic)) %>%
  left_join(pop_combined, by=c('age'='age','geography'='geography')) %>%
-  mutate(pct_captured = ifelse(n_patients == "10 or fewer", NA, pmin(as.numeric(n_patients)/pop_2021 * 100, 100) ),
+  mutate(pct_captured = if_else(pop_2021 > 0, pmin(n_patients/pop_2021 * 100, 100), NA_real_),
          source=if_else(outcome_name=='diabetes_a1c_6_5','Epic Cosmos: HbA1c',
                                         if_else(outcome_name=='diabetes_dx_ccw','Epic Cosmos: ICD10',  
                                                 if_else(outcome_name %in% c('obesity_dx_ccw','obesity_dx_ccw'),'Epic Cosmos: ICD10',  
@@ -123,11 +126,11 @@ epic_state <- vroom::vroom('../epic_chronic/standard/state_year.csv.gz') %>%
          ))
          )%>%
   dplyr::select(geography, fips,age,year, outcome_name, source,value
-                ,pct_captured,n_patients
+                ,pct_captured,n_patients,suppressed_flag
                 ) %>%
   filter(!is.na(age)) %>% #small number of records missing age; filter those out here
   rename(sample_size=n_patients) %>%
-  filter( fips!='52') 
+  filter( fips!='52')
 
 write_parquet(epic_state,'./dist/epic_prevalence_by_geography_year.parquet' )
 
@@ -172,7 +175,7 @@ epic_brfss_cms_combined <- bind_rows(epic_state,brfss_long,cms_state)%>%
   mutate( age = gsub('_to_','-', age),
           age = gsub('Under_','<', age)) %>%
   dplyr::select(-fips) %>%
-  filter(geography %in% c('United States','District of Colombia',state.name)) 
+  filter(geography %in% c('United States','District of Columbia',state.name)) 
   
 
 
@@ -200,10 +203,12 @@ epic_county <- vroom::vroom('../epic_chronic/standard/county_year.csv.gz') %>%
   rename(#pct_Obesity = diabetes_a1c_6_5,
          pct_Diabetes = diabetes_a1c_6_5,
          pct_Obesity = obesity_bmi,
-         n_patients = n_patients_chronic) %>%
+         flag_Diabetes = suppressed_diabetes_a1c_6_5,
+         flag_Obesity = suppressed_obesity_bmi) %>%
   dplyr::select(geography, age,
                 pct_Obesity,
-                pct_Diabetes ,n_patients,
+                pct_Diabetes, flag_Obesity, flag_Diabetes,
+                n_patients_chronic, n_patients_ob_county,
                 time
                 ) %>%
   filter(!is.na(pct_Diabetes) ) %>%
@@ -211,17 +216,19 @@ epic_county <- vroom::vroom('../epic_chronic/standard/county_year.csv.gz') %>%
            year = lubridate::year(time)
            ) %>%
   pivot_longer(
-    cols = c(starts_with("pct_")),
-    names_to = c("outcome_name"),
-    names_prefix  = "pct_",
-    values_to = "value"
+    cols = c(starts_with("pct_"), starts_with("flag_")),
+    names_to = c(".value", "outcome_name"),
+    names_pattern = "^(pct|flag)_(.*)$"
   ) %>%
+  rename(value = pct, suppressed_flag = flag) %>%
+  # BMI percentages use the obesity sample as denominator, A1c the chronic sample
+  mutate(n_patients = if_else(outcome_name == 'Obesity', n_patients_ob_county, n_patients_chronic)) %>%
   left_join(pop_long_state, by=c('age'='age','geography'='GEOID')) %>%
-  mutate(pct_captured = ifelse(n_patients == "10 or fewer", NA, pmin(as.numeric(n_patients)/pop_2021 * 100, 100) ),
+  mutate(pct_captured = if_else(pop_2021 > 0, pmin(n_patients/pop_2021 * 100, 100), NA_real_),
          source='Epic Cosmos'
   ) %>%
   dplyr::select(geography, age,year, outcome_name, source,value
-                ,pct_captured,n_patients
+                ,pct_captured,n_patients,suppressed_flag
   ) %>%
   filter(!is.na(age)) %>% #small number of records missing age; filter those out here
   rename(sample_size=n_patients) %>%

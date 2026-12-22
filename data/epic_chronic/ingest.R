@@ -15,9 +15,7 @@ base_url <- "https://raw.githubusercontent.com/PopHIVE/epic_preprocessing/main/d
 # Standard files to download
 standard_files <- c(
   "state_year.csv.gz",
-  "state_no_time.csv.gz",
-  "county_year.csv.gz",
-  "county_no_time.csv.gz"
+  "county_year.csv.gz"
 )
 
 # Download each standard file and track hashes for change detection

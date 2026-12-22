@@ -41,9 +41,21 @@ if (!identical(process$raw_state, raw_state)) {
       ) %>%
       rename(mmwr_year = `Current MMWR Year`,
       mmwr_week = `MMWR WEEK`
-      ) 
+      ) %>%
+    # CDC renamed Hansen's disease in 2025; use the current label for all years
+    mutate(Label = if_else(Label == "Hansen's disease", "Leprosy (Hansen's disease)", Label)) %>%
+    # CDC relabels some diseases between years with only case or punctuation
+    # changes (e.g. "Coccidioidomycosis, total" / "Coccidioidomycosis, Total"),
+    # which would split one disease into two columns; use one label per disease
+    group_by(label_key = tolower(gsub('[^A-Za-z0-9]', '', Label))) %>%
+    mutate(Label = first(Label)) %>%
+    ungroup() %>%
+    # where both labels were published for the same week, keep the reported value
+    arrange(is.na(`Cumulative YTD Current MMWR Year`)) %>%
+    distinct(time, `Reporting Area`, Label, .keep_all = TRUE) %>%
+    dplyr::select(-label_key)
 
- 
+
   total_grp <- data %>%
     filter(!is.na(LOCATION1)) %>%
     group_by(Label ) %>%

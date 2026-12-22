@@ -84,10 +84,15 @@ all <- tidyr::expand_grid(
   # fill_method and report_time break ties between the variants of one value
   arrange(signal, geo_type, geo_value, reference_time, fill_method, report_time)
 
-# Keep only the latest vintage (report_time batch) to reduce raw file size.
-# snapshot() pulls all historical report_times; filter to newest batch only.
+# snapshot() returns the latest report_time of each geography/date, so rows
+# are not filtered on report_time: keeping only the newest batch dropped every
+# geography/week not revised in that batch. Only week-ending Saturdays are
+# used downstream, so only they are kept to limit the raw file size.
 all %>%
-  filter(report_time == max(report_time)) %>%
+  filter(lubridate::wday(reference_time, week_start = 7) == 7) %>%
+  group_by(signal, geo_type, geo_value, reference_time, fill_method) %>%
+  slice_max(report_time, n = 1, with_ties = FALSE) %>%
+  ungroup() %>%
   arrange(signal, geo_type, geo_value, reference_time, fill_method, report_time) %>%
   vroom::vroom_write(., "raw/data.csv.xz", ",")
 
@@ -110,10 +115,10 @@ state_fips_lookup <- all_fips %>%
   filter(nchar(geography) == 2) %>%
   select(geography, state)
 
-  # raw/data.csv.xz is only the latest report_time batch, which the API now
-  # serves with a few weeks of history (from 2026-09). The archived per-year
-  # pulls (raw/data_YYYY.csv.xz, through 2026-10-07) supply the earlier years;
-  # where the two overlap the newest report_time wins (slice_max below).
+  # raw/data.csv.xz is the current snapshot (latest value of every
+  # geography/Saturday). The archived per-year pulls (raw/data_YYYY.csv.xz,
+  # through 2026-10-07) also hold the old unlabeled series; where they overlap
+  # the snapshot, the newest report_time wins (slice_max below).
   # Saturdays are kept at read time to keep the combined table small.
   raw_files <- list.files("raw", "^data(_[0-9]{4})?\\.csv\\.xz$", full.names = TRUE)
   data <- lapply(raw_files, function(f) {
@@ -162,7 +167,7 @@ state_fips_lookup <- all_fips %>%
   }
 
   # value = the labeled variant when there is one, else the unlabeled value, so
-  # no week loses its value; the fill_method flag records which one was used
+  # no week loses its value
   combined <- full_join(
     labeled %>% select(geography, time, signal, fill_method, value_labeled = value),
     unlabeled %>% select(geography, time, signal, value_unlabeled = value),
@@ -175,12 +180,19 @@ state_fips_lookup <- all_fips %>%
 
   stopifnot(!anyDuplicated(combined[c("geography", "time", "signal")]))
 
+  # The "zero" variant fills missing values with 0, and state and national rows
+  # come only from it, so a 0 there may be a missing value rather than an
+  # observed zero. <signal>_zero_filled = 1 marks those cells.
   data_main <- combined %>%
+    mutate(zero_filled = if_else(is.na(value), NA_integer_,
+                                 as.integer(fill_method == "zero" & value == 0))) %>%
     pivot_wider(
       names_from = signal,
-      values_from = value,
+      values_from = c(value, zero_filled),
+      names_glue = "{signal}_{.value}",
       id_cols = c(geography, time)
     ) %>%
+    rename_with(~ sub("_value$", "", .x), ends_with("_value")) %>%
     arrange(time, geography)
 
   if (any(vapply(data_main, is.list, logical(1)))) {
