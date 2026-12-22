@@ -31,12 +31,14 @@
   "bundle_calcat/dist/calcat_hosp_admissions_forecast_substate.parquet|geography": {
     "short_name": "Geography",
     "short_description": "CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code.",
+    "long_description": "CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code. The counties in each region are listed in resources/ca_public_health_regions.csv.gz.",
     "measure_type": "identifier",
     "unit": "CDPH region code"
   },
   "bundle_calcat/dist/calcat_hosp_census_forecast_substate.parquet|geography": {
     "short_name": "Geography",
     "short_description": "CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code.",
+    "long_description": "CDPH code of the public health region, such as ca_phr_bay_area. It is not a FIPS code. The counties in each region are listed in resources/ca_public_health_regions.csv.gz.",
     "measure_type": "identifier",
     "unit": "CDPH region code"
   },
@@ -198,38 +200,38 @@
     "unit": "",
     "categories": {
       "bundle_calcat/dist/calcat_rt_state.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests CalCAT Ensemble, an ensemble of the other models, where a single model is shown."
       },
       "bundle_calcat/dist/calcat_rt_county.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests CalCAT Ensemble, an ensemble of the other models, where a single model is shown."
       },
       "bundle_calcat/dist/calcat_hosp_admissions_forecast_state.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_hosp_admissions_forecast_county.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_hosp_admissions_forecast_substate.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_hosp_census_forecast_state.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_hosp_census_forecast_county.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_hosp_census_forecast_substate.parquet|": {
-        "note": "Some rows are ensembles of other models, such as CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
+        "note": "CDPH suggests the ensembles where a single model is shown: CalCAT Ensemble for COVID-19 and CDPH Ensemble for influenza."
       },
       "bundle_calcat/dist/calcat_variants_state.parquet|": {
-        "note": "Observed marks proportions estimated from the Integrated Genomic Epidemiology Dataset."
+        "note": "Observed marks proportions estimated from the Integrated Genomic Epidemiology Dataset. CDPH suggests Ensemble Mean where a single model is shown."
       }
     }
   },
   "{category}forecast_lead": {
     "short_name": "Forecast lead",
     "short_description": "Weeks between the forecast and the date, from -1 to -5, or 0 for the value after the date.",
-    "long_description": "How many weeks before the date in the time column the forecast was captured. -1 is 1 to 7 days before, -2 is 8 to 14 days, and so on to -5 at 29 to 35 days. If CDPH captured more than one forecast in that week, the earliest is kept. 0 marks the last value captured on or after the date, which is the model's figure once the date had passed. Stored as text.",
+    "long_description": "How many weeks before the date in the time column the forecast was captured. -1 is 1 to 7 days before, -2 is 8 to 14 days, and so on to -5 at 29 to 35 days. If CDPH captured more than one forecast in that week, the earliest is kept. 0 marks the last value captured on or after the date, which is the model's figure once the date had passed. CDPH suggests the forecast made two weeks ahead (-2) where a single lead is shown. Stored as text.",
     "measure_type": "category",
     "unit": "Weeks",
     "categories": {
@@ -280,8 +282,8 @@
   },
   "bundle_calcat/dist/calcat_variants_state.parquet|variant": {
     "short_name": "Variant",
-    "short_description": "Name of the COVID-19 variant, as published.",
-    "long_description": "Name of the COVID-19 variant, as published by CDPH. The variants listed change from week to week.",
+    "short_description": "Name of the COVID-19 variant.",
+    "long_description": "Name of the COVID-19 variant. The variants listed change from week to week. BA.2, BA.2.86 and CH.1 were also published as Omicron BA.2, Omicron BA.2.86 and Omicron CH.1, and each is given under the shorter name. The other names are as published by CDPH.",
     "measure_type": "category",
     "unit": ""
   },
@@ -531,6 +533,7 @@
     "measure_column": "bundle_calcat/dist/calcat_variants_state.parquet|measure",
     "short_name": "Value",
     "short_description": "Proportion of the variant among circulating COVID-19 variants on the day, from 0 to 1.",
+    "long_description": "Proportion of the variant among circulating COVID-19 variants on the day, from 0 to 1. CDPH does not constrain a model's proportions for a day to add to 1. In 39 Ensemble Mean rows from December 2022 to December 2023 the point estimate lies outside its bounds, as published.",
     "measure_type": "Prevalence",
     "unit": "Proportion (0-1)",
     "time_resolution": "Day",

@@ -6,8 +6,9 @@
 #
 # Three tables with the same nine columns, updated every Friday:
 #   - COVID-19 R-effective nowcasts (state and counties, daily)
-#   - COVID-19 and influenza hospital forecasts (state, public health regions
-#     and Santa Cruz County, about three weeks ahead)
+#   - COVID-19 and influenza hospital forecasts (state and public health
+#     regions, about three weeks ahead). CDPH discontinued county forecasts in
+#     June 2024, and county rows after that are left out.
 #   - COVID-19 variant proportions (state, observed and nowcast)
 #
 # CDPH serves only the latest week, so each week has to be captured before the
@@ -306,6 +307,30 @@ phr <- c(
   "Rural North"               = "ca_phr_rural_north",
   "Southern California"       = "ca_phr_southern_california"
 )
+# The counties of each region are in resources/ca_public_health_regions.csv.gz,
+# from CDPH's crosswalk. The regions here have to be the ones in that file.
+phr_counties <- vroom::vroom(
+  "../../resources/ca_public_health_regions.csv.gz",
+  col_types = vroom::cols(.default = vroom::col_character()),
+  altrep = FALSE,
+  show_col_types = FALSE
+)
+if (!setequal(names(phr), phr_counties$region_name) ||
+    !setequal(unname(phr), phr_counties$region)) {
+  stop("calcat: the public health regions differ from resources/ca_public_health_regions.csv.gz")
+}
+
+# CDPH discontinued county forecasts in June 2024 and advises leaving out the
+# county rows published after that.
+county_forecast_end <- as.Date("2024-06-30")
+
+# CDPH published these variants under two names. Each pair is one variant and
+# is given under the name CDPH uses now.
+variant_same <- c(
+  "Omicron BA.2"    = "BA.2",
+  "Omicron BA.2.86" = "BA.2.86",
+  "Omicron CH.1"    = "CH.1"
+)
 level_class <- c(
   "state"                          = "state",
   "county"                         = "county",
@@ -476,6 +501,16 @@ build_forecast <- function(d, file, file_substate, label = "forecast") {
     stop(label, ": unknown target ", paste(unique(d$target[is.na(d$measure)]), collapse = ", "))
   }
   d <- add_geography(d, label, regions = TRUE)
+  late <- nchar(d$geography) == 5 & d$time > county_forecast_end
+  if (any(late)) {
+    message(
+      label, ": left out ", sum(late), " county rows dated after ",
+      format(county_forecast_end), ", when CDPH discontinued county forecasts (",
+      paste(sort(unique(d$location[late])), collapse = "; "), "; models ",
+      paste(sort(unique(d$model[late])), collapse = "; "), ")"
+    )
+    d <- d[!late, ]
+  }
   d$virus <- virus_of(d$disease, label)
   if (any(d$value < 0)) stop(label, ": negative values")
 
@@ -545,12 +580,26 @@ build_variants <- function(d, file, label = "variants") {
   # The list of variants changes from week to week, so the whole set from the
   # latest archive date is taken for a day, not variant by variant.
   keys <- c("geography", "time", "variant", "model")
-  long <- d %>%
+  d <- d %>%
     group_by(geography, time, model) %>%
     filter(archive == max(archive)) %>%
-    ungroup() %>%
+    ungroup()
+  same <- d$target %in% names(variant_same)
+  d$variant <- ifelse(same, unname(variant_same[d$target]), d$target)
+  both <- d %>%
+    group_by(geography, time, model, variant) %>%
+    filter(n_distinct(target) > 1) %>%
+    ungroup()
+  if (nrow(both) > 0) {
+    stop(
+      label, ": ", paste(sort(unique(both$variant)), collapse = ", "),
+      " published under two names on the same day (archive dates ",
+      paste(utils::head(sort(unique(format(both$archive))), 20), collapse = ", "), ")"
+    )
+  }
+  long <- d %>%
     transmute(
-      geography, time, variant = target, model, archive_date = archive,
+      geography, time, variant, model, archive_date = archive,
       name = paste0(
         "calcat_variant_proportion", c(point = "", lcl = "_lcl", ucl = "_ucl")[q]
       ),
