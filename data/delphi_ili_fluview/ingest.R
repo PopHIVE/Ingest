@@ -19,6 +19,33 @@ select_signals <- c(
   delphi_fluview_num_providers = "num_providers"
 )
 
+# Stops the pull when the API asks for a long wait before a retry. epidatr
+# waits as long as the server's Retry-After header says. On 2026-12-18 the two
+# Delphi claims sources each ran for exactly two hours before failing, which
+# matches two one-hour waits. httr2 signals each wait before it starts, so the
+# wait is refused there.
+# The signal (condition class "httr2_retry") is not part of httr2's documented
+# interface; it was checked on httr2 1.2.1. If a later version drops it, this
+# guard does nothing, so test it again when httr2 is upgraded.
+max_retry_wait <- 120 # seconds
+stop_on_long_wait <- function(expr) {
+  withCallingHandlers(
+    expr,
+    httr2_retry = function(cnd) {
+      if (isTRUE(cnd$delay > max_retry_wait)) {
+        stop(
+          "the Delphi API asked to wait ", round(cnd$delay), " seconds before a retry; ",
+          "stopping instead of waiting more than ", max_retry_wait, " seconds",
+          call. = FALSE
+        )
+      }
+    }
+  )
+}
+# The metadata is a small response, so an API that is not answering fails here
+# in two minutes instead of epidatr's default of fifteen
+meta_fetch_args <- epidatr::fetch_args_list(timeout_seconds = 120)
+
 # Before 2026-11 this used pub_fluview(), Delphi's V4 endpoint, which Delphi
 # deprecated in October 2026 ("new ingestion will end"). The latest update time
 # is recorded for provenance only; the pull is small, so it runs every time and
@@ -26,7 +53,9 @@ select_signals <- c(
 # delphi_* sources).
 # epidatr >= 1.4.0 returns the metadata without a source-name wrapper; older
 # versions nested it under the source name, so accept both
-delphi_meta <- epidatr::epidata_meta(source = "fluview_ilinet")
+delphi_meta <- stop_on_long_wait(
+  epidatr::epidata_meta(source = "fluview_ilinet", fetch_args = meta_fetch_args)
+)
 delphi_maxdate <- delphi_meta$latest_update
 if (is.null(delphi_maxdate)) delphi_maxdate <- delphi_meta$fluview_ilinet$latest_update
 if (is.null(delphi_maxdate)) {
@@ -37,7 +66,10 @@ if (is.null(delphi_maxdate)) {
 # minute, so wait and retry on HTTP 429 instead of failing
 snapshot_with_retry <- function(..., tries = 4) {
   for (i in seq_len(tries)) {
-    res <- tryCatch(epidatr::epidata_snapshot(...), error = function(e) e)
+    res <- tryCatch(
+      stop_on_long_wait(epidatr::epidata_snapshot(...)),
+      error = function(e) e
+    )
     if (!inherits(res, "error")) return(res)
     rate_limited <- inherits(res, "httr2_http_429") ||
       inherits(res$parent, "httr2_http_429")
