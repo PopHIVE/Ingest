@@ -201,7 +201,7 @@ mutate(max_date = max(time),
        max_month = month(max_date),
        month = month(time)) %>%
   filter(month==12) %>%
-  dplyr::select(geography, time,n_deaths_overdose,rate_deaths_overdose) %>%
+  dplyr::select(geography, time,n_deaths_overdose,rate_deaths_overdose, suppressed) %>%
 write_parquet(. ,'./dist/overdose_deaths_county.parquet')
 
 nchs <- bind_rows(nchs_od_state, nchs_od_county)

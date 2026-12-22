@@ -62,6 +62,7 @@ jobs:
       # Output is also kept in a log so the last step can tell whether anything
       # failed: dcf_process() exits 0 even when the script it runs errors.
       - run: Rscript -e "dcf::dcf_process('noaa_heat_risk')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
+      - run: Rscript -e "dcf::dcf_process('bundle_injury_overdose', '.')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('kinsa_ili')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('epic_health_alerts')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
       - run: Rscript -e "dcf::dcf_process('nnds')" 2>&1 | tee -a "$RUNNER_TEMP/process.log"
