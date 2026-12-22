@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T14:51:50Z",
+  "generated": "2026-12-22T21:03:32Z",
   "repository": "PopHIVE/Ingest",
   "github_raw_base": "https://raw.githubusercontent.com/PopHIVE/Ingest/main",
   "bundles": {
@@ -4443,9 +4443,17 @@
             {
               "name": "sample_size",
               "short_name": "Patient count (county)",
-              "description": "Number of patients used in the county-level analysis. Small counts from Epic Cosmos are reported as '10 or fewer'.",
+              "description": "Number of patients used in the county-level analysis. For Epic Cosmos: the obesity sample for BMI rows, the chronic disease sample for HbA1c rows; counts of 10 or fewer are suppressed and imputed as 5.",
               "measure_type": "Count",
               "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed flag (county)",
+              "description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise. NA for Medicare FFS rows, which carry no suppression flag.",
+              "measure_type": "Binary",
+              "unit": "0/1",
               "levels": {}
             }
           ]
@@ -4535,9 +4543,17 @@
             {
               "name": "sample_size",
               "short_name": "Epic patient count (state)",
-              "description": "Number of Epic Cosmos patients in the state-level analysis. Values <=10 are reported as '10 or fewer'.",
+              "description": "Number of Epic Cosmos patients in the state-level analysis: the obesity sample for obesity rows, the chronic disease sample for diabetes rows. Counts of 10 or fewer are suppressed and imputed as 5.",
               "measure_type": "Count",
               "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed flag",
+              "description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "0/1",
               "levels": {}
             }
           ]
@@ -4670,6 +4686,14 @@
               "description": "Survey respondents (BRFSS), patient count (Epic), or beneficiary count (Medicare) for the prevalence estimate.",
               "measure_type": "Count",
               "unit": "Count",
+              "levels": {}
+            },
+            {
+              "name": "suppressed_flag",
+              "short_name": "Suppressed flag",
+              "description": "1 if Epic Cosmos suppressed the prevalence value and it was imputed, 0 otherwise. NA for BRFSS and Medicare FFS rows, which carry no suppression flag.",
+              "measure_type": "Binary",
+              "unit": "0/1",
               "levels": {}
             },
             {
@@ -5929,7 +5953,6 @@
                 "salmonella_paratyphi_infection": {},
                 "shiga_toxin_producing_escherichia_coli_stec": {},
                 "shigellosis": {},
-                "salmonella_paratyphi_infection_2": {},
                 "beam_isolates_campylobacter": {},
                 "beam_isolates_salmonella": {},
                 "beam_isolates_shigella": {},
@@ -9367,6 +9390,14 @@
               "measure_type": "",
               "unit": "",
               "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Value suppressed flag",
+              "description": "1 if the underlying source value was suppressed (small count) and imputed, 0 otherwise. NA for sources with no suppression flag (Medicare FFS).",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
+              "levels": {}
             }
           ]
         },
@@ -9559,6 +9590,14 @@
               "description": "",
               "measure_type": "",
               "unit": "",
+              "levels": {}
+            },
+            {
+              "name": "suppressed",
+              "short_name": "Value suppressed flag",
+              "description": "1 if the underlying source value was suppressed (small count) and imputed, 0 otherwise.",
+              "measure_type": "Binary",
+              "unit": "Binary indicator",
               "levels": {}
             }
           ]
@@ -34251,60 +34290,6 @@
       "description": "Epic Cosmos is a collaborative research platform containing de-identified patient data from over 300 million patients across more than 1,600 hospitals and health systems using Epic electronic health record systems. Data is accessed via SlicerDicer, a self-service analytics tool. The dataset includes emergency department visits, diagnoses, immunizations, laboratory results, and other clinical data. Due to privacy protections, counts fewer than 10 are suppressed and imputed. Coverage extends across all U.S. states and territories. Note that county-level and city-level stratifications could differ markedly in total sample size due to high levels of missingness of county data in some states.",
       "standard_files": [
         {
-          "filename": "county_no_time.csv.gz",
-          "columns": [
-            {
-              "name": "age",
-              "short_name": "Age",
-              "description": "Age group.",
-              "measure_type": "integer",
-              "unit": "years"
-            },
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "bmi_30_49.8",
-              "short_name": "bmi_30_49.8",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "obesity_(%)",
-              "short_name": "obesity_(%)",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "n_obesity_county",
-              "short_name": "n_obesity_county",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "Year",
-              "short_name": "Year",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
-            }
-          ]
-        },
-        {
           "filename": "county_year.csv.gz",
           "columns": [
             {
@@ -34411,60 +34396,6 @@
               "description": "Indicates whether the n_patients_ob_county value was suppressed.",
               "measure_type": "Binary",
               "unit": "0/1"
-            }
-          ]
-        },
-        {
-          "filename": "state_no_time.csv.gz",
-          "columns": [
-            {
-              "name": "age",
-              "short_name": "Age",
-              "description": "Age group.",
-              "measure_type": "integer",
-              "unit": "years"
-            },
-            {
-              "name": "geography",
-              "short_name": "Geography",
-              "description": "FIPS code identifier (00 = national, 2-digit = state, 5-digit = county)",
-              "measure_type": "identifier",
-              "unit": "FIPS code"
-            },
-            {
-              "name": "bmi_30_49.8",
-              "short_name": "bmi_30_49.8",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "dm_(%)",
-              "short_name": "dm_(%)",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "n_patients",
-              "short_name": "n_patients",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "Year",
-              "short_name": "Year",
-              "description": "",
-              "measure_type": "",
-              "unit": ""
-            },
-            {
-              "name": "time",
-              "short_name": "Time",
-              "description": "Date in MM-DD-YYYY format (Saturday for weekly data)",
-              "measure_type": "date",
-              "unit": "date"
             }
           ]
         },
@@ -44553,15 +44484,15 @@
             },
             {
               "name": "nhtsa_pedestrian_involved",
-              "short_name": "Pedestrian-involved crash fatalities",
-              "description": "Annual fatalities in crashes where at least one pedestrian was killed.",
+              "short_name": "Pedestrian fatalities",
+              "description": "Annual number of pedestrians killed in motor vehicle crashes.",
               "measure_type": "Count",
               "unit": "Deaths"
             },
             {
               "name": "nhtsa_cyclist_involved",
-              "short_name": "Cyclist-involved crash fatalities",
-              "description": "Annual fatalities in crashes where at least one cyclist was killed.",
+              "short_name": "Cyclist fatalities",
+              "description": "Annual number of cyclists killed in motor vehicle crashes.",
               "measure_type": "Count",
               "unit": "Deaths"
             }
@@ -45829,104 +45760,6 @@
               "unit": "FIPS code"
             },
             {
-              "name": "anthrax",
-              "short_name": "Anthrax cases",
-              "description": "Cumulative year-to-date case count of anthrax.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_chikungunya_virus_disease",
-              "short_name": "Chikungunya cases",
-              "description": "Cumulative year-to-date case count of Chikungunya virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_eastern_equine_encephalitis_virus_disease",
-              "short_name": "EEE cases",
-              "description": "Cumulative year-to-date case count of Eastern equine encephalitis virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_jamestown_canyon_virus_disease",
-              "short_name": "Jamestown Canyon cases",
-              "description": "Cumulative year-to-date case count of Jamestown Canyon virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_la_crosse_virus_disease",
-              "short_name": "La Crosse cases",
-              "description": "Cumulative year-to-date case count of La Crosse virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_powassan_virus_disease",
-              "short_name": "Powassan cases",
-              "description": "Cumulative year-to-date case count of Powassan virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_st_louis_encephalitis_virus_disease",
-              "short_name": "SLE cases",
-              "description": "Cumulative year-to-date case count of St. Louis encephalitis virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_west_nile_virus_disease",
-              "short_name": "West Nile cases",
-              "description": "Cumulative year-to-date case count of West Nile virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "arboviral_diseases_western_equine_encephalitis_virus_disease",
-              "short_name": "WEE cases",
-              "description": "Cumulative year-to-date case count of Western equine encephalitis virus disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "babesiosis",
-              "short_name": "Babesiosis cases",
-              "description": "Cumulative year-to-date case count of babesiosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "botulism_foodborne",
-              "short_name": "Foodborne botulism cases",
-              "description": "Cumulative year-to-date case count of foodborne botulism.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "botulism_infant",
-              "short_name": "Infant botulism cases",
-              "description": "Cumulative year-to-date case count of infant botulism.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "botulism_other_wound_unspecified",
-              "short_name": "Other botulism cases",
-              "description": "Cumulative year-to-date case count of botulism (other, wound, and unspecified types).",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "brucellosis",
-              "short_name": "Brucellosis cases",
-              "description": "Cumulative year-to-date case count of brucellosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "campylobacteriosis",
               "short_name": "Campylobacteriosis cases",
               "description": "Cumulative year-to-date case count of campylobacteriosis.",
@@ -45948,23 +45781,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "chancroid",
-              "short_name": "Chancroid cases",
-              "description": "Cumulative year-to-date case count of chancroid.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "chlamydia_trachomatis_infection",
               "short_name": "Chlamydia cases",
               "description": "Cumulative year-to-date case count of Chlamydia trachomatis infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "cholera",
-              "short_name": "Cholera cases",
-              "description": "Cumulative year-to-date case count of cholera.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -45990,27 +45809,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "dengue_virus_infections_dengue",
-              "short_name": "Dengue cases",
-              "description": "Cumulative year-to-date case count of dengue virus infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "dengue_virus_infections_dengue_like_illness",
-              "short_name": "Dengue-like illness cases",
-              "description": "Cumulative year-to-date case count of dengue-like illness.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "dengue_virus_infections_severe_dengue",
-              "short_name": "Severe dengue cases",
-              "description": "Cumulative year-to-date case count of severe dengue.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "ehrlichiosis_and_anaplasmosis_anaplasma_phagocytophilum_infection",
               "short_name": "Anaplasmosis cases",
               "description": "Cumulative year-to-date case count of Anaplasma phagocytophilum infection (anaplasmosis).",
@@ -46021,20 +45819,6 @@
               "name": "ehrlichiosis_and_anaplasmosis_ehrlichia_chaffeensis_infection",
               "short_name": "E. chaffeensis cases",
               "description": "Cumulative year-to-date case count of Ehrlichia chaffeensis infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "ehrlichiosis_and_anaplasmosis_ehrlichia_ewingii_infection",
-              "short_name": "E. ewingii cases",
-              "description": "Cumulative year-to-date case count of Ehrlichia ewingii infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "ehrlichiosis_and_anaplasmosis_undetermined_ehrlichiosis_anaplasmosis",
-              "short_name": "Undetermined ehrlichiosis",
-              "description": "Cumulative year-to-date case count of undetermined ehrlichiosis or anaplasmosis.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46060,20 +45844,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "haemophilus_influenzae_invasive_disease_age_5_years_nontypeable",
-              "short_name": "H. flu <5y nontypeable",
-              "description": "Cumulative year-to-date case count of invasive H. influenzae nontypeable in children under 5.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "haemophilus_influenzae_invasive_disease_age_5_years_serotype_b",
-              "short_name": "H. flu <5y type b",
-              "description": "Cumulative year-to-date case count of invasive H. influenzae serotype b in children under 5.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "haemophilus_influenzae_invasive_disease_age_5_years_unknown_serotype",
               "short_name": "H. flu <5y unknown",
               "description": "Cumulative year-to-date case count of invasive H. influenzae unknown serotype in children under 5.",
@@ -46084,41 +45854,6 @@
               "name": "haemophilus_influenzae_invasive_disease_all_ages_all_serotypes",
               "short_name": "H. flu all ages",
               "description": "Cumulative year-to-date case count of invasive H. influenzae disease, all ages and serotypes.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "hansens_disease",
-              "short_name": "Hansen's disease cases",
-              "description": "Cumulative year-to-date case count of Hansen's disease (leprosy).",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "hantavirus_infection_non_hantavirus_pulmonary_syndrome",
-              "short_name": "Hantavirus non-HPS cases",
-              "description": "Cumulative year-to-date case count of hantavirus infection not classified as HPS.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "hantavirus_pulmonary_syndrome",
-              "short_name": "HPS cases",
-              "description": "Cumulative year-to-date case count of hantavirus pulmonary syndrome.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "hemolytic_uremic_syndrome_post_diarrheal",
-              "short_name": "HUS cases",
-              "description": "Cumulative year-to-date case count of post-diarrheal hemolytic uremic syndrome.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "hepatitis_b_perinatal_infection",
-              "short_name": "Hep B perinatal cases",
-              "description": "Cumulative year-to-date case count of perinatal hepatitis B infection.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46137,13 +45872,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "hepatitis_c_perinatal_infection",
-              "short_name": "Hep C perinatal cases",
-              "description": "Cumulative year-to-date case count of perinatal hepatitis C infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "hepatitis_a_acute",
               "short_name": "Hep A acute cases",
               "description": "Cumulative year-to-date case count of acute hepatitis A.",
@@ -46158,23 +45886,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "influenza_associated_pediatric_mortality",
-              "short_name": "Pediatric flu deaths",
-              "description": "Cumulative year-to-date count of influenza-associated deaths in children.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "invasive_pneumococcal_disease_age_5_years_confirmed",
               "short_name": "IPD <5y confirmed",
               "description": "Cumulative year-to-date count of confirmed IPD cases in children under 5.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "invasive_pneumococcal_disease_age_5_years_probable",
-              "short_name": "IPD <5y probable",
-              "description": "Cumulative year-to-date count of probable IPD cases in children under 5.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46200,13 +45914,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "leptospirosis",
-              "short_name": "Leptospirosis cases",
-              "description": "Cumulative year-to-date case count of leptospirosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "listeriosis_confirmed",
               "short_name": "Listeriosis confirmed",
               "description": "Cumulative year-to-date count of confirmed listeriosis cases.",
@@ -46228,44 +45935,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "measles_imported",
-              "short_name": "Measles imported cases",
-              "description": "Cumulative year-to-date count of imported measles cases.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "measles_indigenous",
-              "short_name": "Measles indigenous cases",
-              "description": "Cumulative year-to-date count of indigenous (domestically acquired) measles cases.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "meningococcal_disease_all_serogroups",
               "short_name": "Meningococcal all",
               "description": "Cumulative year-to-date case count of meningococcal disease, all serogroups.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "meningococcal_disease_other_serogroups",
-              "short_name": "Meningococcal other",
-              "description": "Cumulative year-to-date case count of meningococcal disease, other serogroups.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "meningococcal_disease_serogroup_b",
-              "short_name": "Meningococcal B",
-              "description": "Cumulative year-to-date case count of meningococcal disease, serogroup B.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "meningococcal_disease_serogroups_acwy",
-              "short_name": "Meningococcal ACWY",
-              "description": "Cumulative year-to-date case count of meningococcal disease, serogroups ACWY.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46277,20 +45949,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "mumps",
-              "short_name": "Mumps cases",
-              "description": "Cumulative year-to-date case count of mumps.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "novel_influenza_a_virus_infections",
-              "short_name": "Novel flu A cases",
-              "description": "Cumulative year-to-date case count of novel influenza A virus infections.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "pertussis",
               "short_name": "Pertussis cases",
               "description": "Cumulative year-to-date case count of pertussis (whooping cough).",
@@ -46298,79 +45956,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "plague",
-              "short_name": "Plague cases",
-              "description": "Cumulative year-to-date case count of plague.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "psittacosis",
-              "short_name": "Psittacosis cases",
-              "description": "Cumulative year-to-date case count of psittacosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "q_fever_acute",
-              "short_name": "Q fever acute cases",
-              "description": "Cumulative year-to-date case count of acute Q fever.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "q_fever_chronic",
-              "short_name": "Q fever chronic cases",
-              "description": "Cumulative year-to-date case count of chronic Q fever.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "q_fever_total",
-              "short_name": "Q fever total cases",
-              "description": "Cumulative year-to-date total case count of Q fever (acute and chronic).",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "rabies_animal",
               "short_name": "Animal rabies cases",
               "description": "Cumulative year-to-date count of confirmed animal rabies cases.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "rabies_human",
-              "short_name": "Human rabies cases",
-              "description": "Cumulative year-to-date case count of human rabies.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "rubella",
-              "short_name": "Rubella cases",
-              "description": "Cumulative year-to-date case count of rubella (German measles).",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "rubella_congenital_syndrome",
-              "short_name": "Congenital rubella syndrome cases",
-              "description": "Cumulative year-to-date case count of congenital rubella syndrome.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "salmonella_paratyphi_infection",
-              "short_name": "Paratyphoid cases",
-              "description": "Cumulative year-to-date case count of Salmonella Paratyphi infection.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "salmonella_typhi_infection",
-              "short_name": "Typhoid fever cases",
-              "description": "Cumulative year-to-date case count of Salmonella Typhi infection (typhoid fever).",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46396,20 +45984,6 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "streptococcal_toxic_shock_syndrome",
-              "short_name": "Strep TSS cases",
-              "description": "Cumulative year-to-date case count of streptococcal toxic shock syndrome.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "syphilis_congenital",
-              "short_name": "Congenital syphilis cases",
-              "description": "Cumulative year-to-date case count of congenital syphilis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "syphilis_primary_and_secondary",
               "short_name": "Syphilis P&S cases",
               "description": "Cumulative year-to-date case count of primary and secondary syphilis.",
@@ -46417,51 +45991,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "tetanus",
-              "short_name": "Tetanus cases",
-              "description": "Cumulative year-to-date case count of tetanus.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "toxic_shock_syndrome_other_than_streptococcal",
-              "short_name": "TSS non-strep cases",
-              "description": "Cumulative year-to-date case count of non-streptococcal toxic shock syndrome.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "trichinellosis",
-              "short_name": "Trichinellosis cases",
-              "description": "Cumulative year-to-date case count of trichinellosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
               "name": "tuberculosis",
               "short_name": "TB cases",
               "description": "Cumulative year-to-date case count of tuberculosis.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "tularemia",
-              "short_name": "Tularemia cases",
-              "description": "Cumulative year-to-date case count of tularemia.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "vancomycin_intermediate_staphylococcus_aureus",
-              "short_name": "VISA cases",
-              "description": "Cumulative year-to-date case count of VISA infections.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "vancomycin_resistant_staphylococcus_aureus",
-              "short_name": "VRSA cases",
-              "description": "Cumulative year-to-date case count of VRSA infections.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46487,9 +46019,373 @@
               "unit": "Cumulative cases"
             },
             {
+              "name": "arboviral_diseases_west_nile_virus_disease",
+              "short_name": "West Nile cases",
+              "description": "Cumulative year-to-date case count of West Nile virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "babesiosis",
+              "short_name": "Babesiosis cases",
+              "description": "Cumulative year-to-date case count of babesiosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "dengue_virus_infections_dengue",
+              "short_name": "Dengue cases",
+              "description": "Cumulative year-to-date case count of dengue virus infection.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "dengue_virus_infections_dengue_like_illness",
+              "short_name": "Dengue-like illness cases",
+              "description": "Cumulative year-to-date case count of dengue-like illness.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "hemolytic_uremic_syndrome_post_diarrheal",
+              "short_name": "HUS cases",
+              "description": "Cumulative year-to-date case count of post-diarrheal hemolytic uremic syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "meningococcal_disease_serogroup_b",
+              "short_name": "Meningococcal B",
+              "description": "Cumulative year-to-date case count of meningococcal disease, serogroup B.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "mumps",
+              "short_name": "Mumps cases",
+              "description": "Cumulative year-to-date case count of mumps.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "q_fever_acute",
+              "short_name": "Q fever acute cases",
+              "description": "Cumulative year-to-date case count of acute Q fever.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "salmonella_paratyphi_infection",
+              "short_name": "Paratyphoid cases",
+              "description": "Cumulative year-to-date case count of Salmonella Paratyphi infection.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "salmonella_typhi_infection",
+              "short_name": "Typhoid fever cases",
+              "description": "Cumulative year-to-date case count of Salmonella Typhi infection (typhoid fever).",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "syphilis_congenital",
+              "short_name": "Congenital syphilis cases",
+              "description": "Cumulative year-to-date case count of congenital syphilis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "botulism_infant",
+              "short_name": "Infant botulism cases",
+              "description": "Cumulative year-to-date case count of infant botulism.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_chikungunya_virus_disease",
+              "short_name": "Chikungunya cases",
+              "description": "Cumulative year-to-date case count of Chikungunya virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "meningococcal_disease_other_serogroups",
+              "short_name": "Meningococcal other",
+              "description": "Cumulative year-to-date case count of meningococcal disease, other serogroups.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "streptococcal_toxic_shock_syndrome",
+              "short_name": "Strep TSS cases",
+              "description": "Cumulative year-to-date case count of streptococcal toxic shock syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "brucellosis",
+              "short_name": "Brucellosis cases",
+              "description": "Cumulative year-to-date case count of brucellosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "dengue_virus_infections_severe_dengue",
+              "short_name": "Severe dengue cases",
+              "description": "Cumulative year-to-date case count of severe dengue.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "haemophilus_influenzae_invasive_disease_age_5_years_serotype_b",
+              "short_name": "H. flu <5y type b",
+              "description": "Cumulative year-to-date case count of invasive H. influenzae serotype b in children under 5.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "leptospirosis",
+              "short_name": "Leptospirosis cases",
+              "description": "Cumulative year-to-date case count of leptospirosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "q_fever_total",
+              "short_name": "Q fever total cases",
+              "description": "Cumulative year-to-date total case count of Q fever (acute and chronic).",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "botulism_foodborne",
+              "short_name": "Foodborne botulism cases",
+              "description": "Cumulative year-to-date case count of foodborne botulism.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "haemophilus_influenzae_invasive_disease_age_5_years_nontypeable",
+              "short_name": "H. flu <5y nontypeable",
+              "description": "Cumulative year-to-date case count of invasive H. influenzae nontypeable in children under 5.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "leprosy_hansens_disease",
+              "short_name": "Leprosy cases",
+              "description": "Cumulative year-to-date case count of leprosy (Hansen's disease).",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "hepatitis_c_perinatal_infection",
+              "short_name": "Hep C perinatal cases",
+              "description": "Cumulative year-to-date case count of perinatal hepatitis C infection.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "influenza_associated_pediatric_mortality",
+              "short_name": "Pediatric flu deaths",
+              "description": "Cumulative year-to-date count of influenza-associated deaths in children.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "invasive_pneumococcal_disease_age_5_years_probable",
+              "short_name": "IPD <5y probable",
+              "description": "Cumulative year-to-date count of probable IPD cases in children under 5.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "meningococcal_disease_serogroups_acwy",
+              "short_name": "Meningococcal ACWY",
+              "description": "Cumulative year-to-date case count of meningococcal disease, serogroups ACWY.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "psittacosis",
+              "short_name": "Psittacosis cases",
+              "description": "Cumulative year-to-date case count of psittacosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "tularemia",
+              "short_name": "Tularemia cases",
+              "description": "Cumulative year-to-date case count of tularemia.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "vancomycin_intermediate_staphylococcus_aureus",
+              "short_name": "VISA cases",
+              "description": "Cumulative year-to-date case count of VISA infections.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_powassan_virus_disease",
+              "short_name": "Powassan cases",
+              "description": "Cumulative year-to-date case count of Powassan virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "tetanus",
+              "short_name": "Tetanus cases",
+              "description": "Cumulative year-to-date case count of tetanus.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "toxic_shock_syndrome_other_than_streptococcal",
+              "short_name": "TSS non-strep cases",
+              "description": "Cumulative year-to-date case count of non-streptococcal toxic shock syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "botulism_other_wound_unspecified",
+              "short_name": "Other botulism cases",
+              "description": "Cumulative year-to-date case count of botulism (other, wound, and unspecified types).",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "hepatitis_b_perinatal_infection",
+              "short_name": "Hep B perinatal cases",
+              "description": "Cumulative year-to-date case count of perinatal hepatitis B infection.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "rubella",
+              "short_name": "Rubella cases",
+              "description": "Cumulative year-to-date case count of rubella (German measles).",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "chancroid",
+              "short_name": "Chancroid cases",
+              "description": "Cumulative year-to-date case count of chancroid.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "ehrlichiosis_and_anaplasmosis_undetermined_ehrlichiosis_anaplasmosis",
+              "short_name": "Undetermined ehrlichiosis",
+              "description": "Cumulative year-to-date case count of undetermined ehrlichiosis or anaplasmosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "measles_indigenous",
+              "short_name": "Measles indigenous cases",
+              "description": "Cumulative year-to-date count of indigenous (domestically acquired) measles cases.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
               "name": "zika_virus_disease_non_congenital",
               "short_name": "Zika cases",
               "description": "Cumulative year-to-date case count of non-congenital Zika virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "hantavirus_pulmonary_syndrome",
+              "short_name": "HPS cases",
+              "description": "Cumulative year-to-date case count of hantavirus pulmonary syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "q_fever_chronic",
+              "short_name": "Q fever chronic cases",
+              "description": "Cumulative year-to-date case count of chronic Q fever.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "cholera",
+              "short_name": "Cholera cases",
+              "description": "Cumulative year-to-date case count of cholera.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "measles_imported",
+              "short_name": "Measles imported cases",
+              "description": "Cumulative year-to-date count of imported measles cases.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "ehrlichiosis_and_anaplasmosis_ehrlichia_ewingii_infection",
+              "short_name": "E. ewingii cases",
+              "description": "Cumulative year-to-date case count of Ehrlichia ewingii infection.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_st_louis_encephalitis_virus_disease",
+              "short_name": "SLE cases",
+              "description": "Cumulative year-to-date case count of St. Louis encephalitis virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "trichinellosis",
+              "short_name": "Trichinellosis cases",
+              "description": "Cumulative year-to-date case count of trichinellosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_jamestown_canyon_virus_disease",
+              "short_name": "Jamestown Canyon cases",
+              "description": "Cumulative year-to-date case count of Jamestown Canyon virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_la_crosse_virus_disease",
+              "short_name": "La Crosse cases",
+              "description": "Cumulative year-to-date case count of La Crosse virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "hantavirus_infection_non_hantavirus_pulmonary_syndrome",
+              "short_name": "Hantavirus non-HPS cases",
+              "description": "Cumulative year-to-date case count of hantavirus infection not classified as HPS.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_western_equine_encephalitis_virus_disease",
+              "short_name": "WEE cases",
+              "description": "Cumulative year-to-date case count of Western equine encephalitis virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "arboviral_diseases_eastern_equine_encephalitis_virus_disease",
+              "short_name": "EEE cases",
+              "description": "Cumulative year-to-date case count of Eastern equine encephalitis virus disease.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "novel_influenza_a_virus_infections",
+              "short_name": "Novel flu A cases",
+              "description": "Cumulative year-to-date case count of novel influenza A virus infections.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46515,6 +46411,13 @@
               "unit": "Cumulative cases"
             },
             {
+              "name": "coccidioidomycosis_total",
+              "short_name": "Coccidioidomycosis total",
+              "description": "Cumulative year-to-date total case count of coccidioidomycosis.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
               "name": "coccidioidomycosis_probable",
               "short_name": "Coccidioidomycosis probable",
               "description": "Cumulative year-to-date count of probable coccidioidomycosis cases.",
@@ -46522,9 +46425,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "coccidioidomycosis_total",
-              "short_name": "Coccidioidomycosis total",
-              "description": "Cumulative year-to-date total case count of coccidioidomycosis.",
+              "name": "vancomycin_resistant_staphylococcus_aureus",
+              "short_name": "VRSA cases",
+              "description": "Cumulative year-to-date case count of VRSA infections.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46536,16 +46439,16 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "hepatitis_a_confirmed",
-              "short_name": "Hep A confirmed cases",
-              "description": "Cumulative year-to-date count of confirmed hepatitis A cases.",
+              "name": "plague",
+              "short_name": "Plague cases",
+              "description": "Cumulative year-to-date case count of plague.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
             {
-              "name": "hepatitis_b_acute_2",
-              "short_name": "Hep B acute (alt)",
-              "description": "Cumulative year-to-date case count of acute hepatitis B (alternate column).",
+              "name": "hepatitis_a_confirmed",
+              "short_name": "Hep A confirmed cases",
+              "description": "Cumulative year-to-date count of confirmed hepatitis A cases.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46567,13 +46470,6 @@
               "name": "varicella_disease",
               "short_name": "Varicella disease",
               "description": "Cumulative year-to-date case count of varicella (chickenpox) disease.",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "cronobacter_invasive_infection_infants_confirmed",
-              "short_name": "Cronobacter infant cases (confirmed)",
-              "description": "Cumulative year-to-date count of confirmed invasive Cronobacter infections in infants.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46627,16 +46523,9 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "coccidioidomycosis_total_2",
-              "short_name": "Coccidioidomycosis total (alt)",
-              "description": "Cumulative year-to-date total case count of coccidioidomycosis (alternate column).",
-              "measure_type": "Cumulative Count",
-              "unit": "Cumulative cases"
-            },
-            {
-              "name": "leprosy_hansens_disease",
-              "short_name": "Leprosy cases",
-              "description": "Cumulative year-to-date case count of leprosy (Hansen's disease).",
+              "name": "anthrax",
+              "short_name": "Anthrax cases",
+              "description": "Cumulative year-to-date case count of anthrax.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             },
@@ -46655,9 +46544,23 @@
               "unit": "Cumulative cases"
             },
             {
-              "name": "salmonella_paratyphi_infection_2",
-              "short_name": "Paratyphoid cases (alt)",
-              "description": "Cumulative year-to-date case count of Salmonella Paratyphi infection (alternate column).",
+              "name": "rabies_human",
+              "short_name": "Human rabies cases",
+              "description": "Cumulative year-to-date case count of human rabies.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "rubella_congenital_syndrome",
+              "short_name": "Congenital rubella syndrome cases",
+              "description": "Cumulative year-to-date case count of congenital rubella syndrome.",
+              "measure_type": "Cumulative Count",
+              "unit": "Cumulative cases"
+            },
+            {
+              "name": "cronobacter_invasive_infection_infants_confirmed",
+              "short_name": "Cronobacter infant cases (confirmed)",
+              "description": "Cumulative year-to-date count of confirmed invasive Cronobacter infections in infants.",
               "measure_type": "Cumulative Count",
               "unit": "Cumulative cases"
             }

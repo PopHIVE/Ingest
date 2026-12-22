@@ -124,6 +124,44 @@ flowchart LR
     n9 --> bundle_antimicrobial_resistance
 ```
 
+## bundle_calcat
+
+```mermaid
+flowchart LR
+    classDef pass stroke:#66bb6a
+    classDef warn stroke:#ffa726
+    classDef fail stroke:#f44336
+    s0(("<strong><a href="https://calcat.cdph.ca.gov" target="_blank" rel="noreferrer">CDPH CalCAT Modeling Nowcasts and Forecasts</a></strong>"))
+    subgraph calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/calcat" target="_blank" rel="noreferrer">calcat</a></strong>`"]
+        direction LR
+        n1["`data_forecast_substate.csv.gz`"]:::pass
+        n2["`data_forecast.csv.gz`"]:::pass
+        n3["`data_rt.csv.gz`"]:::pass
+        n4["`data_variants.csv.gz`"]:::pass
+    end
+    subgraph bundle_calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_calcat" target="_blank" rel="noreferrer">bundle_calcat</a></strong>`"]
+        direction LR
+        n5["`calcat_hosp_admissions_forecast_county.parquet`"]
+        n6["`calcat_hosp_admissions_forecast_state.parquet`"]
+        n7["`calcat_hosp_admissions_forecast_substate.parquet`"]
+        n8["`calcat_hosp_census_forecast_county.parquet`"]
+        n9["`calcat_hosp_census_forecast_state.parquet`"]
+        n10["`calcat_hosp_census_forecast_substate.parquet`"]
+        n11["`calcat_rt_county.parquet`"]
+        n12["`calcat_rt_state.parquet`"]
+        n13["`calcat_variants_state.parquet`"]
+    end
+    s0---s1["<strong><a href="https://data.chhs.ca.gov/dataset/calcat" target="_blank" rel="noreferrer">California Health and Human Services Open Data Portal</a></strong>"]
+    s1 --> n1
+    s1 --> n2
+    s1 --> n3
+    s1 --> n4
+    n3 --> bundle_calcat
+    n2 --> bundle_calcat
+    n1 --> bundle_calcat
+    n4 --> bundle_calcat
+```
+
 ## bundle_cancer_screening
 
 ```mermaid
@@ -137,9 +175,9 @@ flowchart LR
     s5(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n1["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n2["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n3["`data_state_county_age.csv.gz`"]:::pass
+        n1["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n2["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n3["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph nccr["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nccr" target="_blank" rel="noreferrer">nccr</a></strong>`"]
         direction LR
@@ -319,46 +357,41 @@ flowchart LR
     s5(("<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"))
     subgraph brfss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/brfss" target="_blank" rel="noreferrer">brfss</a></strong>`"]
         direction LR
-        n1["`data.csv.gz`"]:::pass
+        n1["`data.csv.gz<br/><br/><ul><li><code>type_changed: pct_depression_sample_size, pct_diabetes_sample_size, pct_heavy_drink_sample_size, pct_obesity_sample_size</code></li></ul>`"]:::warn
     end
     subgraph epic_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_chronic" target="_blank" rel="noreferrer">epic_chronic</a></strong>`"]
         direction LR
-        n2["`county_no_time.csv.gz<br/><br/><ul><li><code>missing_info: bmi_30_49.8, obesity_(%), n_obesity_county, Year</code></li></ul>`"]:::warn
-        n3["`county_year.csv.gz`"]:::pass
-        n4["`state_no_time.csv.gz<br/><br/><ul><li><code>missing_info: bmi_30_49.8, dm_(%), n_patients, Year</code></li></ul>`"]:::warn
-        n5["`state_year.csv.gz`"]:::pass
+        n2["`county_year.csv.gz`"]:::pass
+        n3["`state_year.csv.gz`"]:::pass
     end
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n6["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n7["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n8["`data_state_county_age.csv.gz`"]:::pass
+        n4["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n5["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n6["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph bundle_chronic_diseases["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_chronic_diseases" target="_blank" rel="noreferrer">bundle_chronic_diseases</a></strong>`"]
         direction LR
-        n9["`brfss_prevalence_by_geography.parquet`"]
-        n10["`epic_prevalence_by_geography_county_and_source.parquet`"]
-        n11["`epic_prevalence_by_geography_year.parquet`"]
-        n12["`prevalence_by_geography_and_source.csv`"]
-        n13["`prevalence_by_geography_and_year_and_source.parquet`"]
+        n7["`brfss_prevalence_by_geography.parquet`"]
+        n8["`epic_prevalence_by_geography_county_and_source.parquet`"]
+        n9["`epic_prevalence_by_geography_year.parquet`"]
+        n10["`prevalence_by_geography_and_year_and_source.parquet`"]
     end
     s0---s1["<strong><a href="https://data.cdc.gov/Behavioral-Risk-Factors/Behavioral-Risk-Factor-Surveillance-System-BRFSS-P/dttw-5yxu/about_data" target="_blank" rel="noreferrer">Behavioral Risk Factor Surveillance System (BRFSS) Prevalence Data (2011 to present)</a></strong>"]
     s1 --> n1
     s2 --> n2
     s2 --> n3
-    s2 --> n4
-    s2 --> n5
     s3---s4["<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"]
+    s4 --> n4
+    s5 --> n4
+    s4 --> n5
+    s5 --> n5
     s4 --> n6
     s5 --> n6
-    s4 --> n7
-    s5 --> n7
-    s4 --> n8
-    s5 --> n8
     n1 --> bundle_chronic_diseases
-    n5 --> bundle_chronic_diseases
     n3 --> bundle_chronic_diseases
-    n8 --> bundle_chronic_diseases
+    n2 --> bundle_chronic_diseases
+    n6 --> bundle_chronic_diseases
 ```
 
 ## bundle_county_access
@@ -368,96 +401,89 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
-    s2(("<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">Comprehensive Housing Affordability Strategy (CHAS) data</a></strong>"))
-    s4(("<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">Area Health Resource File (AHRF)</a></strong>"))
-    s6(("<strong><a href="https://www.bls.gov/lau/" target="_blank" rel="noreferrer">Local Area Unemployment Statistics (LAUS)</a></strong>"))
-    s8(("<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/" target="_blank" rel="noreferrer">Food Environment Atlas</a></strong>"))
-    s10(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
-    s12(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
-    s14(("<strong><a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/data-quality.html" target="_blank" rel="noreferrer">2020 Census Operational Quality Metrics</a></strong>"))
-    s16(("<strong><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noreferrer">Population Estimates Program (PEP): Annual Population Estimates by Age, Sex, Race, and Hispanic Origin</a></strong>"))
-    s18(("<strong><a href="https://www.census.gov/programs-surveys/sahie.html" target="_blank" rel="noreferrer">Small Area Health Insurance Estimates (SAHIE)</a></strong>"))
-    s20(("<strong><a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank" rel="noreferrer">Small Area Income and Poverty Estimates (SAIPE)</a></strong>"))
+    s0(("<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">Comprehensive Housing Affordability Strategy (CHAS) data</a></strong>"))
+    s2(("<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">Area Health Resource File (AHRF)</a></strong>"))
+    s4(("<strong><a href="https://www.bls.gov/lau/" target="_blank" rel="noreferrer">Local Area Unemployment Statistics (LAUS)</a></strong>"))
+    s6(("<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/" target="_blank" rel="noreferrer">Food Environment Atlas</a></strong>"))
+    s8(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
+    s10(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
+    s12(("<strong><a href="https://www.census.gov/programs-surveys/decennial-census/decade/2020/planning-management/process/data-quality.html" target="_blank" rel="noreferrer">2020 Census Operational Quality Metrics</a></strong>"))
+    s14(("<strong><a href="https://www.census.gov/programs-surveys/popest.html" target="_blank" rel="noreferrer">Population Estimates Program (PEP): Annual Population Estimates by Age, Sex, Race, and Hispanic Origin</a></strong>"))
+    s16(("<strong><a href="https://www.census.gov/programs-surveys/sahie.html" target="_blank" rel="noreferrer">Small Area Health Insurance Estimates (SAHIE)</a></strong>"))
+    s18(("<strong><a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank" rel="noreferrer">Small Area Income and Poverty Estimates (SAIPE)</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
-        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
-        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph hud_chas["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/hud_chas" target="_blank" rel="noreferrer">hud_chas</a></strong>`"]
         direction LR
-        n3["`data_county.csv.gz`"]:::pass
-        n4["`data_state.csv.gz`"]:::pass
+        n1["`data_county.csv.gz`"]:::pass
+        n2["`data_state.csv.gz`"]:::pass
     end
     subgraph area_health_resource_file["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/area_health_resource_file" target="_blank" rel="noreferrer">area_health_resource_file</a></strong>`"]
         direction LR
-        n5["`data.csv.gz`"]:::pass
+        n3["`data.csv.gz`"]:::pass
     end
     subgraph bls_laus["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bls_laus" target="_blank" rel="noreferrer">bls_laus</a></strong>`"]
         direction LR
-        n6["`data_county.csv.gz`"]:::pass
-        n7["`data_state.csv.gz`"]:::pass
+        n4["`data_county.csv.gz`"]:::pass
+        n5["`data_state.csv.gz`"]:::pass
     end
     subgraph usda_food_access["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/usda_food_access" target="_blank" rel="noreferrer">usda_food_access</a></strong>`"]
         direction LR
-        n8["`data_county.csv.gz`"]:::pass
+        n6["`data_county.csv.gz`"]:::pass
     end
     subgraph ACS_estimates["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/ACS_estimates" target="_blank" rel="noreferrer">ACS_estimates</a></strong>`"]
         direction LR
-        n9["`data_county.csv.gz`"]:::pass
-        n10["`data_state.csv.gz`"]:::pass
+        n7["`data_county.csv.gz`"]:::pass
+        n8["`data_state.csv.gz`"]:::pass
     end
     subgraph census["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/census" target="_blank" rel="noreferrer">census</a></strong>`"]
         direction LR
-        n11["`data_oqm.csv.gz`"]:::pass
-        n12["`data_pep.csv.gz`"]:::pass
-        n13["`data_sahie.csv.gz`"]:::pass
-        n14["`data_saipe.csv.gz`"]:::pass
+        n9["`data_oqm.csv.gz`"]:::pass
+        n10["`data_pep.csv.gz`"]:::pass
+        n11["`data_sahie.csv.gz`"]:::pass
+        n12["`data_saipe.csv.gz`"]:::pass
     end
     subgraph bundle_county_access["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_county_access" target="_blank" rel="noreferrer">bundle_county_access</a></strong>`"]
         direction LR
-        n15["`county_access.parquet`"]
-        n16["`county_determinants.parquet`"]
-        n17["`state_determinants.parquet`"]
+        n13["`county_access.parquet`"]
+        n14["`county_determinants.parquet`"]
+        n15["`state_determinants.parquet`"]
     end
-    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
+    s0---s1["<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">CHAS county-level (sumlevel 050) CSV download</a></strong>"]
     s1 --> n1
     s1 --> n2
-    s2---s3["<strong><a href="https://www.huduser.gov/portal/datasets/cp.html" target="_blank" rel="noreferrer">CHAS county-level (sumlevel 050) CSV download</a></strong>"]
+    s2---s3["<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">AHRF County-Level Data Files</a></strong>"]
     s3 --> n3
-    s3 --> n4
-    s4---s5["<strong><a href="https://data.hrsa.gov/topics/health-workforce/ahrf" target="_blank" rel="noreferrer">AHRF County-Level Data Files</a></strong>"]
+    s4---s5["<strong><a href="https://www.bls.gov/developers/api_signature_v2.htm" target="_blank" rel="noreferrer">BLS API v2 — api.bls.gov/publicAPI/v2/timeseries/data/</a></strong>"]
+    s5 --> n4
     s5 --> n5
-    s6---s7["<strong><a href="https://www.bls.gov/developers/api_signature_v2.htm" target="_blank" rel="noreferrer">BLS API v2 — api.bls.gov/publicAPI/v2/timeseries/data/</a></strong>"]
+    s6---s7["<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads" target="_blank" rel="noreferrer">Food Environment Atlas data download</a></strong>"]
     s7 --> n6
-    s7 --> n7
-    s8---s9["<strong><a href="https://www.ers.usda.gov/data-products/food-environment-atlas/data-access-and-documentation-downloads" target="_blank" rel="noreferrer">Food Environment Atlas data download</a></strong>"]
+    s8---s9["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
+    s9 --> n7
+    s10---s11["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
+    s11 --> n7
     s9 --> n8
-    s10---s11["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
-    s11 --> n9
-    s12---s13["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
+    s12---s13["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
     s13 --> n9
-    s11 --> n10
-    s14---s15["<strong><a href="https://www2.census.gov/programs-surveys/decennial/2020/data/operational-quality-metrics/census-operational-quality-metrics-release_4.xlsx" target="_blank" rel="noreferrer">Release 4 county-level file (October 2022)</a></strong>"]
-    s15 --> n11
-    s16---s17["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
-    s17 --> n12
-    s18---s19["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
-    s19 --> n13
-    s20---s21["<strong><a href="https://api.census.gov/data/timeseries/poverty/saipe.html" target="_blank" rel="noreferrer">Census API — timeseries/poverty/saipe</a></strong>"]
-    s21 --> n14
+    s14---s15["<strong><a href="https://api.census.gov/data/2025/pep/charv.html" target="_blank" rel="noreferrer">Census API — pep/charv</a></strong>"]
+    s15 --> n10
+    s16---s17["<strong><a href="https://api.census.gov/data/timeseries/healthins/sahie.html" target="_blank" rel="noreferrer">Census API — timeseries/healthins/sahie</a></strong>"]
+    s17 --> n11
+    s18---s19["<strong><a href="https://api.census.gov/data/timeseries/poverty/saipe.html" target="_blank" rel="noreferrer">Census API — timeseries/poverty/saipe</a></strong>"]
+    s19 --> n12
     n1 --> bundle_county_access
+    n2 --> bundle_county_access
     n3 --> bundle_county_access
     n4 --> bundle_county_access
     n5 --> bundle_county_access
     n6 --> bundle_county_access
-    n7 --> bundle_county_access
     n8 --> bundle_county_access
-    n10 --> bundle_county_access
-    n9 --> bundle_county_access
-    n13 --> bundle_county_access
-    n14 --> bundle_county_access
+    n7 --> bundle_county_access
     n11 --> bundle_county_access
+    n12 --> bundle_county_access
+    n9 --> bundle_county_access
 ```
 
 ## bundle_county_chronic
@@ -467,20 +493,13 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
-        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
-        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph bundle_county_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_county_chronic" target="_blank" rel="noreferrer">bundle_county_chronic</a></strong>`"]
         direction LR
-        n3["`county_chronic.parquet`"]
+        n1["`county_chronic.parquet`"]
     end
-    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
-    s1 --> n1
-    s1 --> n2
-    n1 --> bundle_county_chronic
 ```
 
 ## bundle_enteric_diseases
@@ -625,7 +644,7 @@ flowchart LR
     end
     subgraph delphi_hospital_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_hospital_claims" target="_blank" rel="noreferrer">delphi_hospital_claims</a></strong>`"]
         direction LR
-        n8["`data.csv.gz`"]:::pass
+        n8["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
     end
     subgraph delphi_ili_fluview["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_ili_fluview" target="_blank" rel="noreferrer">delphi_ili_fluview</a></strong>`"]
         direction LR
@@ -649,7 +668,7 @@ flowchart LR
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
         n16["`data_county.csv.gz`"]:::pass
-        n17["`data_state_21_causes.csv.gz`"]:::pass
+        n17["`data_state_21_causes.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
         n18["`data.csv.gz`"]:::pass
     end
     subgraph nchs_respiratory_deaths["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_respiratory_deaths" target="_blank" rel="noreferrer">nchs_respiratory_deaths</a></strong>`"]
@@ -843,7 +862,7 @@ flowchart LR
     s14(("<strong><a href="" target="_blank" rel="noreferrer">Key indicators of maternal health -- severe obstetric complications (SOC)</a></strong>"))
     subgraph ascvd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/ascvd" target="_blank" rel="noreferrer">ascvd</a></strong>`"]
         direction LR
-        n1["`data.csv.gz<br/><br/><ul><li><code>missing_info: geography_type, age, race_ethnicity, sex</code></li></ul>`"]:::warn
+        n1["`data.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: geography_type, age, race_ethnicity, sex</code></li></ul>`"]:::warn
     end
     subgraph alcohol["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/alcohol" target="_blank" rel="noreferrer">alcohol</a></strong>`"]
         direction LR
@@ -916,20 +935,21 @@ flowchart LR
     s10(("<strong><a href="https://cosmos.epic.com/" target="_blank" rel="noreferrer">Epic Cosmos</a></strong>"))
     s11(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     s13(("<strong><a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html" target="_blank" rel="noreferrer">CDC DOSE Nonfatal Overdose Discharge Data (DOSE-DIS)</a></strong>"))
+    s15(("<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data/archive/" target="_blank" rel="noreferrer">NOAA WPC HeatRisk</a></strong>"))
     subgraph wisqars["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wisqars" target="_blank" rel="noreferrer">wisqars</a></strong>`"]
         direction LR
         n1["`data.csv.gz`"]:::pass
     end
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n2["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n3["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n4["`data_state_county_age.csv.gz`"]:::pass
+        n2["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n3["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n4["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
         n5["`data_county.csv.gz`"]:::pass
-        n6["`data_state_21_causes.csv.gz`"]:::pass
+        n6["`data_state_21_causes.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
         n7["`data.csv.gz`"]:::pass
     end
     subgraph gtrends["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/gtrends" target="_blank" rel="noreferrer">gtrends</a></strong>`"]
@@ -957,29 +977,34 @@ flowchart LR
         n19["`data_monthly.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
         n20["`data_race_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: race_ethnicity</code></li></ul>`"]:::warn
     end
+    subgraph noaa_heat_risk["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/noaa_heat_risk" target="_blank" rel="noreferrer">noaa_heat_risk</a></strong>`"]
+        direction LR
+        n21["`data_county.csv.gz`"]:::pass
+        n22["`data_state.csv.gz`"]:::pass
+    end
     subgraph bundle_injury_overdose["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_injury_overdose" target="_blank" rel="noreferrer">bundle_injury_overdose</a></strong>`"]
         direction LR
-        n21["`county_opioid_by_source.parquet`"]
-        n22["`deaths_cause_age_demographics.parquet`"]
-        n23["`deaths_cause_age.parquet`"]
-        n24["`dose_overdose_annual.parquet`"]
-        n25["`dose_overdose_county.parquet`"]
-        n26["`dose_overdose_monthly.parquet`"]
-        n27["`firearms_by_demographics.parquet`"]
-        n28["`firearms_by_geography_and_source_state_year.parquet`"]
-        n29["`firearms_geography_source.parquet`"]
-        n30["`google_dma.parquet`"]
-        n31["`heat_by_geography_and_source_state_year.parquet`"]
-        n32["`heat_risk.parquet`"]
-        n33["`medicaid_injury_overdose.parquet`"]
-        n34["`overdose_by_demographics.parquet`"]
-        n35["`overdose_by_geography_and_source_county.parquet`"]
-        n36["`overdose_by_geography_and_source_state_year.parquet`"]
-        n37["`overdose_by_geography_and_source.parquet`"]
-        n38["`overdose_deaths_county.parquet`"]
-        n39["`overdose_deaths_state.parquet`"]
-        n40["`overdose_ed_hosp_by_drug_state_year.parquet`"]
-        n41["`state_opioid_by_source.parquet`"]
+        n23["`county_opioid_by_source.parquet`"]
+        n24["`deaths_cause_age_demographics.parquet`"]
+        n25["`deaths_cause_age.parquet`"]
+        n26["`dose_overdose_annual.parquet`"]
+        n27["`dose_overdose_county.parquet`"]
+        n28["`dose_overdose_monthly.parquet`"]
+        n29["`firearms_by_demographics.parquet`"]
+        n30["`firearms_by_geography_and_source_state_year.parquet`"]
+        n31["`firearms_geography_source.parquet`"]
+        n32["`google_dma.parquet`"]
+        n33["`heat_by_geography_and_source_state_year.parquet`"]
+        n34["`heat_risk.parquet`"]
+        n35["`medicaid_injury_overdose.parquet`"]
+        n36["`overdose_by_demographics.parquet`"]
+        n37["`overdose_by_geography_and_source_county.parquet`"]
+        n38["`overdose_by_geography_and_source_state_year.parquet`"]
+        n39["`overdose_by_geography_and_source.parquet`"]
+        n40["`overdose_deaths_county.parquet`"]
+        n41["`overdose_deaths_state.parquet`"]
+        n42["`overdose_ed_hosp_by_drug_state_year.parquet`"]
+        n43["`state_opioid_by_source.parquet`"]
     end
     s0---s1["<strong><a href="https://wisqars.cdc.gov/reports/?o=MORT&i=8&m=20810&s=0&r=0&ry=2&y1=2018&y2=2023&a=ALL&g1=0&g2=199&a1=0&a2=199&r1=MECH&r2=AGEGP&r3=STATE&r4=YEAR&r5=NONE&r6=NONE&g=00&e=0&yp=65&me=0&t=0" target="_blank" rel="noreferrer">Fatal Injury Report</a></strong>"]
     s1 --> n1
@@ -1011,6 +1036,9 @@ flowchart LR
     s14 --> n18
     s14 --> n19
     s14 --> n20
+    s15---s16["<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data.html" target="_blank" rel="noreferrer">HeatRisk GeoTIFF Archive and 7-Day Forecast</a></strong>"]
+    s16 --> n21
+    s16 --> n22
     n1 --> bundle_injury_overdose
     n4 --> bundle_injury_overdose
     n7 --> bundle_injury_overdose
@@ -1023,6 +1051,7 @@ flowchart LR
     n17 --> bundle_injury_overdose
     n18 --> bundle_injury_overdose
     n19 --> bundle_injury_overdose
+    n21 --> bundle_injury_overdose
     n20 --> bundle_injury_overdose
 ```
 
@@ -1035,10 +1064,9 @@ flowchart LR
     classDef fail stroke:#f44336
     s0(("<strong><a href="https://www.census.gov/programs-surveys/acs/data.html" target="_blank" rel="noreferrer">2024 American Community Survey 5-Year Estimates, Powered by Metopio</a></strong>"))
     s2(("<strong><a href="https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File</a></strong>"))
-    s4(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
-    s6(("<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">CDC WONDER Natality, 2016-2024 expanded</a></strong>"))
-    s8(("<strong><a href="https://data.cdc.gov/d/e2d5-ggg7" target="_blank" rel="noreferrer">NCHS VSRR Provisional Maternal Death Counts and Rates</a></strong>"))
-    s9(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
+    s4(("<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">CDC WONDER Natality, 2016-2024 expanded</a></strong>"))
+    s6(("<strong><a href="https://data.cdc.gov/d/e2d5-ggg7" target="_blank" rel="noreferrer">NCHS VSRR Provisional Maternal Death Counts and Rates</a></strong>"))
+    s7(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph ACS_estimates["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/ACS_estimates" target="_blank" rel="noreferrer">ACS_estimates</a></strong>`"]
         direction LR
         n1["`data_county.csv.gz`"]:::pass
@@ -1046,56 +1074,49 @@ flowchart LR
     end
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
-        n3["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
-        n4["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph cdc_wonder_natality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_wonder_natality" target="_blank" rel="noreferrer">cdc_wonder_natality</a></strong>`"]
         direction LR
-        n5["`data_county_detail.csv.gz`"]:::pass
-        n6["`data_county.csv.gz`"]:::pass
-        n7["`data_state_detail.csv.gz`"]:::pass
-        n8["`data_state.csv.gz`"]:::pass
+        n3["`data_county_detail.csv.gz`"]:::pass
+        n4["`data_county.csv.gz`"]:::pass
+        n5["`data_state_detail.csv.gz`"]:::pass
+        n6["`data_state.csv.gz`"]:::pass
     end
     subgraph cdc_vssr["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cdc_vssr" target="_blank" rel="noreferrer">cdc_vssr</a></strong>`"]
         direction LR
-        n9["`data.csv.gz`"]:::pass
+        n7["`data.csv.gz`"]:::pass
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
-        n10["`data_adult_core_set.csv.gz`"]:::pass
-        n11["`data_child_core_set.csv.gz`"]:::pass
+        n8["`data_adult_core_set.csv.gz`"]:::pass
+        n9["`data_child_core_set.csv.gz`"]:::pass
     end
     subgraph bundle_maternal_health["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_maternal_health" target="_blank" rel="noreferrer">bundle_maternal_health</a></strong>`"]
         direction LR
-        n12["`maternal_county.parquet`"]
-        n13["`maternal_mortality.parquet`"]
-        n14["`maternal_state.parquet`"]
+        n10["`maternal_county.parquet`"]
+        n11["`maternal_mortality.parquet`"]
+        n12["`maternal_state.parquet`"]
     end
     s0---s1["<strong><a href="https://api.census.gov/data.html" target="_blank" rel="noreferrer">Census API — ACS 5-Year Detailed Tables and Subject Tables</a></strong>"]
     s1 --> n1
     s2---s3["<strong><a href="https://www2.census.gov/geo/docs/reference/ua/2020_UA_COUNTY.xlsx" target="_blank" rel="noreferrer">2020 Census Urban Area to County Allocation File (XLSX)</a></strong>"]
     s3 --> n1
     s1 --> n2
-    s4---s5["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
+    s4---s5["<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">Natality, 2016-2024 expanded (Single Race), database D149</a></strong>"]
     s5 --> n3
     s5 --> n4
-    s6---s7["<strong><a href="https://wonder.cdc.gov/natality-expanded-current.html" target="_blank" rel="noreferrer">Natality, 2016-2024 expanded (Single Race), database D149</a></strong>"]
-    s7 --> n5
-    s7 --> n6
-    s7 --> n7
-    s7 --> n8
+    s5 --> n5
+    s5 --> n6
+    s6 --> n7
+    s7---s8["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
+    s8 --> n8
     s8 --> n9
-    s9---s10["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
-    s10 --> n10
-    s10 --> n11
     n2 --> bundle_maternal_health
     n1 --> bundle_maternal_health
-    n4 --> bundle_maternal_health
-    n3 --> bundle_maternal_health
-    n8 --> bundle_maternal_health
+    n6 --> bundle_maternal_health
+    n7 --> bundle_maternal_health
     n9 --> bundle_maternal_health
-    n11 --> bundle_maternal_health
-    n10 --> bundle_maternal_health
+    n8 --> bundle_maternal_health
 ```
 
 ## bundle_measles
@@ -1633,9 +1654,9 @@ flowchart LR
     s3(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n1["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n2["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n3["`data_state_county_age.csv.gz`"]:::pass
+        n1["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n2["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n3["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
@@ -1723,11 +1744,11 @@ flowchart LR
     end
     subgraph delphi_doctors_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_doctors_claims" target="_blank" rel="noreferrer">delphi_doctors_claims</a></strong>`"]
         direction LR
-        n12["`data.csv.gz`"]:::pass
+        n12["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
     end
     subgraph delphi_hospital_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_hospital_claims" target="_blank" rel="noreferrer">delphi_hospital_claims</a></strong>`"]
         direction LR
-        n13["`data.csv.gz`"]:::pass
+        n13["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
     end
     subgraph nhsn_hospital_capacity["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nhsn_hospital_capacity" target="_blank" rel="noreferrer">nhsn_hospital_capacity</a></strong>`"]
         direction LR
@@ -1774,7 +1795,7 @@ flowchart LR
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
         n35["`data_county.csv.gz`"]:::pass
-        n36["`data_state_21_causes.csv.gz`"]:::pass
+        n36["`data_state_21_causes.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
         n37["`data.csv.gz`"]:::pass
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
@@ -1944,9 +1965,9 @@ flowchart LR
     end
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n11["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n12["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n13["`data_state_county_age.csv.gz`"]:::pass
+        n11["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n12["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n13["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph epic_concussions["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_concussions" target="_blank" rel="noreferrer">epic_concussions</a></strong>`"]
         direction LR
@@ -1972,7 +1993,7 @@ flowchart LR
     subgraph nhtsa_crash["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nhtsa_crash" target="_blank" rel="noreferrer">nhtsa_crash</a></strong>`"]
         direction LR
         n26["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n27["`data_crash_type.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n27["`data_crash_type.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
         n28["`data_person_type.csv.gz<br/><br/><ul><li><code>missing_info: person_type</code></li></ul>`"]:::warn
         n29["`data.csv.gz`"]:::pass
     end
@@ -2094,87 +2115,79 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
-    s2(("<strong><a href="https://data.cdc.gov" target="_blank" rel="noreferrer">Center of Medicare and Medicaid Services (CMS)</a></strong>"))
-    s4(("<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"))
-    s5(("<strong><a href="https://data.cdc.gov/d/xkb8-kh2a" target="_blank" rel="noreferrer">NCHS VSRR Provisional Drug Overdose Death Counts (State)</a></strong>"))
-    s6(("<strong><a href="https://data.cdc.gov/d/gb4e-yj24" target="_blank" rel="noreferrer">NCHS VSRR Provisional County-Level Drug Overdose Death Counts</a></strong>"))
-    s7(("<strong><a href="https://data.cdc.gov/d/489q-934x" target="_blank" rel="noreferrer">NCHS VSRR Quarterly Provisional Estimates for Selected Indicators of Mortality</a></strong>"))
-    s8(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
-    s9(("<strong><a href="https://yrbs-explorer.services.cdc.gov/" target="_blank" rel="noreferrer">CDC Youth Risk Behavior Surveillance System (YRBSS)</a></strong>"))
-    s10(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
+    s0(("<strong><a href="https://data.cdc.gov" target="_blank" rel="noreferrer">Center of Medicare and Medicaid Services (CMS)</a></strong>"))
+    s2(("<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"))
+    s3(("<strong><a href="https://data.cdc.gov/d/xkb8-kh2a" target="_blank" rel="noreferrer">NCHS VSRR Provisional Drug Overdose Death Counts (State)</a></strong>"))
+    s4(("<strong><a href="https://data.cdc.gov/d/gb4e-yj24" target="_blank" rel="noreferrer">NCHS VSRR Provisional County-Level Drug Overdose Death Counts</a></strong>"))
+    s5(("<strong><a href="https://data.cdc.gov/d/489q-934x" target="_blank" rel="noreferrer">NCHS VSRR Quarterly Provisional Estimates for Selected Indicators of Mortality</a></strong>"))
+    s6(("<strong><a href="https://www.cdc.gov/nndss/" target="_blank" rel="noreferrer">National Notifiable Diseases Surveillance System (NNDSS)</a></strong>"))
+    s7(("<strong><a href="https://yrbs-explorer.services.cdc.gov/" target="_blank" rel="noreferrer">CDC Youth Risk Behavior Surveillance System (YRBSS)</a></strong>"))
+    s8(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
-        n1["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
-        n2["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph cms_mmd["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_mmd" target="_blank" rel="noreferrer">cms_mmd</a></strong>`"]
         direction LR
-        n3["`data_state_county_age_by_race.csv.gz`"]:::pass
-        n4["`data_state_county_age_by_sex.csv.gz`"]:::pass
-        n5["`data_state_county_age.csv.gz`"]:::pass
+        n1["`data_state_county_age_by_race.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n2["`data_state_county_age_by_sex.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
+        n3["`data_state_county_age.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph nchs_mortality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nchs_mortality" target="_blank" rel="noreferrer">nchs_mortality</a></strong>`"]
         direction LR
-        n6["`data_county.csv.gz`"]:::pass
-        n7["`data_state_21_causes.csv.gz`"]:::pass
-        n8["`data.csv.gz`"]:::pass
+        n4["`data_county.csv.gz`"]:::pass
+        n5["`data_state_21_causes.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
+        n6["`data.csv.gz`"]:::pass
     end
     subgraph nnds["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nnds" target="_blank" rel="noreferrer">nnds</a></strong>`"]
         direction LR
-        n9["`data.csv.gz`"]:::pass
+        n7["`data.csv.gz`"]:::pass
     end
     subgraph yrbss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/yrbss" target="_blank" rel="noreferrer">yrbss</a></strong>`"]
         direction LR
-        n10["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
-        n11["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n12["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
+        n8["`data_age_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: age, race_ethnicity</code></li></ul>`"]:::warn
+        n9["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n10["`data_age.csv.gz<br/><br/><ul><li><code>missing_info: age</code></li></ul>`"]:::warn
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
-        n13["`data_adult_core_set.csv.gz`"]:::pass
-        n14["`data_child_core_set.csv.gz`"]:::pass
+        n11["`data_adult_core_set.csv.gz`"]:::pass
+        n12["`data_child_core_set.csv.gz`"]:::pass
     end
     subgraph bundle_sti["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_sti" target="_blank" rel="noreferrer">bundle_sti</a></strong>`"]
         direction LR
-        n15["`sti_county.parquet`"]
-        n16["`sti_quarterly.parquet`"]
-        n17["`sti_state.parquet`"]
-        n18["`sti_weekly.parquet`"]
-        n19["`sti_youth.parquet`"]
+        n13["`sti_county.parquet`"]
+        n14["`sti_quarterly.parquet`"]
+        n15["`sti_state.parquet`"]
+        n16["`sti_weekly.parquet`"]
+        n17["`sti_youth.parquet`"]
     end
-    s0---s1["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
+    s0---s1["<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"]
     s1 --> n1
+    s2 --> n1
     s1 --> n2
-    s2---s3["<strong><a href="https://data.cms.gov/tools/mapping-medicare-disparities-by-population" target="_blank" rel="noreferrer">Mapping Medicare Disparities by Population Tool</a></strong>"]
-    s3 --> n3
-    s4 --> n3
+    s2 --> n2
+    s1 --> n3
+    s2 --> n3
     s3 --> n4
     s4 --> n4
-    s3 --> n5
-    s4 --> n5
-    s5 --> n6
-    s6 --> n6
-    s7 --> n7
-    s5 --> n8
-    s6 --> n8
-    s8 --> n9
-    s9 --> n10
+    s5 --> n5
+    s3 --> n6
+    s4 --> n6
+    s6 --> n7
+    s7 --> n8
+    s7 --> n9
+    s7 --> n10
+    s8---s9["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
     s9 --> n11
     s9 --> n12
-    s10---s11["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
-    s11 --> n13
-    s11 --> n14
-    n2 --> bundle_sti
-    n1 --> bundle_sti
+    n3 --> bundle_sti
     n5 --> bundle_sti
     n7 --> bundle_sti
+    n10 --> bundle_sti
     n9 --> bundle_sti
+    n8 --> bundle_sti
     n12 --> bundle_sti
     n11 --> bundle_sti
-    n10 --> bundle_sti
-    n14 --> bundle_sti
-    n13 --> bundle_sti
 ```
 
 ## bundle_vector_borne
@@ -2235,9 +2248,8 @@ flowchart LR
     s11(("<strong><a href="https://wonder.cdc.gov/ucd-icd10-expanded.html" target="_blank" rel="noreferrer">CDC WONDER Underlying Cause of Death, 2018-2024 (ICD-10, expanded)</a></strong>"))
     s12(("<strong><a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dashboard-nonfatal-discharge-data.html" target="_blank" rel="noreferrer">CDC DOSE Nonfatal Overdose Discharge Data (DOSE-DIS)</a></strong>"))
     s14(("<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid and CHIP Adult and Child Core Set Quality Measures</a></strong>"))
-    s16(("<strong><a href="https://www.countyhealthrankings.org" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps</a></strong>"))
-    s18(("<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data/archive/" target="_blank" rel="noreferrer">NOAA WPC HeatRisk</a></strong>"))
-    s20(("<strong><a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data" target="_blank" rel="noreferrer">National Electronic Injury Surveillance System (NEISS)</a></strong>"))
+    s16(("<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data/archive/" target="_blank" rel="noreferrer">NOAA WPC HeatRisk</a></strong>"))
+    s18(("<strong><a href="https://www.cpsc.gov/Research--Statistics/NEISS-Injury-Data" target="_blank" rel="noreferrer">National Electronic Injury Surveillance System (NEISS)</a></strong>"))
     subgraph wisqars["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/wisqars" target="_blank" rel="noreferrer">wisqars</a></strong>`"]
         direction LR
         n1["`data.csv.gz`"]:::pass
@@ -2245,7 +2257,7 @@ flowchart LR
     subgraph nhtsa_crash["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nhtsa_crash" target="_blank" rel="noreferrer">nhtsa_crash</a></strong>`"]
         direction LR
         n2["`data_age_sex.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n3["`data_crash_type.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n3["`data_crash_type.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
         n4["`data_person_type.csv.gz<br/><br/><ul><li><code>missing_info: person_type</code></li></ul>`"]:::warn
         n5["`data.csv.gz`"]:::pass
     end
@@ -2273,106 +2285,102 @@ flowchart LR
     end
     subgraph epic_chronic["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_chronic" target="_blank" rel="noreferrer">epic_chronic</a></strong>`"]
         direction LR
-        n16["`county_no_time.csv.gz<br/><br/><ul><li><code>missing_info: bmi_30_49.8, obesity_(%), n_obesity_county, Year</code></li></ul>`"]:::warn
-        n17["`county_year.csv.gz`"]:::pass
-        n18["`state_no_time.csv.gz<br/><br/><ul><li><code>missing_info: bmi_30_49.8, dm_(%), n_patients, Year</code></li></ul>`"]:::warn
-        n19["`state_year.csv.gz`"]:::pass
+        n16["`county_year.csv.gz`"]:::pass
+        n17["`state_year.csv.gz`"]:::pass
     end
     subgraph epic_concussions["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_concussions" target="_blank" rel="noreferrer">epic_concussions</a></strong>`"]
         direction LR
-        n20["`data.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n18["`data.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
     end
     subgraph epic_mental_health["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/epic_mental_health" target="_blank" rel="noreferrer">epic_mental_health</a></strong>`"]
         direction LR
-        n21["`data.csv.gz`"]:::pass
+        n19["`data.csv.gz`"]:::pass
     end
     subgraph crisis_text_line["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/crisis_text_line" target="_blank" rel="noreferrer">crisis_text_line</a></strong>`"]
         direction LR
-        n22["`data.csv.gz`"]:::pass
+        n20["`data.csv.gz`"]:::pass
     end
     subgraph drowning["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/drowning" target="_blank" rel="noreferrer">drowning</a></strong>`"]
         direction LR
-        n23["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: age, sex, race_ethnicity</code></li></ul>`"]:::warn
-        n24["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: age, sex, race_ethnicity</code></li></ul>`"]:::warn
+        n21["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: age, sex, race_ethnicity</code></li></ul>`"]:::warn
+        n22["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: age, sex, race_ethnicity</code></li></ul>`"]:::warn
     end
     subgraph dose_dis["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/dose_dis" target="_blank" rel="noreferrer">dose_dis</a></strong>`"]
         direction LR
-        n25["`data_annual.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n26["`data_county.csv.gz`"]:::pass
-        n27["`data_monthly.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
-        n28["`data_race_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: race_ethnicity</code></li></ul>`"]:::warn
+        n23["`data_annual.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n24["`data_county.csv.gz`"]:::pass
+        n25["`data_monthly.csv.gz<br/><br/><ul><li><code>missing_info: age, sex</code></li></ul>`"]:::warn
+        n26["`data_race_ethnicity.csv.gz<br/><br/><ul><li><code>missing_info: race_ethnicity</code></li></ul>`"]:::warn
     end
     subgraph medicaid_quality["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/medicaid_quality" target="_blank" rel="noreferrer">medicaid_quality</a></strong>`"]
         direction LR
-        n29["`data_adult_core_set.csv.gz`"]:::pass
-        n30["`data_child_core_set.csv.gz`"]:::pass
+        n27["`data_adult_core_set.csv.gz`"]:::pass
+        n28["`data_child_core_set.csv.gz`"]:::pass
     end
     subgraph county_health_rankings["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/county_health_rankings" target="_blank" rel="noreferrer">county_health_rankings</a></strong>`"]
         direction LR
-        n31["`data_county.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
-        n32["`data_state.csv.gz<br/><br/><ul><li><code>missing_info: chr_diabetes_monitoring, chr_binge_drinking, chr_college_degrees, chr_single_parent_households, chr_air_pollution_ozone_days, chr_access_to_healthy_foods, chr_hospice_use, chr_inadequate_social_support, chr_liquor_store_density, chr_violent_crime, chr_air_pollution_particulate_matter_days, chr_no_recent_dental_visit, chr_smoking_during_pregnancy, chr_motor_vehicle_crash_occupancy_rate, chr_on_road_motor_vehicle_crash_related_er_visits, chr_off_road_motor_vehicle_crash_related_er_visits, chr_municipal_water_wi, chr_lead_poisoned_children, chr_did_not_get_needed_health_care, chr_contaminants_in_municipal_water_wi, chr_high_housing_costs, chr_illiteracy, chr_access_to_recreational_facilities, chr_excessive_drinking_fl, chr_adequate_social_emotional_support_fl, chr_adult_smoking_fl, chr_overweight_or_obese_adults_fl, chr_fruit_and_vegetable_consumption_fl, chr_adults_who_have_a_personal_doctor_fl, chr_adults_engaging_in_moderate_physical_activity_fl, chr_insured_adults_fl, chr_binge_drinking_ny, chr_dental_visit_within_the_past_year_ny, chr_fair_or_poor_health_ny, chr_excessive_drinking_ny, chr_no_leisure_time_physical_activity_ny, chr_obese_adults_ny, chr_adult_smoking_ny, chr_fast_food_restaurants, chr_health_care_costs, chr_could_not_see_doctor_due_to_cost, chr_male_population_0_17, chr_male_population_18_44, chr_male_population_45_64, chr_male_population_65, chr_total_male_population, chr_female_population_0_17, chr_female_population_18_44, chr_female_population_45_64, chr_female_population_65, chr_total_female_population, chr_population_growth, chr_cancer_incidence, chr_coronary_heart_disease_hospitalizations, chr_cerebrovascular_disease_hospitalizations, chr_influenza_immunizations_65, chr_childhood_immunizations, chr_communicable_disease, chr_self_inflicted_injury_hospitalizations, chr_injury_hospitalizations, chr_fall_fatalities_65, chr_drug_arrests, chr_alcohol_related_hospitalizations, chr_breastfeeding, chr_dental_utilization, chr_local_health_department_staffing, chr_cervical_cancer_screening, chr_colon_cancer_screening, chr_cholesterol_screening, chr_reading_proficiency, chr_w_2_enrollment, chr_poverty, chr_child_abuse, chr_older_adults_living_alone, chr_hate_crimes, chr_year_structure_built, chr_residential_segregation_non_white_white, chr_drug_overdose_deaths_modeled, chr_opioid_hospital_visits, chr_juvenile_arrests, chr_covid_19_age_adjusted_mortality</code></li></ul>`"]:::warn
     end
     subgraph noaa_heat_risk["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/noaa_heat_risk" target="_blank" rel="noreferrer">noaa_heat_risk</a></strong>`"]
         direction LR
-        n33["`data_county.csv.gz`"]:::pass
-        n34["`data_state.csv.gz`"]:::pass
+        n29["`data_county.csv.gz`"]:::pass
+        n30["`data_state.csv.gz`"]:::pass
     end
     subgraph neiss["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/neiss" target="_blank" rel="noreferrer">neiss</a></strong>`"]
         direction LR
-        n35["`data_agegroup_diagnosis_rate.csv.gz`"]:::pass
-        n36["`data_agegroup_diagnosis.csv.gz`"]:::pass
-        n37["`data_agegroup_product_code.csv.gz`"]:::pass
-        n38["`data_agegroup_product_rate.csv.gz`"]:::pass
-        n39["`data_agegroup_product.csv.gz`"]:::pass
-        n40["`data_infant_diagnosis_rate.csv.gz`"]:::pass
-        n41["`data_infant_diagnosis.csv.gz`"]:::pass
-        n42["`data_infant_product_code.csv.gz`"]:::pass
-        n43["`data_infant_product_rate.csv.gz`"]:::pass
-        n44["`data_infant_product.csv.gz`"]:::pass
+        n31["`data_agegroup_diagnosis_rate.csv.gz`"]:::pass
+        n32["`data_agegroup_diagnosis.csv.gz`"]:::pass
+        n33["`data_agegroup_product_code.csv.gz`"]:::pass
+        n34["`data_agegroup_product_rate.csv.gz`"]:::pass
+        n35["`data_agegroup_product.csv.gz`"]:::pass
+        n36["`data_infant_diagnosis_rate.csv.gz`"]:::pass
+        n37["`data_infant_diagnosis.csv.gz`"]:::pass
+        n38["`data_infant_product_code.csv.gz`"]:::pass
+        n39["`data_infant_product_rate.csv.gz`"]:::pass
+        n40["`data_infant_product.csv.gz`"]:::pass
     end
     subgraph bundle_childhood_immunizations["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_childhood_immunizations" target="_blank" rel="noreferrer">bundle_childhood_immunizations</a></strong>`"]
         direction LR
-        n45["`epic_birth_vaccines_cpt_birth.parquet`"]
-        n46["`epic_birth_vaccines_long.parquet`"]
-        n47["`epic_birth_vaccines.parquet`"]
-        n48["`nis_insurance.parquet`"]
-        n49["`nis_overall.parquet`"]
-        n50["`nis_urban.parquet`"]
-        n51["`overall_rates_by_source.parquet`"]
-        n52["`schoolvaxview_exemptions.parquet`"]
-        n53["`schoolvaxview_overall.parquet`"]
-        n54["`state_compare.parquet`"]
-        n55["`wapo_vax_counties.parquet`"]
-        n56["`wapo_vax_schools.parquet`"]
+        n41["`epic_birth_vaccines_cpt_birth.parquet`"]
+        n42["`epic_birth_vaccines_long.parquet`"]
+        n43["`epic_birth_vaccines.parquet`"]
+        n44["`nis_insurance.parquet`"]
+        n45["`nis_overall.parquet`"]
+        n46["`nis_urban.parquet`"]
+        n47["`overall_rates_by_source.parquet`"]
+        n48["`schoolvaxview_exemptions.parquet`"]
+        n49["`schoolvaxview_overall.parquet`"]
+        n50["`state_compare.parquet`"]
+        n51["`wapo_vax_counties.parquet`"]
+        n52["`wapo_vax_schools.parquet`"]
     end
     subgraph bundle_youth_wellbeing["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_youth_wellbeing" target="_blank" rel="noreferrer">bundle_youth_wellbeing</a></strong>`"]
         direction LR
-        n57["`chr_disconnected_county.parquet`"]
-        n58["`chr_disconnected_state.parquet`"]
-        n59["`chr_teen_births_food_county.parquet`"]
-        n60["`ctl_state_age_quarter.parquet`"]
-        n61["`dose_dis_national_age_sex_year.parquet`"]
-        n62["`dose_dis_state_year.parquet`"]
-        n63["`drowning_county_age.parquet`"]
-        n64["`drowning_state_age.parquet`"]
-        n65["`epic_chronic_county_age.parquet`"]
-        n66["`epic_chronic_state_age.parquet`"]
-        n67["`epic_concussions_state_age_sex.parquet`"]
-        n68["`epic_injury_state_age_month.parquet`"]
-        n69["`epic_injury_state_age_year.parquet`"]
-        n70["`epic_mental_health_state_age_quarter.parquet`"]
-        n71["`immunizations_state_age_vaccine.parquet`"]
-        n72["`medicaid_state_payer.parquet`"]
-        n73["`neiss_diagnosis_age_sex_year.parquet`"]
-        n74["`neiss_product_age_sex_year.parquet`"]
-        n75["`neiss_product_code_age_sex_year.parquet`"]
-        n76["`nhtsa_county_age_sex.parquet`"]
-        n77["`nhtsa_state_age_sex.parquet`"]
-        n78["`noaa_heat_risk_county.parquet`"]
-        n79["`noaa_heat_risk_state.parquet`"]
-        n80["`nsch_state_age_demographics.parquet`"]
-        n81["`wisqars_state_age_demographics.parquet`"]
-        n82["`yrbss_state_age_demographics.parquet`"]
+        n53["`chr_disconnected_county.parquet`"]
+        n54["`chr_disconnected_state.parquet`"]
+        n55["`chr_teen_births_food_county.parquet`"]
+        n56["`ctl_state_age_quarter.parquet`"]
+        n57["`dose_dis_national_age_sex_year.parquet`"]
+        n58["`dose_dis_state_year.parquet`"]
+        n59["`drowning_county_age.parquet`"]
+        n60["`drowning_state_age.parquet`"]
+        n61["`epic_chronic_county_age.parquet`"]
+        n62["`epic_chronic_state_age.parquet`"]
+        n63["`epic_concussions_state_age_sex.parquet`"]
+        n64["`epic_injury_state_age_month.parquet`"]
+        n65["`epic_injury_state_age_year.parquet`"]
+        n66["`epic_mental_health_state_age_quarter.parquet`"]
+        n67["`immunizations_state_age_vaccine.parquet`"]
+        n68["`medicaid_state_payer.parquet`"]
+        n69["`neiss_diagnosis_age_sex_year.parquet`"]
+        n70["`neiss_product_age_sex_year.parquet`"]
+        n71["`neiss_product_code_age_sex_year.parquet`"]
+        n72["`nhtsa_county_age_sex.parquet`"]
+        n73["`nhtsa_state_age_sex.parquet`"]
+        n74["`noaa_heat_risk_county.parquet`"]
+        n75["`noaa_heat_risk_state.parquet`"]
+        n76["`nsch_state_age_demographics.parquet`"]
+        n77["`wisqars_state_age_demographics.parquet`"]
+        n78["`yrbss_state_age_demographics.parquet`"]
     end
     s0---s1["<strong><a href="https://wisqars.cdc.gov/reports/?o=MORT&i=8&m=20810&s=0&r=0&ry=2&y1=2018&y2=2023&a=ALL&g1=0&g2=199&a1=0&a2=199&r1=MECH&r2=AGEGP&r3=STATE&r4=YEAR&r5=NONE&r6=NONE&g=00&e=0&yp=65&me=0&t=0" target="_blank" rel="noreferrer">Fatal Injury Report</a></strong>"]
     s1 --> n1
@@ -2397,36 +2405,31 @@ flowchart LR
     s9 --> n17
     s9 --> n18
     s9 --> n19
-    s9 --> n20
-    s9 --> n21
-    s10 --> n22
-    s11 --> n23
-    s11 --> n24
+    s10 --> n20
+    s11 --> n21
+    s11 --> n22
     s12---s13["<strong><a href="https://www.cdc.gov/overdose-prevention/data-research/facts-stats/dose-dis-accessible.html" target="_blank" rel="noreferrer">DOSE-DIS dashboard data download (accessible version)</a></strong>"]
+    s13 --> n23
+    s13 --> n24
     s13 --> n25
     s13 --> n26
-    s13 --> n27
-    s13 --> n28
     s14---s15["<strong><a href="https://data.medicaid.gov/datasets?theme%5B0%5D=Quality" target="_blank" rel="noreferrer">Medicaid.gov Open Data – Quality Measures datasets (2014–2025)</a></strong>"]
-    s15 --> n29
-    s15 --> n30
-    s16---s17["<strong><a href="https://www.countyhealthrankings.org/health-data/methodology-and-sources/data-documentation" target="_blank" rel="noreferrer">County Health Rankings & Roadmaps Annual Data</a></strong>"]
-    s17 --> n31
-    s17 --> n32
-    s18---s19["<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data.html" target="_blank" rel="noreferrer">HeatRisk GeoTIFF Archive and 7-Day Forecast</a></strong>"]
+    s15 --> n27
+    s15 --> n28
+    s16---s17["<strong><a href="https://www.wpc.ncep.noaa.gov/heatrisk/data.html" target="_blank" rel="noreferrer">HeatRisk GeoTIFF Archive and 7-Day Forecast</a></strong>"]
+    s17 --> n29
+    s17 --> n30
+    s18---s19["<strong><a href="https://www.cpsc.gov/cgibin/NEISSQuery/" target="_blank" rel="noreferrer">NEISS public query / archived data files</a></strong>"]
+    s19 --> n31
+    s19 --> n32
     s19 --> n33
     s19 --> n34
-    s20---s21["<strong><a href="https://www.cpsc.gov/cgibin/NEISSQuery/" target="_blank" rel="noreferrer">NEISS public query / archived data files</a></strong>"]
-    s21 --> n35
-    s21 --> n36
-    s21 --> n37
-    s21 --> n38
-    s21 --> n39
-    s21 --> n40
-    s21 --> n41
-    s21 --> n42
-    s21 --> n43
-    s21 --> n44
+    s19 --> n35
+    s19 --> n36
+    s19 --> n37
+    s19 --> n38
+    s19 --> n39
+    s19 --> n40
     n1 --> bundle_youth_wellbeing
     n2 --> bundle_youth_wellbeing
     n6 --> bundle_youth_wellbeing
@@ -2438,25 +2441,23 @@ flowchart LR
     n10 --> bundle_youth_wellbeing
     n15 --> bundle_youth_wellbeing
     n14 --> bundle_youth_wellbeing
-    n19 --> bundle_youth_wellbeing
     n17 --> bundle_youth_wellbeing
+    n16 --> bundle_youth_wellbeing
+    n18 --> bundle_youth_wellbeing
+    n19 --> bundle_youth_wellbeing
     n20 --> bundle_youth_wellbeing
-    n21 --> bundle_youth_wellbeing
     n22 --> bundle_youth_wellbeing
-    n24 --> bundle_youth_wellbeing
+    n21 --> bundle_youth_wellbeing
     n23 --> bundle_youth_wellbeing
-    n25 --> bundle_youth_wellbeing
+    n28 --> bundle_youth_wellbeing
     n30 --> bundle_youth_wellbeing
+    n29 --> bundle_youth_wellbeing
+    n35 --> bundle_youth_wellbeing
+    n40 --> bundle_youth_wellbeing
     n32 --> bundle_youth_wellbeing
-    n31 --> bundle_youth_wellbeing
-    n34 --> bundle_youth_wellbeing
-    n33 --> bundle_youth_wellbeing
-    n39 --> bundle_youth_wellbeing
-    n44 --> bundle_youth_wellbeing
-    n36 --> bundle_youth_wellbeing
-    n41 --> bundle_youth_wellbeing
     n37 --> bundle_youth_wellbeing
-    n42 --> bundle_youth_wellbeing
+    n33 --> bundle_youth_wellbeing
+    n38 --> bundle_youth_wellbeing
 ```
 
 ```mermaid
@@ -2464,31 +2465,18 @@ flowchart LR
     classDef pass stroke:#66bb6a
     classDef warn stroke:#ffa726
     classDef fail stroke:#f44336
-    s0(("<strong><a href="https://calcat.cdph.ca.gov" target="_blank" rel="noreferrer">CDPH CalCAT Modeling Nowcasts and Forecasts</a></strong>"))
-    s2(("<strong><a href="https://data.cms.gov/provider-data/dataset/hbf-map" target="_blank" rel="noreferrer">Birthing Friendly Hospitals with Geocoded Addresses</a></strong>"))
-    s3(("<strong><a href="https://github.com/ColinVu/CountyBuddy/blob/main/county_data.csv" target="_blank" rel="noreferrer">County Buddy</a></strong>"))
-    subgraph calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/calcat" target="_blank" rel="noreferrer">calcat</a></strong>`"]
-        direction LR
-        n1["`data_forecast_substate.csv.gz`"]:::pass
-        n2["`data_forecast.csv.gz`"]:::pass
-        n3["`data_rt.csv.gz`"]:::pass
-        n4["`data_variants.csv.gz`"]:::pass
-    end
+    s0(("<strong><a href="https://data.cms.gov/provider-data/dataset/hbf-map" target="_blank" rel="noreferrer">Birthing Friendly Hospitals with Geocoded Addresses</a></strong>"))
+    s1(("<strong><a href="https://github.com/ColinVu/CountyBuddy/blob/main/county_data.csv" target="_blank" rel="noreferrer">County Buddy</a></strong>"))
     subgraph cms_birth["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/cms_birth" target="_blank" rel="noreferrer">cms_birth</a></strong>`"]
         direction LR
-        n5["`data_county.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>levels_changed: time</code></li></ul>`"]:::warn
-        n6["`data_state.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
+        n1["`data_county.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li><li><code>levels_changed: time</code></li></ul>`"]:::warn
+        n2["`data_state.csv.gz<br/><br/><ul><li><code>levels_changed: time</code></li></ul>`"]:::warn
     end
     subgraph countybuddy["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/countybuddy" target="_blank" rel="noreferrer">countybuddy</a></strong>`"]
         direction LR
-        n7["`data.csv.gz`"]:::pass
+        n3["`data.csv.gz`"]:::pass
     end
-    s0---s1["<strong><a href="https://data.chhs.ca.gov/dataset/calcat" target="_blank" rel="noreferrer">California Health and Human Services Open Data Portal</a></strong>"]
-    s1 --> n1
-    s1 --> n2
+    s0 --> n1
+    s0 --> n2
     s1 --> n3
-    s1 --> n4
-    s2 --> n5
-    s2 --> n6
-    s3 --> n7
 ```
