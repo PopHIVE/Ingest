@@ -167,7 +167,7 @@ state_fips_lookup <- all_fips %>%
   }
 
   # value = the labeled variant when there is one, else the unlabeled value, so
-  # no week loses its value; the fill_method flag records which one was used
+  # no week loses its value
   combined <- full_join(
     labeled %>% select(geography, time, signal, fill_method, value_labeled = value),
     unlabeled %>% select(geography, time, signal, value_unlabeled = value),
@@ -180,12 +180,19 @@ state_fips_lookup <- all_fips %>%
 
   stopifnot(!anyDuplicated(combined[c("geography", "time", "signal")]))
 
+  # The "zero" variant fills missing values with 0, and state and national rows
+  # come only from it, so a 0 there may be a missing value rather than an
+  # observed zero. <signal>_zero_filled = 1 marks those cells.
   data_main <- combined %>%
+    mutate(zero_filled = if_else(is.na(value), NA_integer_,
+                                 as.integer(fill_method == "zero" & value == 0))) %>%
     pivot_wider(
       names_from = signal,
-      values_from = value,
+      values_from = c(value, zero_filled),
+      names_glue = "{signal}_{.value}",
       id_cols = c(geography, time)
     ) %>%
+    rename_with(~ sub("_value$", "", .x), ends_with("_value")) %>%
     arrange(time, geography)
 
   if (any(vapply(data_main, is.list, logical(1)))) {
