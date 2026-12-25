@@ -134,10 +134,10 @@ flowchart LR
     s0(("<strong><a href="https://calcat.cdph.ca.gov" target="_blank" rel="noreferrer">CDPH CalCAT Modeling Nowcasts and Forecasts</a></strong>"))
     subgraph calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/calcat" target="_blank" rel="noreferrer">calcat</a></strong>`"]
         direction LR
-        n1["`data_forecast_substate.csv.gz`"]:::pass
-        n2["`data_forecast.csv.gz`"]:::pass
-        n3["`data_rt.csv.gz`"]:::pass
-        n4["`data_variants.csv.gz`"]:::pass
+        n1["`data_forecast_substate.csv.gz<br /><br />Script Failed:<br />calcat: data_variants.csv.gz: 10 rows in the current file would be dropped`"]:::fail
+        n2["`data_forecast.csv.gz<br /><br />Script Failed:<br />calcat: data_variants.csv.gz: 10 rows in the current file would be dropped`"]:::fail
+        n3["`data_rt.csv.gz<br /><br />Script Failed:<br />calcat: data_variants.csv.gz: 10 rows in the current file would be dropped`"]:::fail
+        n4["`data_variants.csv.gz<br /><br />Script Failed:<br />calcat: data_variants.csv.gz: 10 rows in the current file would be dropped`"]:::fail
     end
     subgraph bundle_calcat["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/bundle_calcat" target="_blank" rel="noreferrer">bundle_calcat</a></strong>`"]
         direction LR
@@ -644,7 +644,7 @@ flowchart LR
     end
     subgraph delphi_hospital_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_hospital_claims" target="_blank" rel="noreferrer">delphi_hospital_claims</a></strong>`"]
         direction LR
-        n8["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
+        n8["`data.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph delphi_ili_fluview["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_ili_fluview" target="_blank" rel="noreferrer">delphi_ili_fluview</a></strong>`"]
         direction LR
@@ -1744,11 +1744,11 @@ flowchart LR
     end
     subgraph delphi_doctors_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_doctors_claims" target="_blank" rel="noreferrer">delphi_doctors_claims</a></strong>`"]
         direction LR
-        n12["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
+        n12["`data.csv.gz<br /><br />Script Failed:<br />In index: 1.`"]:::fail
     end
     subgraph delphi_hospital_claims["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/delphi_hospital_claims" target="_blank" rel="noreferrer">delphi_hospital_claims</a></strong>`"]
         direction LR
-        n13["`data.csv.gz<br /><br />Script Failed:<br />Failed to perform HTTP request.`"]:::fail
+        n13["`data.csv.gz<br/><br/><ul><li><code>geography_dropped</code></li></ul>`"]:::warn
     end
     subgraph nhsn_hospital_capacity["`<strong><a href="https://github.com/PopHIVE/Ingest/tree/main/data/nhsn_hospital_capacity" target="_blank" rel="noreferrer">nhsn_hospital_capacity</a></strong>`"]
         direction LR
